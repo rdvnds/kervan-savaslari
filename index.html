@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261222-222642">
+<meta name="kv-build" content="20261222-224356">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1473,6 +1473,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     const cap = G.cap(base);
     for (let i = 0; i < 3; i++) { const room = Math.max(0, cap - base.res[i]); base.res[i] += Math.min(room, Math.max(0, arr[i] || 0)); }
   }
+  // trade income is never thrown away: it may go above the storage limit (production simply pauses until it drops)
+  function addResFree(base, arr) { for (let i = 0; i < 3; i++) base.res[i] += Math.max(0, arr[i] || 0); }
+  function addGoodsFree(base, goods) { for (const g of D.GORDER) { const q = Math.floor(goods[g] || 0); if (q > 0) base.goods[g] = (base.goods[g] || 0) + q; } }
   function addGoods(base, goods) {
     let room = Math.max(0, G.cap(base) - G.goodsTotal(base));
     for (const g of D.GORDER) {
@@ -2083,7 +2086,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       const b = G.base(s, h.bid) && G.base(s, h.bid).owner === 'me' ? G.base(s, h.bid) : G.myBases(s)[0];
       const it = h.items || {}, res = [0, 0, 0], goods = {};
       for (const k in it) { const q = Math.max(0, Math.floor(it[k] || 0)); if (/^r[012]$/.test(k)) res[+k[1]] += q; else if (D.GOODS[k]) goods[k] = q; }
-      addRes(b, res); addGoods(b, goods);
+      addResFree(b, res); addGoodsFree(b, goods);
       report(s, { type: 'pay', home: b.id, from: fromN, res, goods });
       return true;
     }
@@ -2095,7 +2098,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     s.moves.splice(s.moves.indexOf(m), 1);
     if (!base || base.owner !== 'me') return;
     for (const u in m.units) base.units[u] = (base.units[u] || 0) + m.units[u];
-    if (m.kind === 'trade') { addGoods(base, m.cargo); addRes(base, [0, 0, m.gold || 0]); }
+    if (m.kind === 'trade') { addGoodsFree(base, m.cargo); addResFree(base, [0, 0, m.gold || 0]); }
     if (m.loot) { addRes(base, m.loot.res); addGoods(base, m.loot.goods); }
   }
 
