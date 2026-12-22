@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
+<meta name="kv-build" content="20261222-220009">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -592,6 +593,134 @@ textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-ra
 @media (max-height:720px){.fblogin{padding-top:calc(env(safe-area-inset-top) + 4vh)}.fbl-title{font-size:clamp(40px,12.5vw,64px)}.fbl-sub{font-size:14.5px;margin-top:10px}
   .fbl-or{margin:8px 4px}.fbl-btn{min-height:50px}.fbl-note{font-size:12px;margin-top:10px}.fbl-panel{padding-top:14px}}
 
+/* ---- profile, achievements, messages */
+#nav{grid-template-columns:repeat(7,1fr)}
+#nav button{font-size:10.5px;padding:0}
+#nav button .i{width:21px;height:21px}
+.nb{left:calc(50% + 4px)}
+.av{display:block;width:44px;height:44px;border-radius:50%;flex:none;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.av.sm{width:42px;height:42px}.av.md{width:52px;height:52px}.av.lg{width:64px;height:64px}.av.xl{width:96px;height:96px}
+.prof{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center}
+.prof>p{grid-column:1/-1;margin:4px 0 0}
+.avbtn{position:relative;border:0;padding:0;background:none;cursor:pointer;border-radius:50%}
+.avedit{position:absolute;right:-2px;bottom:-2px;width:30px;height:30px;border-radius:50%;background:var(--tur);color:var(--on-tur);display:grid;place-items:center;border:3px solid var(--card)}
+.avedit .i{width:16px;height:16px}
+.pinfo h2{margin:0;font:700 22px/1.15 "Philosopher",Georgia,serif;overflow-wrap:anywhere}
+.pinfo>small{color:var(--mut)}
+.pstats{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pstats span{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;background:var(--card2);border:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+.pstats b{color:var(--ink)}.pstats .i{width:14px;height:14px}
+.bio{margin:4px 0;padding:10px 12px;border-radius:12px;background:var(--card2);font-style:italic;white-space:pre-wrap;overflow-wrap:anywhere}
+#p_bio,#rep_note{width:100%;font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);resize:vertical}
+.row{display:flex;align-items:center;gap:8px}
+.ctr{text-align:center}
+.achg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.achi{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 8px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer;text-align:center}
+.achi span{font-size:12.5px;font-weight:800;line-height:1.15}.achi small{font-size:11px;color:var(--mut)}
+.achi.off{opacity:.55}
+.medal{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:#fff;background:radial-gradient(circle at 35% 30%,#9aa3ae,#5d6670);border:3px solid #7d8691;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2),0 2px 4px rgba(0,0,0,.25)}
+.medal .i{width:24px;height:24px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.medal.t0{background:radial-gradient(circle at 35% 30%,#8b8f96,#55595f);border-color:#6f737a;color:#d7d9dc}
+.medal.t1{background:radial-gradient(circle at 35% 30%,#e0a06a,#9c5a26);border-color:#c27c3f}
+.medal.t2{background:radial-gradient(circle at 35% 30%,#eef2f6,#9aa6b2);border-color:#c5ced8;color:#3d4955}
+.medal.t3{background:radial-gradient(circle at 35% 30%,#ffe58a,#d49a14);border-color:#f2c14e;color:#6b4300}
+.medal.t4{background:radial-gradient(circle at 35% 30%,#d9fbff,#3cb6d0);border-color:#9ee9f6;color:#0d4a5a;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15),0 0 12px rgba(80,210,240,.55)}
+.medal.xl{width:96px;height:96px;border-width:5px}.medal.xl .i{width:48px;height:48px}
+.achbig{text-align:center;padding-top:6px}.achbig .medal{margin:0 auto 8px}
+.achbig h2{margin:4px 0 2px}.achbig p{margin:8px 0}
+.tiern{display:inline-block;padding:2px 12px;border-radius:99px;background:var(--card2);font-size:13px}
+.tiern.t1{color:#b8692c}.tiern.t2{color:#7d8a98}.tiern.t3{color:#c48a00}.tiern.t4{color:#1aa0c0}
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.tiers span{display:flex;flex-direction:column;padding:6px 2px;border-radius:10px;border:1px solid var(--line);font-size:12px;font-weight:800;color:var(--mut)}
+.tiers span small{font-weight:600}
+.tiers span.got.t1{border-color:#c27c3f;color:#b8692c}.tiers span.got.t2{border-color:#9aa6b2;color:#6b7785}.tiers span.got.t3{border-color:#f2c14e;color:#b07a00}.tiers span.got.t4{border-color:#5fc8de;color:#1a90ad}
+.bar.big{height:10px;margin:10px 0 4px}
+.avgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:4px 0 8px}
+.avo{border:3px solid transparent;border-radius:50%;padding:2px;background:none;cursor:pointer}
+.avo .av{width:100%;height:auto;aspect-ratio:1}
+.avo.on{border-color:var(--tur)}
+.phead .av{margin-right:2px}
+.mtag{font-style:normal;font-size:12px;padding:1px 8px;border-radius:99px;background:#d23d2c;color:#fff;vertical-align:middle}
+.acts.sm2{flex-wrap:wrap;gap:6px;margin-top:12px}
+.nbi{display:inline-block;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#e0452f;color:#fff;font:800 11.5px/18px "Nunito",sans-serif;font-style:normal;text-align:center;vertical-align:middle}
+.conv .grow small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.conv.unread b{color:var(--tur)}
+.conv{cursor:pointer}
+.ctime{display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-size:11.5px;color:var(--mut);flex:none}
+.dmlog{display:flex;flex-direction:column;gap:6px;max-height:46vh;min-height:120px;overflow-y:auto;padding:10px 6px;margin:8px 0;border-radius:14px;background:var(--card2);overscroll-behavior:contain}
+.bub{max-width:82%;align-self:flex-start;padding:7px 11px;border-radius:14px 14px 14px 4px;background:var(--card);border:1px solid var(--line)}
+.bub.me{align-self:flex-end;border-radius:14px 14px 4px 14px;background:var(--tur);color:var(--on-tur);border-color:transparent}
+.bub p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px;line-height:1.35}
+.bub small{display:block;font-size:10.5px;opacity:.7;text-align:right}
+.repc{padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--card2)}
+.reptxt{white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.4 ui-monospace,Menlo,monospace;background:var(--card);padding:8px;border-radius:8px;margin:6px 0;max-height:160px;overflow:auto}
+.btn.danger{background:#d23d2c;color:#fff;border-color:#d23d2c}
+
+/* ---- quest guide */
+.quest.gq{cursor:pointer}
+.gshow{display:inline-flex;align-items:center;gap:4px;flex:none;padding:6px 10px;border-radius:99px;background:var(--tur);color:var(--on-tur);font-size:13px;font-weight:800}
+.gshow .i{width:15px;height:15px}
+#gfinger{position:fixed;z-index:60;width:40px;height:54px;pointer-events:none;animation:gBob .9s ease-in-out infinite;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+#gfinger svg{width:100%;height:100%;display:block}
+#gfinger.up svg{transform:rotate(180deg)}
+#gfinger.up{animation-name:gBobUp}
+@keyframes gBob{0%,100%{transform:translateY(-6px)}50%{transform:translateY(2px)}}
+@keyframes gBobUp{0%,100%{transform:translateY(6px)}50%{transform:translateY(-2px)}}
+#gring{position:fixed;z-index:59;pointer-events:none;border:3px solid #ffcf3a;border-radius:14px;box-shadow:0 0 0 4px rgba(255,207,58,.3);animation:gPulse 1.2s ease-in-out infinite}
+@keyframes gPulse{0%,100%{box-shadow:0 0 0 2px rgba(255,207,58,.35)}50%{box-shadow:0 0 0 9px rgba(255,207,58,0)}}
+#gbar{position:fixed;z-index:61;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;border-radius:99px;background:#1b2453;color:#f6f1e6;box-shadow:0 6px 18px rgba(0,0,0,.35);font-size:13.5px;font-weight:700;white-space:nowrap}
+#gbar button{display:inline-flex;align-items:center;gap:4px;border:0;border-radius:99px;padding:6px 10px;background:rgba(255,255,255,.14);color:#fff;font:800 13px "Nunito",sans-serif;cursor:pointer}
+#gbar .i{width:14px;height:14px}
+#gfinger[hidden],#gring[hidden],#gbar[hidden]{display:none}
+#gbar.top{bottom:auto;top:calc(env(safe-area-inset-top) + 10px)}
+
+/* ---- overview panel */
+.ovb{border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px;background:var(--card2)}
+.ovh{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;color:var(--ink);text-align:left;padding:0 0 6px;cursor:pointer}
+.ovh b{display:block;font-size:15px}.ovh small{color:var(--mut);font-size:12px}
+.ovr{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ovr>div{display:flex;flex-direction:column;align-items:center;padding:6px 2px;border-radius:10px;background:var(--card)}
+.ovr b{font-size:13.5px}.ovr small{font-size:10.5px;color:var(--mut);white-space:nowrap}
+.ovu{display:flex;flex-wrap:wrap;gap:6px}
+.ovu span{display:inline-flex;align-items:center;gap:4px;padding:2px 8px 2px 2px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.ovu b{font-size:13px}
+.ovb h4{margin:10px 0 4px}
+
+.avc{display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0563b,#8a1f12);color:#fff}
+.avc .i{width:22px;height:22px}
+.bub .circ{display:flex;align-items:center;gap:4px;font-style:normal;font-size:11px;font-weight:800;opacity:.85;margin-bottom:2px}
+.bub .circ .i{width:12px;height:12px}
+#circ_txt{width:100%;font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);resize:vertical}
+
+button.rc{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rinfo{display:flex;flex-direction:column;align-items:flex-end;flex:none}.rinfo b{font-size:15px;color:var(--tur)}.rinfo small{font-size:11px;color:var(--mut)}
+
+/* ---- builder status + premium */
+.vfix{position:relative}
+.bldr{position:absolute;left:8px;top:8px;z-index:2;display:flex;align-items:center;gap:5px;padding:5px 10px 5px 7px;border:0;border-radius:99px;background:rgba(18,24,52,.82);color:#f6f1e6;font:800 12.5px/1 "Nunito",sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.bldr .i{width:16px;height:16px;color:#7fe0a0}.bldr.busy .i{color:#ffb547}
+.bldr span{font-weight:700;opacity:.85;font-variant-numeric:tabular-nums}
+.bldr.prem{box-shadow:0 0 0 2px #d39cf0,0 2px 8px rgba(0,0,0,.3)}
+.bstat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.bstat>div{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}
+.bstat span{font-size:12.5px;color:var(--mut)}.bstat b{font-size:17px}.bstat b.busy{color:#d9822b}.bstat b.idle{color:#1a9a5a}.bstat small{font-size:12px;color:var(--mut)}
+.perks{list-style:none;padding:0;margin:4px 0 8px}.perks li{display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-size:14px}.perks .i{flex:none;width:18px;height:18px;color:var(--tur);margin-top:2px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.plan{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:14px;border:2px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;cursor:pointer}
+.plan b{font-size:16px}.plan.on{border-color:#b43bd6;box-shadow:0 0 0 3px rgba(180,59,214,.2)}
+
+.card h3.hg,.row h3.hg{flex:1;margin:0}
+.card>.row{margin-bottom:8px}
+
+.uc .forn{flex-basis:100%;font-size:12px;color:var(--tur);font-weight:800}
+.uc{flex-wrap:wrap}
+
+#updbar{position:fixed;z-index:80;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 10px);max-width:540px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:16px;background:#0f8a7e;color:#fff;box-shadow:0 10px 28px rgba(0,0,0,.35);animation:updIn .4s ease-out}
+#updbar .ui{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.18);flex:none}
+#updbar .grow{display:flex;flex-direction:column}#updbar b{font-size:14.5px}#updbar small{font-size:12.5px;opacity:.9}
+#updbar .btn{background:#fff;color:#0f6e64;border-color:#fff}#updbar .ib{color:#fff}
+@keyframes updIn{from{transform:translateY(-120%)}to{transform:none}}
+
 </style>
 </head>
 <body>
@@ -616,6 +745,7 @@ textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-ra
     <button data-act="nav" data-v="market"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l2-6h14l2 6"/><path d="M3 10c0 1.5 1.3 2.5 3 2.5S9 11.5 9 10c0 1.5 1.3 2.5 3 2.5s3-1 3-2.5c0 1.5 1.3 2.5 3 2.5s3-1 3-2.5"/><path d="M5 12.5V20h14v-7.5M10 20v-4h4v4"/></svg><span data-l="nav.market">Pazar</span></button>
     <button data-act="nav" data-v="clan"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3.5"/><path d="M5 4h11l-2 4 2 4H5"/></svg><span data-l="nav.clan">Klan</span><i class="nb" id="nb-clan" hidden></i></button>
     <button data-act="nav" data-v="reports"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span data-l="nav.reports">Rapor</span><i class="nb" id="nb-rep" hidden></i></button>
+    <button data-act="nav" data-v="profile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5"/></svg><span data-l="nav.profile">Profil</span><i class="nb" id="nb-prof" hidden></i></button>
   </nav>
   <div id="sheet" hidden><div class="scrim" data-act="close"></div><div class="panel" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheetBody"></div></div></div>
   <div id="toast" role="status" aria-live="polite"></div>
@@ -645,7 +775,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     ruleHalf: 'Kalan süreyi yarıya indirir. Ücret kalan süreye göre değişir: 2 saatlik bir inşaat 50 mücevher.',
     ruleFinish: 'Kalan süre 10 dakikanın altındaysa, mücevherle binayı anında tamamlar.',
     ruleFree: 'Kalan süre 3 dakikanın altındaysa "Hemen bitir" ücretsizdir.',
-    gemsWhere: 'Nereden kazanılır?', gemsEarn: 'Oyuna 150 mücevherle başlarsın; bazı görevler de mücevher verir. Oyun mağazaya çıktığında mücevher satın alınabilecek.',
+    gemsWhere: 'Nereden kazanılır?', gemsEarn: 'Oyuna 150 mücevherle başlarsın. Oyun mağazaya çıktığında mücevher satın alınabilecek.',
     gameName: 'Kervan Savaşları', mapLoading: 'Harita hazırlanıyor…', sideQuests: 'Yan görevler', mainQuests: 'Ana görevler', vhint: 'Kaydır · iki parmakla yakınlaştır',
     'sq.builds': '{n} inşaat tamamla', 'sq.trained': '{n} birlik eğit', 'sq.trades': '{n} ticaret seferi yap', 'sq.profit': 'Ticaretten {n} altın kazan',
     'sq.baseRaids': '{n} haydut kervansarayı yağmala', 'sq.spies': '{n} kez casus gönder', 'sq.cvRaids': '{n} rakip kervana saldır', 'sq.looted': 'Yağmadan {n} kaynak topla',
@@ -722,7 +852,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     queued: '{b} sıraya alındı', training: '{n} {u} eğitiliyor', sent: 'Yola çıktılar', caravanLeft: 'Kervan {c} yolunda',
     none: 'Yok',
     'ago.now': 'az önce', 'ago.m': '{n} dk önce', 'ago.h': '{n} sa önce', 'ago.d': '{n} gün önce',
-    'err.max': 'Azami seviyede.', 'err.req': 'Önce gereken binaları kur.', 'err.queue': 'İnşaat sırası dolu (en fazla 2).', 'err.res': 'Yeterli kaynak yok.',
+    'err.max': 'Azami seviyede.', 'err.req': 'Önce gereken binaları kur.', 'err.queue': 'İnşaat sırası dolu. Premium ile sıra 10\'a çıkar.', 'err.res': 'Yeterli kaynak yok.', 'err.pop': 'Nüfus dolu. Daha fazla birlik için Koğuş\'u yükselt.',
     'err.num': 'Bir sayı gir.', 'err.noUnits': 'Birlik seçmedin.', 'err.units': 'Evde o kadar birlik yok.', 'err.noPack': 'Yük taşımak için katır ya da deve lazım.',
     'err.goods': 'Ambarda o kadar mal yok.', 'err.cap': 'Hayvanların bu kadar yükü taşıyamaz.', 'err.gold': 'O kadar altının yok.',
     'err.slots': 'Tüm ticaret yerleri dolu. Pazarı yükselt.', 'err.gone': 'Hedef artık orada değil.', 'err.late': 'Bu kervana yetişemezsin; şehre senden önce varır.',
@@ -767,7 +897,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     ruleHalf: 'Halves the time left. The price depends on the time left: a 2-hour build costs 50 gems.',
     ruleFinish: 'With less than 10 minutes left, completes the building at once for gems.',
     ruleFree: 'With less than 3 minutes left, "Finish now" is free.',
-    gemsWhere: 'Where do gems come from?', gemsEarn: 'You start with 150 gems and some quests give more. Once the game is in the app stores, gems can be bought.',
+    gemsWhere: 'Where do gems come from?', gemsEarn: 'You start with 150 gems. Once the game is in the app stores, gems can be bought.',
     gameName: 'Caravan Wars', mapLoading: 'Preparing the map…', sideQuests: 'Side quests', mainQuests: 'Main quests', vhint: 'Drag to move · pinch to zoom',
     'sq.builds': 'Complete {n} constructions', 'sq.trained': 'Train {n} units', 'sq.trades': 'Make {n} trade runs', 'sq.profit': 'Earn {n} gold from trade',
     'sq.baseRaids': 'Plunder {n} bandit caravanserais', 'sq.spies': 'Send spies {n} times', 'sq.cvRaids': 'Attack {n} rival caravans', 'sq.looted': 'Loot {n} resources',
@@ -844,7 +974,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     queued: '{b} added to the queue', training: 'Training {n} {u}', sent: 'They\'re on their way', caravanLeft: 'Caravan on its way to {c}',
     none: 'None',
     'ago.now': 'just now', 'ago.m': '{n} min ago', 'ago.h': '{n} h ago', 'ago.d': '{n} d ago',
-    'err.max': 'Already at max level.', 'err.req': 'Build the required buildings first.', 'err.queue': 'The build queue is full (max 2).', 'err.res': 'Not enough resources.',
+    'err.max': 'Already at max level.', 'err.req': 'Build the required buildings first.', 'err.queue': 'The build queue is full. Premium raises it to 10.', 'err.res': 'Not enough resources.', 'err.pop': 'Population is full. Upgrade the Lodgings to train more.',
     'err.num': 'Enter a number.', 'err.noUnits': 'No units selected.', 'err.units': 'You don\'t have that many units at home.', 'err.noPack': 'You need mules or camels to carry goods.',
     'err.goods': 'Not that many goods in storage.', 'err.cap': 'Your animals can\'t carry that much.', 'err.gold': 'You don\'t have that much gold.',
     'err.slots': 'All trade slots are in use. Upgrade the Market.', 'err.gone': 'The target is gone.', 'err.late': 'You can\'t catch this caravan; it reaches the city first.',
@@ -1315,14 +1445,13 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   G.attack = units => Object.keys(units).reduce((a, u) => a + D.U[u].att * (units[u] || 0), 0);
   G.speed = units => Object.keys(units).reduce((a, u) => (units[u] > 0 ? Math.max(a, D.U[u].spd) : a), 0);
   G.unitPts = units => Object.keys(units).reduce((a, u) => a + D.U[u].pts * Math.floor(units[u] || 0), 0);
-  const bPts = l => Math.round(l * l * 2 + l * 6);
-  G.basePts = b => D.BORDER.reduce((a, k) => a + bPts(b.b[k]), 0);
-  G.points = s => {
-    let p = 0;
-    for (const b of G.myBases(s)) p += G.basePts(b) + G.unitPts(b.units);
-    for (const m of s.moves) if (m.kind !== 'raid') p += G.unitPts(m.units);
-    return p;
-  };
+  // points come from buildings only: every building has its own value for every level (cumulative table)
+  const BPW = { main: 14, farm: 5, lumber: 5, inn: 5, store: 6, dorm: 5, market: 12, stable: 12, barracks: 10, wall: 12, spies: 40, divan: 300 };
+  const BPT = {};
+  for (const k of D.BORDER) { const a = [0]; let c = 0; for (let l = 1; l <= 40; l++) { c += Math.max(1, Math.round((BPW[k] || 5) * Math.pow(1.12, l - 1))); a.push(c); } BPT[k] = a; }
+  G.bPts = (k, l) => (BPT[k] ? BPT[k][Math.max(0, Math.min(40, Math.floor(l || 0)))] : 0);
+  G.basePts = b => D.BORDER.reduce((a, k) => a + G.bPts(k, b.b[k]), 0);
+  G.points = s => G.myBases(s).reduce((a, b) => a + G.basePts(b), 0);
   G.popUsed = (s, base) => {
     let p = 0;
     const add = units => { for (const u in units) p += D.U[u].pop * Math.floor(units[u] || 0); };
@@ -1438,7 +1567,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (l > B.max) return { ok: false, why: 'max' };
     if (!G.reqOk(base, B.req)) return { ok: false, why: 'req' };
     const cost = G.bCost(k, l);
-    if (base.bq.length >= 2) return { ok: false, why: 'queue', cost, lvl: l };
+    if (base.bq.length >= G.qMax(s)) return { ok: false, why: 'queue', cost, lvl: l };
     if (cost.some((x, i) => base.res[i] < x)) return { ok: false, why: 'res', cost, lvl: l };
     return { ok: true, cost, lvl: l };
   };
@@ -1450,6 +1579,19 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     const start = base.bq.length ? base.bq[base.bq.length - 1].end : now;
     const dur = G.bTime(k, r.lvl, base);
     base.bq.push({ k, l: r.lvl, start, end: start + dur, cost: r.cost });
+    return { ok: true };
+  };
+  // ---------- premium (bought with gems): longer build queue, Tribal Wars style
+  G.QBASE = 2; G.QPREM = 10;
+  G.PREM_PLANS = [{ d: 7, g: 200 }, { d: 30, g: 600 }];
+  G.isPrem = s => (s.prem || 0) > s.t;
+  G.qMax = s => (s && G.isPrem(s) ? G.QPREM : G.QBASE);
+  G.buyPrem = (s, days, now) => {
+    if (now != null) G.advance(s, now);
+    const p = G.PREM_PLANS.find(x => x.d === days); if (!p) return { ok: false, err: 'x' };
+    if ((s.gems || 0) < p.g) return { ok: false, err: 'gems', cost: p.g };
+    s.gems -= p.g; s.stats.gemsSpent = (s.stats.gemsSpent || 0) + p.g;
+    s.prem = Math.max(s.prem || 0, s.t) + days * 86400;
     return { ok: true };
   };
   // ---------- gems: speed up the running construction
@@ -1500,7 +1642,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     n = Math.floor(n);
     if (!G.uAvail(base, u)) return { ok: false, why: 'req' };
     if (!(n >= 1)) return { ok: false, why: 'num' };
-    if (n > G.maxRecruit(s, base, u)) return { ok: false, why: 'res' };
+    if (n > G.maxRecruit(s, base, u)) {
+      const popFree = Math.floor((G.popCap(base) - G.popUsed(s, base)) / U.pop);
+      return { ok: false, why: n > popFree ? 'pop' : 'res' };
+    }
     U.cost.forEach((c, i) => base.res[i] -= c * n);
     const q = base.rq[U.bld], last = q[q.length - 1];
     const start = last ? last.start + last.per * last.n : now;
@@ -2023,23 +2168,23 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     { k: 'farm2', ok: s => maxB(s, 'farm') >= 2, r: [100, 100, 50] },
     { k: 'lumber2', ok: s => maxB(s, 'lumber') >= 2, r: [100, 100, 50] },
     { k: 'inn2', ok: s => maxB(s, 'inn') >= 2, r: [150, 150, 100] },
-    { k: 'trade1', ok: s => s.stats.trades >= 1, r: [200, 200, 200], g: 20 },
+    { k: 'trade1', ok: s => s.stats.trades >= 1, r: [200, 200, 200] },
     { k: 'stable1', ok: s => maxB(s, 'stable') >= 1, r: [200, 150, 150] },
     { k: 'mule10', ok: s => G.unitCount(s, 'mule') >= 10, r: [300, 200, 200] },
-    { k: 'barracks1', ok: s => maxB(s, 'barracks') >= 1, r: [250, 250, 200], g: 20 },
+    { k: 'barracks1', ok: s => maxB(s, 'barracks') >= 1, r: [250, 250, 200] },
     { k: 'spear15', ok: s => G.unitCount(s, 'spear') >= 15, r: [300, 300, 200] },
-    { k: 'raid1', ok: s => s.stats.baseRaids >= 1, r: [400, 400, 400], g: 30 },
+    { k: 'raid1', ok: s => s.stats.baseRaids >= 1, r: [400, 400, 400] },
     { k: 'spies1', ok: s => maxB(s, 'spies') >= 1, r: [400, 400, 400] },
     { k: 'spy1', ok: s => s.stats.spies >= 1, r: [300, 300, 300] },
-    { k: 'cvraid1', ok: s => s.stats.cvRaids >= 1, r: [500, 500, 500], g: 30 },
+    { k: 'cvraid1', ok: s => s.stats.cvRaids >= 1, r: [500, 500, 500] },
     { k: 'store6', ok: s => maxB(s, 'store') >= 6, r: [500, 500, 400] },
     { k: 'leader1', ok: s => G.unitCount(s, 'leader') >= 1 || s.stats.hijacks > 0, r: [800, 800, 800] },
-    { k: 'hijack1', ok: s => s.stats.hijacks >= 1, r: [1000, 1000, 1000], g: 50 },
+    { k: 'hijack1', ok: s => s.stats.hijacks >= 1, r: [1000, 1000, 1000] },
     { k: 'divan1', ok: s => maxB(s, 'divan') >= 1, r: [1500, 1500, 1500] },
-    { k: 'conquer1', ok: s => s.stats.conquests >= 1, r: [3000, 3000, 3000], g: 100 }
+    { k: 'conquer1', ok: s => s.stats.conquests >= 1, r: [3000, 3000, 3000] }
   ];
   G.QUESTS = QUESTS;
-  G.quest = s => s.quest < QUESTS.length ? { i: s.quest, k: QUESTS[s.quest].k, done: QUESTS[s.quest].ok(s), r: QUESTS[s.quest].r, g: QUESTS[s.quest].g || 0 } : null;
+  G.quest = s => s.quest < QUESTS.length ? { i: s.quest, k: QUESTS[s.quest].k, done: QUESTS[s.quest].ok(s), r: QUESTS[s.quest].r, g: 0 } : null;
   // ---------- side quests: three at a time, each new one a little harder
   const SIDE = [
     { k: 'builds', need: t => 3 + t * 2 },
@@ -2059,7 +2204,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (!pool.length) return null;
     const tpl = pick(s, pool), tier = Math.floor(s.sideDone / 3);
     const f = 1 + tier * 0.6;
-    return { id: s.nid++, k: tpl.k, base: s.stats[tpl.k] || 0, need: tpl.need(tier), r: [250, 250, 200].map(x => Math.round(x * f / 10) * 10), g: 5 + tier * 2, tier };
+    return { id: s.nid++, k: tpl.k, base: s.stats[tpl.k] || 0, need: tpl.need(tier), r: [250, 250, 200].map(x => Math.round(x * f / 10) * 10), g: 0, tier };
   }
   G.sideQuests = s => {
     if (!s.side) s.side = [];
@@ -2070,7 +2215,6 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     const q = G.sideQuests(s).find(x => x.id === id);
     if (!q || !q.done) return { ok: false };
     addRes(G.base(s, baseId) || G.myBases(s)[0], q.r);
-    s.gems = (s.gems || 0) + q.g;
     s.side = s.side.filter(x => x.id !== id);
     s.sideDone = (s.sideDone || 0) + 1;
     G.sideQuests(s);
@@ -2079,7 +2223,6 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   G.claimQuest = (s, baseId) => {
     const q = G.quest(s); if (!q || !q.done) return { ok: false };
     addRes(G.base(s, baseId) || G.myBases(s)[0], q.r);
-    s.gems = (s.gems || 0) + (q.g || 0);
     s.quest++;
     return { ok: true };
   };
@@ -2087,6 +2230,246 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // expose internals needed by the UI / tests
   G._combat = combat; G._rnd = rnd;
   root.KG = G;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* Kervan Savaşları — social pieces: avatars, achievements, chat filter, community rules and their texts */
+(function (root) {
+  'use strict';
+  const L = root.KL;
+
+  // ---------- avatars (all drawn here, 64×64)
+  const S1 = '#e8b48c', S2 = '#c98a5e', S3 = '#8d5a3b', INK = '#2a1d16';
+  const eyes = (y, c) => `<circle cx="28.4" cy="${y}" r="1.15" fill="${c || INK}"/><circle cx="35.6" cy="${y}" r="1.15" fill="${c || INK}"/>`;
+  const bust = (robe, skin) => `<path d="M7 66C8 52 18 46 32 46S56 52 57 66Z" fill="${robe}"/><path d="M27.5 39h9v9h-9z" fill="${skin}"/>`;
+  const head = skin => `<ellipse cx="32" cy="31.5" rx="8.6" ry="10.2" fill="${skin}"/>`;
+  const AV = [
+    { id: 'merchant', bg: ['#2fa39d', '#11504c'], d:
+      bust('#8a2f2a', S2) + `<path d="M25.5 46L32 56.5 38.5 46" fill="none" stroke="#e2b04a" stroke-width="2.6"/>` + head(S2) + eyes(30.6) +
+      `<path d="M23.4 31.5C23.4 41.5 28 46 32 46S40.6 41.5 40.6 31.5C38.6 36.6 35.2 38 32 38S25.4 36.6 23.4 31.5Z" fill="#3b2418"/>` +
+      `<path d="M27.2 36.4C29.4 34.8 31 35.2 32 36 33 35.2 34.6 34.8 36.8 36.4 34.6 37.4 33 37.2 32 36.8 31 37.2 29.4 37.4 27.2 36.4Z" fill="#3b2418"/>` +
+      `<path d="M20.6 29.4C19.2 18.5 25 12 32 12S44.8 18.5 43.4 29.4C40 25.6 24 25.6 20.6 29.4Z" fill="#f4ead6"/><path d="M22.4 24.2C28 21.4 36 21.4 41.6 24.2M23.8 18.8C29 16.6 35 16.6 40.2 18.8" fill="none" stroke="#d3bf95" stroke-width="1.3"/>` +
+      `<circle cx="32" cy="21.8" r="2.5" fill="#2a9df4" stroke="#e2b04a" stroke-width="1.2"/>` },
+    { id: 'warrior', bg: ['#c8473a', '#6b1d16'], d:
+      `<path d="M7 66C8 52 18 46 32 46S56 52 57 66Z" fill="#58616b"/><ellipse cx="14.5" cy="53" rx="8.5" ry="6.2" fill="#7b858f"/><ellipse cx="49.5" cy="53" rx="8.5" ry="6.2" fill="#7b858f"/>` +
+      `<path d="M22 33C22 44 27 48 32 48S42 44 42 33Z" fill="#8f99a3"/><path d="M24 40h16M23.4 43.6h17.2" stroke="#6f7983" stroke-width="1" stroke-dasharray="1.6 1.4"/>` +
+      head(S1) + eyes(31.6) + `<path d="M25.8 37.6C28.4 35.6 31 36 32 37 33 36 35.6 35.6 38.2 37.6 35.6 38.2 33.6 38.4 32 38 30.4 38.4 28.4 38.2 25.8 37.6Z" fill="#4a2c1a"/>` +
+      `<path d="M21.2 30C21.2 20 26 13.5 32 6.5 38 13.5 42.8 20 42.8 30 38.2 27.4 25.8 27.4 21.2 30Z" fill="#b3bcc5"/><path d="M32 6.5V27.6" stroke="#8b95a0" stroke-width="1.2"/>` +
+      `<path d="M20.6 29.4C26 26.8 38 26.8 43.4 29.4V32C38 29.6 26 29.6 20.6 32Z" fill="#7b858f"/><path d="M30.9 30h2.2v7.6h-2.2z" fill="#7b858f"/>` },
+    { id: 'spy', bg: ['#6a4aa3', '#211535'], d:
+      `<path d="M8 66C10 51 17 45 22 41 19.5 30 22 16 32 11.5 42 16 44.5 30 42 41 47 45 54 51 56 66Z" fill="#2d2739"/><path d="M22 41C19.5 30 22 16 32 11.5 42 16 44.5 30 42 41" fill="none" stroke="#4b4163" stroke-width="1.6"/>` +
+      `<ellipse cx="32" cy="31.5" rx="7.8" ry="9.8" fill="#120e18"/><ellipse cx="28.8" cy="30.4" rx="1.8" ry="1.05" fill="#ffcf55"/><ellipse cx="35.2" cy="30.4" rx="1.8" ry="1.05" fill="#ffcf55"/>` +
+      `<path d="M24.2 34.6C28.4 37.6 35.6 37.6 39.8 34.6V40C35.6 43 28.4 43 24.2 40Z" fill="#3e3452"/><path d="M14 66L26 50 30 66Z" fill="#3a3249"/>` },
+    { id: 'lady', bg: ['#cf5f86', '#6e2142'], d:
+      bust('#2f6f8f', S1) +
+      `<path d="M19 66C17.6 52 18.6 40 20.6 30.4 21.8 19.4 26 13 32 13S42.2 19.4 43.4 30.4C45.4 40 46.4 52 45 66Z" fill="#c8463a"/>` +
+      `<ellipse cx="32" cy="31.6" rx="7.4" ry="9" fill="${S1}"/>` + eyes(30.6) + `<path d="M30 36.4Q32 37.8 34 36.4" fill="none" stroke="#a8483e" stroke-width="1.2" stroke-linecap="round"/>` +
+      `<path d="M24.6 24.4C28 21.8 36 21.8 39.4 24.4" fill="none" stroke="#f2c94c" stroke-width="1.2"/>` +
+      [[25.6, 25.4], [28.6, 23.7], [32, 23.2], [35.4, 23.7], [38.4, 25.4]].map(p => `<circle cx="${p[0]}" cy="${p[1] + 1.4}" r="1.1" fill="#f2c94c"/>`).join('') +
+      `<path d="M23 44C27 49 37 49 41 44" fill="none" stroke="#f2c94c" stroke-width="1.3" stroke-dasharray="1.2 1.6"/>` },
+    { id: 'archer', bg: ['#5a9a44', '#22401a'], d:
+      bust('#6b4a2b', S2) + `<path d="M17 50L46 66" stroke="#3b2a1a" stroke-width="3.2"/>` + head(S2) + eyes(31.4) +
+      `<path d="M25 36.4C27 41.6 37 41.6 39 36.4 36 38.4 28 38.4 25 36.4Z" fill="#5a3a20"/>` +
+      `<path d="M20.4 28.6C22 18.6 28 10.6 40 9.4 37.4 13.4 41.2 20.4 43.6 28.6 36.4 25.8 27.4 25.8 20.4 28.6Z" fill="#3f6b2a"/><path d="M20.4 28.6C27.4 25.8 36.4 25.8 43.6 28.6" fill="none" stroke="#2c4d1d" stroke-width="1.6"/>` +
+      `<path d="M39.6 10.2C46.6 5.6 53 9 50.6 16.2 47.4 13 44 12 39.6 10.2Z" fill="#f0e6cc"/><path d="M40 10.4C44 11.4 47.4 12.8 50.4 16" fill="none" stroke="#c9bb98" stroke-width=".8"/>` },
+    { id: 'master', bg: ['#e0ac33', '#7a5208'], d:
+      bust('#2e7d4f', S1) + `<path d="M23 47.4C27 49.6 37 49.6 41 47.4" fill="none" stroke="#e8c15a" stroke-width="2.2"/>` + head(S1) + eyes(31) +
+      `<path d="M23.8 33C24 45 28 52 32 52S40 45 40.2 33C38 37.4 35 38.4 32 38.4S26 37.4 23.8 33Z" fill="#cfc7b8"/><path d="M27.4 36.6C29.6 35 31 35.4 32 36.2 33 35.4 34.4 35 36.6 36.6 34.4 37.6 33 37.4 32 37 31 37.4 29.6 37.6 27.4 36.6Z" fill="#b9b0a0"/>` +
+      `<path d="M18.6 29.4C16.4 17 23.6 9.6 32 9.6S47.6 17 45.4 29.4C41 25 23 25 18.6 29.4Z" fill="#fbf7ee"/><path d="M19.8 24.6C27 20.4 37 20.4 44.2 24.6" fill="none" stroke="#b8322a" stroke-width="3"/>` +
+      `<path d="M34 12C36 6 41 3.6 44 4.6 41.6 7 39.6 9.6 37 14Z" fill="#b8322a"/><circle cx="32" cy="22.6" r="2.8" fill="#c0392b" stroke="#f2c94c" stroke-width="1.3"/>` },
+    { id: 'sage', bg: ['#4a5cc0', '#1a2155'], d:
+      bust('#ece4d3', S1) + head(S1) + eyes(31.6) + `<path d="M26 28.6Q28.4 27.2 30.6 28.6M33.4 28.6Q35.6 27.2 38 28.6" fill="none" stroke="#f4f1ea" stroke-width="1.6" stroke-linecap="round"/>` +
+      `<path d="M23.4 32.6C23 46 27 56 32 58S41 46 40.6 32.6C38.6 37.6 35 39 32 39S25.4 37.6 23.4 32.6Z" fill="#f4f1ea"/><path d="M27.4 36.8C29.6 35.2 31 35.6 32 36.4 33 35.6 34.4 35.2 36.6 36.8 34.4 37.8 33 37.6 32 37.2 31 37.6 29.6 37.8 27.4 36.8Z" fill="#ddd6c8"/>` +
+      `<path d="M23.4 25.6C24 18.6 27.6 16.6 32 16.6S40 18.6 40.6 25.6C36.6 23.4 27.4 23.4 23.4 25.6Z" fill="#7a2f6b"/>` },
+    { id: 'traveller', bg: ['#ec8a3c', '#7a3410'], d:
+      bust('#2a5d8f', S3) + head(S3) + eyes(31.4, '#1a120d') + `<path d="M29.6 37Q32 38.8 34.4 37" fill="none" stroke="#3d2215" stroke-width="1.2" stroke-linecap="round"/>` +
+      `<path d="M20 31C19 20 25 13.4 32 13.4S45 20 44 31L47 50C44 46 42 40 41.6 31.6 39.6 26 24.4 26 22.4 31.6 22 40 20 46 17 50Z" fill="#efe6d2"/><path d="M21 25.6C27 22.6 37 22.6 43 25.6" fill="none" stroke="#3a2a1a" stroke-width="2.6"/>` +
+      `<path d="M22 21C27 18.6 37 18.6 42 21" fill="none" stroke="#c8463a" stroke-width="1" stroke-dasharray="2 1.6"/>` },
+    { id: 'camel', bg: ['#f0b24a', '#9a5a12'], d:
+      `<circle cx="42" cy="25" r="11" fill="#ffe7a3"/><path d="M0 52C14 46 30 50 44 47S58 44 64 46V64H0Z" fill="#b5711d"/>` +
+      `<g transform="translate(4 9) scale(.98)" fill="#2d1a0f" stroke="#2d1a0f" stroke-linecap="round"><path d="M8 27C9 19 15 12 22 12 28 12 31 18 34 20 37 21.5 40 20 42 16 44 11 46 7 50 6.5L55 7.5C57 8 57 10.5 55 10.8L51.5 11.2C49.5 13 47.5 18 46.5 22 45.5 26 43.5 30 39 31 32 32.5 20 32.5 13 31 10 30.5 8 29.5 8 27Z" stroke-width="0"/>` +
+      `<path d="M13.5 29L13 39.5 13.9 49M17.5 29L18 39 17 49M37.5 29L38.4 39.6 37.6 49M41.5 29L41.8 39.6 42.6 49" fill="none" stroke-width="2.3"/><path d="M8.6 24C6.4 26 5.8 29 6.2 32.5" fill="none" stroke-width="1.3"/></g>` },
+    { id: 'falcon', bg: ['#4f86bf', '#1d3a5c'], d:
+      `<path d="M27 27C29 20 35 17 41 17 49 17 54 23 54 31 54 38 50 43 47 48L51 66H25L30 48C27 44 26 38 27 35Z" fill="#efe3c8"/>` +
+      `<path d="M29 23C33 18 38 17 42 17 49 17 54 23 54 31 54 35 53 38 51 41 49 33 44 27 37 26 34 25.6 31 25 29 23Z" fill="#7a5a3a"/>` +
+      `<path d="M28.6 26.6C22.6 26.6 18.4 31 19.2 36.8 21 34.6 24 33.6 27.4 34.6Z" fill="#f2b33d"/><path d="M19.2 36.8C20.2 35.6 21.6 35 23 35" fill="none" stroke="#9a6a1c" stroke-width="1"/>` +
+      `<circle cx="33.4" cy="28.4" r="2.6" fill="#f2b33d"/><circle cx="33.4" cy="28.4" r="1.4" fill="#1a120d"/><path d="M33.6 31.4C32.4 35 33 38.4 35.4 41" fill="none" stroke="#5a4028" stroke-width="2.2" stroke-linecap="round"/>` +
+      `<path d="M36 48l2 3M42 50l2 3M33 55l2 3M40 57l2 3" stroke="#b9a37f" stroke-width="1.4" stroke-linecap="round"/>` },
+    { id: 'lion', bg: ['#c8432f', '#5e140d'], d: (() => {
+      let p = ''; for (let i = 0; i < 32; i++) { const a = i / 32 * Math.PI * 2, r = i % 2 ? 18.6 : 24; p += (i ? 'L' : 'M') + (32 + Math.cos(a) * r).toFixed(1) + ' ' + (34 + Math.sin(a) * r).toFixed(1); }
+      return `<path d="${p}Z" fill="#d98e3c"/><circle cx="32" cy="34" r="17" fill="#e8a44a"/><circle cx="21.6" cy="23.6" r="4" fill="#f2c46c"/><circle cx="42.4" cy="23.6" r="4" fill="#f2c46c"/>` +
+        `<ellipse cx="32" cy="35" rx="11.4" ry="12.6" fill="#f2c46c"/><ellipse cx="32" cy="41" rx="6.6" ry="5" fill="#fbe2a8"/><path d="M29 36.6h6l-3 3.4Z" fill="#5a2e1a"/>` +
+        `<path d="M32 40v2.4M32 42.4Q29.6 44.6 27.6 43.4M32 42.4Q34.4 44.6 36.4 43.4" fill="none" stroke="#5a2e1a" stroke-width="1.1" stroke-linecap="round"/>` +
+        `<ellipse cx="27.4" cy="31.4" rx="1.5" ry="1.2" fill="#3a1d10"/><ellipse cx="36.6" cy="31.4" rx="1.5" ry="1.2" fill="#3a1d10"/>`;
+    })() },
+    { id: 'horse', bg: ['#7a58aa', '#2c1b45'], d:
+      `<path d="M21 64C21 48 23 37 27.4 28.6 30.8 21.6 35 15.6 40 12.4L42 6 45.2 12C50.4 15 53.4 20.4 54.4 26.4 55.4 31 56.4 36.2 54.2 40.2 52 43.4 47.8 43.2 46 41 44 38.8 41.8 38 39.8 39.4 36.6 41.6 35.4 47 35.4 64Z" fill="#f3e7cf"/>` +
+      `<path d="M27.4 28.6C30.8 21.6 35 15.6 40 12.4 36 18.6 33 25.6 32 34.4 30.4 43 30 52 31 64H22.6C22.6 48 24 37 27.4 28.6Z" fill="#b48a4e"/>` +
+      `<circle cx="45" cy="23.4" r="1.7" fill="#1a120d"/><ellipse cx="52.4" cy="36.8" rx="1.2" ry=".9" fill="#7a6648"/><path d="M41 31.4C44 33.6 48 34.4 52 33" fill="none" stroke="#d8c6a2" stroke-width="1.2"/>` },
+    { id: 'wolf', bg: ['#66798a', '#232c36'], d:
+      `<path d="M13.6 17L24 26.4C28 24.4 36 24.4 40 26.4L50.4 17 49.2 34.6C49.2 44.6 40.4 54.4 32 56.4 23.6 54.4 14.8 44.6 14.8 34.6Z" fill="#c9d1d8"/>` +
+      `<path d="M16.6 21.4L23 27 19 31.6ZM47.4 21.4L41 27 45 31.6Z" fill="#8c98a3"/>` +
+      `<path d="M24.6 38.6C27 44 30 46.6 32 46.6S37 44 39.4 38.6C37 41.4 34.6 42 32 42S27 41.4 24.6 38.6Z" fill="#eef1f4"/><path d="M25 40C27 47 29.6 52 32 52S37 47 39 40C36 44.6 34 46 32 46S28 44.6 25 40Z" fill="#eef1f4"/>` +
+      `<ellipse cx="32" cy="45" rx="3.2" ry="2.2" fill="#232c36"/><path d="M25 33.4L30 34.6 25.6 36Z M39 33.4L34 34.6 38.4 36Z" fill="#f2c14e"/><path d="M26.4 32.6L30.4 33.8M37.6 32.6L33.6 33.8" stroke="#232c36" stroke-width="1"/>` },
+    { id: 'swords', bg: ['#3a4c60', '#111a24'], d: (() => {
+      const one = `<path d="M17.6 50C25.6 36 36 22 51 9.6 45 22 36.6 34.4 21.6 52.6Z" fill="#e9eef2"/><path d="M19.6 51.4C27 38.6 37 25 49 12.8" fill="none" stroke="#aab6c0" stroke-width=".9"/>` +
+        `<path d="M13 45.4L25.2 55" stroke="#e2b04a" stroke-width="3.2" stroke-linecap="round"/><path d="M19.4 50.4L12.2 58.6" stroke="#6b3a1f" stroke-width="3.6" stroke-linecap="round"/><circle cx="11.4" cy="59.4" r="2.3" fill="#e2b04a"/>`;
+      return one + `<g transform="translate(64 0) scale(-1 1)">${one}</g>`;
+    })() },
+    { id: 'shield', bg: ['#2f8a78', '#0f3a32'], d:
+      `<circle cx="32" cy="33" r="21" fill="#a8692f" stroke="#e2b04a" stroke-width="3.2"/>` +
+      [0, 1, 2, 3, 4, 5, 6, 7].map(i => { const a = i / 8 * Math.PI * 2; return `<path d="M${(32 + Math.cos(a) * 6).toFixed(1)} ${(33 + Math.sin(a) * 6).toFixed(1)}L${(32 + Math.cos(a) * 19).toFixed(1)} ${(33 + Math.sin(a) * 19).toFixed(1)}" stroke="#7a4a1f" stroke-width="1.6"/>`; }).join('') +
+      [0, 1, 2, 3, 4, 5, 6, 7].map(i => { const a = (i + 0.5) / 8 * Math.PI * 2; return `<circle cx="${(32 + Math.cos(a) * 16.4).toFixed(1)}" cy="${(33 + Math.sin(a) * 16.4).toFixed(1)}" r="1.3" fill="#e2b04a"/>`; }).join('') +
+      `<circle cx="32" cy="33" r="6.4" fill="#e2b04a"/><circle cx="30.4" cy="31.4" r="2" fill="#f7dc8c"/>` },
+    { id: 'tower', bg: ['#93734f', '#3b2a18'], d:
+      `<path d="M8 58h48v6H8z" fill="#5a4228"/><path d="M21.6 24h20.8l1.6 34H20z" fill="#efe1c4"/><path d="M19 17.4h4.6v-4.8h4.2v4.8h8.4v-4.8h4.2v4.8H45v7.2H19z" fill="#e2d1ae"/>` +
+      `<path d="M27.6 58V48.6a4.4 4.4 0 0 1 8.8 0V58z" fill="#3b2a18"/><path d="M31 31h2v7h-2z" fill="#3b2a18"/><path d="M24 40h16" stroke="#cdb98f" stroke-width="1"/>` +
+      `<path d="M32 12.6V3" stroke="#3b2a18" stroke-width="1.4"/><path d="M32.6 3.4L42 6.2 32.6 9Z" fill="#c8402f"/>` },
+    { id: 'sun', bg: ['#f3a43c', '#b4441c'], d:
+      `<circle cx="32" cy="30" r="11" fill="#fff1c2"/><circle cx="32" cy="30" r="15" fill="#fff1c2" opacity=".25"/>` +
+      `<path d="M0 45C14 37 25 43 36 41S54 35 64 39V64H0Z" fill="#8a3412"/><path d="M0 53C16 47 30 55 44 51 52 49 58 49 64 51V64H0Z" fill="#4a1c0a"/>` +
+      `<path d="M10 20q3-3 6 0q3-3 6 0" fill="none" stroke="#7a2e10" stroke-width="1.3" stroke-linecap="round"/>` },
+    { id: 'palm', bg: ['#3fb0a4', '#16514b'], d:
+      `<ellipse cx="32" cy="58" rx="22" ry="6" fill="#e9cf8f"/><path d="M31 57C30 46 31.6 34 35 24" fill="none" stroke="#8a5a2b" stroke-width="4.2" stroke-linecap="round"/>` +
+      `<path d="M31.6 52h3.6M31 46h3.8M31.2 40h3.6M32.2 34h3.4" stroke="#6b4220" stroke-width="1.1"/>` +
+      `<path d="M35 24C28 17 18 17 12 23 20 21 27 22 35 24ZM35 24C31 15 33 8 39 5 37 12 37 18 35 24ZM35 24C42 16 51 16 56 21 48 20 42 21 35 24ZM35 24C43 24 50 29 52 36 46 30 41 27 35 24ZM35 24C28 25 21 30 19 37 25 31 30 27 35 24Z" fill="#2e8a3e"/>` +
+      `<circle cx="33.4" cy="26.4" r="2" fill="#5a3a1a"/><circle cx="36.6" cy="26.8" r="2" fill="#5a3a1a"/>` },
+    { id: 'lamp', bg: ['#8a4ab3', '#2e1340'], d:
+      `<path d="M12.6 40.6C18 34.6 29 34 37.6 37.6L51.6 31.6C48.4 38.4 45.6 43.4 38.6 46.4 30 50 19.6 48.4 12.6 40.6Z" fill="#f2c14e"/>` +
+      `<path d="M21 36.4C22 30.6 26 28.4 29.4 28.4S36.8 30.6 37.8 36.4Z" fill="#e0a93b"/><circle cx="29.4" cy="27" r="2.2" fill="#f2c14e"/><path d="M13 40.6C8 39.4 6.6 33.6 10.4 31.6 13 30.4 15.6 33 16 36" fill="none" stroke="#e0a93b" stroke-width="2.4"/>` +
+      `<path d="M24 50h12l2 4H22z" fill="#c9922a"/><path d="M52.4 30.6C50.6 26.6 51.4 22.4 54 19.6 55.4 23 57 26.6 54.6 30.6Z" fill="#ffb347"/><path d="M53.4 29.6C52.6 27.6 53 25.6 54.2 24.2 54.8 26 55.4 27.8 54.4 29.6Z" fill="#fff1c2"/>` },
+    { id: 'compass', bg: ['#2a6aa1', '#0d2640'], d:
+      `<circle cx="32" cy="32" r="21" fill="#f4ead6" stroke="#e2b04a" stroke-width="3"/><circle cx="32" cy="32" r="16.4" fill="none" stroke="#c9b48a" stroke-width="1"/>` +
+      `<path d="M32 13L35.4 32 32 51 28.6 32Z" fill="#30455c"/><path d="M32 13L35.4 32H28.6Z" fill="#c8402f"/><path d="M13 32L32 28.6 51 32 32 35.4Z" fill="#7d8c9c"/><circle cx="32" cy="32" r="2.4" fill="#e2b04a"/>` },
+    { id: 'coin', bg: ['#45a05a', '#174323'], d:
+      `<circle cx="32" cy="32" r="20" fill="#f2c14e" stroke="#c9922a" stroke-width="3"/><circle cx="32" cy="32" r="14.6" fill="none" stroke="#c9922a" stroke-width="1.4" stroke-dasharray="1.6 1.8"/>` +
+      [0, 1, 2, 3, 4, 5].map(i => `<ellipse cx="32" cy="25.4" rx="2.6" ry="6.4" fill="#e0a93b" transform="rotate(${i * 60} 32 32)"/>`).join('') + `<circle cx="32" cy="32" r="3" fill="#c9922a"/>` },
+    { id: 'crown', bg: ['#a8293c', '#4a0d18'], d:
+      `<path d="M13.6 44L15.6 21.6 24 32 32 17.4 40 32 48.4 21.6 50.4 44Z" fill="#f2c14e"/><path d="M13 44h38v6.6H13z" fill="#e0a93b"/>` +
+      `<circle cx="15.6" cy="21" r="2.4" fill="#f7dc8c"/><circle cx="32" cy="16.6" r="2.6" fill="#f7dc8c"/><circle cx="48.4" cy="21" r="2.4" fill="#f7dc8c"/>` +
+      `<circle cx="22" cy="47.3" r="2" fill="#2a9df4"/><circle cx="32" cy="47.3" r="2.4" fill="#c0392b"/><circle cx="42" cy="47.3" r="2" fill="#2fa36b"/><path d="M32 29.6l3 4.4-3 4.4-3-4.4z" fill="#c0392b"/>` },
+    { id: 'ship', bg: ['#3293d1', '#0f3a5f'], d:
+      `<path d="M30.4 9.6V42" stroke="#5a3a1a" stroke-width="1.8"/><path d="M31.6 10.6C41 18 48 28 50.6 38.6L22.4 38.6C27.4 31 30.4 22 31.6 10.6Z" fill="#f4ead6"/><path d="M31.6 10.6C36 22 37.4 30 37.4 38.6" fill="none" stroke="#d8c7a3" stroke-width="1"/>` +
+      `<path d="M10.6 41.4H53.4C51.4 48 45 52.6 37 52.6H23.4C17.6 51 13 47.4 10.6 41.4Z" fill="#7a4a24"/><path d="M13 44.6H51.6" stroke="#a8692f" stroke-width="1.2"/>` +
+      `<path d="M4 57q4-3 8 0t8 0 8 0 8 0 8 0 8 0 8 0" fill="none" stroke="#bfe3f7" stroke-width="1.8" stroke-linecap="round"/>` },
+    { id: 'scorpion', bg: ['#de8a2e', '#6a3208'], d:
+      `<g fill="#2a1408" stroke="#2a1408" stroke-linecap="round">` +
+      `<path d="M25 33L16 29M25 37L14 37M26 41L15 45M27 44L19 51M39 33L48 29M39 37L50 37M38 41L49 45M37 44L45 51" stroke-width="1.8" fill="none"/>` +
+      `<path d="M27.6 30L22 22.6M36.4 30L42 22.6" stroke-width="2.6" fill="none"/><path d="M22 22.6C17.6 21 16.4 16.4 19.6 14 19.4 17.4 21.4 18.6 23.6 18.4 23.8 20.4 23.4 21.8 22 22.6Z" stroke-width="0"/><path d="M42 22.6C46.4 21 47.6 16.4 44.4 14 44.6 17.4 42.6 18.6 40.4 18.4 40.2 20.4 40.6 21.8 42 22.6Z" stroke-width="0"/>` +
+      `<ellipse cx="32" cy="32.6" rx="6.4" ry="5.2" stroke-width="0"/><ellipse cx="32" cy="40.4" rx="7" ry="5.6" stroke-width="0"/><ellipse cx="32" cy="47.6" rx="5.6" ry="4" stroke-width="0"/>` +
+      `<path d="M32 50.6C34 56.6 42 58.6 46.6 53.6 51 48.6 50 40.6 46.4 36.6" stroke-width="3.6" fill="none"/><path d="M46.4 36.6L43.6 31.6 49.4 34.6Z" stroke-width="0"/></g>` }
+  ];
+  const AVI = {}; AV.forEach((a, i) => { AVI[a.id] = i; });
+  const hash = s => { let h = 7; s = String(s || ''); for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; };
+  const avId = (id, uid) => (id && AVI[id] != null ? id : AV[hash(uid) % 8].id);
+  function avatar(id, uid, cls) {
+    const a = AV[AVI[avId(id, uid)]], g = 'avg-' + a.id;
+    return `<svg class="av${cls ? ' ' + cls : ''}" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="${g}" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="${a.bg[0]}"/><stop offset="1" stop-color="${a.bg[1]}"/></radialGradient><clipPath id="avclip"><circle cx="32" cy="32" r="32"/></clipPath></defs><circle cx="32" cy="32" r="32" fill="url(#${g})"/><g clip-path="url(#avclip)">${a.d}</g></svg>`;
+  }
+
+  // ---------- achievements: four tiers each (bronze, silver, gold, diamond)
+  const st = (S, k) => (S.stats && S.stats[k]) || 0;
+  const ACH = [
+    { k: 'quests', ic: 'scroll', tiers: [10, 40, 100, 250], v: S => (S.quest || 0) + (S.sideDone || 0) },
+    { k: 'trades', ic: 'camel', tiers: [5, 25, 100, 400], v: S => st(S, 'trades') },
+    { k: 'profit', ic: 'r2', tiers: [2000, 20000, 100000, 500000], v: S => st(S, 'profit') },
+    { k: 'builds', ic: 'main', tiers: [20, 80, 250, 700], v: S => st(S, 'builds') },
+    { k: 'trained', ic: 'barracks', tiers: [50, 500, 3000, 15000], v: S => st(S, 'trained') },
+    { k: 'baseRaids', ic: 'atk', tiers: [5, 25, 100, 300], v: S => st(S, 'baseRaids') },
+    { k: 'cvRaids', ic: 'dust', tiers: [3, 15, 50, 150], v: S => st(S, 'cvRaids') },
+    { k: 'hijacks', ic: 'leader', tiers: [1, 5, 20, 60], v: S => st(S, 'hijacks') },
+    { k: 'spies', ic: 'spy', tiers: [5, 25, 100, 300], v: S => st(S, 'spies') },
+    { k: 'conquests', ic: 'gov', tiers: [1, 3, 10, 25], v: S => st(S, 'conquests') },
+    { k: 'looted', ic: 'bag', tiers: [5000, 50000, 250000, 1000000], v: S => st(S, 'looted') },
+    { k: 'points', ic: 'pw', tiers: [650, 2200, 5600, 9800], v: (S, G) => G.points(S) },
+    { k: 'days', ic: 'clock', tiers: [3, 7, 30, 100], v: S => S.days || 1 }
+  ];
+  const tierOf = (a, v) => a.tiers.reduce((n, x) => (v >= x ? n + 1 : n), 0);
+  const achState = (S, G) => ACH.map(a => { const v = Math.floor(a.v(S, G) || 0), tr = tierOf(a, v); return { k: a.k, ic: a.ic, v, tier: tr, next: tr < 4 ? a.tiers[tr] : null, need: tr ? a.tiers[tr - 1] : a.tiers[0] }; });
+  const achPub = (S, G) => { const o = {}; for (const a of achState(S, G)) if (a.tier) o[a.k] = a.tier; return o; };
+
+  // ---------- chat filter (Turkish + English), whole words, with common ways of hiding them
+  const ROOTS = ['amına', 'amina', 'amcık', 'amcik', 'orospu', 'orosbu', 'siktir', 'sikerim', 'sikeyim', 'sikim', 'sikik', 'sikis', 'sikiş', 'yarrak', 'yarak', 'yarram', 'taşak', 'tasak', 'kahpe', 'pezevenk', 'pezeveng', 'ibne', 'gavat', 'yavşak', 'yavsak', 'sürtük', 'surtuk', 'kaltak', 'şerefsiz', 'serefsiz', 'puşt', 'pust', 'dalyarak', 'ananı', 'anani', 'ananın', 'avradını', 'avradini', 'göt', 'piç', 'gerizekal', 'fuck', 'fuk', 'shit', 'bitch', 'cunt', 'asshole', 'bastard', 'whore', 'slut', 'nigg', 'faggot', 'retard', 'motherf'];
+  const EXACT = ['aq', 'amk', 'amq', 'mk', 'oç', 'oc', 'sik', 'dick', 'fag', 'fck', 'fuk'];
+  const SAFE = ['götür', 'gotur', 'sikke', 'sikayet', 'sikil', 'sikinti', 'sikic', 'sikist', 'sikisik', 'sikma', 'sikca', 'sikl', 'pustu', 'yarakt', 'ibnel', 'shitake', 'piçel', 'pice', 'picnic', 'picture'];
+  const LEET = { 0: 'o', 1: 'i', 3: 'e', 4: 'a', 5: 's', 7: 't', '@': 'a', $: 's', '!': 'i' };
+  const norm = w => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '').toLocaleLowerCase('tr').replace(/[013457@$!]/g, c => LEET[c]).replace(/[^\p{L}]/gu, '');
+  const squeeze = w => w.replace(/(\p{L})\1+/gu, '$1');
+  function badWord(w) {
+    const n = norm(w); if (!n) return false;
+    const forms = [n, squeeze(n)];
+    if (SAFE.some(s => n.startsWith(s))) return false;
+    return forms.some(f => EXACT.includes(f) || ROOTS.some(r => f.startsWith(r)));
+  }
+  const clean = txt => String(txt == null ? '' : txt).replace(/[^\s]+/g, w => (badWord(w) ? w[0] + '*'.repeat(Math.max(2, w.length - 1)) : w));
+  const bad = txt => String(txt == null ? '' : txt).split(/\s+/).some(badWord);
+
+  root.KSOC = { AV, avatar, avId, ACH, achState, achPub, tierOf, clean, bad };
+
+  // ---------- texts
+  Object.assign(L.tr, {
+    'nav.profile': 'Profil', profTab: 'Profilim', msgTab: 'Mesajlar', profJoin: 'Profilin, online dünyaya katılınca diğer oyunculara görünür.',
+    rankN: '{n}. sırada', daysN: '{n} gündür oyunda', about: 'Hakkımda', bioPh: 'Kendini tanıt ya da rakiplerine meydan oku…', bioEmpty: 'Henüz bir şey yazmadın.', bioNone: 'Henüz bir şey yazmamış.',
+    edit: 'Düzenle', saved: 'Kaydedildi', avPick: 'Profil resmini seç', avHint: 'Resme dokunup değiştirebilirsin',
+    achs: 'Başarımlar', achN: '{a}/{b} açıldı', 'tier1': 'Bronz', 'tier2': 'Gümüş', 'tier3': 'Altın', 'tier4': 'Elmas', achLocked: 'Henüz açılmadı', achNext: 'Sonraki kademe: {t} · {v}/{n}', achMax: 'En yüksek kademeye ulaştı!', achGoal: 'Hedef', achNoneO: 'Henüz başarımı yok.',
+    'ach.quests': 'Görevlerin Adamı', 'achd.quests': '{n} görev tamamla', 'acht.quests': '{n} görev tamamladı',
+    'ach.trades': 'Tüccar', 'achd.trades': '{n} ticaret seferi yap', 'acht.trades': '{n} ticaret seferi yaptı',
+    'ach.profit': 'Altın Kese', 'achd.profit': 'Ticaretten {n} altın kazan', 'acht.profit': 'Ticaretten {n} altın kazandı',
+    'ach.builds': 'Usta Mimar', 'achd.builds': '{n} inşaat tamamla', 'acht.builds': '{n} inşaat tamamladı',
+    'ach.trained': 'Komutan', 'achd.trained': '{n} birlik eğit', 'acht.trained': '{n} birlik eğitti',
+    'ach.baseRaids': 'Yağmacı', 'achd.baseRaids': '{n} kervansaray yağmala', 'acht.baseRaids': '{n} kervansaray yağmaladı',
+    'ach.cvRaids': 'Kervan Avcısı', 'achd.cvRaids': '{n} kervana saldır', 'acht.cvRaids': '{n} kervana saldırdı',
+    'ach.hijacks': 'Yol Kesen', 'achd.hijacks': '{n} kervan kaçır', 'acht.hijacks': '{n} kervan kaçırdı',
+    'ach.spies': 'Gölge', 'achd.spies': '{n} kez casus gönder', 'acht.spies': '{n} kez casus gönderdi',
+    'ach.conquests': 'Fatih', 'achd.conquests': '{n} kervansaray fethet', 'acht.conquests': '{n} kervansaray fethetti',
+    'ach.looted': 'Ganimetçi', 'achd.looted': 'Yağmadan {n} kaynak topla', 'acht.looted': 'Yağmadan {n} kaynak topladı',
+    'ach.points': 'Yükselen Yıldız', 'achd.points': '{n} puana ulaş', 'acht.points': '{n} puana ulaştı',
+    'ach.days': 'Sadık', 'achd.days': '{n} gün oyna', 'acht.days': '{n} gün oynadı',
+    noMsgs: 'Henüz mesajın yok. Haritada ya da sıralamada bir oyuncuya dokunup "Mesaj gönder"e bas.', msgSend: 'Mesaj gönder', msgPh: 'Mesajını yaz…',
+    block: 'Engelle', unblock: 'Engeli kaldır', blockedDone: 'Oyuncu engellendi. Artık sana mesaj atamaz.', unblockedDone: 'Engel kaldırıldı.', youBlocked: 'Bu oyuncuyu engelledin. Mesajlaşmak için engeli kaldır.',
+    report: 'Şikayet et', reportT: 'Şikayet et', reportWhy: 'Neden şikayet ediyorsun?', 'rep.insult': 'Küfür veya hakaret', 'rep.harass': 'Taciz veya tehdit', 'rep.spam': 'Spam veya reklam', 'rep.profile': 'Uygunsuz isim veya profil yazısı', 'rep.cheat': 'Hile veya açık kullanımı', 'rep.other': 'Diğer',
+    repNote: 'İstersen kısa bir açıklama ekle', repSend: 'Şikayeti gönder', repSent: 'Şikayetin yöneticiye iletildi. Teşekkürler!', repPick: 'Bir neden seç.',
+    delChat: 'Sohbeti sil', delChatDone: 'Sohbet silindi.', viewProfile: 'Profili gör',
+    rulesT: 'Topluluk kuralları', rulesIntro: 'Mesajlaşmadan önce kuralları kabul etmelisin:', 'rule1': 'Küfür, hakaret ve aşağılama yok.', 'rule2': 'Taciz, tehdit ve zorbalık yok.', 'rule3': 'Spam, reklam ve dolandırıcılık yok.', 'rule4': 'Kimsenin kişisel bilgisini (telefon, adres, şifre) isteme ve paylaşma.', 'rule5': 'Hile yapma; bulduğun açıkları yöneticiye bildir.',
+    rulesBreak: 'Kurallara uymayanlar susturulur ya da oyundan uzaklaştırılır. Rahatsız olursan oyuncuyu engelleyebilir ve şikayet edebilirsin.', rulesOk: 'Kabul ediyorum',
+    'err.muted': 'Susturuldun, şu an mesaj atamazsın. Bitiş: {t}', 'err.blocked': 'Bu oyuncu senden mesaj almıyor.', 'err.slow': 'Çok hızlı yazıyorsun, biraz bekle.', 'err.empty': 'Bir şey yaz.', 'err.pbad': 'Bu isim uygun değil, başka bir isim seç.',
+    mutedTag: 'Susturuldu', mutedYou: 'Susturuldun. Bitiş: {t}', mutePerm: 'süresiz',
+    adminReports: 'Şikayetler', noReports: 'Şikayet yok.', mute1: '1 gün sustur', mute7: '7 gün sustur', muteP: 'Süresiz sustur', unmute: 'Susturmayı kaldır', dismiss: 'Kapat', mutedList: 'Susturulanlar', mutedDone: 'Oyuncu susturuldu.', unmutedDone: 'Susturma kaldırıldı.', reportedTxt: 'Şikayet edilen içerik', repBy: '{a} şikayet etti',
+    guideOff: 'Rehberi kapat', guideOffDone: 'Rehber kapatıldı. Ayarlar\'dan yeniden açabilirsin.', guideSet: 'Görev rehberi', guideOn: 'Açık', guideOffL: 'Kapalı', guideShow: 'Göster', guideTap: 'Buraya dokun', guideWait: 'Bitmesini bekle, sonra ödülünü al',
+    ovTitle: 'Genel bakış', ovSub: 'Kaynaklar, birlikler ve hareketler', ovUnits: 'Köydeki birlikler', ovAway: 'Dışarıda', ovMoves: 'Hareketler', ovBuild: 'İnşaat', ovTrain: 'Eğitim', ovHint: 'Han butonuna köydeyken tekrar basınca bu panel açılır.', ovGo: 'Köye git', perH: '/sa', updT: 'Yeni güncelleme var!', updD: 'Yeni özellikler için sayfayı yenile.', updBtn: 'Yenile', forN: '{n} birim için', basesH: 'Kervansarayları', premT: 'Premium üyelik', premOn: 'Premium · bitiş {t}', premNo: 'Premium üye değilsin', builder: 'İnşaatçı', bBusy: 'Meşgul', bIdle: 'Boşta', bNext: 'Bitiş', premPerks: 'Premium ile', premP1: 'İnşaat sırası 2 yerine 10 olur: uyumadan önce 10 binayı sıraya koy.', premP2: 'İnşaatçı göstergesi her zaman elinin altında.', premBuy: 'Premium al', premDays: '{n} gün', premGet: 'Satın al', premPick: 'Bir paket seç', 'err.premPick': 'Önce bir paket seç.', premDone: 'Premium etkin! İnşaat sırası artık 10.', premExt: 'Premium varsa süresine eklenir.', bldrHint: 'İnşaatçı: {s} · sıra {n}/{m}', fullIn: '{t} sonra dolar', isFull: 'Ambar dolu!', resTip: 'Üretimi ya da kapasiteyi artırmak için satıra dokunup binayı yükselt.', circT: 'Klan sirküleri', circD: 'Tek mesajla bütün klan üyelerine yaz.', circNew: 'Sirküler yaz', circL: 'Sirküler', circTo: '{n} üyeye gidecek', circPh: 'Klanına duyurunu yaz…', circSend: 'Tüm üyelere gönder', circSent: 'Sirküler {n} üyeye gönderildi.', 'err.notLead': 'Bunu sadece klan lideri yapabilir.', 'err.youBlocked': 'Bu oyuncuyu engelledin. Mesajlaşmak için engeli kaldır.'
+  });
+  Object.assign(L.en, {
+    'nav.profile': 'Profile', profTab: 'My profile', msgTab: 'Messages', profJoin: 'Your profile becomes visible to other players once you join the online world.',
+    rankN: 'Rank #{n}', daysN: 'Playing for {n} days', about: 'About me', bioPh: 'Introduce yourself or challenge your rivals…', bioEmpty: 'Nothing written yet.', bioNone: 'Nothing written yet.',
+    edit: 'Edit', saved: 'Saved', avPick: 'Choose your picture', avHint: 'Tap the picture to change it',
+    achs: 'Achievements', achN: '{a}/{b} unlocked', 'tier1': 'Bronze', 'tier2': 'Silver', 'tier3': 'Gold', 'tier4': 'Diamond', achLocked: 'Not unlocked yet', achNext: 'Next tier: {t} · {v}/{n}', achMax: 'Top tier reached!', achGoal: 'Goal', achNoneO: 'No achievements yet.',
+    'ach.quests': 'Quest Master', 'achd.quests': 'Complete {n} quests', 'acht.quests': 'Completed {n} quests',
+    'ach.trades': 'Merchant', 'achd.trades': 'Make {n} trade runs', 'acht.trades': 'Made {n} trade runs',
+    'ach.profit': 'Golden Purse', 'achd.profit': 'Earn {n} gold from trade', 'acht.profit': 'Earned {n} gold from trade',
+    'ach.builds': 'Master Builder', 'achd.builds': 'Complete {n} constructions', 'acht.builds': 'Completed {n} constructions',
+    'ach.trained': 'Commander', 'achd.trained': 'Train {n} units', 'acht.trained': 'Trained {n} units',
+    'ach.baseRaids': 'Raider', 'achd.baseRaids': 'Plunder {n} caravanserais', 'acht.baseRaids': 'Plundered {n} caravanserais',
+    'ach.cvRaids': 'Caravan Hunter', 'achd.cvRaids': 'Attack {n} caravans', 'acht.cvRaids': 'Attacked {n} caravans',
+    'ach.hijacks': 'Highwayman', 'achd.hijacks': 'Hijack {n} caravans', 'acht.hijacks': 'Hijacked {n} caravans',
+    'ach.spies': 'Shadow', 'achd.spies': 'Send spies {n} times', 'acht.spies': 'Sent spies {n} times',
+    'ach.conquests': 'Conqueror', 'achd.conquests': 'Conquer {n} caravanserais', 'acht.conquests': 'Conquered {n} caravanserais',
+    'ach.looted': 'Plunderer', 'achd.looted': 'Loot {n} resources', 'acht.looted': 'Looted {n} resources',
+    'ach.points': 'Rising Star', 'achd.points': 'Reach {n} points', 'acht.points': 'Reached {n} points',
+    'ach.days': 'Loyal', 'achd.days': 'Play on {n} days', 'acht.days': 'Played on {n} days',
+    noMsgs: 'No messages yet. Tap a player on the map or in the ranking and press "Send message".', msgSend: 'Send message', msgPh: 'Write a message…',
+    block: 'Block', unblock: 'Unblock', blockedDone: 'Player blocked. They can no longer message you.', unblockedDone: 'Player unblocked.', youBlocked: 'You blocked this player. Unblock to message them.',
+    report: 'Report', reportT: 'Report', reportWhy: 'Why are you reporting?', 'rep.insult': 'Swearing or insults', 'rep.harass': 'Harassment or threats', 'rep.spam': 'Spam or advertising', 'rep.profile': 'Offensive name or profile text', 'rep.cheat': 'Cheating or exploiting a bug', 'rep.other': 'Other',
+    repNote: 'Add a short note if you like', repSend: 'Send report', repSent: 'Your report was sent to the admin. Thank you!', repPick: 'Pick a reason.',
+    delChat: 'Delete chat', delChatDone: 'Chat deleted.', viewProfile: 'View profile',
+    rulesT: 'Community rules', rulesIntro: 'Accept the rules before you send messages:', 'rule1': 'No swearing, insults or put-downs.', 'rule2': 'No harassment, threats or bullying.', 'rule3': 'No spam, advertising or scams.', 'rule4': 'Never ask for or share personal details (phone, address, passwords).', 'rule5': 'No cheating; report any bugs you find to the admin.',
+    rulesBreak: 'Players who break the rules are muted or removed from the game. If someone bothers you, you can block and report them.', rulesOk: 'I accept',
+    'err.muted': 'You are muted and cannot send messages right now. Ends: {t}', 'err.blocked': 'This player does not accept your messages.', 'err.slow': 'You are typing too fast, wait a moment.', 'err.empty': 'Write something.', 'err.pbad': 'That name is not allowed, pick another.',
+    mutedTag: 'Muted', mutedYou: 'You are muted. Ends: {t}', mutePerm: 'indefinitely',
+    adminReports: 'Reports', noReports: 'No reports.', mute1: 'Mute 1 day', mute7: 'Mute 7 days', muteP: 'Mute indefinitely', unmute: 'Unmute', dismiss: 'Dismiss', mutedList: 'Muted players', mutedDone: 'Player muted.', unmutedDone: 'Player unmuted.', reportedTxt: 'Reported content', repBy: 'reported by {a}',
+    guideOff: 'Turn off guide', guideOffDone: 'Guide turned off. You can turn it back on in Settings.', guideSet: 'Quest guide', guideOn: 'On', guideOffL: 'Off', guideShow: 'Show me', guideTap: 'Tap here', guideWait: 'Wait for it to finish, then claim',
+    ovTitle: 'Overview', ovSub: 'Resources, units and movements', ovUnits: 'Units at home', ovAway: 'Away', ovMoves: 'Movements', ovBuild: 'Construction', ovTrain: 'Training', ovHint: 'Press the Inn button again while in your village to open this panel.', ovGo: 'Go to village', perH: '/h', updT: 'A new update is out!', updD: 'Reload the page to get the new features.', updBtn: 'Reload', forN: 'for {n} units', basesH: 'Caravanserais', premT: 'Premium membership', premOn: 'Premium · ends {t}', premNo: 'You are not a Premium member', builder: 'Builder', bBusy: 'Busy', bIdle: 'Idle', bNext: 'Done in', premPerks: 'With Premium', premP1: 'Build queue of 10 instead of 2: line up 10 buildings before you sleep.', premP2: 'The builder status is always at hand.', premBuy: 'Get Premium', premDays: '{n} days', premGet: 'Buy', premPick: 'Pick a plan', 'err.premPick': 'Pick a plan first.', premDone: 'Premium active! Your build queue is now 10.', premExt: 'If you already have Premium, the time is added.', bldrHint: 'Builder: {s} · queue {n}/{m}', fullIn: 'full in {t}', isFull: 'Storage full!', resTip: 'Tap a row and upgrade the building to raise production or capacity.', circT: 'Clan circular', circD: 'Write to every clan member with one message.', circNew: 'Write circular', circL: 'Circular', circTo: 'Goes to {n} members', circPh: 'Write your announcement to the clan…', circSend: 'Send to all members', circSent: 'Circular sent to {n} members.', 'err.notLead': 'Only the clan leader can do this.', 'err.youBlocked': 'You blocked this player. Unblock to message them.'
+  });
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
@@ -2101,7 +2484,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   const K = {
     st: 'off',                     // off | wait | on | ro (cannot write) | none (no shared data here)
     uid: null, db: null, user: null, off: 0, synced: false,
-    P: {}, C: {}, M: {}, Q: {}, offers: {}, marches: [], hits: [], chat: [],
+    P: {}, C: {}, M: {}, Q: {}, offers: {}, marches: [], hits: [], chat: [], mail: [], bans: {}, blocks: [], reports: [],
     loaded: {}, dirty: {}, onChange: null, err: null, PROT
   };
   const tsNow = () => (Date.now() + K.off) / 1000;
@@ -2162,21 +2545,50 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     for (const [x, y, rx, ry] of D.LAKES) if (((p[0] - x) / (rx + 1.5)) ** 2 + ((p[1] - y) / (ry + 1.5)) ** 2 < 1) return false;
     return true;
   };
-  K.findSpot = (S, prefer) => {
+  // New players: a random direction, near enough to be neighbours (9-18 fields from the closest player),
+  // preferring the outer edge of the settled area and spots with bandit caravanserais around (Tribal Wars style).
+  K.SPAWN = { min: 9, max: 18 };
+  K.findSpot = (S, prefer, rnd) => {
+    rnd = rnd || Math.random;
     const taken = [];
-    for (const uid in K.P) if (uid !== K.uid) for (const b of (K.P[uid].bases || [])) taken.push([+b.x, +b.y]);
-    const forts = D.AIB.map(a => [a[0], a[1]]), cities = D.CORDER.map(c => D.CITIES[c].p);
-    const ok = p => p[0] > 6 && p[0] < D.W - 6 && p[1] > 6 && p[1] < D.H - 6 && K.isLand(p) && taken.every(q => G.dist(p, q) >= 7) && forts.every(q => G.dist(p, q) >= 4) && cities.every(q => G.dist(p, q) >= 5) && K.isLand([p[0] + 2, p[1]]) && K.isLand([p[0] - 2, p[1]]) && K.isLand([p[0], p[1] + 2]) && K.isLand([p[0], p[1] - 2]);
-    if (prefer && ok(prefer)) return prefer;
-    const c = D.PLAYER;
-    for (let r = 5; r < 140; r += 1.5) {
-      const a0 = Math.random() * Math.PI * 2;
-      for (let k = 0; k < 20; k++) {
-        const a = a0 + k / 20 * Math.PI * 2, p = [Math.round(c[0] + Math.cos(a) * r), Math.round(c[1] + Math.sin(a) * r * 0.75)];
-        if (ok(p)) return p;
+    for (const uid in K.P) if (uid !== K.uid) for (const b of (K.P[uid].bases || [])) { const x = +b.x, y = +b.y; if (isFinite(x) && isFinite(y)) taken.push([x, y]); }
+    const forts = (S ? S.bases.filter(b => b.owner === 'ai').map(b => b.xy) : D.AIB.map(a => [a[0], a[1]]));
+    const cities = D.CORDER.map(c => D.CITIES[c].p);
+    const ok = p => p[0] > 6 && p[0] < D.W - 6 && p[1] > 6 && p[1] < D.H - 6 && K.isLand(p) && forts.every(q => G.dist(p, q) >= 4) && cities.every(q => G.dist(p, q) >= 5) && K.isLand([p[0] + 2, p[1]]) && K.isLand([p[0] - 2, p[1]]) && K.isLand([p[0], p[1] + 2]) && K.isLand([p[0], p[1] - 2]);
+    const near = p => forts.filter(q => G.dist(p, q) <= 15).length;
+    if (!taken.length) {
+      const c = D.PLAYER; let best = null;
+      for (let i = 0; i < 300; i++) {
+        const a = rnd() * Math.PI * 2, r = rnd() * 14, p = [Math.round(c[0] + Math.cos(a) * r), Math.round(c[1] + Math.sin(a) * r * 0.75)];
+        if (!ok(p)) continue;
+        const sc = Math.min(near(p), 4) * 3 + rnd() * 4;
+        if (!best || sc > best.sc) best = { p, sc };
+      }
+      return best ? best.p : (prefer && ok(prefer) ? prefer : c.slice());
+    }
+    const cx = taken.reduce((a, q) => a + q[0], 0) / taken.length, cy = taken.reduce((a, q) => a + q[1], 0) / taken.length;
+    for (const MIN of [K.SPAWN.min, 7, 5.5, 4]) {
+      const MAX = Math.max(K.SPAWN.max, MIN + 8);
+      let best = null;
+      for (let i = 0; i < 900; i++) {
+        const q = taken[Math.floor(rnd() * taken.length)], a = rnd() * Math.PI * 2, r = MIN + rnd() * (MAX - MIN);
+        const p = [Math.round(q[0] + Math.cos(a) * r), Math.round(q[1] + Math.sin(a) * r)];
+        if (!ok(p)) continue;
+        let dmin = Infinity; for (const t of taken) dmin = Math.min(dmin, G.dist(p, t));
+        if (dmin < MIN || dmin > MAX) continue;
+        const sc = Math.hypot(p[0] - cx, p[1] - cy) * 0.6 + Math.min(near(p), 4) * 3 + rnd() * 8;
+        if (!best || sc > best.sc) best = { p, sc };
+      }
+      if (best) return best.p;
+    }
+    for (let r = 5; r < 160; r += 1.5) {
+      const a0 = rnd() * Math.PI * 2;
+      for (let k = 0; k < 24; k++) {
+        const a = a0 + k / 24 * Math.PI * 2, p = [Math.round(cx + Math.cos(a) * r), Math.round(cy + Math.sin(a) * r * 0.75)];
+        if (ok(p) && taken.every(t => G.dist(p, t) >= 3)) return p;
       }
     }
-    return prefer || c.slice();
+    return prefer || D.PLAYER.slice();
   };
 
   // ---------- relations
@@ -2228,6 +2640,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     sub(db.collection('offers'), sn => { K.offers = mapDocs(sn); }, 'offers');
     sub(db.collection('marches').where('to', '==', K.uid), sn => { K.marches = sn.docs.filter(d => d.exists).map(d => Object.assign({ id: d.id }, d.data())); }, 'marches');
     sub(db.collection('hits').where('to', '==', K.uid), sn => { K.hits = sn.docs.filter(d => d.exists).map(d => Object.assign({}, d.data(), { id: d.id })); }, 'hits');
+    sub(db.collection('mail/' + K.uid + '/m').orderBy('t', 'desc').limit(300), sn => { K.mail = sn.docs.filter(d => d.exists).map(d => Object.assign({ id: d.id }, d.data())).reverse(); }, 'mail');
+    sub(db.collection('bans'), sn => { K.bans = mapDocs(sn); }, 'bans');
+    db.doc('blocks/' + K.uid).onSnapshot(sn => { const d = sn.exists ? sn.data() : null; K.blocks = d && Array.isArray(d.u) ? d.u.map(String) : []; K.loaded.blocks = true; emit('blocks'); }, e => { handleErr(e); K.loaded.blocks = true; });
   }
   function chatSub() {
     const cid = K.myClan();
@@ -2274,11 +2689,12 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   function buildPub(S) {
     return {
       v: 1, n: S.pname, pts: G.points(S), adm: !!S.admin, rt: S.t, seen: tsNow(), prot: S.prot || 0, ah: (S.ah || []).slice(-40),
+      av: str(S.av || '', 20), bio: root.KSOC ? root.KSOC.clean(str(S.bio || '', 160)) : str(S.bio || '', 160), ach: root.KSOC ? root.KSOC.achPub(S, G) : {}, days: S.days || 1,
       bases: G.myBases(S).map(b => ({ id: b.id, n: str(b.name, 24), x: r2(b.xy)[0], y: r2(b.xy)[1], b: Object.assign({}, b.b), u: snapU(b.units), r: b.res.map(Math.floor), loy: Math.floor(b.loy), pts: G.basePts(b) })),
       cvs: S.moves.filter(m => m.kind === 'trade' && m.phase !== 'done').map(cvPub)
     };
   }
-  const sigOf = d => JSON.stringify([d.n, d.pts, d.adm, d.prot, d.ah, d.bases.map(b => [b.id, b.n, b.x, b.y, b.b, b.u]), d.cvs.map(c => [c.id, c.t0, c.t1, c.u, c.c])]);
+  const sigOf = d => JSON.stringify([d.n, d.pts, d.adm, d.prot, d.ah, d.av, d.bio, d.ach, d.days, d.bases.map(b => [b.id, b.n, b.x, b.y, b.b, b.u]), d.cvs.map(c => [c.id, c.t0, c.t1, c.u, c.c])]);
   let lastSig = '', lastPub = 0, pubBusy = false;
   K.publish = async (S, force) => {
     if (K.st !== 'on' || !S || !S.pname || pubBusy) return;
@@ -2407,6 +2823,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   K.join = async (S, name) => {
     name = name.trim();
     if (!K.nameOk(name)) return { ok: false, err: 'pname' };
+    if (root.KSOC && root.KSOC.bad(name)) return { ok: false, err: 'pbad' };
     if (K.nameTaken(name)) return { ok: false, err: 'ptaken' };
     if (K.st !== 'on') return { ok: false, err: 'offline' };
     const first = !K.P[K.uid];
@@ -2425,6 +2842,94 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     await K.publish(S, true);
     return { ok: true, moved: first };
   };
+
+  // ---------- private messages, blocks, reports, mutes
+  // mail/<owner>/m/<id>: every message is written twice, into the receiver's box and into the sender's own box.
+  const nowMs = () => Date.now() + K.off;
+  K.PERM = 4102444800000; // muted "for good" (year 2100)
+  K.mutedUntil = uid => { const b = K.bans[uid]; const u = b ? num(b.until, 0) : 0; return u > nowMs() ? u : 0; };
+  const sentAt = [];
+  K.sendDM = async (S, to, txt) => {
+    if (K.st !== 'on' || !S || !S.pname) return { ok: false, err: 'offline' };
+    txt = str(txt, 400).trim();
+    if (!txt) return { ok: false, err: 'empty' };
+    if (K.mutedUntil(K.uid)) return { ok: false, err: 'muted' };
+    if (K.blocks.includes(to)) return { ok: false, err: 'youBlocked' };
+    const T = Date.now();
+    while (sentAt.length && T - sentAt[0] > 30000) sentAt.shift();
+    if (sentAt.length >= 6 || (sentAt.length && T - sentAt[sentAt.length - 1] < 1200)) return { ok: false, err: 'slow' };
+    if (root.KSOC) txt = root.KSOC.clean(txt);
+    const id = rid(), m = { from: K.uid, to: String(to), fn: str(S.pname, 20), txt, t: tsNow() };
+    try { await K.db.doc('mail/' + to + '/m/' + id).set(m); } catch (e) { handleErr(e); return { ok: false, err: e && e.code === 'denied' ? (K.mutedUntil(K.uid) ? 'muted' : 'blocked') : 'net' }; }
+    sentAt.push(T);
+    try { await K.db.doc('mail/' + K.uid + '/m/' + id).set(m); } catch (e) { handleErr(e); }
+    if (!K.mail.some(x => x.id === id)) { K.mail.push(Object.assign({ id }, m)); emit('mail'); }
+    return { ok: true };
+  };
+  // clan circular: the leader writes once, every member gets it in their own mailbox
+  let circAt = 0;
+  K.sendCircular = async (S, txt) => {
+    if (K.st !== 'on' || !S || !S.pname) return { ok: false, err: 'offline' };
+    const cid = K.myClan();
+    if (!cid || !K.isLead()) return { ok: false, err: 'notLead' };
+    txt = str(txt, 400).trim();
+    if (!txt) return { ok: false, err: 'empty' };
+    if (K.mutedUntil(K.uid)) return { ok: false, err: 'muted' };
+    if (Date.now() - circAt < 60000) return { ok: false, err: 'slow' };
+    if (root.KSOC) txt = root.KSOC.clean(txt);
+    const id = rid(), base = { from: K.uid, fn: str(S.pname, 20), txt, t: tsNow(), c: str(K.C[cid].tag, 6) };
+    let n = 0;
+    for (const u of K.members(cid)) {
+      if (u === K.uid) continue;
+      try { await K.db.doc('mail/' + u + '/m/' + id).set(Object.assign({ to: u }, base)); n++; } catch (e) { handleErr(e); }
+    }
+    const mine = Object.assign({ to: 'clan:' + cid }, base);
+    try { await K.db.doc('mail/' + K.uid + '/m/' + id).set(mine); } catch (e) { handleErr(e); }
+    circAt = Date.now();
+    if (!K.mail.some(x => x.id === id)) { K.mail.push(Object.assign({ id }, mine)); emit('mail'); }
+    return { ok: true, n };
+  };
+  K.other = m => (m.from === K.uid ? m.to : m.from);
+  K.convs = S => {
+    const by = {}, read = (S && S.mread) || {};
+    for (const m of K.mail) {
+      const u = K.other(m); if (!u || K.blocks.includes(u)) continue;
+      const c = by[u] || (by[u] = { u, last: null, unread: 0, n: 0, name: '' });
+      c.n++; c.last = m; if (m.from !== K.uid) { c.name = str(m.fn, 20); if (num(m.t, 0) > (read[u] || 0)) c.unread++; }
+    }
+    return Object.values(by).sort((a, b) => num(b.last.t, 0) - num(a.last.t, 0));
+  };
+  K.unreadDM = S => K.convs(S).filter(c => c.unread).length;
+  K.thread = u => K.mail.filter(m => K.other(m) === u);
+  K.delChat = async u => {
+    const mine = K.thread(u);
+    for (const m of mine) { try { await K.db.doc('mail/' + K.uid + '/m/' + m.id).delete(); } catch (e) { handleErr(e); } }
+    K.mail = K.mail.filter(m => K.other(m) !== u); emit('mail');
+    return { ok: true };
+  };
+  K.setBlocked = async (uid, on) => {
+    const s = new Set(K.blocks); if (on) s.add(String(uid)); else s.delete(String(uid));
+    const u = [...s].slice(-300);
+    try { await K.db.doc('blocks/' + K.uid).set({ u }); K.blocks = u; emit('blocks'); return { ok: true }; } catch (e) { handleErr(e); return { ok: false, err: 'net' }; }
+  };
+  K.report = async (S, target, reason, note, txt) => {
+    if (K.st !== 'on') return { ok: false, err: 'offline' };
+    const id = rid();
+    try {
+      await K.db.doc('reports/' + id).set({ from: K.uid, fn: str(S && S.pname, 20), target: String(target), tn: K.nameOf(target), reason: str(reason, 20), note: str(note, 300), txt: str(txt, 1500), t: tsNow() });
+      return { ok: true };
+    } catch (e) { handleErr(e); return { ok: false, err: 'net' }; }
+  };
+  let unRep = null;
+  K.watchReports = () => {
+    if (unRep || !K.db) return;
+    unRep = K.db.collection('reports').orderBy('t', 'desc').limit(100).onSnapshot(sn => { K.reports = sn.docs.filter(d => d.exists).map(d => Object.assign({ id: d.id }, d.data())); emit('reports'); }, e => handleErr(e));
+  };
+  K.mute = async (uid, secs) => {
+    try { await K.db.doc('bans/' + uid).set({ until: secs ? Math.round(nowMs() + secs * 1000) : K.PERM, n: K.nameOf(uid), by: K.uid, t: tsNow() }); return { ok: true }; } catch (e) { handleErr(e); return { ok: false, err: 'net' }; }
+  };
+  K.unmute = async uid => { try { await K.db.doc('bans/' + uid).delete(); return { ok: true }; } catch (e) { handleErr(e); return { ok: false, err: 'net' }; } };
+  K.delReport = async id => { try { await K.db.doc('reports/' + id).delete(); K.reports = K.reports.filter(r => r.id !== id); emit('reports'); return { ok: true }; } catch (e) { handleErr(e); return { ok: false, err: 'net' }; } };
 
   // ---------- clans
   const clanErr = e => { handleErr(e); return { ok: false, err: 'net' }; };
@@ -2483,6 +2988,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   K.say = async text => {
     const cid = K.myClan(); text = str(text, 200).trim();
     if (!cid || !text) return { ok: false };
+    if (K.mutedUntil(K.uid)) return { ok: false, err: 'muted' };
+    if (root.KSOC) text = root.KSOC.clean(text);
     const col = K.db.collection('clanchat/' + cid + '/m');
     try { await col.doc(rid()).set({ uid: K.uid, m: text, t: tsNow() }); } catch (e) { return clanErr(e); }
     if (K.chat.length >= 55) {
@@ -3552,6 +4059,15 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     up: '<path d="M12 19V5M6 11l6-6 6 6"/>',
     help: '<circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17v.4"/>'
   };
+  Object.assign(IC, {
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 7 8.5-7"/>',
+    edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+    ban: '<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',
+    list: '<path d="M8.5 6H20M8.5 12H20M8.5 18H20"/><path d="M4 6h.5M4 12h.5M4 18h.5"/>',
+    trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+    hammer: '<path d="M13.5 4.5l6 6-2.5 2.5-6-6z"/><path d="M12.2 8.8L3.5 17.5l3 3 8.7-8.7"/><path d="M15.5 3.5l1.5-1.5 4 4-1.5 1.5"/>'
+  });
   IC.farm = IC.r0; IC.market = IC.mkt;
   const ico = (n, c) => `<svg class="i${c ? ' ' + c : ''}" viewBox="0 0 24 24" aria-hidden="true">${IC[n] || ''}</svg>`;
 
@@ -3592,8 +4108,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
 
   // ---------- header
   function buildTop() {
-    $('#resbar').innerHTML = [0, 1, 2].map(i => `<div class="rc" title="${esc(t('r' + i))}"><span class="rci c-r${i}">${ico('r' + i)}</span><div><b id="rv${i}"></b><i class="cb"><i id="rb${i}"></i></i></div></div>`).join('') +
-      `<div class="rc" title="${esc(t('pop'))}"><span class="rci c-pop">${ico('pop')}</span><div><b id="rpop"></b><i class="cb"><i id="rbp"></i></i></div></div>`;
+    $('#resbar').innerHTML = [0, 1, 2].map(i => `<button class="rc" data-act="resinfo" title="${esc(t('r' + i))}"><span class="rci c-r${i}">${ico('r' + i)}</span><div><b id="rv${i}"></b><i class="cb"><i id="rb${i}"></i></i></div></button>`).join('') +
+      `<button class="rc" data-act="resinfo" title="${esc(t('pop'))}"><span class="rci c-pop">${ico('pop')}</span><div><b id="rpop"></b><i class="cb"><i id="rbp"></i></i></div></button>`;
   }
   function renderTop() {
     const b = cur();
@@ -3626,6 +4142,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     const unread = S.reports.filter(r => !r.read).length;
     const bd = $('#nb-rep'); bd.textContent = unread > 9 ? '9+' : unread; bd.hidden = !unread;
     const q = G.quest(S); const qb = $('#nb-home'); qb.hidden = !((q && q.done) || G.sideQuests(S).some(x => x.done));
+    const pb = $('#nb-prof');
+    if (pb) { const n = K && K.st === 'on' && S.pname ? K.unreadDM(S) : 0; pb.hidden = !n; pb.textContent = n > 9 ? '9+' : n; }
   }
 
   function pIncoming() {
@@ -3660,7 +4178,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       if (ui.unmountMap) { ui.unmountMap(); ui.unmountMap = null; }
       v.classList.remove('mapmode');
       if (ui.unmountVillage) { ui.unmountVillage(); ui.unmountVillage = null; }
-      v.innerHTML = ui.view === 'home' ? vHome() : ui.view === 'army' ? vArmy() : ui.view === 'market' ? vMarket() : ui.view === 'clan' ? vClan() : vReports();
+      v.innerHTML = ui.view === 'home' ? vHome() : ui.view === 'army' ? vArmy() : ui.view === 'market' ? vMarket() : ui.view === 'clan' ? vClan() : ui.view === 'profile' ? vProfile() : vReports();
       if (ui.view === 'clan' && ui.ctab === 'c') { const cl = $('#chatlog'); if (cl) cl.scrollTop = cl.scrollHeight; if (K && K.chat.length) S.chatSeen = K.chat[K.chat.length - 1].t; }
 
     }
@@ -3677,11 +4195,12 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   function questCard() {
     const q = G.quest(S);
     if (!q) return `<div class="quest done"><div><small>${t('quest')}</small><b>${t('q.all')}</b></div></div>`;
-    return `<div class="quest${q.done ? ' done' : ''}"><div><small>${t('quest')} ${q.i + 1}/${G.QUESTS.length}</small><b>${esc(t('q.' + q.k))}</b><span class="rw">${t('reward')}: ${costHTML(q.r)}${q.g ? ' ' + gemHTML(q.g) : ''}</span></div>${q.done ? `<button class="btn pri" data-act="claim">${t('claim')}</button>` : ''}</div>`;
+    const gd = !q.done && canGuide(q.k);
+    return `<div class="quest${q.done ? ' done' : ''}${gd ? ' gq' : ''}"${gd ? ' data-act="guide" role="button"' : ''}><div><small>${t('quest')} ${q.i + 1}/${G.QUESTS.length}</small><b>${esc(t('q.' + q.k))}</b><span class="rw">${t('reward')}: ${costHTML(q.r)}</span></div>${q.done ? `<button class="btn pri" data-act="claim">${t('claim')}</button>` : gd ? `<span class="gshow">${ico('target')}${t('guideShow')}</span>` : ''}</div>`;
   }
   const SQI = { builds: ['main', 'infra'], trained: ['atk', 'mil'], trades: ['camel', 'trade'], profit: ['r2', 'r2'], baseRaids: ['wall', 'mil'], spies: ['spy', 'intel'], cvRaids: ['dust', 'trade'], looted: ['bag', 'r1'] };
   function sideRows() {
-    return G.sideQuests(S).map(q => `<div class="li sqr${q.done ? ' ready' : ''}">${bdg(SQI[q.k][0], SQI[q.k][1], 'sm')}<span class="grow"><b>${esc(t('sq.' + q.k, { n: fmt(q.need) }))}</b><span class="bar"><i style="width:${Math.min(100, q.have / q.need * 100)}%"></i></span><small>${fmt(q.have)}/${fmt(q.need)} · ${costHTML(q.r)} ${gemHTML(q.g)}</small></span>${q.done ? `<button class="btn pri sm" data-act="claimside" data-id="${q.id}">${t('claim')}</button>` : ''}</div>`).join('');
+    return G.sideQuests(S).map(q => `<div class="li sqr${q.done ? ' ready' : ''}">${bdg(SQI[q.k][0], SQI[q.k][1], 'sm')}<span class="grow"><b>${esc(t('sq.' + q.k, { n: fmt(q.need) }))}</b><span class="bar"><i style="width:${Math.min(100, q.have / q.need * 100)}%"></i></span><small>${fmt(q.have)}/${fmt(q.need)} · ${costHTML(q.r)}</small></span>${q.done ? `<button class="btn pri sm" data-act="claimside" data-id="${q.id}">${t('claim')}</button>` : ''}</div>`).join('');
   }
   function sideCard() { return `<section class="card side"><h3>${t('sideQuests')}</h3><div class="list">${sideRows()}</div></section>`; }
   function sceneSVG(b) {
@@ -3739,7 +4258,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   function queueCard(b) {
     const items = b.bq.map((q, i) => `<div class="qi">${bdg(q.k, D.B[q.k].cat)}<div class="grow"><b>${esc(bn(q.k))} → ${q.l}</b><div class="bar"><i data-p0="${q.start}" data-p1="${q.end}"></i></div></div><span class="cd" data-end="${q.end}"></span>${i === b.bq.length - 1 ? `<button class="ib" data-act="cancelb" aria-label="${esc(t('cancel'))}">${ico('x')}</button>` : ''}</div>${i === 0 ? speedBtns(b) : ''}`).join('');
     ui.qkey = speedKey(b);
-    return `<section class="card" id="qcard"><h3>${t('buildQueue')} <small>${b.bq.length}/2</small></h3>${items || `<p class="mut">${t('queueEmpty')}</p>`}</section>`;
+    return `<section class="card" id="qcard"><div class="row"><h3 class="hg">${t('buildQueue')} <small>${b.bq.length}/${G.qMax(S)}</small></h3><button class="btn sm${G.isPrem(S) ? '' : ' gem'}" data-act="prem">${ico('crown')}${G.isPrem(S) ? t('premT') : 'Premium: 10'}</button></div>${items || `<p class="mut">${t('queueEmpty')}</p>`}</section>`;
   }
   const perH = l => Math.round((l <= 0 ? 2 : 8 * Math.pow(1.165, l - 1)) * 60);
   function prodCard(b) {
@@ -3759,9 +4278,13 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     const btn = r.why === 'max' || r.why === 'req' ? '' : `<button class="btn${r.ok ? ' pri' : ''}" data-act="up" data-k="${k}" ${r.ok ? '' : 'aria-disabled="true"'}>${ico('up')}${l === 0 && r.lvl === 1 ? t('build') : r.lvl}</button>`;
     return `<div class="br"><button class="bi" data-act="b" data-k="${k}">${bdg(k, B.cat)}<span><b>${esc(bn(k))}</b><small>${l ? t('lvl', { n: l }) : t('notBuilt')}</small></span></button><div class="bc">${st}</div>${btn}</div>`;
   }
+  function builderPill(b) {
+    const busy = b.bq.length > 0, m = G.qMax(S);
+    return `<button class="bldr${busy ? ' busy' : ''}${G.isPrem(S) ? ' prem' : ''}" data-act="prem" aria-label="${esc(t('bldrHint', { s: t(busy ? 'bBusy' : 'bIdle'), n: b.bq.length, m }))}">${ico('hammer')}<b>${b.bq.length}/${m}</b>${busy ? `<span class="cd" data-end="${b.bq[0].end}"></span>` : `<span>${t('bIdle')}</span>`}</button>`;
+  }
   function vHome() {
     const b = cur();
-    return `${onlineCard()}<section class="vfix" id="vview">${sceneSVG(b)}</section>${queueCard(b)}${questCard()}${sideCard()}
+    return `${onlineCard()}<section class="vfix" id="vview">${sceneSVG(b)}${builderPill(b)}</section>${queueCard(b)}${questCard()}${sideCard()}
       <section class="card"><h3>${t('buildings')}</h3><div class="blist">${D.BORDER.map(k => bRow(b, k)).join('')}</div></section>${prodCard(b)}
       <p class="foot">${t('foot')}</p>`;
   }
@@ -3819,7 +4342,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     return s + `<path d="M.05,-1.3V-2.4" class="fp"/><path d="M.05,-2.4l.7,.2-.7,.25z" fill="${col}"/>`;
   }
   const ptsOf = b => G.basePts(b);
-  const ptier = p => (p >= 12000 ? 5 : p >= 7000 ? 4 : p >= 3000 ? 3 : p >= 1000 ? 2 : p >= 300 ? 1 : 0);
+  const ptier = p => (p >= 9800 ? 5 : p >= 5600 ? 4 : p >= 2200 ? 3 : p >= 650 ? 2 : p >= 200 ? 1 : 0);
   const PT = pts => pts.map(p => p.map(v => v.toFixed(2)).join(',')).join(' ');
   function tent(x, y, r, col) {
     const a = q3(x - r, y + r, 0), b = q3(x + r, y + r, 0), c = q3(x + r, y - r, 0), top = q3(x, y, r * 1.7);
@@ -4054,6 +4577,11 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     }
     return `<div class="li${m.kind === 'raid' ? ' danger' : ''}">${ico(ic)}<span class="grow"><b>${esc(txt)}</b><small>${esc(Object.keys(m.units).map(u => `${m.units[u]} ${un(u)}`).join(', '))} · ${t('arrAt', { t: clk(end) })}</small></span><span class="cd" data-end="${end}"></span></div>`;
   }
+  // training cost: shown for the number typed in the box (one unit when empty)
+  function ucHTML(b, u) {
+    const U = D.U[u], n = Math.max(1, Math.floor(+(ui.form['r_' + u] || 0) || 0));
+    return `${costHTML(U.cost, b, n)}<span class="tm">${ico('clock')}${dur(G.uTime(u, b) * n)}</span>${n > 1 ? `<small class="forn">${t('forN', { n: fmt(n) })}</small>` : ''}`;
+  }
   function recruitGroup(b, k) {
     const us = D.UORDER.filter(u => D.U[u].bld === k);
     const lvl = b.b[k], q = b.rq[k];
@@ -4063,7 +4591,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       if (!av) return `<div class="ur lock"><div class="uh">${pu(u)}<span class="grow"><b>${esc(un(u))}</b><small>${esc(t('ud.' + u))}</small></span></div><div class="req">${ico('lock')}${esc(reqText(U.req))}</div></div>`;
       const mx = G.maxRecruit(S, b, u), key = 'r_' + u;
       return `<div class="ur"><div class="uh">${pu(u)}<span class="grow"><b>${esc(un(u))}</b><small>${esc(t('ud.' + u))}</small></span>${statsHTML(u)}</div>
-        <div class="uc">${costHTML(U.cost, b)}<span class="tm">${ico('clock')}${dur(G.uTime(u, b))}</span></div>
+        <div class="uc" id="uc-${u}">${ucHTML(b, u)}</div>
         <div class="ua"><input type="number" inputmode="numeric" min="0" id="${key}" data-f="${key}" value="${esc(ui.form[key] || '')}" placeholder="0" aria-label="${esc(un(u))}"><button class="btn sm" data-act="rmax" data-u="${u}">${t('max')} ${fmt(mx)}</button><button class="btn pri" data-act="rec" data-u="${u}">${t('train')}</button></div></div>`;
     }).join('');
     return `<section class="card" id="g-${k}"><h3>${bdg(k, D.B[k].cat)}${esc(bn(k))} <small>${lvl ? t('lvl', { n: lvl }) : t('notBuilt')}</small></h3>${qhtml ? `<div class="queue">${qhtml}</div>` : ''}${rows}</section>`;
@@ -4152,6 +4680,199 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (K.chat.length) S.chatSeen = K.chat[K.chat.length - 1].t;
   }
   const onDot = uid => `<i class="odot ${K.online(uid) ? 'on' : 'none'}"></i>`;
+  // ---------- PROFILE, MESSAGES, ACHIEVEMENTS
+  const KS = window.KSOC;
+  const avOf = (u, cls) => KS.avatar(u === (K && K.uid) ? S.av : (K && K.P[u] && K.P[u].av), u || 'me', cls);
+  const medal = (ic, tier, cls) => `<span class="medal t${tier}${cls ? ' ' + cls : ''}">${ico(ic)}</span>`;
+  const muteTxt = until => (K && until >= K.PERM - 1000 ? t('mutePerm') : when(until / 1000));
+  const rankOf = u => Object.keys(K.P).sort((a, b) => (K.P[b].pts || 0) - (K.P[a].pts || 0)).indexOf(u) + 1;
+  const pubAch = P => KS.ACH.map(a => ({ k: a.k, ic: a.ic, tier: Math.max(0, Math.min(4, Math.floor(+((P && P.ach) || {})[a.k] || 0))) }));
+  function achItems(list, mine, u) {
+    const shown = mine ? list : list.filter(a => a.tier);
+    if (!shown.length) return `<p class="mut">${t('achNoneO')}</p>`;
+    return `<div class="achg">${shown.map(a => `<button class="achi${a.tier ? '' : ' off'}" data-act="ach" data-k="${a.k}"${u ? ` data-u="${esc(u)}"` : ''}>${medal(a.ic, a.tier)}<span>${esc(t('ach.' + a.k))}</span><small>${a.tier ? t('tier' + a.tier) : t('achLocked')}</small></button>`).join('')}</div>`;
+  }
+  function vProfile() {
+    const on = K && K.st === 'on' && S.pname, unread = on ? K.unreadDM(S) : 0;
+    const tabs = `<div class="seg"><button class="${ui.ptab !== 'm' ? 'on' : ''}" data-act="ptab" data-t="p">${ico('user')}${t('profTab')}</button><button class="${ui.ptab === 'm' ? 'on' : ''}" data-act="ptab" data-t="m">${ico('mail')}${t('msgTab')}${unread ? ` <i class="nbi">${unread > 9 ? '9+' : unread}</i>` : ''}</button></div>`;
+    if (ui.ptab === 'm') return tabs + msgList();
+    const me = K && K.uid ? K.uid : 'me', rank = on && K.P[K.uid] ? rankOf(K.uid) : 0, cid = on ? K.myClan() : null, mu = on ? K.mutedUntil(K.uid) : 0;
+    const head = `<section class="card prof"><button class="avbtn" data-act="avpick" aria-label="${esc(t('avPick'))}">${KS.avatar(S.av, me, 'xl')}<i class="avedit">${ico('edit')}</i></button>
+      <div class="pinfo"><h2>${esc(S.pname || t('myBase'))}</h2><small>${cid ? esc(K.C[cid].n) + ' [' + esc(K.C[cid].tag) + ']' : t('noClan')}</small>
+      <div class="pstats"><span>${ico('pw')}<b>${fmt(G.points(S))}</b> ${t('points')}</span>${rank ? `<span>${ico('rank')}${t('rankN', { n: rank })}</span>` : ''}<span>${ico('wall')}<b>${G.myBases(S).length}</b> ${t('basesN')}</span><span>${ico('clock')}${t('daysN', { n: S.days || 1 })}</span></div></div>
+      ${on ? '' : `<p class="mut sm">${t('profJoin')}</p>`}${mu ? `<p class="warnp">${t('mutedYou', { t: muteTxt(mu) })}</p>` : ''}</section>`;
+    const bio = ui.bioEdit
+      ? `<section class="card"><h3>${ico('edit')}${t('about')}</h3><textarea id="p_bio" data-f="p_bio" maxlength="160" rows="3" placeholder="${esc(t('bioPh'))}">${esc(ui.form.p_bio != null ? ui.form.p_bio : (S.bio || ''))}</textarea><div class="acts"><button class="btn" data-act="bioc">${t('cancel')}</button><button class="btn pri" data-act="bios">${t('save')}</button></div></section>`
+      : `<section class="card"><div class="row"><h3 class="hg">${t('about')}</h3><button class="btn sm" data-act="bioe">${ico('edit')}${t('edit')}</button></div>${S.bio ? `<p class="bio">${esc(KS.clean(S.bio))}</p>` : `<p class="mut">${t('bioEmpty')}</p><p class="mut sm">${t('bioPh')}</p>`}</section>`;
+    const st = KS.achState(S, G);
+    const ach = `<section class="card"><div class="row"><h3 class="hg">${ico('crown')}${t('achs')}</h3><small class="mut">${t('achN', { a: st.filter(a => a.tier).length, b: st.length })}</small></div>${achItems(st, true)}</section>`;
+    return tabs + head + bio + ach;
+  }
+  function msgList() {
+    if (!K || K.st !== 'on' || !S.pname) return `<section class="card"><p class="mut">${t('profJoin')}</p></section>`;
+    const cs = K.convs(S);
+    if (!cs.length) return `<section class="card"><p class="mut">${t('noMsgs')}</p></section>`;
+    return `<section class="card"><div class="list">${cs.map(c => {
+      const circ = String(c.u).startsWith('clan:'), nm = circ ? `${t('circT')} [${c.last.c || ''}]` : K.P[c.u] ? K.nameOf(c.u) : (c.name || '?'), m = c.last;
+      return `<button class="li conv${c.unread ? ' unread' : ''}" data-act="dm" data-u="${esc(c.u)}">${circ ? `<span class="av sm avc">${ico('flag')}</span>` : avOf(c.u, 'sm')}<span class="grow"><b>${esc(nm)}${circ ? '' : esc(tagTxt(c.u))}</b><small>${m.from === K.uid ? esc(t('you')) + ': ' : ''}${esc(KS.clean(String(m.txt || '')).slice(0, 70))}</small></span><span class="ctime">${esc(when(m.t || 0))}${c.unread ? `<i class="nbi">${c.unread}</i>` : ''}</span></button>`;
+    }).join('')}</div></section>`;
+  }
+  function dmHTML(u) {
+    const ms = K.thread(u);
+    if (!ms.length) return `<p class="mut sm ctr">${t('rulesBreak')}</p>`;
+    return ms.map(m => `<div class="bub${m.from === K.uid ? ' me' : ''}">${m.c ? `<em class="circ">${ico('flag')}${t('circL')} [${esc(String(m.c))}]</em>` : ''}<p>${esc(KS.clean(String(m.txt || '')))}</p><small>${esc(when(m.t || 0))}</small></div>`).join('');
+  }
+  function markRead(u) {
+    if (!K || !u) return;
+    const ms = K.thread(u).filter(m => m.from !== K.uid);
+    if (!ms.length) return;
+    S.mread = S.mread || {};
+    const last = ms[ms.length - 1].t || 0;
+    if ((S.mread[u] || 0) < last) { S.mread[u] = last; updTop(); }
+  }
+  function updDM() {
+    if (!ui.sheet || ui.sheet.type !== 'dm') return;
+    const l = $('#dmlog'); if (!l) return;
+    l.innerHTML = dmHTML(ui.sheet.u); l.scrollTop = l.scrollHeight; markRead(ui.sheet.u);
+  }
+  function openDM(u) {
+    if (ui.form.dm_u !== u) ui.form.dm_txt = '';
+    ui.form.dm_u = u;
+    openSheet('dm', { u });
+  }
+  function dmSend() {
+    const sh = ui.sheet; if (!sh || sh.type !== 'dm' || !K) return;
+    const inp = $('#dm_txt'), txt = (inp ? inp.value : ui.form.dm_txt || '').trim();
+    if (!txt) return;
+    if (!S.rulesOk) { ui.form.dm_txt = txt; openSheet('rules', { u: sh.u }); return; }
+    K.sendDM(S, sh.u, txt).then(r => {
+      if (r.ok) { ui.form.dm_txt = ''; const i2 = $('#dm_txt'); if (i2) { i2.value = ''; i2.focus(); } updDM(); return; }
+      if (r.err === 'muted') toast(t('err.muted', { t: muteTxt(K.mutedUntil(K.uid)) }), 'bad');
+      else toast(t('err.' + r.err), 'bad');
+    });
+  }
+  function reportText(u, kind) {
+    if (kind === 'msg') return K.thread(u).filter(m => m.from === u).slice(-8).map(m => `[${when(m.t || 0)}] ${m.txt}`).join('\n');
+    const P = K.P[u] || {};
+    return `${t('pnameT')}: ${P.n || '?'}\n${t('about')}: ${P.bio || '-'}`;
+  }
+
+  // ---------- QUEST GUIDE: a finger shows where to tap, for the first quests
+  const GQ = ['farm2', 'lumber2', 'inn2', 'trade1', 'stable1', 'mule10', 'barracks1', 'spear15', 'raid1', 'spies1', 'spy1'];
+  const canGuide = k => !S.guideOff && GQ.includes(k);
+  function guideFort() {
+    const b = cur();
+    const fs = G.aiBases(S).map(x => ({ x, d: G.dist(x.xy, b.xy) })).sort((p, q) => p.d - q.d).slice(0, 5).sort((p, q) => (p.x.lvl - q.x.lvl) || (p.d - q.d));
+    return fs.length ? fs[0].x.id : null;
+  }
+  function guideSteps(k) {
+    const b = cur(), sh = ui.sheet ? ui.sheet.type : null, f = ui.form;
+    const bld = x => (b.bq.some(q => q.k === x) ? { v: 'home', wait: true, s: ['#qcard .qi'] } : { v: 'home', s: [`#sheetBody [data-act=up][data-k=${x}]`, `#vview .bld[data-k=${x}]`] });
+    const train = u => {
+      const U = D.U[u];
+      if ((b.rq[U.bld] || []).some(it => it.u === u)) return { v: 'army', wait: true, s: [`#g-${U.bld} .queue`] };
+      return { v: 'army', s: [+(f['r_' + u] || 0) > 0 ? `#view [data-act=rec][data-u=${u}]` : `#view [data-act=rmax][data-u=${u}]`] };
+    };
+    const fortSel = ui.gfort ? `#mapview .vil[data-id="${ui.gfort}"]` : null;
+    switch (k) {
+      case 'farm2': return bld('farm');
+      case 'lumber2': return bld('lumber');
+      case 'inn2': return bld('inn');
+      case 'stable1': return bld('stable');
+      case 'barracks1': return bld('barracks');
+      case 'spies1': return bld('spies');
+      case 'mule10': return train('mule');
+      case 'spear15': return train('spear');
+      case 'trade1': return { v: 'market', s: ['#sheetBody #sendBtn', '#view [data-act=trade]'] };
+      case 'raid1': {
+        if (S.moves.some(m => m.kind === 'atk')) return { v: 'map', wait: true, s: [] };
+        const has = Object.keys(f).some(x => x.startsWith('s_u_') && +f[x] > 0);
+        return { v: 'map', fort: true, s: [sh === 'send' ? (has ? '#sheetBody #sendBtn' : '#sheetBody [data-act=all]') : null, '#sheetBody [data-act=atk][data-a=raid]', fortSel].filter(Boolean) };
+      }
+      case 'spy1': {
+        if (S.moves.some(m => m.kind === 'spy')) return { v: 'map', wait: true, s: [] };
+        if ((b.units.spy || 0) < 1) return train('spy');
+        return { v: 'map', fort: true, s: [sh === 'send' ? (+(f.s_spy || 0) > 0 ? '#sheetBody #sendBtn' : '#sheetBody [data-act=all]') : null, '#sheetBody [data-act=spy][data-tt=base]', fortSel].filter(Boolean) };
+      }
+    }
+    return null;
+  }
+  let gEl = null, gN = 0, gRaf = 0;
+  function startGuide() {
+    const q = G.quest(S);
+    if (!q || q.done || !canGuide(q.k)) return;
+    ui.guide = q.k; ui.gcentered = false; ui.gfort = null;
+    const st = guideSteps(q.k);
+    if (st && st.fort) ui.gfort = guideFort();
+    gEl = null; gN = 0;
+    if (!gRaf) gRaf = requestAnimationFrame(guideFrame);
+  }
+  function stopGuide() {
+    ui.guide = null; gEl = null;
+    if (gRaf) { cancelAnimationFrame(gRaf); gRaf = 0; }
+    const f = $('#gfinger'), r = $('#gring'), bar = $('#gbar');
+    if (f) f.hidden = true; if (r) r.hidden = true; if (bar) bar.hidden = true;
+  }
+  const visibleEl = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !(e.closest('#sheet') && $('#sheet').hidden); };
+  function guideFrame() {
+    gRaf = 0;
+    if (!ui.guide || S.guideOff) { stopGuide(); return; }
+    const q = G.quest(S);
+    if (!q || q.k !== ui.guide) { stopGuide(); return; }
+    if (gN++ % 8 === 0 || !gEl || !gEl.isConnected) {
+      let el = null;
+      if (q.done) { ui.gwait = false; el = $('#view .quest [data-act=claim]'); if (!el && ui.view !== 'home') el = $('#nav [data-v=home]'); }
+      else {
+        const st = guideSteps(q.k);
+        if (st) {
+          for (const sel of st.s) { const e = document.querySelector(sel); if (e && visibleEl(e)) { el = e; break; } }
+          if (!el && st.fort && ui.view === 'map' && ui.gfort && !ui.gcentered) { const fb = G.base(S, ui.gfort); if (fb) { ui.gcentered = true; centerOn(fb.xy, Math.max(ui.mz.s, 1.6)); } }
+          if (!el && !st.wait && ui.view !== st.v && !ui.sheet) el = $(`#nav [data-v=${st.v}]`);
+          ui.gwait = !!st.wait;
+        }
+      }
+      if (el !== gEl) { gEl = el; if (el && el.closest('#view') && ui.view !== 'map') el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    }
+    let f = $('#gfinger'), ring = $('#gring'), bar = $('#gbar');
+    if (!f) {
+      document.body.insertAdjacentHTML('beforeend', `<div id="gring" hidden></div><div id="gfinger" hidden><svg viewBox="0 0 40 54" aria-hidden="true"><g stroke="#5a3218" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5h18v7H12z" fill="#fff"/><path d="M10 9.5h22c2.2 0 3.6 1.6 3.6 3.8v9.6c0 4.6-2.8 7.8-7.2 7.8H24.6v15.4a4.6 4.6 0 0 1-9.2 0V30.7h-2.6C8.6 30.7 6.4 27.6 6.4 23.4v-10c0-2.3 1.4-3.9 3.6-3.9z" fill="#ffd3a1"/><path d="M24.6 20.4h6.2M24.6 25.2h5.6M11 22.8h4.4" fill="none"/></g></svg></div><div id="gbar" hidden><span></span><button data-act="guideoff">${ico('x')}<b></b></button></div>`);
+      f = $('#gfinger'); ring = $('#gring'); bar = $('#gbar');
+    }
+    bar.hidden = false; bar.classList.toggle('top', !!ui.sheet); bar.querySelector('span').textContent = t(ui.gwait ? 'guideWait' : 'guideTap'); bar.querySelector('b').textContent = t('guideOff');
+    const r = gEl && gEl.isConnected ? gEl.getBoundingClientRect() : null;
+    if (r && r.width > 0 && r.bottom > 0 && r.top < innerHeight) {
+      const up = r.top < 110;
+      f.hidden = false; ring.hidden = false;
+      f.classList.toggle('up', up);
+      f.style.left = (r.left + r.width / 2 - 20) + 'px';
+      f.style.top = (up ? r.bottom + 4 : r.top - 56) + 'px';
+      ring.style.left = (r.left - 5) + 'px'; ring.style.top = (r.top - 5) + 'px'; ring.style.width = (r.width + 10) + 'px'; ring.style.height = (r.height + 10) + 'px';
+    } else { f.hidden = true; ring.hidden = true; }
+    gRaf = requestAnimationFrame(guideFrame);
+  }
+
+  // ---------- new version on the server: ask players to reload
+  const BUILD_ID = (() => { const m = document.querySelector('meta[name="kv-build"]'); return m ? m.content : ''; })();
+  let updLast = 0, updShown = false;
+  async function checkUpdate(force) {
+    if (!BUILD_ID || updShown || !/^https?:/.test(location.protocol)) return;
+    const T = Date.now(); if (!force && T - updLast < 60000) return; updLast = T;
+    try {
+      const r = await fetch(location.pathname + '?v=' + T, { cache: 'no-store', headers: { Range: 'bytes=0-1023' } });
+      if (!r.ok && r.status !== 206) return;
+      const txt = (await r.text()).slice(0, 4000), m = txt.match(/name="kv-build" content="([^"]+)"/);
+      if (m && m[1] !== BUILD_ID) showUpdate();
+    } catch (e) { /* offline: try later */ }
+  }
+  function showUpdate() {
+    if (updShown) return; updShown = true;
+    document.body.insertAdjacentHTML('beforeend', `<div id="updbar" role="alert"><span class="ui">${ico('up')}</span><span class="grow"><b>${esc(t('updT'))}</b><small>${esc(t('updD'))}</small></span><button class="btn pri sm" data-act="reload">${esc(t('updBtn'))}</button><button class="ib" data-act="updx" aria-label="${esc(t('close'))}">${ico('x')}</button></div>`);
+  }
+  // ---------- days played (Turkey date)
+  function dayTick() {
+    const d = new Date((now() + 3 * 3600) * 1000), k = d.getUTCFullYear() * 400 + d.getUTCMonth() * 32 + d.getUTCDate();
+    if (S.dayK !== k) { S.dayK = k; S.days = (S.days || 0) + 1; }
+  }
   function vClan() {
     if (!K || K.st === 'none' || K.st === 'off') return `<section class="card"><h3>${ico('globe')}${t('offTitle')}</h3><p>${t('offText')}</p></section>`;
     if (K.st === 'wait' || !K.loaded.players) return `<section class="card"><p class="mut">${ico('globe')} ${t('connecting')}</p></section>`;
@@ -4162,7 +4883,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (tab === 'r') {
       const ps = Object.keys(K.P).sort((a, b) => (K.P[b].pts || 0) - (K.P[a].pts || 0));
       const cs = Object.keys(K.C).map(c => ({ c, p: K.clanPts(c), n: K.members(c).length })).filter(x => x.n).sort((a, b) => b.p - a.p);
-      return tabs + `<section class="card"><h3>${bdg('rank', 'trade')}${t('topPlayers')}</h3><div class="list rk">${ps.map((u, i) => `<button class="li${u === K.uid ? ' curq' : ''}" data-act="player" data-u="${esc(u)}"><b class="no">${i + 1}</b>${onDot(u)}<span class="grow"><b>${esc(K.nameOf(u))}${esc(tagTxt(u))}${K.P[u].adm ? ` <em class="ttag">${t('testTag')}</em>` : ''}</b><small>${fmt((K.P[u].bases || []).length)} ${t('basesN')}</small></span><b>${fmt(K.P[u].pts || 0)}</b></button>`).join('')}</div></section>
+      return tabs + `<section class="card"><h3>${bdg('rank', 'trade')}${t('topPlayers')}</h3><div class="list rk">${ps.map((u, i) => `<button class="li${u === K.uid ? ' curq' : ''}" data-act="player" data-u="${esc(u)}"><b class="no">${i + 1}</b>${onDot(u)}<span class="grow"><b>${esc(K.nameOf(u))}${esc(tagTxt(u))}</b><small>${fmt((K.P[u].bases || []).length)} ${t('basesN')}</small></span><b>${fmt(K.P[u].pts || 0)}</b></button>`).join('')}</div></section>
         <section class="card"><h3>${bdg('flag', 'mil')}${t('topClans')}</h3><div class="list rk">${cs.map((x, i) => `<div class="li${x.c === cid ? ' curq' : ''}"><b class="no">${i + 1}</b><span class="grow"><b>${esc(K.C[x.c].n)} [${esc(K.C[x.c].tag)}]</b><small>${x.n} ${t('membersN')}</small></span><b>${fmt(x.p)}</b></div>`).join('') || `<p class="mut sm">${t('noClans')}</p>`}</div></section>`;
     }
     if (tab === 'c') {
@@ -4184,6 +4905,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         <div class="row"><span class="pill">${t('points')}: <b>${fmt(K.clanPts(cid))}</b></span><span class="pill">${mem.length} ${t('membersN')}</span><span class="pill">${C.open ? t('openClan') : t('closedClan')}</span></div>
         ${C.d ? `<p class="sm">${esc(C.d)}</p>` : ''}<p class="mut sm">${t('clanRules')}</p></section>
       ${lead && reqs.length ? `<section class="card"><h3>${t('requests')}</h3><div class="list">${reqs.map(u => `<div class="li">${onDot(u)}<span class="grow"><b>${esc(K.nameOf(u))}</b><small>${fmt(K.P[u].pts || 0)} ${t('points')}</small></span><button class="btn sm" data-act="crej" data-u="${esc(u)}">${t('reject')}</button><button class="btn pri sm" data-act="cacc" data-u="${esc(u)}">${t('accept')}</button></div>`).join('')}</div></section>` : ''}
+      ${lead && mem.length > 1 ? `<section class="card"><div class="row"><span class="grow"><b>${ico('mail')} ${t('circT')}</b><br><small class="mut">${t('circD')}</small></span><button class="btn pri" data-act="circ">${t('circNew')}</button></div></section>` : ''}
       <section class="card"><h3>${t('members')}</h3><div class="list">${mem.map(u => `<div class="li">${onDot(u)}<button class="lnk grow tl" data-act="player" data-u="${esc(u)}"><b>${esc(K.nameOf(u))}${C.lead === u ? ` ${ico('crown', 'gold')}` : ''}</b><small>${fmt(K.P[u].pts || 0)} ${t('points')} · ${K.online(u) ? t('onlineNow') : t('lastSeen', { t: when(K.P[u].seen || 0) })}</small></button>${lead && u !== K.uid ? `<button class="btn sm" data-act="ckick" data-u="${esc(u)}">${t('kick')}</button>` : ''}</div>`).join('')}</div></section>
       ${lead ? `<section class="card"><h3>${t('clanSettings')}</h3><label class="fl" for="k_desc">${t('clanDesc')}</label><textarea id="k_desc" data-f="k_desc" maxlength="300" rows="3">${esc(ui.form.k_desc != null ? ui.form.k_desc : (C.d || ''))}</textarea>
         <div class="acts"><button class="btn" data-act="copen">${C.open ? t('makeClosed') : t('makeOpen')}</button><button class="btn pri" data-act="cdesc">${t('save')}</button></div></section>` : ''}
@@ -4262,9 +4984,11 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (window.KBATTLE) window.KBATTLE.stop();
     $('#sheetBody').innerHTML = `<button class="ib close" data-act="close" aria-label="${esc(t('close'))}">${ico('x')}</button>` + (f ? f(ui.sheet) : '');
     if (ui.sheet.type === 'report') startScene();
+    if (ui.sheet.type === 'dm') { const l = $('#dmlog'); if (l) l.scrollTop = l.scrollHeight; markRead(ui.sheet.u); }
+    if (ui.sheet.type === 'admin' && K && K.watchReports) K.watchReports();
     updPreview(); updCountdowns();
   }
-  const LIVE = { b: 1, ai: 1, cv: 1, city: 1, bases: 1, cvlist: 1, player: 1, online: 1 };
+  const LIVE = { b: 1, ai: 1, cv: 1, city: 1, bases: 1, cvlist: 1, player: 1, online: 1, overview: 1, res: 1, prem: 1 };
 
   function effect(k, l) {
     switch (k) {
@@ -4494,17 +5218,119 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     },
     player(p) {
       const u = p.u, P = K && K.P[u]; if (!P) return `<p class="mut">${t('none')}</p>`;
-      const cid = K.clanOf(u);
-      return `<div class="sh-h">${bdg('flag', u === K.uid ? 'eco' : K.rel(u) === 'clan' ? 'infra' : 'mil', 'lg')}<div><h2>${esc(K.nameOf(u))}</h2><small>${cid ? esc(K.C[cid].n) + ' [' + esc(K.C[cid].tag) + ']' : t('noClan')} · ${onDot(u)}${K.online(u) ? t('onlineNow') : t('lastSeen', { t: when(P.seen || 0) })}</small></div></div>
-        <div class="kv"><span>${t('points')}</span><b>${fmt(P.pts || 0)}</b></div>
+      const cid = K.clanOf(u), me = u === K.uid, mu = K.mutedUntil(u), blk = K.blocks.includes(u);
+      const bio = mu ? '' : KS.clean(String(P.bio || '').slice(0, 160)), ach = pubAch(P);
+      return `<div class="sh-h phead">${avOf(u, 'lg')}<div><h2>${esc(K.nameOf(u))}${mu ? ` <em class="mtag">${t('mutedTag')}</em>` : ''}</h2><small>${cid ? esc(K.C[cid].n) + ' [' + esc(K.C[cid].tag) + ']' : t('noClan')} · ${onDot(u)}${K.online(u) ? t('onlineNow') : t('lastSeen', { t: when(P.seen || 0) })}</small></div></div>
+        <div class="pstats"><span>${ico('pw')}<b>${fmt(P.pts || 0)}</b> ${t('points')}</span><span>${ico('rank')}${t('rankN', { n: rankOf(u) })}</span><span>${ico('clock')}${t('daysN', { n: Math.max(1, Math.floor(+P.days || 1)) })}</span></div>
         ${K.prot(u) > 0 ? `<p class="mut sm">${ico('def')} ${t('protLeft', { t: dur(K.prot(u)) })}</p>` : ''}
-        <h4>${t('basesN')}</h4><div class="list">${(P.bases || []).map(pb => `<button class="li" data-act="goto" data-x="${+pb.x}" data-y="${+pb.y}">${ico('wall')}<span class="grow"><b>${esc(String(pb.n || '') || t('pBase', { n: K.nameOf(u) }))}</b><small>${Math.round(+pb.x)}|${Math.round(+pb.y)} · ${fmt(pb.pts || 0)} ${t('points')}</small></span>${ico('target')}</button>`).join('')}</div>`;
+        ${me ? '' : `<button class="btn pri wide" data-act="dm" data-u="${esc(u)}" ${blk ? 'aria-disabled="true" data-why="youBlocked"' : ''}>${ico('mail')}${t('msgSend')}</button>`}
+        <h4>${t('about')}</h4>${bio ? `<p class="bio">${esc(bio)}</p>` : `<p class="mut">${t('bioNone')}</p>`}
+        <h4>${t('achs')} <small class="mut">${t('achN', { a: ach.filter(a => a.tier).length, b: ach.length })}</small></h4>${achItems(ach, false, u)}
+        <h4>${t('basesH')}</h4><div class="list">${(P.bases || []).map(pb => `<button class="li" data-act="goto" data-x="${+pb.x}" data-y="${+pb.y}">${ico('wall')}<span class="grow"><b>${esc(String(pb.n || '') || t('pBase', { n: K.nameOf(u) }))}</b><small>${Math.round(+pb.x)}|${Math.round(+pb.y)} · ${fmt(pb.pts || 0)} ${t('points')}</small></span>${ico('target')}</button>`).join('')}</div>
+        ${me ? '' : `<div class="acts sm2"><button class="btn sm" data-act="${blk ? 'unblock' : 'block'}" data-u="${esc(u)}">${ico('ban')}${t(blk ? 'unblock' : 'block')}</button><button class="btn sm" data-act="report" data-u="${esc(u)}" data-kind="profile">${ico('warn')}${t('report')}</button></div>`}
+        ${ui.isOwner && !me ? `<h4>${t('admin')}</h4><div class="acts sm2">${mu ? `<button class="btn sm" data-act="aunmute" data-u="${esc(u)}">${t('unmute')}</button>` : `<button class="btn sm" data-act="amute" data-u="${esc(u)}" data-s="86400">${t('mute1')}</button><button class="btn sm" data-act="amute" data-u="${esc(u)}" data-s="604800">${t('mute7')}</button><button class="btn sm danger" data-act="amute" data-u="${esc(u)}" data-s="0">${t('muteP')}</button>`}</div>` : ''}`;
+    },
+    avpick() {
+      const curId = KS.avId(S.av, K && K.uid ? K.uid : 'me');
+      return `<div class="sh-h">${ico('user', 'big')}<div><h2>${t('avPick')}</h2></div></div>
+        <div class="avgrid">${KS.AV.map(a => `<button class="avo${a.id === curId ? ' on' : ''}" data-act="avset" data-id="${a.id}" aria-label="${a.id}">${KS.avatar(a.id, 'x', 'md')}</button>`).join('')}</div>`;
+    },
+    ach(p) {
+      const A = KS.ACH.find(a => a.k === p.k); if (!A) return '';
+      if (p.u && p.u !== (K && K.uid)) {
+        const tr = pubAch(K.P[p.u]).find(a => a.k === p.k).tier;
+        return `<div class="achbig">${medal(A.ic, tr, 'xl')}<h2>${esc(t('ach.' + A.k))}</h2><b class="tiern t${tr}">${tr ? t('tier' + tr) : t('achLocked')}</b>
+          <p>${tr ? esc(t('acht.' + A.k, { n: fmt(A.tiers[tr - 1]) })) + '+' : esc(t('achd.' + A.k, { n: fmt(A.tiers[0]) }))}</p>
+          <div class="tiers">${A.tiers.map((n, i) => `<span class="t${i + 1}${tr > i ? ' got' : ''}">${t('tier' + (i + 1))}<small>${fmtc(n)}</small></span>`).join('')}</div></div>`;
+      }
+      const a = KS.achState(S, G).find(x => x.k === p.k), tr = a.tier;
+      return `<div class="achbig">${medal(A.ic, tr, 'xl')}<h2>${esc(t('ach.' + A.k))}</h2><b class="tiern t${tr}">${tr ? t('tier' + tr) : t('achLocked')}</b>
+        <p>${tr ? esc(t('acht.' + A.k, { n: fmt(a.v) })) : esc(t('achd.' + A.k, { n: fmt(A.tiers[0]) }))}</p>
+        ${a.next != null ? `<div class="bar big"><i style="width:${Math.min(100, a.v / a.next * 100)}%"></i></div><p class="mut sm">${t('achNext', { t: t('tier' + (tr + 1)), v: fmt(a.v), n: fmt(a.next) })}</p>` : `<p class="okp">${t('achMax')}</p>`}
+        <div class="tiers">${A.tiers.map((n, i) => `<span class="t${i + 1}${tr > i ? ' got' : ''}">${t('tier' + (i + 1))}<small>${fmtc(n)}</small></span>`).join('')}</div></div>`;
+    },
+    dm(p) {
+      if (String(p.u).startsWith('clan:')) {
+        const lead = K.isLead() && 'clan:' + K.myClan() === p.u;
+        return `<div class="sh-h phead"><span class="av md avc">${ico('flag')}</span><div><h2>${t('circT')}</h2><small>${t('circD')}</small></div></div>
+          <div class="dmlog" id="dmlog">${dmHTML(p.u)}</div>${lead ? `<button class="btn pri wide" data-act="circ">${ico('mail')}${t('circNew')}</button>` : ''}
+          <div class="acts sm2"><button class="btn sm" data-act="delchat" data-u="${esc(p.u)}">${ico('trash')}${t('delChat')}</button></div>`;
+      }
+      const u = p.u, P = K.P[u], blk = K.blocks.includes(u), mu = K.mutedUntil(K.uid);
+      const nm = P ? K.nameOf(u) : ((K.convs(S).find(c => c.u === u) || {}).name || '?');
+      return `<div class="sh-h phead">${avOf(u, 'md')}<div><h2>${esc(nm)}${esc(tagTxt(u))}</h2><small>${P ? onDot(u) + (K.online(u) ? t('onlineNow') : t('lastSeen', { t: when(P.seen || 0) })) : ''}</small></div></div>
+        <div class="dmlog" id="dmlog">${dmHTML(u)}</div>
+        ${blk ? `<p class="warnp">${t('youBlocked')}</p>` : mu ? `<p class="warnp">${t('mutedYou', { t: muteTxt(mu) })}</p>` : `<div class="ua chatin"><input type="text" id="dm_txt" data-f="dm_txt" maxlength="400" value="${esc(ui.form.dm_txt || '')}" placeholder="${esc(t('msgPh'))}" enterkeyhint="send" autocomplete="off"><button class="btn pri" data-act="dmsend" aria-label="${esc(t('send'))}">${ico('send')}</button></div>`}
+        <div class="acts sm2">${P ? `<button class="btn sm" data-act="player" data-u="${esc(u)}">${ico('user')}${t('viewProfile')}</button>` : ''}<button class="btn sm" data-act="${blk ? 'unblock' : 'block'}" data-u="${esc(u)}">${ico('ban')}${t(blk ? 'unblock' : 'block')}</button><button class="btn sm" data-act="report" data-u="${esc(u)}" data-kind="msg">${ico('warn')}${t('report')}</button><button class="btn sm" data-act="delchat" data-u="${esc(u)}">${ico('trash')}${t('delChat')}</button></div>`;
+    },
+    prem() {
+      const b = cur(), on = G.isPrem(S), busy = b.bq.length > 0, sel = ui.premPick;
+      return `<div class="sh-h"><span class="bdg lg c-gem">${ico('crown')}</span><div><h2>${t('premT')}</h2><small>${on ? esc(t('premOn', { t: when(S.prem) })) : t('premNo')}</small></div></div>
+        <div class="bstat"><div>${ico('hammer')}<span>${t('builder')}</span><b class="${busy ? 'busy' : 'idle'}">${t(busy ? 'bBusy' : 'bIdle')}</b>${busy ? `<small>${t('bNext')} <span data-end="${b.bq[0].end}"></span></small>` : ''}</div>
+          <div>${ico('list')}<span>${t('buildQueue')}</span><b>${b.bq.length}/${G.qMax(S)}</b><small>${on ? '' : 'Premium: ' + G.QPREM}</small></div></div>
+        <h4>${t('premPerks')}</h4><ul class="perks"><li>${ico('up')}${t('premP1')}</li><li>${ico('hammer')}${t('premP2')}</li></ul>
+        <h4>${t('premBuy')}</h4><div class="plans">${G.PREM_PLANS.map(p => `<button class="plan${sel === p.d ? ' on' : ''}" data-act="premsel" data-d="${p.d}"><b>${t('premDays', { n: p.d })}</b>${gemHTML(p.g)}</button>`).join('')}</div>
+        <button class="btn pri wide" data-act="buyprem" ${sel ? '' : 'aria-disabled="true" data-why="premPick"'}>${ico('crown')}${sel ? t('premGet') + ' · ' + G.PREM_PLANS.find(p => p.d === sel).g + ' 💎' : t('premPick')}</button>
+        <p class="mut sm">${t('balance')}: ${gemHTML(S.gems || 0)} · ${t('premExt')}</p>`;
+    },
+    res() {
+      const b = cur(), p = G.prod(b), cap = G.cap(b), BK = ['farm', 'lumber', 'inn'];
+      const row = i => {
+        const left = cap - b.res[i], full = left <= 0 ? 0 : left / Math.max(1e-9, p[i]);
+        return `<button class="li" data-act="b" data-k="${BK[i]}">${bdg('r' + i, 'r' + i)}<span class="grow"><b>${t('r' + i)}</b><small>${fmt(b.res[i])} / ${fmt(cap)} · ${full ? esc(t('fullIn', { t: dur(full) })) : t('isFull')}</small></span><span class="rinfo"><b>+${fmt(p[i] * 3600)}</b><small>${t('perHour')}</small></span></button>`;
+      };
+      return `<div class="sh-h">${bdg('store', 'infra', 'lg')}<div><h2>${t('production')}</h2><small>${esc(baseName(b))}</small></div></div>
+        <div class="list">${[0, 1, 2].map(row).join('')}
+        <button class="li" data-act="b" data-k="store">${bdg('store', 'infra')}<span class="grow"><b>${t('capacity')}</b><small>${esc(bn('store'))} ${t('lvl', { n: b.b.store })}</small></span><span class="rinfo"><b>${fmt(cap)}</b></span></button>
+        <button class="li" data-act="b" data-k="dorm">${bdg('pop', 'infra')}<span class="grow"><b>${t('pop')}</b><small>${esc(bn('dorm'))} ${t('lvl', { n: b.b.dorm })}</small></span><span class="rinfo"><b>${fmt(G.popUsed(S, b))}/${fmt(G.popCap(b))}</b></span></button></div>
+        <p class="mut sm">${t('resTip')}</p>`;
+    },
+    circ() {
+      const cid = K.myClan(), n = cid ? K.members(cid).length - 1 : 0;
+      return `<div class="sh-h"><span class="av md avc">${ico('flag')}</span><div><h2>${t('circT')}</h2><small>${t('circTo', { n })}</small></div></div>
+        <p class="mut sm">${t('circD')}</p><textarea id="circ_txt" data-f="circ_txt" maxlength="400" rows="4" placeholder="${esc(t('circPh'))}">${esc(ui.form.circ_txt || '')}</textarea>
+        <button class="btn pri wide" data-act="circsend">${ico('send')}${t('circSend')}</button><p class="mut sm">${t('rulesBreak')}</p>`;
+    },
+    rules() {
+      return `<div class="sh-h">${ico('book', 'big')}<div><h2>${t('rulesT')}</h2></div></div><p>${t('rulesIntro')}</p>
+        <ol class="steps">${[1, 2, 3, 4, 5].map(i => `<li><span>${t('rule' + i)}</span></li>`).join('')}</ol>
+        <p class="mut sm">${t('rulesBreak')}</p><button class="btn pri wide" data-act="rulesok">${ico('up')}${t('rulesOk')}</button>`;
+    },
+    report(p) {
+      const R = ['insult', 'harass', 'spam', 'profile', 'cheat', 'other'];
+      return `<div class="sh-h">${bdg('warn', 'mil', 'lg')}<div><h2>${t('reportT')}</h2><small>${esc(K.P[p.u] ? K.nameOf(p.u) : '')}</small></div></div>
+        <h4>${t('reportWhy')}</h4><div class="list">${R.map(r => `<button class="li${ui.form.rep_why === r ? ' curq' : ''}" data-act="repwhy" data-r="${r}">${ico(ui.form.rep_why === r ? 'target' : 'help')}<span class="grow">${t('rep.' + r)}</span></button>`).join('')}</div>
+        <label class="fl" for="rep_note">${t('repNote')}</label><textarea id="rep_note" data-f="rep_note" maxlength="300" rows="2">${esc(ui.form.rep_note || '')}</textarea>
+        <button class="btn pri wide" data-act="repsend">${ico('send')}${t('repSend')}</button>`;
+    },
+    overview() {
+      const T = now(), bases = G.myBases(S);
+      const block = b => {
+        const p = G.prod(b), home = D.UORDER.filter(u => b.units[u] >= 1);
+        const rq = Object.keys(b.rq).flatMap(k => b.rq[k].map(it => ({ it, end: it.start + it.per * it.n })));
+        return `<section class="ovb"><button class="ovh" data-act="mybase" data-id="${esc(b.id)}">${ico('home')}<span class="grow"><b>${esc(baseName(b))}</b><small>${Math.round(b.xy[0])}|${Math.round(b.xy[1])} · ${fmt(G.basePts(b))} ${t('points')}</small></span>${ico('target')}</button>
+          <div class="ovr">${[0, 1, 2].map(i => `<div>${ico('r' + i, 'rc' + i)}<b>${fmtc(b.res[i])}</b><small>+${fmtc(p[i] * 3600)}${t('perH')}</small></div>`).join('')}<div>${ico('pop')}<b>${fmtc(G.popUsed(S, b))}/${fmtc(G.popCap(b))}</b><small>${esc(bn('store'))} ${fmtc(G.cap(b))}</small></div></div>
+          <h4>${t('ovUnits')}</h4>${home.length ? `<div class="ovu">${home.map(u => `<span>${pu(u, 'sm')}<b>${fmt(b.units[u])}</b></span>`).join('')}</div>` : `<p class="mut sm">${t('none')}</p>`}
+          ${b.bq.length ? `<h4>${t('ovBuild')}</h4><div class="list">${b.bq.map(q => `<div class="li">${bdg(q.k, D.B[q.k].cat, 'sm')}<span class="grow"><b>${esc(bn(q.k))} → ${q.l}</b></span><span class="cd" data-end="${q.end}"></span></div>`).join('')}</div>` : ''}
+          ${rq.length ? `<h4>${t('ovTrain')}</h4><div class="list">${rq.map(x => `<div class="li">${pu(x.it.u, 'sm')}<span class="grow"><b>${x.it.n - x.it.done} × ${esc(un(x.it.u))}</b></span><span class="cd" data-end="${x.end}"></span></div>`).join('')}</div>` : ''}</section>`;
+      };
+      const away = {};
+      for (const m of S.moves) if (m.kind !== 'raid') for (const u in m.units) away[u] = (away[u] || 0) + Math.floor(m.units[u] || 0);
+      const mv = S.moves.filter(m => m.kind !== 'raid' || (G.base(S, m.tgt.id) && G.base(S, m.tgt.id).owner === 'me')).sort((a, b) => (a.phase === 'back' ? a.t2 : a.t1) - (b.phase === 'back' ? b.t2 : b.t1));
+      const inc = pIncoming().filter(x => x.t1 > T);
+      const awayK = D.UORDER.filter(u => away[u] > 0);
+      return `<div class="sh-h">${bdg('list', 'infra', 'lg')}<div><h2>${t('ovTitle')}</h2><small>${t('ovSub')}</small></div></div>
+        ${bases.map(block).join('')}
+        ${awayK.length ? `<h4>${t('ovAway')}</h4><div class="ovu">${awayK.map(u => `<span>${pu(u, 'sm')}<b>${fmt(away[u])}</b></span>`).join('')}</div>` : ''}
+        <h4>${t('ovMoves')}</h4><div class="list">${inc.map(x => `<div class="li danger">${ico('warn')}<span class="grow"><b>${esc(t('mv.pinc', { from: x.fromN }))}</b><small>${esc(pTargetName(x))} · ${t('arrAt', { t: clk(x.t1) })}</small></span><span class="cd" data-end="${x.t1}"></span></div>`).join('')}${mv.map(moveRow).join('') || (inc.length ? '' : `<p class="mut">${t('noMoves')}</p>`)}</div>
+        <p class="mut sm">${t('ovHint')}</p>`;
     },
     settings() {
       const b = cur();
       return `<div class="sh-h">${ico('gear', 'big')}<div><h2>${t('settings')}</h2></div></div>
         <h4>${t('language')}</h4><div class="langs">${L.LANGS.map(x => `<button class="btn${x.c === ui.lang ? ' pri' : ''}" data-act="lang" data-c="${x.c}" ${x.on ? '' : 'aria-disabled="true"'}>${esc(x.n)}${x.on ? '' : ` <small>${t('soon')}</small>`}</button>`).join('')}</div>
         <h4>${t('baseName')}</h4><div class="ua"><input type="text" id="s_name" data-f="s_name" maxlength="24" value="${esc(ui.form.s_name != null ? ui.form.s_name : (b.name || ''))}" placeholder="${esc(t('myBase'))}"><button class="btn pri" data-act="rename">${t('save')}</button></div>
+        <h4>${t('guideSet')}</h4><button class="btn wide" data-act="guideset">${ico('target')}${t('guideSet')}: <b>${S.guideOff ? t('guideOffL') : t('guideOn')}</b></button>
         <h4>${t('help')}</h4><button class="btn wide" data-act="help">${ico('help')}${t('howTo')}</button>
         <button class="btn wide" data-act="shop">${ico('mkt')}${t('shop')}</button>
         ${ui.isOwner ? `<h4>${t('admin')}</h4><button class="btn wide" data-act="admin">${ico('gear')}${t('adminOpen')}</button>` : ''}
@@ -4532,6 +5358,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     admin() {
       return `<div class="sh-h"><span class="bdg lg c-mil">${ico('gear')}</span><div><h2>${t('admin')}</h2><small>${t('adminSub')}</small></div></div>
         <p class="warnp">${t('adminWarn')}</p>
+        ${K && K.st === 'on' ? (() => { const T2 = Date.now() + (K.off || 0), mus = Object.keys(K.bans).filter(u => K.mutedUntil(u)); return `<h4>${t('adminReports')} <small class="mut">${K.reports.length}</small></h4>${K.reports.length ? K.reports.map(r => `<div class="repc"><div class="row"><b class="grow">${esc(String(r.tn || '?'))}</b><small class="mut">${esc(t('rep.' + r.reason))}</small></div><small class="mut">${esc(t('repBy', { a: String(r.fn || '?') }))} · ${esc(when(r.t || 0))}</small>${r.txt ? `<pre class="reptxt">${esc(String(r.txt))}</pre>` : ''}${r.note ? `<p class="sm">${esc(String(r.note))}</p>` : ''}<div class="acts sm2">${K.mutedUntil(r.target) ? `<button class="btn sm" data-act="aunmute" data-u="${esc(String(r.target))}">${t('unmute')}</button>` : `<button class="btn sm" data-act="amute" data-u="${esc(String(r.target))}" data-s="86400">${t('mute1')}</button><button class="btn sm" data-act="amute" data-u="${esc(String(r.target))}" data-s="604800">${t('mute7')}</button><button class="btn sm danger" data-act="amute" data-u="${esc(String(r.target))}" data-s="0">${t('muteP')}</button>`}<button class="btn sm" data-act="adelrep" data-id="${esc(r.id)}">${ico('x')}${t('dismiss')}</button></div></div>`).join('') : `<p class="mut sm">${t('noReports')}</p>`}
+          ${mus.length ? `<h4>${t('mutedList')}</h4><div class="list">${mus.map(u => `<div class="li">${ico('ban')}<span class="grow"><b>${esc(String((K.bans[u] && K.bans[u].n) || K.nameOf(u)))}</b><small>${esc(muteTxt(K.mutedUntil(u)))}</small></span><button class="btn sm" data-act="aunmute" data-u="${esc(u)}">${t('unmute')}</button></div>`).join('')}</div>` : ''}`; })() : ''}
         <h4>${t('adminMe')}</h4>
         <div class="list">${[['amax', 'up', 'aMax'], ['ares', 'r1', 'aRes'], ['agems', 'gem', 'aGems'], ['aarmy', 'atk', 'aArmy'], ['aqueue', 'clock', 'aQueue'], ['aprot', 'def', 'aProt']].map(([a, i, k]) => `<button class="li" data-act="${a}">${ico(i)}<span class="grow"><b>${t(k)}</b><small>${t(k + 'D')}</small></span></button>`).join('')}</div>
         ${K && K.st === 'on' && S.pname ? (() => { const ps = Object.keys(K.P).filter(u => u !== K.uid).sort((a, b) => (K.P[b].pts || 0) - (K.P[a].pts || 0)); return `<h4>${t('adminOthers')}</h4><p class="mut sm">${t('adminOthersD')}</p>
@@ -4680,7 +5508,70 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       return;
     }
     switch (a) {
-      case 'nav': closeSheet(); ui.view = d.v; render(); window.scrollTo(0, 0); break;
+      case 'nav':
+        if (d.v === 'home' && ui.view === 'home' && !(ui.sheet && ui.sheet.type === 'overview')) { openSheet('overview'); break; }
+        closeSheet(); ui.view = d.v; render(); window.scrollTo(0, 0); break;
+      case 'ptab': ui.ptab = d.t; render(); break;
+      case 'resinfo': openSheet('res'); break;
+      case 'reload': save(); if (K && K.saveCloud) K.saveCloud(S); setTimeout(() => location.reload(), 300); break;
+      case 'updx': { const x = $('#updbar'); if (x) x.remove(); break; }
+      case 'prem': ui.premPick = null; openSheet('prem'); break;
+      case 'premsel': ui.premPick = +d.d; renderSheet(); break;
+      case 'buyprem': {
+        const r = G.buyPrem(S, ui.premPick, now());
+        if (r.ok) { toast(t('premDone'), 'ok'); ui.premPick = null; save(); render(); renderSheet(); }
+        else if (r.err === 'gems') { toast(t('err.gems'), 'bad'); openSheet('gems'); }
+        else toast(t('err.x'), 'bad');
+        break;
+      }
+      case 'avpick': openSheet('avpick'); break;
+      case 'avset': S.av = d.id; save(); closeSheet(); render(); if (K) K.publish(S, true); toast(t('saved'), 'ok'); break;
+      case 'bioe': ui.bioEdit = true; ui.form.p_bio = S.bio || ''; render(); setTimeout(() => { const x = $('#p_bio'); if (x) x.focus(); }, 30); break;
+      case 'bioc': ui.bioEdit = false; render(); break;
+      case 'bios': { const x = $('#p_bio'), v = (x ? x.value : ui.form.p_bio || '').trim().slice(0, 160); S.bio = KS.clean(v); ui.bioEdit = false; if (x) x.blur(); save(); render(); if (K) K.publish(S, true); toast(t('saved'), 'ok'); break; }
+      case 'ach': openSheet('ach', { k: d.k, u: d.u || null }); break;
+      case 'dm':
+        if (!K || K.st !== 'on' || !S.pname) { toast(t('err.offline'), 'bad'); break; }
+        openDM(d.u); break;
+      case 'rulesok': { S.rulesOk = 1; save(); const sh = ui.sheet || {}; if (sh.next === 'circ') openSheet('circ'); else if (sh.u) openDM(sh.u); else closeSheet(); break; }
+      case 'dmsend': dmSend(); break;
+      case 'circ':
+        if (!K || K.st !== 'on' || !S.pname) { toast(t('err.offline'), 'bad'); break; }
+        if (!S.rulesOk) { openSheet('rules', { next: 'circ' }); break; }
+        openSheet('circ'); break;
+      case 'circsend': {
+        const x = $('#circ_txt'), txt = (x ? x.value : ui.form.circ_txt || '').trim();
+        if (!txt) { toast(t('err.empty'), 'bad'); break; }
+        K.sendCircular(S, txt).then(r => {
+          if (r.ok) { ui.form.circ_txt = ''; toast(t('circSent', { n: r.n }), 'ok'); closeSheet(); render(); }
+          else if (r.err === 'muted') toast(t('err.muted', { t: muteTxt(K.mutedUntil(K.uid)) }), 'bad');
+          else toast(t('err.' + r.err), 'bad');
+        });
+        break;
+      }
+      case 'block': case 'unblock':
+        if (!K) break;
+        K.setBlocked(d.u, a === 'block').then(r => { toast(r.ok ? t(a === 'block' ? 'blockedDone' : 'unblockedDone') : t('err.net'), r.ok ? 'ok' : 'bad'); if (ui.sheet) renderSheet(); render(); });
+        break;
+      case 'report': ui.form.rep_why = ''; ui.form.rep_note = ''; openSheet('report', { u: d.u, kind: d.kind || 'profile' }); break;
+      case 'repwhy': { const n = $('#rep_note'); if (n) ui.form.rep_note = n.value; ui.form.rep_why = d.r; renderSheet(); break; }
+      case 'repsend': {
+        const sh = ui.sheet; if (!sh || !K) break;
+        if (!ui.form.rep_why) { toast(t('repPick'), 'bad'); break; }
+        const n = $('#rep_note'), note = n ? n.value : ui.form.rep_note || '';
+        K.report(S, sh.u, ui.form.rep_why, note, reportText(sh.u, sh.kind)).then(r => { if (r.ok) { toast(t('repSent'), 'ok'); closeSheet(); } else toast(t('err.' + (r.err || 'net')), 'bad'); });
+        break;
+      }
+      case 'delchat': if (K) K.delChat(d.u).then(() => { toast(t('delChatDone'), 'ok'); closeSheet(); render(); }); break;
+      case 'amute': case 'aunmute': case 'adelrep': {
+        if (!ui.isOwner || !K) break;
+        const pr = a === 'amute' ? K.mute(d.u, +d.s || 0) : a === 'aunmute' ? K.unmute(d.u) : K.delReport(d.id);
+        pr.then(r => { if (a !== 'adelrep') toast(r.ok ? t(a === 'amute' ? 'mutedDone' : 'unmutedDone') : t('err.net'), r.ok ? 'ok' : 'bad'); setTimeout(() => { if (ui.sheet) renderSheet(); }, 400); });
+        break;
+      }
+      case 'guide': startGuide(); break;
+      case 'guideoff': S.guideOff = true; save(); stopGuide(); toast(t('guideOffDone')); render(); break;
+      case 'guideset': S.guideOff = !S.guideOff; if (S.guideOff) stopGuide(); save(); renderSheet(); render(); break;
       case 'b': openSheet('b', { k: d.k }); break;
       case 'up': { const r = G.upgrade(S, cur().id, d.k, T); if (r.ok) toast(t('queued', { b: bn(d.k) }), 'ok'); else toast(errMsg(r), 'bad'); render(); if (ui.sheet) renderSheet(); save(); break; }
       case 'cancelb': G.cancelBuild(S, cur().id, T); render(); save(); break;
@@ -4843,6 +5734,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   function tick() {
     const T = now();
     const n = G.advance(S, T);
+    dayTick();
     updTop(); updCountdowns();
     if (ui.view === 'map') updDyn();
     if (n > 0) {
@@ -4896,7 +5788,16 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     const go = x => { if (!begun) { begun = true; begin(data, x); } };
     const timer = setTimeout(() => go(st), window.KFB ? 600000 : 9000);
     G.hooks.canHit = K.canHit;
-    K.onChange = what => { if (what === 'chat' && ui.view === 'clan' && ui.ctab === 'c') updChat(); if (what === 'state' && begun) updTop(); };
+    K.onChange = what => {
+      if (what === 'chat' && ui.view === 'clan' && ui.ctab === 'c') updChat();
+      if (what === 'state' && begun) updTop();
+      if ((what === 'mail' || what === 'blocks') && begun && S) {
+        updDM(); updTop();
+        if (ui.view === 'profile' && ui.ptab === 'm') requestRender();
+        if (what === 'blocks' && ui.sheet && (ui.sheet.type === 'dm' || ui.sheet.type === 'player')) renderSheet();
+      }
+      if (what === 'reports' && ui.sheet && ui.sheet.type === 'admin') renderSheet();
+    };
     K.init().then(async ok => {
       if (!ok) { clearTimeout(timer); go(st); return; }
       const cloud = await K.loadCloud();
@@ -4926,10 +5827,14 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     } else { S = G.newGame(now(), K && K.uid && K.loaded.players ? { xy: K.findSpot(null, null) } : {}); fresh = true; if (K && K.uid) K.sync(S); }
     buildTop();
     render();
-    if (K && K.user && typeof K.user.isOwner === 'function') K.user.isOwner().then(v => { ui.isOwner = !!v; }).catch(() => {});
+    if (K && K.user && typeof K.user.isOwner === 'function') K.user.isOwner().then(v => { ui.isOwner = !!v; if (ui.isOwner && K.watchReports) K.watchReports(); }).catch(() => {});
+    dayTick();
     if (fresh) openSheet('help');
     else if (away) openSheet('away', away);
     setInterval(tick, 1000);
+    setTimeout(() => checkUpdate(true), 45000); setInterval(() => checkUpdate(true), 240000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(false); });
+    window.KV_check = () => checkUpdate(true);
     const h = window.claude && window.claude.hot;
     if (h && h.snapshot) h.snapshot(() => ({ S, ui: { view: ui.view, lang: ui.lang } }));
     document.addEventListener('visibilitychange', () => { if (document.hidden) save(); else tick(); });
@@ -4944,10 +5849,11 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Enter' && e.target && e.target.id === 'c_msg') { e.preventDefault(); sayNow(); return; }
+    if (e.key === 'Enter' && e.target && e.target.id === 'dm_txt') { e.preventDefault(); dmSend(); return; }
     if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('g[data-act]')) { e.preventDefault(); act(e.target.dataset.act, e.target); }
     if (e.key === 'Escape' && ui.sheet) closeSheet();
   });
-  document.addEventListener('input', e => { const f = e.target.dataset && e.target.dataset.f; if (f) { ui.form[f] = e.target.value; if (ui.sheet) updPreview(); } });
+  document.addEventListener('input', e => { const f = e.target.dataset && e.target.dataset.f; if (f) { ui.form[f] = e.target.value; if (ui.sheet) updPreview(); if (f.startsWith('r_')) { const el = document.getElementById('uc-' + f.slice(2)); if (el) el.innerHTML = ucHTML(cur(), f.slice(2)); } } });
   document.addEventListener('change', e => { const f = e.target.dataset && e.target.dataset.f; if (f === 't_dest') { ui.form.t_dest = e.target.value; const ex = D.CITIES[ui.form.t_dest].exp; ui.form.t_buy = ex[0] || ''; renderSheet(); } else if (f === 't_buy') { ui.form.t_buy = e.target.value; updPreview(); } });
   document.addEventListener('focusout', () => { setTimeout(() => { if (ui.pending) { const a = document.activeElement; if (!(a && a.closest && a.closest('#view') && /INPUT|SELECT|TEXTAREA/.test(a.tagName))) render(); } }, 50); });
 
