@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261222-220009">
+<meta name="kv-build" content="20261222-222642">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -721,6 +721,9 @@ button.rc{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;-we
 #updbar .btn{background:#fff;color:#0f6e64;border-color:#fff}#updbar .ib{color:#fff}
 @keyframes updIn{from{transform:translateY(-120%)}to{transform:none}}
 
+.tip{display:flex;gap:8px;align-items:flex-start;margin:10px 0;padding:10px 12px;border-radius:12px;background:var(--cheapbg);color:var(--ink);font-size:13.5px;line-height:1.4}
+.tip .i{flex:none;width:18px;height:18px;color:var(--cheap);margin-top:1px}
+
 </style>
 </head>
 <body>
@@ -827,7 +830,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     tradeSub: 'Sat, al, kârla dön', destination: 'Hedef şehir', animalsGuards: 'Hayvanlar ve muhafızlar', noAnimals: 'Evde hayvan ya da muhafız yok.',
     toSell: 'Satılacak mallar', noGoodsSell: 'Satacak malın yok; bu sefer sadece alım yapabilirsin.', goldToBuy: 'Alım için altın', buyThere: 'Orada ne alınsın?',
     buyNothing: 'Hiçbir şey', cheapTag: 'ucuz', sendCaravan: 'Kervanı yola çıkar',
-    sold: 'Satılanlar', bought: 'Alınanlar', goldBack: 'Eve dönen altın',
+    sold: 'Satılanlar', bought: 'Alınanlar', goldBack: 'Eve dönen (harcanmayan) altın',
     ambushWinText: 'Haydutlar kervanına saldırdı ama muhafızların onları püskürttü.', ambushLoseText: 'Haydutlar kervanını bastı. Muhafızların düştü, yükünün bir kısmı gitti.',
     powers: 'Güçler', bandits: 'Haydutlar', yourCaravan: 'Kervanın', lost: 'Kayıp', goneText: 'Birliklerin vardığında hedef artık orada değildi ve geri döndüler.',
     spyFailText: '{n} casusun yakalandı. Daha çok casusla tekrar dene.', spyCvText: '{a} → {b} yolundaki kervan bulundu. Şehre varana kadar haritada görünecek.',
@@ -949,7 +952,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     tradeSub: 'Sell, buy, come back richer', destination: 'Destination', animalsGuards: 'Animals and guards', noAnimals: 'No animals or guards at home.',
     toSell: 'Goods to sell', noGoodsSell: 'Nothing to sell yet; this trip can only buy.', goldToBuy: 'Gold for buying', buyThere: 'What to buy there?',
     buyNothing: 'Nothing', cheapTag: 'cheap', sendCaravan: 'Send the caravan',
-    sold: 'Sold', bought: 'Bought', goldBack: 'Gold coming home',
+    sold: 'Sold', bought: 'Bought', goldBack: 'Unspent gold coming home',
     ambushWinText: 'Bandits attacked your caravan, but your guards drove them off.', ambushLoseText: 'Bandits overran your caravan. Your guards fell and part of the cargo is gone.',
     powers: 'Strength', bandits: 'Bandits', yourCaravan: 'Your caravan', lost: 'Lost', goneText: 'When your troops arrived the target was gone, so they turned back.',
     spyFailText: '{n} of your spies were caught. Try again with more spies.', spyCvText: 'Found the caravan on the {a} → {b} road. It stays visible on the map until it reaches the city.',
@@ -2437,7 +2440,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     mutedTag: 'Susturuldu', mutedYou: 'Susturuldun. Bitiş: {t}', mutePerm: 'süresiz',
     adminReports: 'Şikayetler', noReports: 'Şikayet yok.', mute1: '1 gün sustur', mute7: '7 gün sustur', muteP: 'Süresiz sustur', unmute: 'Susturmayı kaldır', dismiss: 'Kapat', mutedList: 'Susturulanlar', mutedDone: 'Oyuncu susturuldu.', unmutedDone: 'Susturma kaldırıldı.', reportedTxt: 'Şikayet edilen içerik', repBy: '{a} şikayet etti',
     guideOff: 'Rehberi kapat', guideOffDone: 'Rehber kapatıldı. Ayarlar\'dan yeniden açabilirsin.', guideSet: 'Görev rehberi', guideOn: 'Açık', guideOffL: 'Kapalı', guideShow: 'Göster', guideTap: 'Buraya dokun', guideWait: 'Bitmesini bekle, sonra ödülünü al',
-    ovTitle: 'Genel bakış', ovSub: 'Kaynaklar, birlikler ve hareketler', ovUnits: 'Köydeki birlikler', ovAway: 'Dışarıda', ovMoves: 'Hareketler', ovBuild: 'İnşaat', ovTrain: 'Eğitim', ovHint: 'Han butonuna köydeyken tekrar basınca bu panel açılır.', ovGo: 'Köye git', perH: '/sa', updT: 'Yeni güncelleme var!', updD: 'Yeni özellikler için sayfayı yenile.', updBtn: 'Yenile', forN: '{n} birim için', basesH: 'Kervansarayları', premT: 'Premium üyelik', premOn: 'Premium · bitiş {t}', premNo: 'Premium üye değilsin', builder: 'İnşaatçı', bBusy: 'Meşgul', bIdle: 'Boşta', bNext: 'Bitiş', premPerks: 'Premium ile', premP1: 'İnşaat sırası 2 yerine 10 olur: uyumadan önce 10 binayı sıraya koy.', premP2: 'İnşaatçı göstergesi her zaman elinin altında.', premBuy: 'Premium al', premDays: '{n} gün', premGet: 'Satın al', premPick: 'Bir paket seç', 'err.premPick': 'Önce bir paket seç.', premDone: 'Premium etkin! İnşaat sırası artık 10.', premExt: 'Premium varsa süresine eklenir.', bldrHint: 'İnşaatçı: {s} · sıra {n}/{m}', fullIn: '{t} sonra dolar', isFull: 'Ambar dolu!', resTip: 'Üretimi ya da kapasiteyi artırmak için satıra dokunup binayı yükselt.', circT: 'Klan sirküleri', circD: 'Tek mesajla bütün klan üyelerine yaz.', circNew: 'Sirküler yaz', circL: 'Sirküler', circTo: '{n} üyeye gidecek', circPh: 'Klanına duyurunu yaz…', circSend: 'Tüm üyelere gönder', circSent: 'Sirküler {n} üyeye gönderildi.', 'err.notLead': 'Bunu sadece klan lideri yapabilir.', 'err.youBlocked': 'Bu oyuncuyu engelledin. Mesajlaşmak için engeli kaldır.'
+    ovTitle: 'Genel bakış', ovSub: 'Kaynaklar, birlikler ve hareketler', ovUnits: 'Köydeki birlikler', ovAway: 'Dışarıda', ovMoves: 'Hareketler', ovBuild: 'İnşaat', ovTrain: 'Eğitim', ovHint: 'Han butonuna köydeyken tekrar basınca bu panel açılır.', ovGo: 'Köye git', perH: '/sa', saleIncome: 'Satıştan kazanç', tradeWorth: 'Aldığın {q} {g}, en iyi fiyatı veren {c} şehrinde yaklaşık {v} altın eder. Kârını almak için malı oraya götürüp sat.', tradeTip: 'Kervan {q} {g} alıp eve getirecek. Kâr, bu malı pahalı alan bir şehre götürüp sattığında gelir: en iyisi {c} (adedi {p}) → yaklaşık {v} altın.', tradeHow: 'Nasıl kâr edilir? 1) Altınla, malı ucuz satan bir şehirden mal al. 2) Kervan malı eve getirir. 3) O malı pahalı alan şehre götürüp sat. Kâr 3. adımda gelir.', updT: 'Yeni güncelleme var!', updD: 'Yeni özellikler için sayfayı yenile.', updBtn: 'Yenile', forN: '{n} birim için', basesH: 'Kervansarayları', premT: 'Premium üyelik', premOn: 'Premium · bitiş {t}', premNo: 'Premium üye değilsin', builder: 'İnşaatçı', bBusy: 'Meşgul', bIdle: 'Boşta', bNext: 'Bitiş', premPerks: 'Premium ile', premP1: 'İnşaat sırası 2 yerine 10 olur: uyumadan önce 10 binayı sıraya koy.', premP2: 'İnşaatçı göstergesi her zaman elinin altında.', premBuy: 'Premium al', premDays: '{n} gün', premGet: 'Satın al', premPick: 'Bir paket seç', 'err.premPick': 'Önce bir paket seç.', premDone: 'Premium etkin! İnşaat sırası artık 10.', premExt: 'Premium varsa süresine eklenir.', bldrHint: 'İnşaatçı: {s} · sıra {n}/{m}', fullIn: '{t} sonra dolar', isFull: 'Ambar dolu!', resTip: 'Üretimi ya da kapasiteyi artırmak için satıra dokunup binayı yükselt.', circT: 'Klan sirküleri', circD: 'Tek mesajla bütün klan üyelerine yaz.', circNew: 'Sirküler yaz', circL: 'Sirküler', circTo: '{n} üyeye gidecek', circPh: 'Klanına duyurunu yaz…', circSend: 'Tüm üyelere gönder', circSent: 'Sirküler {n} üyeye gönderildi.', 'err.notLead': 'Bunu sadece klan lideri yapabilir.', 'err.youBlocked': 'Bu oyuncuyu engelledin. Mesajlaşmak için engeli kaldır.'
   });
   Object.assign(L.en, {
     'nav.profile': 'Profile', profTab: 'My profile', msgTab: 'Messages', profJoin: 'Your profile becomes visible to other players once you join the online world.',
@@ -2468,7 +2471,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     mutedTag: 'Muted', mutedYou: 'You are muted. Ends: {t}', mutePerm: 'indefinitely',
     adminReports: 'Reports', noReports: 'No reports.', mute1: 'Mute 1 day', mute7: 'Mute 7 days', muteP: 'Mute indefinitely', unmute: 'Unmute', dismiss: 'Dismiss', mutedList: 'Muted players', mutedDone: 'Player muted.', unmutedDone: 'Player unmuted.', reportedTxt: 'Reported content', repBy: 'reported by {a}',
     guideOff: 'Turn off guide', guideOffDone: 'Guide turned off. You can turn it back on in Settings.', guideSet: 'Quest guide', guideOn: 'On', guideOffL: 'Off', guideShow: 'Show me', guideTap: 'Tap here', guideWait: 'Wait for it to finish, then claim',
-    ovTitle: 'Overview', ovSub: 'Resources, units and movements', ovUnits: 'Units at home', ovAway: 'Away', ovMoves: 'Movements', ovBuild: 'Construction', ovTrain: 'Training', ovHint: 'Press the Inn button again while in your village to open this panel.', ovGo: 'Go to village', perH: '/h', updT: 'A new update is out!', updD: 'Reload the page to get the new features.', updBtn: 'Reload', forN: 'for {n} units', basesH: 'Caravanserais', premT: 'Premium membership', premOn: 'Premium · ends {t}', premNo: 'You are not a Premium member', builder: 'Builder', bBusy: 'Busy', bIdle: 'Idle', bNext: 'Done in', premPerks: 'With Premium', premP1: 'Build queue of 10 instead of 2: line up 10 buildings before you sleep.', premP2: 'The builder status is always at hand.', premBuy: 'Get Premium', premDays: '{n} days', premGet: 'Buy', premPick: 'Pick a plan', 'err.premPick': 'Pick a plan first.', premDone: 'Premium active! Your build queue is now 10.', premExt: 'If you already have Premium, the time is added.', bldrHint: 'Builder: {s} · queue {n}/{m}', fullIn: 'full in {t}', isFull: 'Storage full!', resTip: 'Tap a row and upgrade the building to raise production or capacity.', circT: 'Clan circular', circD: 'Write to every clan member with one message.', circNew: 'Write circular', circL: 'Circular', circTo: 'Goes to {n} members', circPh: 'Write your announcement to the clan…', circSend: 'Send to all members', circSent: 'Circular sent to {n} members.', 'err.notLead': 'Only the clan leader can do this.', 'err.youBlocked': 'You blocked this player. Unblock to message them.'
+    ovTitle: 'Overview', ovSub: 'Resources, units and movements', ovUnits: 'Units at home', ovAway: 'Away', ovMoves: 'Movements', ovBuild: 'Construction', ovTrain: 'Training', ovHint: 'Press the Inn button again while in your village to open this panel.', ovGo: 'Go to village', perH: '/h', saleIncome: 'Income from sales', tradeWorth: 'The {q} {g} you bought are worth about {v} gold in {c}, which pays the most. Take them there and sell to make your profit.', tradeTip: 'The caravan will bring home {q} {g}. Profit comes when you sell them in a city that pays well: best is {c} ({p} each) → about {v} gold.', tradeHow: 'How to profit: 1) Use gold to buy goods where they are cheap. 2) The caravan brings them home. 3) Take them to a city that pays well and sell. Profit comes in step 3.', updT: 'A new update is out!', updD: 'Reload the page to get the new features.', updBtn: 'Reload', forN: 'for {n} units', basesH: 'Caravanserais', premT: 'Premium membership', premOn: 'Premium · ends {t}', premNo: 'You are not a Premium member', builder: 'Builder', bBusy: 'Busy', bIdle: 'Idle', bNext: 'Done in', premPerks: 'With Premium', premP1: 'Build queue of 10 instead of 2: line up 10 buildings before you sleep.', premP2: 'The builder status is always at hand.', premBuy: 'Get Premium', premDays: '{n} days', premGet: 'Buy', premPick: 'Pick a plan', 'err.premPick': 'Pick a plan first.', premDone: 'Premium active! Your build queue is now 10.', premExt: 'If you already have Premium, the time is added.', bldrHint: 'Builder: {s} · queue {n}/{m}', fullIn: 'full in {t}', isFull: 'Storage full!', resTip: 'Tap a row and upgrade the building to raise production or capacity.', circT: 'Clan circular', circD: 'Write to every clan member with one message.', circNew: 'Write circular', circL: 'Circular', circTo: 'Goes to {n} members', circPh: 'Write your announcement to the clan…', circSend: 'Send to all members', circSent: 'Circular sent to {n} members.', 'err.notLead': 'Only the clan leader can do this.', 'err.youBlocked': 'You blocked this player. Unblock to message them.'
   });
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -5117,6 +5120,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         <h4>${t('animalsGuards')}</h4>
         ${unitsIn.length ? unitsIn.map(u => `<div class="ua"><label for="t_u_${u}">${pu(u, 'sm')}${esc(un(u))} <small>(${fmt(b.units[u])})</small></label><input type="number" inputmode="numeric" min="0" id="t_u_${u}" data-f="t_u_${u}" value="${esc(f['t_u_' + u] || '')}" placeholder="0"><button class="btn sm" data-act="all" data-k="t_u_${u}" data-n="${Math.floor(b.units[u])}">${t('all')}</button></div>`).join('') : `<p class="warnp">${t('noAnimals')}</p>`}
         <h4>${t('toSell')}</h4>
+        ${goods.length ? '' : `<div class="tip">${ico('help')}<span>${t('tradeHow')}</span></div>`}
         ${goods.length ? goods.map(g => `<div class="ua"><label for="t_g_${g}">${bdg(g, g, 'xs')}${esc(gn(g))} <small>(${fmt(b.goods[g])}) · ${fmt1(G.price(S, dest, g))}</small></label><input type="number" inputmode="numeric" min="0" id="t_g_${g}" data-f="t_g_${g}" value="${esc(f['t_g_' + g] || '')}" placeholder="0"><button class="btn sm" data-act="all" data-k="t_g_${g}" data-n="${b.goods[g]}">${t('all')}</button></div>`).join('') : `<p class="mut sm">${t('noGoodsSell')}</p>`}
         <div class="ua"><label for="t_gold">${bdg('r2', 'r2', 'xs')}${t('goldToBuy')} <small>(${fmt(b.res[2])})</small></label><input type="number" inputmode="numeric" min="0" id="t_gold" data-f="t_gold" value="${esc(f.t_gold || '')}" placeholder="0"><button class="btn sm" data-act="all" data-k="t_gold" data-n="${Math.floor(b.res[2])}">${t('all')}</button></div>
         <label class="fl" for="t_buy">${t('buyThere')}</label>
@@ -5132,7 +5136,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       if (r.type === 'trade') {
         body = `<h4>${t('sold')}</h4>${Object.keys(r.sold).length ? `<div class="list">${Object.keys(r.sold).map(g => `<div class="li">${bdg(g, g, 'sm')}<span class="grow">${esc(gn(g))} × ${fmt(r.sold[g].q)}</span><b>+${fmt(r.sold[g].v)}</b>${ico('r2')}</div>`).join('')}</div>` : `<p class="mut">${t('none')}</p>`}
           <h4>${t('bought')}</h4>${r.bought ? `<div class="li">${bdg(r.bought.g, r.bought.g, 'sm')}<span class="grow">${esc(gn(r.bought.g))} × ${fmt(r.bought.q)}</span><b>−${fmt(r.bought.cost)}</b>${ico('r2')}</div>` : `<p class="mut">${t('none')}</p>`}
-          <div class="kv"><span>${t('goldBack')}</span><b>${fmt(r.gold)}</b></div>`;
+          <div class="kv"><span>${t('goldBack')}</span><b>${fmt(r.gold)}</b></div>
+          ${r.rev > 0 ? `<div class="kv"><span>${t('saleIncome')}</span><b class="okp">+${fmt(r.rev)} ${ico('r2')}</b></div>` : ''}
+          ${r.bought ? (() => { const bc = bestCity(r.bought.g, 'max'); return `<div class="tip">${ico('help')}<span>${esc(t('tradeWorth', { q: fmt(r.bought.q), g: gn(r.bought.g), c: cn(bc.c), v: fmt(r.bought.q * bc.p) }))}</span></div>`; })() : ''}`;
       } else if (r.type === 'ambush') {
         body = `<p>${r.win ? t('ambushWinText') : t('ambushLoseText')}</p>${powHTML(r)}
           <h4>${t('bandits')}</h4>${unitList(r.band, r.bandLoss)}<h4>${t('yourCaravan')}</h4>${unitList(r.mine, r.mineLoss)}
@@ -5227,7 +5233,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         <h4>${t('about')}</h4>${bio ? `<p class="bio">${esc(bio)}</p>` : `<p class="mut">${t('bioNone')}</p>`}
         <h4>${t('achs')} <small class="mut">${t('achN', { a: ach.filter(a => a.tier).length, b: ach.length })}</small></h4>${achItems(ach, false, u)}
         <h4>${t('basesH')}</h4><div class="list">${(P.bases || []).map(pb => `<button class="li" data-act="goto" data-x="${+pb.x}" data-y="${+pb.y}">${ico('wall')}<span class="grow"><b>${esc(String(pb.n || '') || t('pBase', { n: K.nameOf(u) }))}</b><small>${Math.round(+pb.x)}|${Math.round(+pb.y)} · ${fmt(pb.pts || 0)} ${t('points')}</small></span>${ico('target')}</button>`).join('')}</div>
-        ${me ? '' : `<div class="acts sm2"><button class="btn sm" data-act="${blk ? 'unblock' : 'block'}" data-u="${esc(u)}">${ico('ban')}${t(blk ? 'unblock' : 'block')}</button><button class="btn sm" data-act="report" data-u="${esc(u)}" data-kind="profile">${ico('warn')}${t('report')}</button></div>`}
+        ${me ? '' : `<div class="acts sm2"><button class="btn sm" data-act="${blk ? 'unblock' : 'block'}" data-u="${esc(u)}">${ico('ban')}${t(blk ? 'unblock' : 'block')}</button><button class="btn sm" data-act="complain" data-u="${esc(u)}" data-kind="profile">${ico('warn')}${t('report')}</button></div>`}
         ${ui.isOwner && !me ? `<h4>${t('admin')}</h4><div class="acts sm2">${mu ? `<button class="btn sm" data-act="aunmute" data-u="${esc(u)}">${t('unmute')}</button>` : `<button class="btn sm" data-act="amute" data-u="${esc(u)}" data-s="86400">${t('mute1')}</button><button class="btn sm" data-act="amute" data-u="${esc(u)}" data-s="604800">${t('mute7')}</button><button class="btn sm danger" data-act="amute" data-u="${esc(u)}" data-s="0">${t('muteP')}</button>`}</div>` : ''}`;
     },
     avpick() {
@@ -5261,7 +5267,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       return `<div class="sh-h phead">${avOf(u, 'md')}<div><h2>${esc(nm)}${esc(tagTxt(u))}</h2><small>${P ? onDot(u) + (K.online(u) ? t('onlineNow') : t('lastSeen', { t: when(P.seen || 0) })) : ''}</small></div></div>
         <div class="dmlog" id="dmlog">${dmHTML(u)}</div>
         ${blk ? `<p class="warnp">${t('youBlocked')}</p>` : mu ? `<p class="warnp">${t('mutedYou', { t: muteTxt(mu) })}</p>` : `<div class="ua chatin"><input type="text" id="dm_txt" data-f="dm_txt" maxlength="400" value="${esc(ui.form.dm_txt || '')}" placeholder="${esc(t('msgPh'))}" enterkeyhint="send" autocomplete="off"><button class="btn pri" data-act="dmsend" aria-label="${esc(t('send'))}">${ico('send')}</button></div>`}
-        <div class="acts sm2">${P ? `<button class="btn sm" data-act="player" data-u="${esc(u)}">${ico('user')}${t('viewProfile')}</button>` : ''}<button class="btn sm" data-act="${blk ? 'unblock' : 'block'}" data-u="${esc(u)}">${ico('ban')}${t(blk ? 'unblock' : 'block')}</button><button class="btn sm" data-act="report" data-u="${esc(u)}" data-kind="msg">${ico('warn')}${t('report')}</button><button class="btn sm" data-act="delchat" data-u="${esc(u)}">${ico('trash')}${t('delChat')}</button></div>`;
+        <div class="acts sm2">${P ? `<button class="btn sm" data-act="player" data-u="${esc(u)}">${ico('user')}${t('viewProfile')}</button>` : ''}<button class="btn sm" data-act="${blk ? 'unblock' : 'block'}" data-u="${esc(u)}">${ico('ban')}${t(blk ? 'unblock' : 'block')}</button><button class="btn sm" data-act="complain" data-u="${esc(u)}" data-kind="msg">${ico('warn')}${t('report')}</button><button class="btn sm" data-act="delchat" data-u="${esc(u)}">${ico('trash')}${t('delChat')}</button></div>`;
     },
     prem() {
       const b = cur(), on = G.isPrem(S), busy = b.bq.length > 0, sel = ui.premPick;
@@ -5296,7 +5302,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         <ol class="steps">${[1, 2, 3, 4, 5].map(i => `<li><span>${t('rule' + i)}</span></li>`).join('')}</ol>
         <p class="mut sm">${t('rulesBreak')}</p><button class="btn pri wide" data-act="rulesok">${ico('up')}${t('rulesOk')}</button>`;
     },
-    report(p) {
+    complain(p) {
       const R = ['insult', 'harass', 'spam', 'profile', 'cheat', 'other'];
       return `<div class="sh-h">${bdg('warn', 'mil', 'lg')}<div><h2>${t('reportT')}</h2><small>${esc(K.P[p.u] ? K.nameOf(p.u) : '')}</small></div></div>
         <h4>${t('reportWhy')}</h4><div class="list">${R.map(r => `<button class="li${ui.form.rep_why === r ? ' curq' : ''}" data-act="repwhy" data-r="${r}">${ico(ui.form.rep_why === r ? 'target' : 'help')}<span class="grow">${t('rep.' + r)}</span></button>`).join('')}</div>
@@ -5429,7 +5435,11 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       if (r.ok) {
         let est = r.est;
         h += `<div class="kv"><span>${t('estSale')}</span><b>${fmt(est)} ${ico('r2')}</b></div>`;
-        if (f.t_buy) { const pr = G.price(S, f.t_dest, f.t_buy); const q = Math.min(r.cap, Math.floor((gold + est) / pr)); h += `<div class="kv"><span>${t('estBuy')}</span><b>~${fmt(q)} ${esc(gn(f.t_buy))}</b></div>`; }
+        if (f.t_buy) {
+          const pr = G.price(S, f.t_dest, f.t_buy), q = Math.min(r.cap, Math.floor((gold + est) / pr)), bc = bestCity(f.t_buy, 'max');
+          h += `<div class="kv"><span>${t('estBuy')}</span><b>~${fmt(q)} ${esc(gn(f.t_buy))}</b></div>`;
+          if (q > 0) h += `<div class="tip">${ico('help')}<span>${esc(t('tradeTip', { q: fmt(q), g: gn(f.t_buy), c: cn(bc.c), p: fmt1(bc.p), v: fmt(q * bc.p) }))}</span></div>`;
+        }
         h += `<div class="kv"><span>${t('travel')}</span><b>${dur(r.oneWay)} · ${t('roundTrip')} ${dur(r.oneWay * 2)}</b></div><div class="kv"><span>${t('road')}</span>${dangerTag(r.danger)}</div>`;
         if (r.danger > 0) h += `<p class="mut sm">${t('dangerHint')}</p>`;
       } else h += `<p class="warnp">${errMsg(r)}</p>`;
@@ -5553,7 +5563,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         if (!K) break;
         K.setBlocked(d.u, a === 'block').then(r => { toast(r.ok ? t(a === 'block' ? 'blockedDone' : 'unblockedDone') : t('err.net'), r.ok ? 'ok' : 'bad'); if (ui.sheet) renderSheet(); render(); });
         break;
-      case 'report': ui.form.rep_why = ''; ui.form.rep_note = ''; openSheet('report', { u: d.u, kind: d.kind || 'profile' }); break;
+      case 'complain': ui.form.rep_why = ''; ui.form.rep_note = ''; openSheet('complain', { u: d.u, kind: d.kind || 'profile' }); break;
       case 'repwhy': { const n = $('#rep_note'); if (n) ui.form.rep_note = n.value; ui.form.rep_why = d.r; renderSheet(); break; }
       case 'repsend': {
         const sh = ui.sheet; if (!sh || !K) break;
