@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261223-225738">
+<meta name="kv-build" content="20261223-233558">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1217,6 +1217,9 @@ input,select{background:#fbf3df;border:1px solid #a88a56;color:var(--ink);border
 .acv{text-align:center;color:#d9c49a;margin-top:12px}
 /* drawn icon in sheet headers */
 .sh-h .shi{width:54px;height:54px;flex:none}
+/* how many of a unit are in the village, under its portrait */
+.upt{display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1;border-radius:12px}
+.uhn{min-width:30px;padding:2px 6px;border-radius:9px;background:#3b2412;color:var(--gold2,#e8c876);font:800 12px/1.2 "Nunito",sans-serif;text-align:center;box-shadow:0 1px 2px rgba(0,0,0,.35)}
 
 </style>
 </head>
@@ -3647,7 +3650,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     // new layout: tabs, menu and account
     'nav.menu': 'Menü', 'nav.home': 'Köy', 'nav.account': 'Hesap', menuT: 'Menü', mEdit: 'Düzenle', mEditDone: 'Bitti', mEditHint: 'Yerlerini değiştirmek istediğin iki simgeye sırayla dokun. Bitince "Bitti"ye bas.', mReset: 'İlk sıraya dön', mResetDone: 'Menü ilk sırasına döndü',
     'mn.main': 'Ana Han', 'mn.recruit': 'Asker topla', 'mn.rally': 'İçtima meydanı', 'mn.mail': 'Mesajlar', 'mn.reports': 'Raporlar', 'mn.clan': 'Klan', 'mn.chat': 'Klan sohbeti', 'mn.inc': 'Gelen saldırılar', 'mn.rank': 'Sıralama', 'mn.profile': 'Profil', 'mn.overview': 'Genel bakış', 'mn.market': 'Pazar',
-    'mn.trade': 'Kervan seferi', 'mn.ledger': 'Kervan defteri', 'mn.gemx': 'Sarraf', 'mn.mass': 'Toplu işlemler', 'mn.sim': 'Simülatör', 'mn.marks': 'Harita işaretleri', 'mn.castle': 'Klan kalesi', 'mn.dip': 'Diplomasi', 'mn.book': 'Kitapçık', 'mn.bug': 'Hata bildir', 'mn.settings': 'Ayarlar',
+    'mn.trade': 'Kervan seferi', 'mn.ledger': 'Kervan defteri', 'mn.gemx': 'Sarraf', 'mn.mass': 'Toplu işlemler', 'mn.sim': 'Simülatör', 'mn.marks': 'Harita işaretleri', 'mn.castle': 'Klan kalesi', 'mn.dip': 'Diplomasi', 'mn.book': 'Kitapçık', 'mn.bug': 'Hata bildir', 'mn.settings': 'Ayarlar', 'mn.world': 'Dünya haberleri', uHomeT: 'Bu köyde',
     recS: 'bütün eğitim binaları', recNo: 'Henüz kurulmadı: {b}', rallyS: 'askerler ve seferler', rallyMap: 'Haritadan hedef seç', rallyHint: 'Saldırı ve destek göndermek için haritada bir köye ya da kervana dokun.',
     accNoName: 'İsimsiz oyuncu', accRank: '{n}. sırada', accVils: '{n} köy', accGemsH: 'Mücevher ve Premium', accGemsL: 'Mücevherler', accBal: 'Bakiye: {n}', accShopS: 'Mücevher paketleri', accPasif: 'Pasif', accGemxS: 'Hammaddeyi mücevhere çevir',
     accAccH: 'Hesap', accLogin: 'Hesap ve giriş', accClock: 'saat ve bağlantı', accSetH: 'Ayarlar', accSetS: 'Dil, köy adı, rehber, yeni oyun', accUpdS: 'Son 5 güncelleme', accHelpH: 'Yardım', accBugS: 'Yöneticiye yaz',
@@ -3788,7 +3791,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   Object.assign(L.en, {
     'nav.menu': 'Menu', 'nav.home': 'Village', 'nav.account': 'Account', menuT: 'Menu', mEdit: 'Edit', mEditDone: 'Done', mEditHint: 'Tap two icons one after the other to swap them. Tap "Done" when you are finished.', mReset: 'Back to the first order', mResetDone: 'The menu is back in its first order',
     'mn.main': 'Main Hall', 'mn.recruit': 'Recruit', 'mn.rally': 'Rally point', 'mn.mail': 'Messages', 'mn.reports': 'Reports', 'mn.clan': 'Clan', 'mn.chat': 'Clan chat', 'mn.inc': 'Incoming', 'mn.rank': 'Rankings', 'mn.profile': 'Profile', 'mn.overview': 'Overview', 'mn.market': 'Market',
-    'mn.trade': 'New caravan', 'mn.ledger': 'Caravan ledger', 'mn.gemx': 'Money Changer', 'mn.mass': 'Mass actions', 'mn.sim': 'Simulator', 'mn.marks': 'Map marks', 'mn.castle': 'Clan castle', 'mn.dip': 'Diplomacy', 'mn.book': 'Guidebook', 'mn.bug': 'Report a bug', 'mn.settings': 'Settings',
+    'mn.trade': 'New caravan', 'mn.ledger': 'Caravan ledger', 'mn.gemx': 'Money Changer', 'mn.mass': 'Mass actions', 'mn.sim': 'Simulator', 'mn.marks': 'Map marks', 'mn.castle': 'Clan castle', 'mn.dip': 'Diplomacy', 'mn.book': 'Guidebook', 'mn.bug': 'Report a bug', 'mn.settings': 'Settings', 'mn.world': 'World news', uHomeT: 'In this village',
     recS: 'all training buildings', recNo: 'Not built yet: {b}', rallyS: 'troops and marches', rallyMap: 'Pick a target on the map', rallyHint: 'To send an attack or support, tap a village or a caravan on the map.',
     accNoName: 'Unnamed player', accRank: 'rank {n}', accVils: '{n} villages', accGemsH: 'Gems and Premium', accGemsL: 'Gems', accBal: 'Balance: {n}', accShopS: 'Gem packs', accPasif: 'Inactive', accGemxS: 'Turn resources into gems',
     accAccH: 'Account', accLogin: 'Account and sign-in', accClock: 'clock and connection', accSetH: 'Settings', accSetS: 'Language, village name, guide, new game', accUpdS: 'The last 5 updates', accHelpH: 'Help', accBugS: 'Write to the admin',
@@ -3937,7 +3940,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       'Kervan Savaşları\'nda bir **kervansarayın** sahibisin. Oyunun kalbi kervanlardır: kervanlarla şehirler arasında ticaret yapar, zengin olursun. Rakiplerin de yüklü kervanlarının peşine düşer. Sen de onların kervanlarını yağmalar, ele geçirirsin.',
       'Oyun gerçek zamanlıdır. Sen oyunda değilken de üretim, inşaat, asker eğitimi ve kervan yolculukları devam eder.',
       '## İlk adımlar',
-      ['**Alt sekmeler**: Menü, Köy, Harita, Görevler ve Hesap. **Menü**\'de oyunun bütün ekranları simgelerle durur (Pazar, Klan, Raporlar, Mesajlar, Sıralama...). İki sayfadır, yana kaydırılır; **Düzenle** ile simgelerin yerini değiştirirsin. Menüden açılan ekranlarda soldaki **Menü** düğmesi geri götürür. Mücevher, Premium, hesap, ayarlar ve güncellemeler **Hesap** sekmesindedir.',
+      ['**Alt sekmeler**: Menü, Köy, Harita, Görevler ve Hesap. **Menü**\'de oyunun bütün ekranları simgelerle durur (Pazar, Klan, Raporlar, Dünya haberleri, Mesajlar, Sıralama...). İki sayfadır, yana kaydırılır; **Düzenle** ile simgelerin yerini değiştirirsin. Menüden açılan ekranlarda soldaki **Menü** düğmesi geri götürür. Mücevher, Premium, hesap, ayarlar ve güncellemeler **Hesap** sekmesindedir.',
         'Alttaki **Görevler** sekmesindeki görev kartını takip et. "Göster"e basınca parmak hangi binaya dokunacağını gösterir. Görevler kaynak ödülü verir; hazır görev olunca sekmede sayı çıkar.',
         'Köydeki **Ana Han** binasına dokununca **genel bakış** açılır: köylerinin kaynakları, ambarı, birlikleri, İçtima meydanı ve hareketler. Ana Han\'ı yükseltmek için genel bakışın en üstündeki düğmeye bas.',
         'Asker ve hayvan eğitimi binanın kendi ekranındadır: **Kışla, Ahır, Atölye, Casus Loncası** ya da **Divanhane**\'ye dokun, eğitmek istediğin sayıyı yaz. Hepsi birden Menü → **Asker topla** ekranında da durur.',
@@ -4006,7 +4009,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Kazanırsan muhafızlar düşer ve askerlerinin **taşıyabildiği kadar** mal alırsın (akıncı 80, atlı okçu 50, mızraklı 25, kılıçlı 15...). Katır ve develer ölmez.',
         'Akıncılar hızlıdır ve çok yük taşır, kervan yağmasının ustasıdır.',
         'Koçbaşı ve mancınık kervanlara saldıramaz.',
-        'Soyulan kervanlar bir gün boyunca **Rapor → Dünya**\'da yazar ve haritada 2 saat işaretli kalır.',
+        'Soyulan kervanlar bir gün boyunca **Menü → Dünya haberleri**\'nde yazar ve haritada 2 saat işaretli kalır.',
         'Saldırılar normal hızdan %50 yavaş ilerler. Hedef yakın değilse kervan şehre varabilir.']
     ] },
     { ic: 'leader', t: 'Kervan ele geçirmek', s: 'Kervanbaşı ile hayvanlar ve tüm yük senin', b: [
@@ -4127,7 +4130,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       'In Caravan Wars you own a **caravanserai**. Caravans are the heart of the game: you trade between cities with them and grow rich, while rivals hunt your loaded caravans and you raid and capture theirs.',
       'The game runs in real time. Production, building, training and caravan journeys go on while you are away.',
       '## First steps',
-      ['**Bottom tabs**: Menu, Village, Map, Quests and Account. The **Menu** holds every screen of the game as icons (Market, Clan, Reports, Messages, Rankings...). It has two pages you swipe; with **Edit** you move the icons around. On screens opened from the menu, the **Menu** button on the left takes you back. Gems, Premium, your account, settings and updates are in the **Account** tab.',
+      ['**Bottom tabs**: Menu, Village, Map, Quests and Account. The **Menu** holds every screen of the game as icons (Market, Clan, Reports, World news, Messages, Rankings...). It has two pages you swipe; with **Edit** you move the icons around. On screens opened from the menu, the **Menu** button on the left takes you back. Gems, Premium, your account, settings and updates are in the **Account** tab.',
         'Follow the quest card in the **Quests** tab at the bottom. "Show" points at the building to tap. Quests give resource rewards; the tab shows a number when one is ready.',
         'Tap the **Main Hall** in your village to open the **overview**: resources, storehouse, troops, Rally point and movements of all your villages. To upgrade the Main Hall, use the button at the top of the overview.',
         'Units are trained in their building\'s own screen: tap the **Barracks, Stable, Workshop, Spy Guild** or **Council Hall** and type how many to train. All of them are also together in Menu → **Recruit**.',
@@ -4196,7 +4199,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'If you win, the guards fall and you take **as much as your troops can carry** (raider 80, horse archer 50, spearman 25, swordsman 15...). Mules and camels are not killed.',
         'Raiders are fast and carry a lot: the masters of caravan raids.',
         'Rams and catapults cannot attack caravans.',
-        'Robbed caravans show in **Reports → World** for a day and stay marked on the map for 2 hours.',
+        'Robbed caravans show in **Menu → World news** for a day and stay marked on the map for 2 hours.',
         'Attacks move 50% slower than the base pace; a far-off caravan may reach its city first.']
     ] },
     { ic: 'leader', t: 'Capturing caravans', s: 'With a Caravan Master, the animals and all cargo are yours', b: [
@@ -7346,7 +7349,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       <path d="M22 18c3-3 17-3 20 0l-3 4H25z" fill="url(#maLeather)" ${O}/><path d="M22 20c6 3 14 3 20 0" stroke="url(#maGold)" stroke-width="2.4" fill="none"/>
       <path d="M24 12c2 3 3 5 3 7M40 12c-2 3-3 5-3 7" stroke="#5a3214" stroke-width="2" fill="none" stroke-linecap="round"/>
       <ellipse cx="20" cy="15" rx="6" ry="3" fill="url(#maGold)" ${o} transform="rotate(-20 20 15)"/><ellipse cx="44" cy="14" rx="6" ry="3" fill="url(#maGoldS)" ${o} transform="rotate(15 44 14)"/>
-      <circle cx="32" cy="40" r="7" fill="url(#maGold)" ${o}/><path d="M32 36v8M29.5 38h4a2 2 0 0 1 0 4h-4" stroke="#6b4200" stroke-width="1.3" fill="none"/>
+      <circle cx="32" cy="40" r="7" fill="url(#maGold)" ${o}/><circle cx="32" cy="40" r="3.6" fill="none" stroke="#a36c0c" stroke-width="1.3"/>
       <ellipse cx="22" cy="34" rx="5" ry="9" fill="url(#maShine)" opacity=".45"/>`,
     crown: `${shadow(32, 56, 24)}
       <path d="M10 46L6 18l14 12 12-18 12 18 14-12-4 28z" fill="url(#maGold)" ${O}/>
@@ -7360,6 +7363,14 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       <path d="M20 11h24c0 10-8 14-9 21 1 7 9 11 9 21H20c0-10 8-14 9-21-1-7-9-11-9-21z" fill="#eaf6ff" fill-opacity=".55" ${O}/>
       <path d="M25 19h14c-2 4-5 6-7 9-2-3-5-5-7-9zM23 51c1-5 5-8 9-9 4 1 8 4 9 9z" fill="url(#maSand)"/><path d="M32 30v12" stroke="#d9a75a" stroke-width="1.4" stroke-dasharray="1.5 1.5"/>
       <path d="M23 13c0 6 4 10 6 14" stroke="#fff" stroke-opacity=".7" stroke-width="1.4" fill="none"/>`,
+    world: `${shadow(32, 60, 16)}
+      <path d="M24 57h16l-2-5H26z" fill="url(#maWood)" ${O}/><path d="M32 52v-5" stroke="#5a3214" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="32" cy="27" r="18" fill="url(#maBlue)" ${O}/>
+      <path d="M19 19c4-3 9-3 11 1 1 3-2 5 0 8s-3 6-7 4-3-6-6-7c-1-2 0-4 2-6zM35 13c4 0 9 2 11 6-2 1-5 0-6 3s3 4 1 7-6 3-7 0 1-6-2-8 0-7 3-8zM38 36c3-1 7 0 8 2-2 3-5 5-8 5-1-2-2-5 0-7z" fill="url(#maSand)" ${o}/>
+      <path d="M12.5 27a19.5 19.5 0 0 1 39 0" fill="none" stroke="url(#maGold)" stroke-width="3" transform="rotate(-25 32 27)"/>
+      <path d="M12.5 27a19.5 19.5 0 0 0 39 0" fill="none" stroke="#a36c0c" stroke-width="2" transform="rotate(-25 32 27)" opacity=".7"/>
+      <circle cx="23" cy="9.5" r="2" fill="url(#maGold)" ${o}/><circle cx="41" cy="44.5" r="2" fill="url(#maGold)" ${o}/>
+      <ellipse cx="25" cy="19" rx="8" ry="5" fill="url(#maShine)" opacity=".6"/>`,
     // tab bar
     nmenu: `<rect x="7" y="7" width="23" height="23" rx="4" fill="url(#maTeal)" ${O}/><rect x="34" y="7" width="23" height="23" rx="4" fill="url(#maGold)" ${O}/>
       <rect x="7" y="34" width="23" height="23" rx="4" fill="url(#maRed)" ${O}/><rect x="34" y="34" width="23" height="23" rx="4" fill="url(#maBlue)" ${O}/>
@@ -7679,7 +7690,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // ---------- the menu (a grid of our own drawn icons, two pages, order kept per player)
   const KM = window.KMENU;
   const SUBV = ['market', 'clan', 'reports', 'profile'];
-  const MENU = ['main', 'recruit', 'rally', 'mail', 'reports', 'clan', 'chat', 'inc', 'rank', 'profile', 'overview', 'market', 'trade', 'ledger', 'gemx', 'mass', 'sim', 'marks', 'castle', 'dip', 'book', 'bug', 'settings'];
+  const MENU = ['main', 'recruit', 'rally', 'mail', 'reports', 'world', 'clan', 'chat', 'inc', 'rank', 'profile', 'market', 'overview', 'trade', 'ledger', 'gemx', 'mass', 'sim', 'marks', 'castle', 'dip', 'book', 'bug', 'settings'];
   const menuOrder = () => { const o = Array.isArray(S.menuOrder) ? S.menuOrder.filter((k, i, a) => MENU.includes(k) && a.indexOf(k) === i) : []; for (const k of MENU) if (!o.includes(k)) o.push(k); return o; };
   function menuBadge(k) {
     switch (k) {
@@ -7729,6 +7740,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'rally': openSheet('rally'); break;
       case 'mail': go('profile', { ptab: 'm' }); break;
       case 'reports': go('reports', { rtab: 'r' }); break;
+      case 'world': go('reports', { rtab: 'w' }); break;
       case 'clan': go('clan', { ctab: 'k' }); break;
       case 'chat': go('clan', { ctab: 'c' }); break;
       case 'inc': openSheet('incoming'); break;
@@ -7778,6 +7790,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   function subTitle() {
     if (ui.view === 'profile') return t(ui.ptab === 'm' ? 'mn.mail' : ui.ptab === 'r' ? 'mn.rank' : 'mn.profile');
     if (ui.view === 'clan') return t(ui.ctab === 'c' ? 'mn.chat' : ui.ctab === 'd' ? 'mn.dip' : ui.ctab === 'f' ? 'mn.castle' : 'mn.clan');
+    if (ui.view === 'reports') return t(ui.rtab === 'w' ? 'mn.world' : 'mn.reports');
     return t('mn.' + ui.view);
   }
 
@@ -8328,9 +8341,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     const rows = us.map(u => {
       const U = D.U[u], av = G.uAvail(b, u);
       const inf = `<button class="uinf" data-act="uinfo" data-u="${u}">${ico('help')}${t('uInfo')}</button>`;
-      if (!av) return `<div class="ur lock"><div class="uh"><button class="upt" data-act="uinfo" data-u="${u}" aria-label="${esc(un(u))}">${pu(u)}</button><span class="grow"><b>${esc(un(u))}</b> ${inf}<small>${esc(t('ud.' + u))}</small></span></div><div class="req">${ico('lock')}${esc(reqText(U.req))}</div></div>`;
+      if (!av) return `<div class="ur lock"><div class="uh"><button class="upt" data-act="uinfo" data-u="${u}" aria-label="${esc(un(u))}">${pu(u)}${b.units[u] >= 1 ? `<b class="uhn">${fmt(b.units[u])}</b>` : ''}</button><span class="grow"><b>${esc(un(u))}</b> ${inf}<small>${esc(t('ud.' + u))}</small></span></div><div class="req">${ico('lock')}${esc(reqText(U.req))}</div></div>`;
       const mx = G.maxRecruit(S, b, u), key = 'r_' + u;
-      return `<div class="ur"><div class="uh"><button class="upt" data-act="uinfo" data-u="${u}" aria-label="${esc(un(u))}">${pu(u)}</button><span class="grow"><b>${esc(un(u))}</b> ${inf}<small>${esc(t('ud.' + u))}</small></span>${statsHTML(u)}</div>
+      return `<div class="ur"><div class="uh"><button class="upt" data-act="uinfo" data-u="${u}" aria-label="${esc(un(u))}">${pu(u)}<b class="uhn" title="${esc(t('uHomeT'))}">${fmt(b.units[u] || 0)}</b></button><span class="grow"><b>${esc(un(u))}</b> ${inf}<small>${esc(t('ud.' + u))}</small></span>${statsHTML(u)}</div>
         <div class="uc" id="uc-${u}">${ucHTML(b, u)}</div>
         <div class="ua"><input type="number" inputmode="numeric" min="0" id="${key}" data-f="${key}" value="${esc(ui.form[key] || '')}" placeholder="0" aria-label="${esc(un(u))}"><button class="btn sm" data-act="rmax" data-u="${u}">${t('max')} ${fmt(mx)}</button><button class="btn pri" data-act="rec" data-u="${u}">${t('train')}</button></div></div>`;
     }).join('');
@@ -8544,9 +8557,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   function vProfile() {
     const on = K && K.st === 'on' && S.pname, unread = on ? K.unreadDM(S) : 0;
     const pt = ['m', 'r'].includes(ui.ptab) ? ui.ptab : 'p';
-    const tabs = `<div class="seg"><button class="${pt === 'p' ? 'on' : ''}" data-act="ptab" data-t="p">${ico('user')}${t('profTab')}</button><button class="${pt === 'r' ? 'on' : ''}" data-act="ptab" data-t="r">${ico('rank')}${t('ranking')}</button><button class="${pt === 'm' ? 'on' : ''}" data-act="ptab" data-t="m">${ico('mail')}${t('msgTab')}${unread ? ` <i class="nbi">${unread > 9 ? '9+' : unread}</i>` : ''}</button></div>`;
-    if (ui.ptab === 'm') return tabs + msgList();
-    if (ui.ptab === 'r') return tabs + rankHTML();
+    // Profile, Rankings and Messages are separate screens in the menu
+    if (pt === 'm') return msgList();
+    if (pt === 'r') return rankHTML();
     const me = K && K.uid ? K.uid : 'me', rank = on && K.P[K.uid] ? rankOf(K.uid) : 0, cid = on ? K.myClan() : null, mu = on ? K.mutedUntil(K.uid) : 0;
     const head = `<section class="card prof"><button class="avbtn" data-act="avpick" aria-label="${esc(t('avPick'))}">${KS.avatar(S.av, me, 'xl')}<i class="avedit">${ico('edit')}</i></button>
       <div class="pinfo"><h2>${esc(S.pname || t('myBase'))}</h2><small>${cid ? esc(K.C[cid].n) + ' [' + esc(K.C[cid].tag) + ']' : t('noClan')}</small>
@@ -8557,7 +8570,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       : `<section class="card"><div class="row"><h3 class="hg">${t('about')}</h3><button class="btn sm" data-act="bioe">${ico('edit')}${t('edit')}</button></div>${S.bio ? `<p class="bio">${esc(KS.clean(S.bio))}</p>` : `<p class="mut">${t('bioEmpty')}</p><p class="mut sm">${t('bioPh')}</p>`}</section>`;
     const st = KS.achState(S, G);
     const ach = `<section class="card"><div class="row"><h3 class="hg">${ico('crown')}${t('achs')}</h3><small class="mut">${t('achN', { a: st.filter(a => a.tier).length, b: st.length })}</small></div>${achItems(st, true)}</section>`;
-    return tabs + head + bio + ach;
+    return head + bio + ach;
   }
   function msgList() {
     if (!K || K.st !== 'on' || !S.pname) return `<section class="card"><p class="mut">${t('profJoin')}</p></section>`;
@@ -8744,6 +8757,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   }
   // update notes: every new version shows its notes once; Settings keeps the last 5
   const CHANGELOG = [
+    { id: 37, d: '2026-12-23', tr: ['Profil, Sıralama ve Mesajlar artık ayrı ekranlar; birine girince diğerlerinin sekmeleri çıkmıyor.', 'Dünya haberleri menüde ayrı bir simge oldu (Raporların içinden çıktı).', 'Asker topla ekranında ve eğitim binalarında her birimin resminin altında o köyde kaç tane olduğu yazıyor.'],
+      en: ['Profile, Rankings and Messages are separate screens now; opening one no longer shows tabs for the others.', 'World news has its own icon in the menu (it is no longer inside Reports).', 'On the Recruit screen and in training buildings, each unit\'s picture shows how many of it are in that village.'] },
     { id: 36, d: '2026-12-23', tr: ['Yeni düzen: alt sekmeler artık Menü, Köy, Harita, Görevler ve Hesap.', 'Menü\'de oyunun bütün ekranları kendi çizdiğimiz tarih temalı simgelerle iki sayfada durur; "Düzenle" ile simgelerin yerini değiştirebilirsin. Menüden açılan ekranlarda soldaki "Menü" düğmesi geri götürür.', 'Yeni "Asker topla" ekranı: bütün eğitim binaları tek ekranda. Yeni "İçtima meydanı": köydeki birlikler ve seferler.', 'Mücevher, Premium, hesap, ayarlar, güncellemeler ve yardım artık Hesap sekmesinde; üstteki ayarlar düğmesi kalktı.'],
       en: ['New layout: the bottom tabs are now Menu, Village, Map, Quests and Account.', 'The Menu holds every screen of the game on two pages, with our own history-themed icons; "Edit" lets you move the icons around. On screens opened from the menu, the "Menu" button on the left takes you back.', 'New "Recruit" screen: all training buildings on one screen. New "Rally point": the troops in the village and their marches.', 'Gems, Premium, your account, settings, updates and help are now in the Account tab; the settings button at the top is gone.'] },
     { id: 35, d: '2026-12-23', tr: ['Gece bonusu: oyuncu köylerine 00:00–08:00 arasında (Türkiye saati) varan saldırılarda savunma 2 kat sayılır. Saldırı ekranı, simülatör ve raporlar bunu gösterir.', 'Gelen saldırılara etiket koyabilirsin (Vali, Sahte, Temizlik... ya da kendi notun) ve tek dokunuşla klana bildirebilirsin.', 'Raporları "Klana paylaş" ile klan sohbetine atabilirsin; arkadaşların dokunup raporun tamamını görür.', 'Haritada köylere renkli işaret ve not koyabilir, harita filtresiyle neyin görüneceğini seçebilirsin.', 'Toplu işlemler (Ana Han → Genel bakış): bütün köylerinde tek ekrandan asker bas, köylerin arasında katır ve deveyle kaynak gönder.'],
@@ -8995,9 +9010,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   function vReports() {
     const list = S.reports.map(r => { const x = repTitle(r); return `<button class="li rep${r.read ? '' : ' unread'}" data-act="rep" data-id="${r.id}">${ico(x.ic, x.cls)}<span class="grow"><b>${esc(x.s)}</b><small>${when(r.t)}</small></span></button>`; }).join('');
     const rt = ui.rtab === 'w' ? 'w' : 'r';
-    const tabs = `<div class="seg"><button class="${rt === 'r' ? 'on' : ''}" data-act="rtab" data-t="r">${ico('scroll')}${t('repTab')}</button><button class="${rt === 'w' ? 'on' : ''}" data-act="rtab" data-t="w">${ico('globe')}${t('newsTab')}</button></div>`;
-    if (rt === 'w') return tabs + newsHTML();
-    return tabs + `<section class="card"><div class="row end"><button class="btn sm" data-act="readall">${t('readAll')}</button></div><div class="list">${list || `<p class="mut">${t('noReports')}</p>`}</div></section>`;
+    if (rt === 'w') return newsHTML();
+    return `<section class="card"><div class="row end"><button class="btn sm" data-act="readall">${t('readAll')}</button></div><div class="list">${list || `<p class="mut">${t('noReports')}</p>`}</div></section>`;
   }
   // world news: robbed caravans of the last day (everyone's), newest first
   function worldNews() {
