@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261223-152355">
+<meta name="kv-build" content="20261223-154626">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -2264,6 +2264,12 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     est *= G.dng(danger).sell;
     return Object.assign(out, { ok: true, path, spd, oneWay: path.L * spd, danger, est, units, cargo, gold });
   };
+  // a caravan's shopping list: { key: amount } in the order the player filled it (a lone key from older saves = as much as fits)
+  G.buyList = buy => {
+    if (!buy) return [];
+    if (typeof buy === 'string') return [[buy, Infinity]];
+    return Object.keys(buy).map(k => [k, Math.floor(+buy[k] || 0)]).filter(([k, q]) => q > 0 && (G.isRes(k) || D.GOODS[k]));
+  };
   G.sendTrade = (s, baseId, c, units, cargo, gold, buy, now) => {
     G.advance(s, now);
     const p = G.planTrade(s, baseId, c, units, cargo, gold);
@@ -2272,7 +2278,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     takeUnits(base, p.units);
     for (const g in p.cargo) { base.goods[g] -= p.cargo[g]; if (base.goods[g] <= 0) delete base.goods[g]; }
     base.res[2] -= p.gold;
-    s.moves.push({ id: s.nid++, kind: 'trade', home: baseId, tgt: { t: 'city', id: c }, units: p.units, cargo: p.cargo, gold: p.gold, buy: buy || null,
+    s.moves.push({ id: s.nid++, kind: 'trade', home: baseId, tgt: { t: 'city', id: c }, units: p.units, cargo: p.cargo, gold: p.gold, buy: typeof buy === 'string' ? buy : (G.buyList(buy).length ? Object.fromEntries(G.buyList(buy)) : null),
       path: p.path.pts, segs: p.path.segs, L: p.path.L, pts: p.path.pts, spd: p.spd, legT0: now, t0: now, t1: now + p.oneWay, t2: null, phase: 'out', amb: rollAmbush(s, p.path.segs, p.spd, now), dng: p.danger });
     s.stats.trades++;
     return { ok: true };
@@ -2579,19 +2585,24 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     m.cargo = {};
     let gold = (m.gold || 0) + rev + (order ? order.gold : 0), bought = null, spent = 0;
     const cap = G.cargoCap(m.units);
-    if (m.buy && cap > 0) {
-      if (G.isRes(m.buy)) {
-        const i = +m.buy[1], pr = G.rprice(s, c, i);
-        let q = Math.min(cap, Math.floor(gold / pr));
+    // what to buy: several goods/resources, each up to the amount asked (older saves: one key = as much as fits)
+    const want = G.buyList(m.buy), got = [];
+    let room = cap;
+    for (const [k, w] of want) {
+      if (room <= 0 || gold <= 0) break;
+      if (G.isRes(k)) {
+        const i = +k[1], pr = G.rprice(s, c, i);
+        let q = Math.min(room, w, Math.floor(gold / pr));
         while (q > 0 && rbuyCost(s, c, i, q) > gold) q = Math.floor(q * 0.97);
-        if (q > 0) { const cost = rbuyCost(s, c, i, q); rpressOf(s, c)[i] -= q; gold -= cost; spent = cost; m.rcargo = m.rcargo || [0, 0, 0]; m.rcargo[i] += q; bought = { r: i, q, cost: Math.round(cost) }; }
-      } else {
+        if (q > 0) { const cost = rbuyCost(s, c, i, q); rpressOf(s, c)[i] -= q; gold -= cost; spent += cost; room -= q; m.rcargo = m.rcargo || [0, 0, 0]; m.rcargo[i] += q; got.push({ r: i, q, cost: Math.round(cost) }); }
+      } else if (D.GOODS[k]) {
         const bk = G.repBuy(s, c);
-        let q = Math.min(cap, Math.floor(gold / (G.price(s, c, m.buy) * bk)));
-        while (q > 0 && buyCost(s, c, m.buy, q) * bk > gold) q = Math.floor(q * 0.97);
-        if (q > 0) { const cost = buyCost(s, c, m.buy, q) * bk; s.press[c][m.buy] -= q; gold -= cost; spent = cost; m.cargo[m.buy] = q; bought = { g: m.buy, q, cost: Math.round(cost) }; }
+        let q = Math.min(room, w, Math.floor(gold / (G.price(s, c, k) * bk)));
+        while (q > 0 && buyCost(s, c, k, q) * bk > gold) q = Math.floor(q * 0.97);
+        if (q > 0) { const cost = buyCost(s, c, k, q) * bk; s.press[c][k] -= q; gold -= cost; spent += cost; room -= q; m.cargo[k] = (m.cargo[k] || 0) + q; got.push({ g: k, q, cost: Math.round(cost) }); }
       }
     }
+    if (got.length) bought = got;
     m.gold = Math.floor(gold);
     s.stats.profit += Math.round(rev);
     const lv0 = G.repLvl(s, c);
@@ -3130,6 +3141,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
 
   // ---------- texts
   Object.assign(L.tr, {
+    buyHow: 'Almak istediğin her malın ya da kaynağın miktarını yaz; birden fazla seçebilirsin. Kervan yukarıdan aşağı sırayla, altını ve yük yeri yettiği kadar alır.', bFill: 'Doldur', bFillNoPack: 'Önce kervana katır ya da deve ekle.', bFillFull: 'Kervanda boş yer kalmadı.',
+    buyOverCap: 'Kervan en fazla {n} yük taşır; fazlası alınmaz.', buyOverGold: 'Altın yetmeyebilir: kervan sırayla alabildiği kadarını alır.', loadU: 'yük',
     'nav.quests': 'Görevler', ovMainHint: 'Binayı aç ve yükselt', ovHint2: 'Köydeki Ana Han binasına dokununca bu pencere açılır.',
     rallyT: 'İçtima meydanı', supIn: '{n} köyünden gelen destek', supOut: 'Birliklerin {n} köyünde duruyor', supBack: 'Geri gönder', supCall: 'Geri çağır',
     supHint: 'Destek birlikleri durdukları köyü savunur ama saldırıda ve yağmada kullanılamaz. Geri gönderirsen geldikleri köye dönerler.', supSent: 'Birlikler {n} köyüne dönüyor.', supMerged: 'Birliklerin geldiği köy artık senin değil; birlikler bu köye katıldı.',
@@ -3184,6 +3197,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     ovTitle: 'Genel bakış', ovSub: 'Kaynaklar, birlikler ve hareketler', ovUnits: 'Köydeki birlikler', ovAway: 'Dışarıda', ovMoves: 'Hareketler', ovBuild: 'İnşaat', ovTrain: 'Eğitim', ovHint: 'Han butonuna köydeyken tekrar basınca bu panel açılır.', ovGo: 'Köye git', perH: '/sa', newsT: 'Duyuru', newsFrom: 'Yönetici', newsOk: 'Anladım', newsAdmin: 'Duyuru gönder', newsAdminD: 'Yazdığın duyuru, oyunu açan herkesin ekranında bir kez açılır. Sonradan Ayarlar\'dan tekrar okunabilir.', newsSend: 'Herkese gönder', newsDel: 'Duyuruyu kaldır', newsSent: 'Duyuru gönderildi. Oyuncular oyunu açınca görecek.', newsRemoved: 'Duyuru kaldırıldı.', newsLive: 'Yayında olan duyuru: {t}', tradeGuideT: 'Kervan ticareti nasıl çalışır?', tradeGuide: "Selam kervancılar! Ticaret sistemi yenilendi, kısaca anlatayım:\n\n1) UCUZA AL, PAHALIYA SAT\nHer şehir bazı malları ucuza satar, bazılarını pahalıya alır. Pazar sekmesindeki fiyat tablosunda yeşil ucuz, turuncu pahalı demek.\n\n2) KÂR İKİ SEFERDE GELİR\n• Kervana altın koy, malı ucuz satan bir şehre gönder ve orada mal al (ör. 400 altına yaklaşık 400 tuz).\n• Kervan malı eve getirir. Raporda yazan \"Eve dönen altın\" kazanç değil, harcanmayan bozukluktur.\n• Sonra o malı pahalı alan şehre götürüp sat. Asıl kâr burada gelir (400 tuz yaklaşık 1.500 altın eder).\nKervan ekranı ve raporlar malın en iyi nerede satıldığını gösterir.\n\n3) ERZAK VE MALZEME DE ALINIR\nKervan ekranındaki \"Orada ne alınsın?\" listesinden Erzak ya da Malzeme seçebilirsin. Ormanlık kuzey şehirlerinde malzeme, bozkırda ve baharat kıyısında erzak ucuzdur.\n\n4) ŞEHİR SİPARİŞLERİ\nPazar sekmesinde şehirlerin istediği mallar yazar. Teslim edersen normal satıştan yaklaşık 1,6 kat fazla altın + erzak + malzeme alırsın. Siparişler 24 saat geçerli.\n\n5) İTİBAR\nAynı şehirle ticaret yaptıkça itibarın artar: Yabancı → Tanıdık → Dost → Saygın → Onurlu. Her seviye satışta +%3, alışta −%3 ve sipariş ödülünde +%10 kazandırır.\n\n6) İPUÇLARI\n• Ticaretten gelen altın ambar dolu olsa da kaybolmaz.\n• Tehlikeli yollarda haydut pusuları olabilir; kervanın yanına mızraklı ya da kılıçlı kat.\n• Aynı anda gönderebileceğin kervan sayısı Pazar seviyen kadardır. Pazar'ı yükselt, daha çok kervan gönder.\n\nİyi ticaretler!", resGroup: 'Kaynak', goodsGroup: 'Mal', resTip2: 'Kervan yaklaşık {q} {r} alıp eve getirecek; kaynak eve gelince ambar dolu olsa da kaybolmaz.', resPrices: 'Kaynak fiyatı (altın/adet)', repT: 'İtibar', rep0: 'Yabancı', rep1: 'Tanıdık', rep2: 'Dost', rep3: 'Saygın', rep4: 'Onurlu', repPerk: 'satış +%{s} · alış −%{b} · sipariş +%{o}', repNone: 'Ticaret yaptıkça indirim kazanırsın', repNext: 'Sonraki: {n} · {v}/{m}', repMax: 'En yüksek itibar!', repUp: '{c} şehrinde itibarın yükseldi: {n}!', ordersT: 'Şehir siparişleri', ordersD: 'Şehirler belirli malları istiyor. Teslim edersen normal satıştan çok daha fazla öder, üstüne erzak ve malzeme verir.', ordT: '{c}: {q} {g}', ordHave: 'Ambarında {n} var, gönderebilirsin', ordNeed: 'Ambarında {n} var · ucuz alınır: {c}', ordGo: 'Gönder', ordNone: 'Şu an sipariş yok, birazdan yenisi gelir.', ordWill: 'Sipariş teslim edilecek ({q} {g}), ödül:', ordDone: 'Sipariş teslim edildi: {q} {g}', saleIncome: 'Satıştan kazanç', tradeWorth: 'Aldığın {q} {g}, en iyi fiyatı veren {c} şehrinde yaklaşık {v} altın eder. Kârını almak için malı oraya götürüp sat.', tradeTip: 'Kervan {q} {g} alıp eve getirecek. Kâr, bu malı pahalı alan bir şehre götürüp sattığında gelir: en iyisi {c} (adedi {p}) → yaklaşık {v} altın.', tradeHow: 'Nasıl kâr edilir? 1) Altınla, malı ucuz satan bir şehirden mal al. 2) Kervan malı eve getirir. 3) O malı pahalı alan şehre götürüp sat. Kâr 3. adımda gelir.', updT: 'Yeni güncelleme var!', updD: 'Yeni özellikler için sayfayı yenile.', updBtn: 'Yenile', forN: '{n} birim için', basesH: 'Kervansarayları', premT: 'Premium üyelik', premOn: 'Premium · bitiş {t}', premNo: 'Premium üye değilsin', builder: 'İnşaatçı', bBusy: 'Meşgul', bIdle: 'Boşta', bNext: 'Bitiş', premPerks: 'Premium ile', premP1: 'İnşaat sırası 2 yerine 10 olur: uyumadan önce 10 binayı sıraya koy.', premP2: 'İnşaatçı göstergesi her zaman elinin altında.', premBuy: 'Premium al', premDays: '{n} gün', premGet: 'Satın al', premPick: 'Bir paket seç', 'err.premPick': 'Önce bir paket seç.', premDone: 'Premium etkin! İnşaat sırası artık 10.', premExt: 'Premium varsa süresine eklenir.', bldrHint: 'İnşaatçı: {s} · sıra {n}/{m}', fullIn: '{t} sonra dolar', isFull: 'Ambar dolu!', resTip: 'Üretimi ya da kapasiteyi artırmak için satıra dokunup binayı yükselt.', circT: 'Klan sirküleri', circD: 'Tek mesajla bütün klan üyelerine yaz.', circNew: 'Sirküler yaz', circL: 'Sirküler', circTo: '{n} üyeye gidecek', circPh: 'Klanına duyurunu yaz…', circSend: 'Tüm üyelere gönder', circSent: 'Sirküler {n} üyeye gönderildi.', 'err.notLead': 'Bunu sadece klan lideri yapabilir.', 'err.youBlocked': 'Bu oyuncuyu engelledin. Mesajlaşmak için engeli kaldır.', ovTap: 'Birimin adını görmek için üstüne dokun.', bookT: 'Oyun kitapçığı', bookSub: 'Oyun nasıl oynanır, ne işe yarar', bookChip: 'Kitapçık', bookToc: 'İçindekiler', bookRead: 'Oyun kitapçığını oku', uInfo: 'Bilgi', 'ui.fight': 'Savaş', 'ui.move': 'Yol ve yük', 'ui.train': 'Eğitim', 'ui.noAtt': 'Saldırmaz', 'ui.defI': 'Piyadeye karşı savunma', 'ui.defC': 'Atlıya karşı savunma', 'ui.defA': 'Okçuya karşı savunma', 'ui.spd': 'Hız', 'ui.spdV': '1 kare {s} saniye', 'ui.spd10': '10 kare yol', 'ui.spdT': 'Kervanla giderken', 'ui.spdA': 'Saldırıda', 'ui.carryV': '{n} kaynak ya da mal', 'ui.noCarry': 'Ganimet taşımaz', 'ui.slow': 'Bir ordu ya da kervan, içindeki en yavaş birimin hızıyla gider. Kervanlar normal hızdan %40 hızlı, saldırılar %50 yavaş ilerler.', 'ui.cost': 'Maliyet (tek birim)', 'ui.pop': 'Nüfus', 'ui.time': 'Eğitim süresi', 'ui.where': 'Eğitildiği yer', 'ui.req': 'Gerekenler', 'ui.noCls': 'Savaşçı değil', 'ui.pack': 'Kervanlarda mal ve altın taşır. Saldırıya katılmaz; kervan saldırıya uğrarsa savunmaya biraz katkı verir.', 'ui.siege.ram': 'Suru yıkar: her sur seviyesi için seviye + 2 koçbaşı gerekir. Kaybedilen saldırıda bile yarısı kadar etki eder.', 'ui.siege.cat': 'Saldırı ekranında seçtiğin binayı yıkar. Saldırıyı kazanırsan sağ kalan mancınıklar iş görür.', 'ui.spy': 'Casuslar savaşa girmez. Hedefin askerlerini, kaynaklarını ve sur seviyesini öğrenir.', 'ui.leader': 'Kervan ele geçirmek için gerekir: her kazanılan saldırıda kervanın sadakatini düşürür.', 'ui.gov': 'Köy ele geçirmek için gerekir: her kazanılan saldırıda köyün sadakatini 25-35 düşürür (bir saldırıda yalnız bir Vali sayılır).', 'ui.cls.i': 'Piyade: savunanlar ona piyade savunmasıyla karşı koyar.', 'ui.cls.c': 'Atlı: savunanlar ona atlı savunmasıyla karşı koyar. Mızraklılar atlılara karşı çok güçlüdür.', 'ui.cls.a': 'Okçu: savunanlar ona okçu savunmasıyla karşı koyar.', loyHint: 'Sadakat 0 olursa Vali saldırısıyla köy ele geçirilir. Saatte yaklaşık 10 puan geri dolar.', 'err.denied': 'Sunucu bu işleme izin vermedi (Firebase kuralı).', 'err.noclan': 'Bir klanda değilsin.', 'u.ram': 'Koçbaşı', 'u.cat': 'Mancınık', 'ud.ram': 'Surları yıkar. Kazanırsan sur seviyesini düşürür; kaybetsen bile savaştan önce biraz zarar verir.', 'ud.cat': 'Binaları yıkar. Kazanırsan seçtiğin binanın seviyesini düşürür.', catTgt: 'Mancınık hedefi', catHint: 'Saldırıyı kazanırsan sağ kalan mancınıklar bu binanın seviyesini düşürür. Bina seviyesi yükseldikçe daha çok mancınık gerekir.', ramHint: 'Koçbaşılar savaştan önce suru zayıflatır, kazanırsan suru yıkar.', ramRes: 'Sur (koçbaşı)', catRes: '{b} (mancınık)', noDamage: 'hasar yok', 'err.siegeCv': 'Koçbaşı ve mancınık kervanlara saldıramaz.', invsT: 'Klan davetleri', invBy: '{n} seni davet etti', invT: 'Oyuncu davet et', invD: 'Davet edilen oyuncu kabul ederse klanın kapalı olsa bile katılır. Oyuncunun kartından da davet gönderebilirsin.', invPh: 'Oyuncu adı', invSend: 'Davet et', invSent: 'Gönderilen davetler', invUndo: 'Geri al', invBtn: 'Klana davet et', invDone: 'Klan davetin gönderildi', invOk: '{n} klana davet edildi.', 'err.noPlayer': 'Bu isimde bir oyuncu bulunamadı.', 'err.inThisClan': 'Bu oyuncu zaten klanında.', mvCancel: 'İptal', 'mv.cancelled': 'İptal edildi, geri dönüyor', mvCancelled: 'İptal edildi. Birlikler {t} içinde geri döner.', 'err.noCancel': 'Artık iptal edilemez: ilk 2 dakika geçti.', cancelHint: 'İlk 2 dakika içinde Hareketler listesinden iptal edebilirsin.', blindWhy: 'Askerlerinden hiçbiri geri dönmedi. Düşmanın gücü hakkında bilgi toplanamadı.', blindDef: 'Bilinmiyor: geri dönen asker olmadığı için savunanlar görülemedi.'
   });
   Object.assign(L.en, {
+    buyHow: 'Type how much of each good or resource to buy; you can pick several. The caravan buys from top to bottom as far as its gold and room allow.', bFill: 'Fill', bFillNoPack: 'Add mules or camels to the caravan first.', bFillFull: 'The caravan has no room left.',
+    buyOverCap: 'The caravan carries at most {n}; the rest is not bought.', buyOverGold: 'Gold may run short: the caravan buys what it can, in order.', loadU: 'load',
     'nav.quests': 'Quests', ovMainHint: 'Open and upgrade the building', ovHint2: 'Tap the Main Hall in your village to open this window.',
     rallyT: 'Rally point', supIn: 'Support from {n}', supOut: 'Your troops standing in {n}', supBack: 'Send back', supCall: 'Call back',
     supHint: 'Support troops defend the village they stand in but cannot attack or raid from it. Send them back and they return to their home village.', supSent: 'The troops are heading back to {n}.', supMerged: 'Their home village is no longer yours; the troops joined this village.',
@@ -3272,7 +3287,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     { ic: 'mkt', t: 'Kervan ticareti', s: 'Ucuza al, pahalıya sat', b: [
       'Her şehir bazı malları ucuza satar, bazılarını pahalıya alır. Pazar sekmesindeki fiyat tablosunda **yeşil ucuz, turuncu pahalı** demektir.',
       '## Kâr iki seferde gelir',
-      ['1. Kervana altın koy, malı ucuz satan bir şehre gönder ve "Orada ne alınsın?" listesinden malı seç.',
+      ['1. Kervana altın koy, malı ucuz satan bir şehre gönder ve "Orada ne alınsın?" bölümünde almak istediğin malların miktarını yaz. **Birden fazla mal ya da kaynak** seçebilirsin; "Doldur" kalan yük yerini o mala ayırır. Kervan listede yukarıdan aşağı sırayla, altını ve yük yeri yettiği kadar alır.',
         '2. Kervan malı eve getirir. Raporda yazan "Eve dönen altın" kazanç değil, harcanmayan bozukluktur.',
         '3. Malı pahalı alan şehre götürüp sat. **Asıl kâr burada gelir.** Kervan ekranı ve raporlar malın en iyi nerede satıldığını gösterir.'],
       '## Daha fazla kazanç',
@@ -3425,7 +3440,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     { ic: 'mkt', t: 'Caravan trade', s: 'Buy low, sell high', b: [
       'Every city sells some goods cheap and pays well for others. In the Market price table **green is cheap, orange is dear**.',
       '## Profit comes in two trips',
-      ['1. Load gold, send the caravan to a city that sells a good cheap and pick it under "What to buy there?".',
+      ['1. Load gold, send the caravan to a city that sells a good cheap and type how much to buy under "What to buy there?". You can pick **several goods or resources**; "Fill" gives the caravan\'s remaining room to that one. The caravan buys from top to bottom as far as its gold and room allow.',
         '2. The caravan brings the goods home. "Unspent gold coming home" in the report is change, not profit.',
         '3. Take the goods to a city that pays well and sell them. **That is where the profit is.** The trade screen and reports show where a good sells best.'],
       '## Earn more',
@@ -7052,6 +7067,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     return `<section class="card"><h3>${t('deals')}</h3><p class="mut sm">${t('dealsHint')}</p><div class="list">${ds.map(d => `<div class="li deal">${bdg(d.g, d.g)}<span class="grow"><b>${esc(gn(d.g))} <em class="gain">+${fmt1(d.gain)} ${t('perUnit')}</em></b><small><button class="lnk" data-act="city" data-id="${d.buy.c}">${t('buyAt')}: ${esc(cn(d.buy.c))} ${fmt1(d.buy.p)}</button> → <button class="lnk" data-act="city" data-id="${d.sell.c}">${t('sellAt')}: ${esc(cn(d.sell.c))} ${fmt1(d.sell.p)}</button></small></span></div>`).join('')}</div></section>`;
   }
   const kn = k => (G.isRes(k) ? t(k) : gn(k));
+  // goods the destination sells cheap first, then the other goods, then provisions and materials
+  const buyKeys = c => { const ex = D.CITIES[c].exp; return [...ex, ...D.GORDER.filter(g => !ex.includes(g)), 'r0', 'r1']; };
+  const buyForm = c => { const o = {}; for (const k of buyKeys(c)) { const n = num('t_b_' + k); if (n > 0) o[k] = n; } return o; };
   const kIco = (k, sz) => (G.isRes(k) ? bdg(k, k, sz) : bdg(k, k, sz));
   const repName = l => t('rep' + l);
   function repRow(c) {
@@ -7422,6 +7440,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     return `<section class="card"><div class="row end"><button class="btn sm" data-act="readall">${t('readAll')}</button></div><div class="list">${list || `<p class="mut">${t('noReports')}</p>`}</div></section>`;
   }
 
+  const boughtL = r => (!r.bought ? [] : Array.isArray(r.bought) ? r.bought : [r.bought]);
   const blindRep = r => r.type === 'atk' && !r.win && !r.gone;
   function battleSpec(r) {
     let att, attLoss, def, defLoss, cv = false, wall = 0, me = 'd', aN = '', dN = t('you');
@@ -7620,8 +7639,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         ${goods.length ? '' : `<div class="tip">${ico('help')}<span>${t('tradeHow')}</span></div>`}
         ${goods.length ? goods.map(g => `<div class="ua"><label for="t_g_${g}">${bdg(g, g, 'xs')}${esc(gn(g))} <small>(${fmt(b.goods[g])}) · ${fmt1(G.price(S, dest, g))}</small></label><input type="number" inputmode="numeric" min="0" id="t_g_${g}" data-f="t_g_${g}" value="${esc(f['t_g_' + g] || '')}" placeholder="0"><button class="btn sm" data-act="all" data-k="t_g_${g}" data-n="${b.goods[g]}">${t('all')}</button></div>`).join('') : `<p class="mut sm">${t('noGoodsSell')}</p>`}
         <div class="ua"><label for="t_gold">${bdg('r2', 'r2', 'xs')}${t('goldToBuy')} <small>(${fmt(b.res[2])})</small></label><input type="number" inputmode="numeric" min="0" id="t_gold" data-f="t_gold" value="${esc(f.t_gold || '')}" placeholder="0"><button class="btn sm" data-act="all" data-k="t_gold" data-n="${Math.floor(b.res[2])}">${t('all')}</button></div>
-        <label class="fl" for="t_buy">${t('buyThere')}</label>
-        <select id="t_buy" data-f="t_buy"><option value="">${t('buyNothing')}</option><optgroup label="${esc(t('resGroup'))}">${['r0', 'r1'].map(k => `<option value="${k}" ${f.t_buy === k ? 'selected' : ''}>${esc(t(k))} · ${fmt1(G.buyPrice(S, dest, k))}</option>`).join('')}</optgroup><optgroup label="${esc(t('goodsGroup'))}">${D.GORDER.map(g => `<option value="${g}" ${f.t_buy === g ? 'selected' : ''}>${esc(gn(g))} · ${fmt1(G.buyPrice(S, dest, g))}${ex.includes(g) ? ' · ' + t('cheapTag') : ''}</option>`).join('')}</optgroup></select>
+        <h4>${t('buyThere')}</h4><p class="mut sm">${t('buyHow')}</p>
+        ${buyKeys(dest).map(k => `<div class="ua"><label for="t_b_${k}">${bdg(k, k, 'xs')}${esc(kn(k))} <small>· ${fmt1(G.buyPrice(S, dest, k))}${ex.includes(k) ? ' · ' + t('cheapTag') : ''}</small></label><input type="number" inputmode="numeric" min="0" id="t_b_${k}" data-f="t_b_${k}" value="${esc(f['t_b_' + k] || '')}" placeholder="0"><button class="btn sm" data-act="bfill" data-k="${k}">${t('bFill')}</button></div>`).join('')}
         ${G.orderFor(S, dest) ? `<div class="list">${orderRow(G.orderFor(S, dest), false)}</div>` : ''}
         ${repRow(dest)}
         <div id="pv" class="pv"></div>
@@ -7636,10 +7655,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         body = `<h4>${t('sold')}</h4>${Object.keys(r.sold).length ? `<div class="list">${Object.keys(r.sold).map(g => `<div class="li">${bdg(g, g, 'sm')}<span class="grow">${esc(gn(g))} × ${fmt(r.sold[g].q)}</span><b>+${fmt(r.sold[g].v)}</b>${ico('r2')}</div>`).join('')}</div>` : `<p class="mut">${t('none')}</p>`}
           ${r.order ? `<div class="tip ok">${ico('scroll')}<span><b>${esc(t('ordDone', { q: fmt(r.order.q), g: gn(r.order.g) }))}</b><br>${costHTML([r.order.res[0], r.order.res[1], r.order.gold])}</span></div>` : ''}
           ${r.repUp ? `<div class="tip ok">${ico('crown')}<span>${esc(t('repUp', { c: cn(r.city), n: repName(r.repUp) }))}</span></div>` : ''}
-          <h4>${t('bought')}</h4>${r.bought ? (r.bought.r != null ? `<div class="li">${bdg('r' + r.bought.r, 'r' + r.bought.r, 'sm')}<span class="grow">${esc(t('r' + r.bought.r))} × ${fmt(r.bought.q)}</span><b>−${fmt(r.bought.cost)}</b>${ico('r2')}</div>` : `<div class="li">${bdg(r.bought.g, r.bought.g, 'sm')}<span class="grow">${esc(gn(r.bought.g))} × ${fmt(r.bought.q)}</span><b>−${fmt(r.bought.cost)}</b>${ico('r2')}</div>`) : `<p class="mut">${t('none')}</p>`}
+          <h4>${t('bought')}</h4>${boughtL(r).length ? `<div class="list">${boughtL(r).map(x => x.r != null ? `<div class="li">${bdg('r' + x.r, 'r' + x.r, 'sm')}<span class="grow">${esc(t('r' + x.r))} × ${fmt(x.q)}</span><b>−${fmt(x.cost)}</b>${ico('r2')}</div>` : `<div class="li">${bdg(x.g, x.g, 'sm')}<span class="grow">${esc(gn(x.g))} × ${fmt(x.q)}</span><b>−${fmt(x.cost)}</b>${ico('r2')}</div>`).join('')}</div>` : `<p class="mut">${t('none')}</p>`}
           <div class="kv"><span>${t('goldBack')}</span><b>${fmt(r.gold)}</b></div>
           ${r.rev > 0 ? `<div class="kv"><span>${t('saleIncome')}</span><b class="okp">+${fmt(r.rev)} ${ico('r2')}</b></div>` : ''}${r.rev > 0 && r.dng != null && G.dng(r.dng).sell !== 1 ? `<div class="kv"><span>${t('roadBonus')}</span><span>${dangerTag(r.dng)} <b>${sellPct(r.dng)}</b></span></div>` : ''}
-          ${r.bought && r.bought.g ? (() => { const bc = bestCity(r.bought.g, 'max'); return `<div class="tip">${ico('help')}<span>${esc(t('tradeWorth', { q: fmt(r.bought.q), g: gn(r.bought.g), c: cn(bc.c), v: fmt(r.bought.q * bc.p) }))}</span></div>`; })() : ''}`;
+          ${boughtL(r).filter(x => x.g).slice(0, 3).map(x => { const bc = bestCity(x.g, 'max'); return `<div class="tip">${ico('help')}<span>${esc(t('tradeWorth', { q: fmt(x.q), g: gn(x.g), c: cn(bc.c), v: fmt(x.q * bc.p) }))}</span></div>`; }).join('')}`;
       } else if (r.type === 'ambush') {
         body = `<p>${r.win ? t('ambushWinText') : t('ambushLoseText')}</p>${powHTML(r)}
           <h4>${t('bandits')}</h4>${unitList(r.band, r.bandLoss)}<h4>${t('yourCaravan')}</h4>${unitList(r.mine, r.mineLoss)}
@@ -8035,11 +8054,14 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         h += `<div class="kv"><span>${t('estSale')}</span><b>${fmt(est)} ${ico('r2')}</b></div>`;
         const od = G.orderFor(S, f.t_dest);
         if (od && (cargo[od.g] || 0) >= od.q) { const k = G.orderBonus(S, f.t_dest); est += od.gold * k; h += `<div class="tip ok">${ico('scroll')}<span>${esc(t('ordWill', { q: fmt(od.q), g: gn(od.g) }))} ${costHTML([od.res[0] * k, od.res[1] * k, od.gold * k].map(Math.round))}</span></div>`; }
-        if (f.t_buy) {
-          const pr = G.buyPrice(S, f.t_dest, f.t_buy), q = Math.min(r.cap, Math.floor((gold + est) / pr));
-          h += `<div class="kv"><span>${t('estBuy')}</span><b>~${fmt(q)} ${esc(kn(f.t_buy))}</b></div>`;
-          if (q > 0 && !G.isRes(f.t_buy)) { const bc = bestCity(f.t_buy, 'max'); h += `<div class="tip">${ico('help')}<span>${esc(t('tradeTip', { q: fmt(q), g: gn(f.t_buy), c: cn(bc.c), p: fmt1(bc.p), v: fmt(q * bc.p) }))}</span></div>`; }
-          if (q > 0 && G.isRes(f.t_buy)) h += `<div class="tip">${ico('help')}<span>${esc(t('resTip2', { q: fmt(q), r: kn(f.t_buy) }))}</span></div>`;
+        const bl = buyForm(f.t_dest), bk = Object.keys(bl);
+        if (bk.length) {
+          const qT = bk.reduce((a, k) => a + bl[k], 0), cost = bk.reduce((a, k) => a + G.buyPrice(S, f.t_dest, k) * bl[k], 0);
+          h += `<div class="kv"><span>${t('estBuy')}</span><b>${fmt(qT)} ${t('loadU')} · ~${fmt(cost)} ${ico('r2')}</b></div>`;
+          if (qT > r.cap) h += `<p class="warnp">${t('buyOverCap', { n: fmt(r.cap) })}</p>`;
+          else if (cost > gold + est) h += `<p class="warnp">${t('buyOverGold')}</p>`;
+          for (const k of bk.filter(x => !G.isRes(x)).slice(0, 2)) { const bc = bestCity(k, 'max'); h += `<div class="tip">${ico('help')}<span>${esc(t('tradeTip', { q: fmt(bl[k]), g: gn(k), c: cn(bc.c), p: fmt1(bc.p), v: fmt(bl[k] * bc.p) }))}</span></div>`; }
+          for (const k of bk.filter(x => G.isRes(x))) h += `<div class="tip">${ico('help')}<span>${esc(t('resTip2', { q: fmt(bl[k]), r: kn(k) }))}</span></div>`;
         }
         h += `<div class="kv"><span>${t('travel')}</span><b>${dur(r.oneWay)} · ${t('roundTrip')} ${dur(r.oneWay * 2)}</b></div>${dngFx(r.danger)}`;
         if (r.danger < 2 && !(units.spy > 0)) h += `<p class="mut sm">${t('cvSpyTip')}</p>`;
@@ -8166,6 +8188,16 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'prem': ui.premPick = null; openSheet('prem'); break;
       case 'premsel': ui.premPick = +d.d; renderSheet(); break;
       case 'gemx': ui.form.x_g = ''; openSheet('gemx'); break;
+      case 'bfill': {
+        const f = ui.form, units = {};
+        for (const u of [...PACK, ...D.MIL, 'spy']) { const n = num('t_u_' + u); if (n) units[u] = n; }
+        const cap = G.cargoCap(units), bl = buyForm(f.t_dest); delete bl[d.k];
+        const room = Math.max(0, cap - Object.values(bl).reduce((a, x) => a + x, 0));
+        if (!cap) { toast(t('bFillNoPack'), 'bad'); break; }
+        f['t_b_' + d.k] = room ? String(room) : ''; const inp = document.getElementById('t_b_' + d.k); if (inp) inp.value = f['t_b_' + d.k];
+        if (!room) toast(t('bFillFull'), 'bad');
+        updPreview(); break;
+      }
       case 'supback': {
         const r = G.sendSupBack(S, d.b, +d.i, now());
         if (r.ok) { toast(r.merged ? t('supMerged') : t('supSent', { n: G.base(S, r.to) ? baseName(G.base(S, r.to)) : '' }), 'ok'); save(); render(); renderSheet(); }
@@ -8301,7 +8333,6 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         for (const k in f) if (k.startsWith('t_')) delete f[k];
         f.t_dest = dest;
         f.t_gold = String(Math.min(Math.floor(b.res[2]), 400));
-        f.t_buy = D.CITIES[dest].exp[0] || '';
         { const od = G.orderFor(S, dest); if (od && (b.goods[od.g] || 0) > 0) f['t_g_' + od.g] = String(Math.min(od.q, Math.floor(b.goods[od.g]))); }
         openSheet('trade'); break;
       }
@@ -8315,7 +8346,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         const b = cur(), f = ui.form, units = {}, cargo = {};
         for (const u of [...PACK, ...D.MIL, 'spy']) { const n = num('t_u_' + u); if (n) units[u] = n; }
         for (const g of D.GORDER) { const n = num('t_g_' + g); if (n) cargo[g] = n; }
-        const r = G.sendTrade(S, b.id, f.t_dest, units, cargo, num('t_gold'), f.t_buy || null, T);
+        const r = G.sendTrade(S, b.id, f.t_dest, units, cargo, num('t_gold'), buyForm(f.t_dest), T);
         if (r.ok) { toast(t('caravanLeft', { c: cn(f.t_dest) }) + ' ' + t('cancelHint'), 'ok'); closeSheet(); render(); save(); } else toast(errMsg(r), 'bad');
         break;
       }
@@ -8587,7 +8618,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (e.key === 'Escape' && ui.sheet) closeSheet();
   });
   document.addEventListener('input', e => { const f = e.target.dataset && e.target.dataset.f; if (f) { ui.form[f] = e.target.value; if (ui.sheet) updPreview(); if (f.startsWith('r_')) { const el = document.getElementById('uc-' + f.slice(2)); if (el) el.innerHTML = ucHTML(cur(), f.slice(2)); } } });
-  document.addEventListener('change', e => { const f = e.target.dataset && e.target.dataset.f; if (f === 't_dest') { ui.form.t_dest = e.target.value; const ex = D.CITIES[ui.form.t_dest].exp; ui.form.t_buy = ex[0] || ''; renderSheet(); } else if (f === 't_buy') { ui.form.t_buy = e.target.value; updPreview(); } });
+  document.addEventListener('change', e => { const f = e.target.dataset && e.target.dataset.f; if (f === 't_dest') { ui.form.t_dest = e.target.value; renderSheet(); } });
   document.addEventListener('focusout', () => { setTimeout(() => { if (ui.pending) { const a = document.activeElement; if (!(a && a.closest && a.closest('#view') && /INPUT|SELECT|TEXTAREA/.test(a.tagName))) render(); } }, 50); });
 
   const h = window.claude && window.claude.hot;
