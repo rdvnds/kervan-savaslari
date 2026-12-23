@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261223-233558">
+<meta name="kv-build" content="20261224-002333">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1220,6 +1220,15 @@ input,select{background:#fbf3df;border:1px solid #a88a56;color:var(--ink);border
 /* how many of a unit are in the village, under its portrait */
 .upt{display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1;border-radius:12px}
 .uhn{min-width:30px;padding:2px 6px;border-radius:9px;background:#3b2412;color:var(--gold2,#e8c876);font:800 12px/1.2 "Nunito",sans-serif;text-align:center;box-shadow:0 1px 2px rgba(0,0,0,.35)}
+/* village list: rename with the pencil */
+.bsrow{display:flex;align-items:center;gap:6px}
+.bsrow .li{flex:1;min-width:0}
+.renb{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #9c7c45;background:linear-gradient(#fbf1d8,#e6d0a2);color:#5a3a1a;display:grid;place-items:center;cursor:pointer}
+.renb .i{width:20px;height:20px}
+.renrow .grow{display:flex;flex-direction:column;gap:6px}
+.renrow{align-items:flex-start}
+.renrow input{width:100%;box-sizing:border-box;height:42px;min-height:0;max-height:42px;flex:0 0 auto;padding:6px 10px;font-size:16px}
+.renrow .acts{display:flex;gap:8px;justify-content:flex-end}
 
 </style>
 </head>
@@ -3650,10 +3659,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     // new layout: tabs, menu and account
     'nav.menu': 'Menü', 'nav.home': 'Köy', 'nav.account': 'Hesap', menuT: 'Menü', mEdit: 'Düzenle', mEditDone: 'Bitti', mEditHint: 'Yerlerini değiştirmek istediğin iki simgeye sırayla dokun. Bitince "Bitti"ye bas.', mReset: 'İlk sıraya dön', mResetDone: 'Menü ilk sırasına döndü',
     'mn.main': 'Ana Han', 'mn.recruit': 'Asker topla', 'mn.rally': 'İçtima meydanı', 'mn.mail': 'Mesajlar', 'mn.reports': 'Raporlar', 'mn.clan': 'Klan', 'mn.chat': 'Klan sohbeti', 'mn.inc': 'Gelen saldırılar', 'mn.rank': 'Sıralama', 'mn.profile': 'Profil', 'mn.overview': 'Genel bakış', 'mn.market': 'Pazar',
-    'mn.trade': 'Kervan seferi', 'mn.ledger': 'Kervan defteri', 'mn.gemx': 'Sarraf', 'mn.mass': 'Toplu işlemler', 'mn.sim': 'Simülatör', 'mn.marks': 'Harita işaretleri', 'mn.castle': 'Klan kalesi', 'mn.dip': 'Diplomasi', 'mn.book': 'Kitapçık', 'mn.bug': 'Hata bildir', 'mn.settings': 'Ayarlar', 'mn.world': 'Dünya haberleri', uHomeT: 'Bu köyde',
+    'mn.trade': 'Kervan seferi', 'mn.ledger': 'Kervan defteri', 'mn.gemx': 'Sarraf', 'mn.mass': 'Toplu işlemler', 'mn.sim': 'Simülatör', 'mn.marks': 'Harita işaretleri', 'mn.castle': 'Klan kalesi', 'mn.dip': 'Diplomasi', 'mn.book': 'Kitapçık', 'mn.bug': 'Hata bildir', 'mn.settings': 'Ayarlar', 'mn.world': 'Dünya haberleri', renB: '{n} adını değiştir', renHint: 'Köyün adını değiştirmek için yanındaki kaleme dokun. Ad en fazla 24 harf olur ve haritada herkese görünür.', uHomeT: 'Bu köyde',
     recS: 'bütün eğitim binaları', recNo: 'Henüz kurulmadı: {b}', rallyS: 'askerler ve seferler', rallyMap: 'Haritadan hedef seç', rallyHint: 'Saldırı ve destek göndermek için haritada bir köye ya da kervana dokun.',
     accNoName: 'İsimsiz oyuncu', accRank: '{n}. sırada', accVils: '{n} köy', accGemsH: 'Mücevher ve Premium', accGemsL: 'Mücevherler', accBal: 'Bakiye: {n}', accShopS: 'Mücevher paketleri', accPasif: 'Pasif', accGemxS: 'Hammaddeyi mücevhere çevir',
-    accAccH: 'Hesap', accLogin: 'Hesap ve giriş', accClock: 'saat ve bağlantı', accSetH: 'Ayarlar', accSetS: 'Dil, köy adı, rehber, yeni oyun', accUpdS: 'Son 5 güncelleme', accHelpH: 'Yardım', accBugS: 'Yöneticiye yaz',
+    accAccH: 'Hesap', accLogin: 'Hesap ve giriş', accClock: 'saat ve bağlantı', accSetH: 'Ayarlar', accSetS: 'Dil, rehber, duyuru, yeni oyun', accUpdS: 'Son 5 güncelleme', accHelpH: 'Yardım', accBugS: 'Yöneticiye yaz',
     // incoming tags, report sharing, map marks and filter, mass actions, night bonus
     itagT: 'Etiket', itagPh: 'Kendi notun (ör. 2. dalga)', itagDel: 'Etiketi kaldır', itagHint: 'Etiketler sadece senin telefonunda görünür; saldırı listesinde hangisinin ne olduğunu ayırmana yarar.', itagSaved: 'Etiket kaydedildi', itagRemoved: 'Etiket kaldırıldı',
     'itag.gov': 'Vali', 'itag.fake': 'Sahte', 'itag.clear': 'Temizlik', 'itag.spy': 'Casus', 'itag.big': 'Büyük ordu',
@@ -3791,10 +3800,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   Object.assign(L.en, {
     'nav.menu': 'Menu', 'nav.home': 'Village', 'nav.account': 'Account', menuT: 'Menu', mEdit: 'Edit', mEditDone: 'Done', mEditHint: 'Tap two icons one after the other to swap them. Tap "Done" when you are finished.', mReset: 'Back to the first order', mResetDone: 'The menu is back in its first order',
     'mn.main': 'Main Hall', 'mn.recruit': 'Recruit', 'mn.rally': 'Rally point', 'mn.mail': 'Messages', 'mn.reports': 'Reports', 'mn.clan': 'Clan', 'mn.chat': 'Clan chat', 'mn.inc': 'Incoming', 'mn.rank': 'Rankings', 'mn.profile': 'Profile', 'mn.overview': 'Overview', 'mn.market': 'Market',
-    'mn.trade': 'New caravan', 'mn.ledger': 'Caravan ledger', 'mn.gemx': 'Money Changer', 'mn.mass': 'Mass actions', 'mn.sim': 'Simulator', 'mn.marks': 'Map marks', 'mn.castle': 'Clan castle', 'mn.dip': 'Diplomacy', 'mn.book': 'Guidebook', 'mn.bug': 'Report a bug', 'mn.settings': 'Settings', 'mn.world': 'World news', uHomeT: 'In this village',
+    'mn.trade': 'New caravan', 'mn.ledger': 'Caravan ledger', 'mn.gemx': 'Money Changer', 'mn.mass': 'Mass actions', 'mn.sim': 'Simulator', 'mn.marks': 'Map marks', 'mn.castle': 'Clan castle', 'mn.dip': 'Diplomacy', 'mn.book': 'Guidebook', 'mn.bug': 'Report a bug', 'mn.settings': 'Settings', 'mn.world': 'World news', renB: 'Rename {n}', renHint: 'Tap the pencil next to a village to rename it. Names are up to 24 letters and everyone sees them on the map.', uHomeT: 'In this village',
     recS: 'all training buildings', recNo: 'Not built yet: {b}', rallyS: 'troops and marches', rallyMap: 'Pick a target on the map', rallyHint: 'To send an attack or support, tap a village or a caravan on the map.',
     accNoName: 'Unnamed player', accRank: 'rank {n}', accVils: '{n} villages', accGemsH: 'Gems and Premium', accGemsL: 'Gems', accBal: 'Balance: {n}', accShopS: 'Gem packs', accPasif: 'Inactive', accGemxS: 'Turn resources into gems',
-    accAccH: 'Account', accLogin: 'Account and sign-in', accClock: 'clock and connection', accSetH: 'Settings', accSetS: 'Language, village name, guide, new game', accUpdS: 'The last 5 updates', accHelpH: 'Help', accBugS: 'Write to the admin',
+    accAccH: 'Account', accLogin: 'Account and sign-in', accClock: 'clock and connection', accSetH: 'Settings', accSetS: 'Language, guide, announcements, new game', accUpdS: 'The last 5 updates', accHelpH: 'Help', accBugS: 'Write to the admin',
     itagT: 'Tag', itagPh: 'Your own note (e.g. 2nd wave)', itagDel: 'Remove tag', itagHint: 'Tags are only shown on your phone; they help you tell the attacks in the list apart.', itagSaved: 'Tag saved', itagRemoved: 'Tag removed',
     'itag.gov': 'Governor', 'itag.fake': 'Fake', 'itag.clear': 'Clearing', 'itag.spy': 'Spy', 'itag.big': 'Big army',
     incShare: 'Tell my clan', incShareMsg: '⚔ Attack coming: {from} · {b} → {to} · arrives {t}', incShared: 'Posted in clan chat',
@@ -4053,7 +4062,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Bir saldırıda kaç Vali olursa olsun **yalnız biri sayılır**. Vali\'leri ayrı saldırılarla gönder: 4 dalga çoğu zaman yeter, **5 dalga** sadakati en az 100 düşürür ve köy kesin senin olur.',
         'Saldırı ekranında **Saldırı ekle** ile dalga dalga saldırı kur: her basış son dalganın kopyasını ekler, sayıları istediğin gibi değiştirirsin. Dalgalar birlikte yürür ve hedefe sırayla, milisaniye arayla girer. Sınır yok.',
         'Sadakat 0 olunca köy senin olur ve bir Vali harcanır.',
-        'Her köyün birlikleri, kaynakları ve sıraları kendinedir. Genel bakış seçili köyü gösterir; köyler arasında pencerenin üstündeki köy adlarıyla ya da sol üstteki köy adından geçersin.',
+        'Her köyün birlikleri, kaynakları ve sıraları kendinedir. Genel bakış seçili köyü gösterir; köyler arasında pencerenin üstündeki köy adlarıyla ya da sol üstteki köy adından geçersin. Aynı listede köy adının yanındaki **kalemle** köyünün adını değiştirirsin.',
         'İlk dalgayı Vali\'siz güçlü bir temizlik saldırısı yap, Vali\'leri arkasından gönder. Sadakat saatte yaklaşık 10 geri dolar.',
         'Bir oyuncunun **son köyü fethedilemez**. Haydut kaleleri de fethedilebilir.',
         '**Fetheden birlikler köyde kalır**: köyü alan saldırı dalgasının sağ kalan askerleri (Vali hariç) eve dönmez, yeni köyde **destek** olarak kalır. Genel bakıştaki **İçtima meydanı** bölümünde görünürler.',
@@ -4243,7 +4252,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'However many Governors ride in one attack, **only one counts**. Send Governors in separate attacks: 4 waves are usually enough, and **5 waves** drop loyalty by at least 100, so the village is surely yours.',
         'On the attack screen, build waves with **Add attack**: each tap adds a copy of the last wave and you change the numbers as you like. The waves march together and hit the target one after another, milliseconds apart. No limit.',
         'At 0 the village is yours and one Governor is used up.',
-        'Each village has its own troops, resources and queues. The overview shows the chosen village; switch with the village names at the top of that window or with the village name at the top left.',
+        'Each village has its own troops, resources and queues. The overview shows the chosen village; switch with the village names at the top of that window or with the village name at the top left. In the same list, the **pencil** next to a village name renames that village.',
         'Make the first wave a strong clearing attack without a Governor and send the Governors behind it. Loyalty refills by about 10 an hour.',
         'A player\'s **last village cannot be conquered**. Bandit forts can be conquered too.',
         '**The conquering troops stay**: the surviving soldiers of the wave that takes a village (minus the Governor) do not go home; they stay in the new village as **support**. They show in the **Rally point** part of the overview.',
@@ -8757,6 +8766,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   }
   // update notes: every new version shows its notes once; Settings keeps the last 5
   const CHANGELOG = [
+    { id: 38, d: '2026-12-24', tr: ['Köy adı artık sol üstteki köy adına dokununca açılan listeden, adın yanındaki kalemle değiştiriliyor (Ayarlar\'dan kaldırıldı). Tek köyü olanlar da bu listeyi açabiliyor.'],
+      en: ['Rename a village with the pencil next to its name in the list that opens from the village name at the top left (no longer in Settings). Players with one village can open this list too.'] },
     { id: 37, d: '2026-12-23', tr: ['Profil, Sıralama ve Mesajlar artık ayrı ekranlar; birine girince diğerlerinin sekmeleri çıkmıyor.', 'Dünya haberleri menüde ayrı bir simge oldu (Raporların içinden çıktı).', 'Asker topla ekranında ve eğitim binalarında her birimin resminin altında o köyde kaç tane olduğu yazıyor.'],
       en: ['Profile, Rankings and Messages are separate screens now; opening one no longer shows tabs for the others.', 'World news has its own icon in the menu (it is no longer inside Reports).', 'On the Recruit screen and in training buildings, each unit\'s picture shows how many of it are in that village.'] },
     { id: 36, d: '2026-12-23', tr: ['Yeni düzen: alt sekmeler artık Menü, Köy, Harita, Görevler ve Hesap.', 'Menü\'de oyunun bütün ekranları kendi çizdiğimiz tarih temalı simgelerle iki sayfada durur; "Düzenle" ile simgelerin yerini değiştirebilirsin. Menüden açılan ekranlarda soldaki "Menü" düğmesi geri götürür.', 'Yeni "Asker topla" ekranı: bütün eğitim binaları tek ekranda. Yeni "İçtima meydanı": köydeki birlikler ve seferler.', 'Mücevher, Premium, hesap, ayarlar, güncellemeler ve yardım artık Hesap sekmesinde; üstteki ayarlar düğmesi kalktı.'],
@@ -9571,7 +9582,6 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       const b = cur();
       return `<div class="sh-h">${ico('gear', 'big')}<div><h2>${t('settings')}</h2></div></div>
         <h4>${t('language')}</h4><div class="langs">${L.LANGS.map(x => `<button class="btn${x.c === ui.lang ? ' pri' : ''}" data-act="lang" data-c="${x.c}" ${x.on ? '' : 'aria-disabled="true"'}>${esc(x.n)}${x.on ? '' : ` <small>${t('soon')}</small>`}</button>`).join('')}</div>
-        <h4>${t('baseName')}</h4><div class="ua"><input type="text" id="s_name" data-f="s_name" maxlength="24" value="${esc(ui.form.s_name != null ? ui.form.s_name : (b.name || ''))}" placeholder="${esc(t('myBase'))}"><button class="btn pri" data-act="rename">${t('save')}</button></div>
         ${latestNews() ? `<h4>${t('newsT')}</h4><button class="btn wide" data-act="news">${ico('scroll')}${esc(String(latestNews().title || t('newsT')))}</button>` : ''}
         <h4>${t('guideSet')}</h4><button class="btn wide" data-act="guideset">${ico('target')}${t('guideSet')}: <b>${S.guideOff ? t('guideOffL') : t('guideOn')}</b></button>
         <h4>${t('help')}</h4><button class="btn wide" data-act="updates">${ico('up')}${t('updsT')}</button><button class="btn wide" data-act="book">${ico('book')}${t('howTo')} · ${t('bookT')}</button><button class="btn wide" data-act="bug">${ico('warn')}${t('bugT')}</button>
@@ -9724,7 +9734,11 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         <div id="pv" class="pv"></div><button class="btn pri wide" data-act="msall" id="sendBtn">${ico('send')}${t('shipAll')}</button><p class="mut sm">${t('shipHint')}</p>`;
     },
     bases() {
-      return `<div class="sh-h">${ico('home', 'big')}<div><h2>${t('myBases')}</h2></div></div><div class="list">${G.myBases(S).map(b => `<button class="li${b.id === cur().id ? ' curq' : ''}" data-act="switch" data-id="${b.id}">${ico('wall')}<span class="grow"><b>${esc(baseName(b))}</b><small>${fmt(G.basePts(b))} ${t('points')}</small></span></button>`).join('')}</div>`;
+      const ed = ui.renId;
+      return `<div class="sh-h">${ico('home', 'big')}<div><h2>${t('myBases')}</h2></div></div><div class="list">${G.myBases(S).map(b => b.id === ed
+        ? `<div class="li renrow">${ico('wall')}<div class="grow"><input type="text" id="ren_name" data-f="ren_name" maxlength="24" value="${esc(ui.form.ren_name != null ? ui.form.ren_name : (b.name || ''))}" placeholder="${esc(t('myBase'))}" aria-label="${esc(t('baseName'))}"><div class="acts"><button class="btn sm" data-act="ren0">${t('cancel')}</button><button class="btn sm pri" data-act="rensave" data-id="${esc(b.id)}">${t('save')}</button></div></div></div>`
+        : `<div class="bsrow"><button class="li${b.id === cur().id ? ' curq' : ''}" data-act="switch" data-id="${esc(b.id)}">${ico('wall')}<span class="grow"><b>${esc(baseName(b))}</b><small>${fmt(G.basePts(b))} ${t('points')} · ${Math.round(b.xy[0])}|${Math.round(b.xy[1])}</small></span></button><button class="ib renb" data-act="renb" data-id="${esc(b.id)}" aria-label="${esc(t('renB', { n: baseName(b) }))}">${ico('edit')}</button></div>`).join('')}</div>
+        <p class="mut sm">${t('renHint')}</p>`;
     },
     book(p) {
       const B = (window.KBOOK && (window.KBOOK[ui.lang] || window.KBOOK.tr)) || [];
@@ -10408,7 +10422,15 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'reset2': { ui.confirmReset = false; const keep = { pname: S.pname, chatSeen: S.chatSeen }; S = G.newGame(now(), K && K.uid ? { xy: K.findSpot(null, null) } : {}); if (keep.pname) { S.pname = keep.pname; S.prot = now() + K.PROT; } S.chatSeen = keep.chatSeen; if (K && K.uid) { K.sync(S); K.publish(S, true); } } ui.form = {}; ui.view = 'home'; ui.centered = false; save(); closeSheet(); render(); setTimeout(() => openSheet('help'), 250); break;
       case 'switch': S.cur = d.id; closeSheet(); ui.centered = false; render(); break;
       case 'gear': ui.confirmReset = false; openSheet('settings'); break;
-      case 'bases': if (G.myBases(S).length > 1) openSheet('bases'); else openSheet('b', { k: 'main' }); break;
+      case 'bases': ui.renId = null; delete ui.form.ren_name; openSheet('bases'); break;
+      case 'renb': ui.renId = d.id; delete ui.form.ren_name; renderSheet(); setTimeout(() => { const el = $('#ren_name'); if (el) { el.focus(); el.select(); } }, 50); break;
+      case 'ren0': ui.renId = null; delete ui.form.ren_name; renderSheet(); break;
+      case 'rensave': {
+        const b = G.base(S, d.id); if (!b || b.owner !== 'me') break;
+        let n = String(ui.form.ren_name != null ? ui.form.ren_name : (b.name || '')).trim().slice(0, 24); if (n && KS) n = KS.clean(n);
+        b.name = n; ui.renId = null; delete ui.form.ren_name; save(); renderTop(); renderSheet(); requestRender(); toast(t('saved'), 'ok');
+        break;
+      }
       case 'alert': if (pIncoming().some(x => x.t1 > now())) openSheet('incoming'); else { closeSheet(); ui.view = 'home'; render(); window.scrollTo(0, 0); } break;
       case 'incd': openSheet('incd', { id: d.id }); break;
       case 'close': closeSheet(); break;
