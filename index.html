@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261223-174354">
+<meta name="kv-build" content="20261223-184606">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1028,6 +1028,56 @@ input,select{background:#fbf3df;border:1px solid #a88a56;color:var(--ink);border
 #map .cvu .cml{fill:#7a5530}
 .simx{margin-top:8px;padding-top:6px;border-top:1px dashed rgba(120,90,50,.35)}
 
+/* caravans on the map: walking camel trains, fixed size on screen */
+.mapcv{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.cvk{position:absolute;left:0;top:0;width:46px;height:28px;margin:-24px 0 0 -23px;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer;transform-origin:23px 24px;will-change:transform;-webkit-tap-highlight-color:transparent}
+.cvk svg{display:block;width:46px;height:28px;overflow:visible;filter:drop-shadow(0 1px 1px rgba(30,18,6,.55))}
+.cvk.lf .tr{transform:translateX(46px) scaleX(-1)}
+.cvk .bd{fill:#9a6a36;stroke:#3a2410;stroke-width:.7;stroke-linejoin:round}
+.cvk .lg path{stroke:#3a2410;stroke-width:1.5;stroke-linecap:round;fill:none}
+.cvk .cl{fill:#b3352b;stroke:#3a2410;stroke-width:.5}
+.cvk .pk{fill:#d9c08a;stroke:#3a2410;stroke-width:.5}
+.cvk .rd{fill:#f2e6c8;stroke:#3a2410;stroke-width:.5}
+.cvk .rh{fill:#c58f62;stroke:#3a2410;stroke-width:.45}
+.cvk .rt{fill:#fff;stroke:#3a2410;stroke-width:.35}
+.cvk .rg{fill:rgba(255,246,220,.28);stroke:#f1e2b8;stroke-width:1.4;stroke-dasharray:3 2}
+.cvk.sp .rg{fill:rgba(47,196,177,.22);stroke:#2fc4b1;stroke-dasharray:none}
+.cvk.sp .cl{fill:#0c8f80}
+.cvk.me .rg{fill:rgba(240,196,70,.28);stroke:#f0c446;stroke-dasharray:none}
+.cvk.me .cl{fill:#d9a021}
+.cvk.cl .rg{fill:rgba(70,130,230,.22);stroke:#5b8fe6;stroke-dasharray:none}
+.cvk .lg{transform-box:fill-box;transform-origin:50% 0;animation:cvLeg .62s ease-in-out infinite alternate}
+.cvk .lg.b{animation-delay:-.31s}
+.cvk .cm{animation:cvBob .31s ease-in-out infinite alternate}
+.cvk .c2{animation-delay:-.1s}.cvk .c3{animation-delay:-.2s}
+.cvk .c2 .lg{animation-delay:-.2s}.cvk .c2 .lg.b{animation-delay:-.51s}
+.cvk .c3 .lg{animation-delay:-.42s}.cvk .c3 .lg.b{animation-delay:-.11s}
+.cvk.slow .lg,.cvk.slow .cm{animation-duration:1.25s}
+@keyframes cvLeg{from{transform:rotate(18deg)}to{transform:rotate(-18deg)}}
+@keyframes cvBob{from{transform:translateY(0)}to{transform:translateY(-.9px)}}
+@media (prefers-reduced-motion:reduce){.cvk .lg,.cvk .cm{animation:none}}
+#map .cvway{fill:none;stroke:#4a2e14;stroke-width:.22;stroke-dasharray:.25 .55;stroke-linecap:round;opacity:.5}
+#map .cvway.sp{stroke:#0c8f80;opacity:.7}
+
+/* clan diplomacy */
+#map .vil.al .own{fill:#17b6c9;stroke:#7fe6f2;opacity:1}#map .vil.nap .own{fill:#9a5ad6;stroke:#cfa8f5;opacity:1}#map .vil.en .own{fill:#d4145a;stroke:#ff7aa2;opacity:1}
+.maplg .sq.al,.maphov .sq.al{background:#17b6c9}.maplg .sq.nap,.maphov .sq.nap{background:#9a5ad6}.maplg .sq.en,.maphov .sq.en{background:#d4145a}
+.ml.al,.ml.nap,.ml.en{background:var(--parch),linear-gradient(#f7ebcf,#e6cf9f);background-color:#f1e1bd}
+.ml.al{color:#0b6672;box-shadow:inset 0 1.5px 0 #17b6c9,inset 0 -1.5px 0 #17b6c9}
+.ml.nap{color:#5a2a8f;box-shadow:inset 0 1.5px 0 #9a5ad6,inset 0 -1.5px 0 #9a5ad6}
+.ml.en{color:#8c0b38;box-shadow:inset 0 1.5px 0 #d4145a,inset 0 -1.5px 0 #d4145a}
+.dipdot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px;background:#bba98a;border:1px solid rgba(60,35,10,.45);flex:none}
+.dipdot.al{background:#17b6c9}.dipdot.nap{background:#9a5ad6}.dipdot.en{background:#d4145a}
+.dipacts .btn{flex:1}
+.dipp{display:flex;align-items:center;font-weight:700;font-size:13px;padding:6px 10px;border-radius:9px;margin:6px 0}
+.dipp.al{background:rgba(23,182,201,.14);color:#0b6672}.dipp.nap{background:rgba(154,90,214,.14);color:#5a2a8f}.dipp.en{background:rgba(212,20,90,.12);color:#8c0b38}
+/* rankings */
+.rkc{display:flex;gap:6px;overflow-x:auto;padding:0 2px 10px;scrollbar-width:none}
+.rkc::-webkit-scrollbar{display:none}
+.rkchip{flex:none;min-height:36px;padding:0 13px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:13px;color:var(--ink);cursor:pointer;white-space:nowrap}
+.rkchip.on{background:var(--tur);border-color:var(--tur);color:#fff}
+.rkgap{text-align:center;margin:2px 0}
+
 </style>
 </head>
 <body>
@@ -1097,7 +1147,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     sceneLabel: 'Kervansarayın: binalara dokun', cancel: 'İptal', buildQueue: 'İnşaat sırası', queueEmpty: 'Şu an inşaat yok. Bir bina seç ve yükselt.',
     production: 'Üretim', perHour: '/saat', capacity: 'Ambar kapasitesi', tradeSlots: 'Ticaret yeri', maxLevel: 'Azami seviye',
     build: 'İnşa et', lvl: 'Seviye {n}', notBuilt: 'İnşa edilmedi', buildings: 'Binalar', foot: 'Kervan Savaşları · ilk sürüm',
-    'map.home': 'Kervansarayım', 'map.cvs': 'Yoldaki kervanlar', 'map.cvsHint': 'Toz bulutları rakip kervanlardır. Ne taşıdıklarını görmek için casus gönder.',
+    'map.home': 'Kervansarayım', 'map.cvs': 'Yoldaki kervanlar', 'map.cvsHint': 'Haritada yürüyen develer kervanlardır. Ne taşıdıklarını görmek için casus gönder.',
     rumor: 'Söylenti: bir kervan', caravan: 'Kervan',
     'st.att': 'Saldırı', 'st.def': 'Savunma (piyade/süvari/okçu)', 'st.carry': 'Taşıma', 'st.spd': 'Yavaşlık (sn/alan)',
     'mv.incoming': 'Baskın geliyor: {from}', 'mv.back': 'Dönüyor', 'mv.trade': 'Ticaret', 'mv.spy': 'Casuslar', 'mv.raid': 'Yağma', 'mv.hijack': 'Kaçırma', 'mv.conquer': 'Fetih',
@@ -1124,7 +1174,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     'act.spy': 'Casus gönder', 'act.raid': 'Yağmala', 'act.conquer': 'Fethet', 'act.hijack': 'Kaçır',
     needSpies: 'Casus göndermek için Casus Loncası kurup casus eğitmelisin.', needGov: 'Fetih için Divanhane\'de Vali eğitmelisin.',
     cvGone: 'Bu kervan artık yolda değil.', arrives: 'Şehre varış', size: 'Büyüklük', cargo: 'Yük', guards: 'Muhafızlar ve hayvanlar',
-    rumorText: 'Bu kervanın nereye gittiğini görüyorsun ama kimin olduğunu, ne taşıdığını ve kaç muhafızı olduğunu bilmiyorsun. Saldırmadan önce casus gönder.',
+    rumorText: 'Bu kervanın nereye gittiğini görüyorsun ama kimin olduğunu, ne taşıdığını ve kaç muhafızı olduğunu bilmiyorsun. Casus gönderirsen içini görürsün ve kervan ürküp yavaşlar. İstersen casussuz da yağmalayabilir ya da kaçırabilirsin.',
     hijackHint: 'Yağma yükün bir kısmını alır. Kaçırmada her Kervanbaşı sadakati düşürür; sıfırlanınca hayvanlar ve tüm yük senin olur.',
     spyIntro: 'Casuslar hedefe ulaşıp bilgi toplar. Ne kadar çok casus, o kadar yüksek başarı şansı. Yakalanırlarsa geri dönmezler.',
     all: 'Tümü', sendSpies: 'Casusları gönder', 'actHint.raid': 'Kazanırsan taşıyabildiğin kadarını alırsın.',
@@ -1149,7 +1199,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     h1t: 'Kervansarayını büyüt', h1: 'Tarlalar, Atölye ve Han Odaları erzak, malzeme ve altın üretir. Yükselttikçe üretim artar.',
     h2t: 'Ucuza al, pahalıya sat', h2: 'Pazar sekmesinden kervan gönder. Her şehir bazı malları ucuza satar, bazılarını pahalıya alır.',
     h3t: 'Kervanını koru', h3: 'Diğer oyuncular kervanını casuslayıp yağmalayabilir. Kervanının yanına muhafız kat.',
-    h4t: 'Casus gönder, sonra vur', h4: 'Haritadaki toz bulutları rakip kervanlardır. Önce casus gönder, sonra yağmala ya da Kervanbaşı ile kaçır.',
+    h4t: 'Kervan avı', h4: 'Haritada yürüyen develer rakip kervanlardır. Doğrudan yağmalayabilir ya da Kervanbaşı ile kaçırabilirsin; önce casus gönderirsen muhafızları görür, kervanı yavaşlatırsın.',
     h5t: 'Fethet', h5: 'Divanhane\'de Vali yetiştir ve haydut kervansaraylarını fethet. Baskınlara karşı evde Sur ve muhafız tut.',
     proto: 'Bu dünya bizim: şehirler hayali ama her biri gerçek tarihteki bir yerden esinlendi. Haritada arkadaşların ve haydut kervansarayları var. İlerlemen hesabına kaydedilir.', start: 'Başla',
     awayTitle: 'Sen yokken', awayFor: '{t} boyunca kervansarayın çalıştı', awayFull: 'Ambarın dolu ({c}). Ambar dolunca üretim durur; ambarı yükselt ya da kaynakları harca.', awayFullN: '{n} köyünde ambar dolu. Ambar dolunca üretim durur.', awayStoreUp: 'Ambarı yükselt', awayBuilt: 'Biten inşaat', awayTrained: 'Eğitilen', gained: 'Üretilen', newReports: 'Yeni rapor', continue: 'Devam',
@@ -1221,7 +1271,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     sceneLabel: 'Your caravanserai: tap a building', cancel: 'Cancel', buildQueue: 'Build queue', queueEmpty: 'Nothing is being built. Pick a building and upgrade it.',
     production: 'Production', perHour: '/hour', capacity: 'Storage', tradeSlots: 'Trade slots', maxLevel: 'Max level',
     build: 'Build', lvl: 'Level {n}', notBuilt: 'Not built', buildings: 'Buildings', foot: 'Caravan Wars · first version',
-    'map.home': 'My caravanserai', 'map.cvs': 'Caravans on the road', 'map.cvsHint': 'Dust clouds are rival caravans. Send spies to see what they carry.',
+    'map.home': 'My caravanserai', 'map.cvs': 'Caravans on the road', 'map.cvsHint': 'The walking camels on the map are caravans. Send spies to see what they carry.',
     rumor: 'Rumour: a caravan', caravan: 'Caravan',
     'st.att': 'Attack', 'st.def': 'Defence (infantry/cavalry/archer)', 'st.carry': 'Carry', 'st.spd': 'Slowness (s/field)',
     'mv.incoming': 'Raid incoming: {from}', 'mv.back': 'Returning', 'mv.trade': 'Trade', 'mv.spy': 'Spies', 'mv.raid': 'Plunder', 'mv.hijack': 'Hijack', 'mv.conquer': 'Conquest',
@@ -1248,7 +1298,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     'act.spy': 'Send spies', 'act.raid': 'Plunder', 'act.conquer': 'Conquer', 'act.hijack': 'Hijack',
     needSpies: 'To send spies, build the Spy Guild and train spies.', needGov: 'To conquer, train a Governor in the Council Hall.',
     cvGone: 'This caravan is no longer on the road.', arrives: 'Reaches the city in', size: 'Size', cargo: 'Cargo', guards: 'Guards and animals',
-    rumorText: 'You can see where this caravan is heading, but not whose it is, what it carries or how many guards it has. Send spies before you attack.',
+    rumorText: 'You can see where this caravan is heading, but not whose it is, what it carries or how many guards it has. Spies show what is inside and spook it so it slows down. You can also plunder or hijack it without spying.',
     hijackHint: 'Plunder takes part of the cargo. When hijacking, each Caravan Master lowers loyalty; at zero, the animals and all the cargo are yours.',
     spyIntro: 'Spies reach the target and gather information. More spies mean better odds. Caught spies don\'t come back.',
     all: 'All', sendSpies: 'Send the spies', 'actHint.raid': 'If you win, you take as much as you can carry.',
@@ -1273,7 +1323,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     h1t: 'Grow your caravanserai', h1: 'Fields, Workshop and Guest Rooms produce provisions, materials and gold. Upgrade them to produce more.',
     h2t: 'Buy low, sell high', h2: 'Send caravans from the Market tab. Each city sells some goods cheaply and pays well for others.',
     h3t: 'Guard your caravan', h3: 'Other players can spy on your caravan and raid it. Send guards along with your caravan.',
-    h4t: 'Spy first, then strike', h4: 'Dust clouds on the map are rival caravans. Send spies first, then plunder them or hijack them with a Caravan Master.',
+    h4t: 'Caravan hunting', h4: 'The walking camels on the map are rival caravans. Plunder them or hijack them with a Caravan Master; spy first to see the guards and slow the caravan down.',
     h5t: 'Conquer', h5: 'Raise Governors in the Council Hall and take over bandit caravanserais. Keep walls and guards at home against raids.',
     proto: 'This world is our own: the cities are invented, but each is inspired by a real place in history. Your friends and bandit strongholds share the map. Your progress is saved to your account.', start: 'Start',
     awayTitle: 'While you were away', awayFor: 'Your caravanserai kept working for {t}', awayFull: 'Your storehouse is full ({c}). Production stops when it is full; upgrade it or spend resources.', awayFullN: 'The storehouse is full in {n} of your villages. Production stops when it is full.', awayStoreUp: 'Upgrade storehouse', awayBuilt: 'Finished building', awayTrained: 'Trained', gained: 'Produced', newReports: 'New reports', continue: 'Continue',
@@ -1806,15 +1856,96 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (!host || host.owner !== 'me' || !host.sup || !host.sup[i]) return { ok: false, err: 'x' };
     const g = host.sup[i], home = G.base(s, g.from), units = snap(g.units);
     host.sup.splice(i, 1);
+    if (g.uid) { outbox(s, { type: 'hit', to: g.uid, at: now, k: 'supret', sid: g.sid, units, from: host.id }); return { ok: true, player: true }; }
     if (!home || home.owner !== 'me') { for (const u in units) host.units[u] = (host.units[u] || 0) + units[u]; return { ok: true, merged: true }; }
     const spd = G.speed(units) * G.ATK_SPD, t2 = now + Math.max(1, dist(host.xy, home.xy) * spd);
     s.moves.push({ id: s.nid++, kind: 'atk', action: 'sup', home: home.id, tgt: { t: 'base', id: host.id }, units, pts: [host.xy, home.xy], spd, legT0: now, t0: now, t1: now, t2, phase: 'back', amb: [], loot: { res: [0, 0, 0], goods: {} } });
     return { ok: true, t2, to: home.id };
   };
+  // ---------- support (TW): troops sent to stand in one of my other villages or in a clan mate's village
+  //   my troops in a clan mate's village are kept in s.psup = [{ sid, uid, bid, home, units, name, pn, xy }]
+  G.supOk = units => Object.keys(units).every(u => D.U[u] && !D.U[u].pack);
+  G.planSup = (s, baseId, tgt, units, now) => {
+    const base = G.base(s, baseId); if (!base || base.owner !== 'me') return { ok: false, err: 'gone' };
+    const e = checkUnits(base, units); if (e) return { ok: false, err: e === 'none' ? 'noUnits' : 'units' };
+    if (!G.supOk(units)) return { ok: false, err: 'supPack' };
+    const tb = tgt && tgt.t === 'base' ? G.base(s, tgt.id) : null;
+    if (!tb || tb.id === baseId) return { ok: false, err: 'gone' };
+    if (tb.owner !== 'me' && !(tb.owner === 'pl' && tb.uid && G.hooks.canSup && G.hooks.canSup(tb.uid))) return { ok: false, err: 'supClan' };
+    const spd = G.speed(units) * G.ATK_SPD;
+    return { ok: true, t1: now + Math.max(1, dist(base.xy, tb.xy) * spd), spd, units };
+  };
+  G.sendSup = (s, baseId, tgt, units, now) => {
+    G.advance(s, now);
+    const p = G.planSup(s, baseId, tgt, units, now); if (!p.ok) return p;
+    const base = G.base(s, baseId), tb = G.base(s, tgt.id), u = {};
+    for (const k in units) { const n = Math.floor(units[k] || 0); if (n > 0) { u[k] = n; base.units[k] -= n; } }
+    clean(base.units);
+    s.moves.push({ id: s.nid++, kind: 'atk', action: 'sup', home: baseId, tgt: { t: 'base', id: tb.id }, units: u, pts: [base.xy.slice(), tb.xy.slice()], spd: p.spd, legT0: now, t0: now, t1: p.t1, phase: 'out', amb: [], loot: { res: [0, 0, 0], goods: {} } });
+    return { ok: true, t1: p.t1 };
+  };
+  function supArrive(s, m) {
+    const tb = G.base(s, m.tgt.id), units = snap(m.units);
+    if (tb && tb.owner === 'me') {
+      tb.sup = tb.sup || [];
+      const g = tb.sup.find(x => x.from === m.home && !x.uid);
+      if (g) for (const u in units) g.units[u] = (g.units[u] || 0) + units[u]; else tb.sup.push({ from: m.home, units });
+      s.moves.splice(s.moves.indexOf(m), 1);
+      report(s, { type: 'sup', home: m.home, to: tb.id, name: tb.name, units, ok: true });
+      return;
+    }
+    if (tb && tb.owner === 'pl' && tb.uid && (!G.hooks.canSup || G.hooks.canSup(tb.uid))) {
+      const sid = m.home + ':' + m.id + ':' + Math.floor(s.t);
+      outbox(s, { type: 'hit', to: tb.uid, at: s.t, k: 'sup', bid: tb.bid != null ? tb.bid : tb.id, sid, units, from: m.home });
+      (s.psup = s.psup || []).push({ sid, uid: tb.uid, bid: tb.bid != null ? tb.bid : tb.id, home: m.home, units, name: tb.name || '', pn: tb.pname || '', xy: tb.xy.slice(), t: s.t });
+      s.moves.splice(s.moves.indexOf(m), 1);
+      report(s, { type: 'sup', home: m.home, name: tb.name, pname: tb.pname || null, units, ok: true });
+      return;
+    }
+    report(s, { type: 'sup', home: m.home, name: tb ? tb.name : '', units, ok: false });
+    goBack(s, m);
+  }
+  // a march home from where a group stood (my village, or a clan mate's)
+  function supReturn(s, from, homeId, units, now) {
+    let home = G.base(s, homeId);
+    if (!home || home.owner !== 'me') home = G.myBases(s)[0];
+    if (!home || !Object.keys(units).length) return null;
+    const spd = G.speed(units) * G.ATK_SPD, t2 = now + Math.max(1, dist(from, home.xy) * spd);
+    s.moves.push({ id: s.nid++, kind: 'atk', action: 'sup', home: home.id, tgt: { t: 'base', id: home.id }, units, pts: [from.slice(), home.xy.slice()], spd, legT0: now, t0: now, t1: now, t2, phase: 'back', amb: [], loot: { res: [0, 0, 0], goods: {} } });
+    return home.id;
+  }
+  // I call my troops back from a clan mate's village
+  G.recallSup = (s, sid, now) => {
+    G.advance(s, now);
+    const i = (s.psup || []).findIndex(g => g.sid === sid); if (i < 0) return { ok: false, err: 'x' };
+    const g = s.psup[i]; s.psup.splice(i, 1);
+    outbox(s, { type: 'hit', to: g.uid, at: now, k: 'supgone', bid: g.bid, sid: g.sid, from: g.home });
+    const to = supReturn(s, g.xy, g.home, snap(g.units), now);
+    return { ok: true, to };
+  };
+  // defender losses, spread over every group; a clan mate whose troops died here is told how many
+  function lossSplitHits(s, b, loss) {
+    const before = (b.sup || []).filter(g => g.uid).map(g => ({ g, u: snap(g.units) }));
+    lossSplit(b, loss);
+    for (const x of before) {
+      const now = (b.sup || []).includes(x.g) ? x.g.units : {}, lost = {};
+      for (const u in x.u) { const d = Math.floor(x.u[u]) - Math.floor(now[u] || 0); if (d > 0) lost[u] = d; }
+      if (Object.keys(lost).length) outbox(s, { type: 'hit', to: x.g.uid, at: s.t, k: 'suploss', bid: b.id, sid: x.g.sid, loss: lost, from: b.id });
+    }
+  }
+  // a village I lose sends every group standing in it home
+  function supEvict(s, b) {
+    for (const g of b.sup || []) {
+      if (g.uid) outbox(s, { type: 'hit', to: g.uid, at: s.t, k: 'supret', sid: g.sid, units: snap(g.units), from: b.id });
+      else supReturn(s, b.xy, g.from, snap(g.units), s.t);
+    }
+    b.sup = [];
+  }
   G.awayUnits = (s, baseId) => {
     const o = {}, add = units => { for (const u in units) { const n = Math.floor(units[u] || 0); if (n > 0) o[u] = (o[u] || 0) + n; } };
     for (const m of s.moves) if (m.home === baseId && m.kind !== 'raid') add(m.units);
     for (const g of G.supAway(s, baseId)) add(g.units);
+    for (const g of s.psup || []) if (g.home === baseId) add(g.units);
     return o;
   };
   // seeing a player's troops outside the village takes at least twice as many spies as wait there (or none waiting)
@@ -1836,6 +1967,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     add(base.units);
     for (const m of s.moves) if (m.home === base.id && m.kind !== 'raid') add(m.units);
     for (const g of G.supAway(s, base.id)) add(g.units);
+    for (const g of s.psup || []) if (g.home === base.id) add(g.units);
     for (const k in base.rq) for (const it of base.rq[k]) p += D.U[it.u].pop * (it.n - it.done);
     return p;
   };
@@ -1998,7 +2130,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (s.qv !== 2) G.questMigrate(s);
     for (const b of s.bases) if (b.sup && b.sup.length) {
       if (b.owner !== 'me') { b.sup = []; continue; }
-      for (const g of b.sup.slice()) { const hb = G.base(s, g.from); if (!hb || hb.owner !== 'me' || hb === b) { for (const u in g.units) b.units[u] = (b.units[u] || 0) + Math.floor(g.units[u] || 0); b.sup.splice(b.sup.indexOf(g), 1); } }
+      for (const g of b.sup.slice()) { if (g.uid) continue; const hb = G.base(s, g.from); if (!hb || hb.owner !== 'me' || hb === b) { for (const u in g.units) b.units[u] = (b.units[u] || 0) + Math.floor(g.units[u] || 0); b.sup.splice(b.sup.indexOf(g), 1); } }
     }
     for (const c of s.cvs) if (c.dng == null && !c.remote) { const p = c.a && c.b ? cityPath(c.a, c.b) : null; c.dng = p ? G.segsDng(p.segs) : 1; if (G.dng(c.dng).open) c.rev = Math.max(c.rev || 0, c.t1); }
     for (let guard = 0; guard < 60000; guard++) {
@@ -2342,7 +2474,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (tgt.t === 'cv') {
       const cv = G.cv(s, tgt.id); if (!cv) return { ok: false, err: 'gone' };
       const hx = hitErr(cv); if (hx) return { ok: false, err: hx };
-      if (!(cv.rev > now)) return { ok: false, err: 'intel' };
+      // caravans can be raided or hijacked without spying first; a spy only shows what is inside and slows it down
       const ic = G.intercept(base.xy, spd, cv, now); if (!ic) return { ok: false, err: 'late', A, carry, spd };
       return { ok: true, t1: ic.t, p: ic.p, spd, A, carry, units };
     }
@@ -2547,6 +2679,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       if (a && a.t <= s.t + 1e-6) return ambush(s, m, a);
       if (m.kind === 'trade') return tradeArrive(s, m);
       if (m.kind === 'spy') return spyArrive(s, m);
+      if (m.kind === 'atk' && m.action === 'sup') return supArrive(s, m);
       if (m.kind === 'atk') return atkArrive(s, m);
       if (m.kind === 'raid') return raidArrive(s, m);
     } else if (m.phase === 'back') {
@@ -2770,7 +2903,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       if (!b || b.owner !== 'me') { report(s, { type: 'pdef', home: h.bid, from: fromN, fromB, gone: true, win: !h.win }); return true; }
       const all = G.defUnits(b), def = DEFU(all), loss = {};
       for (const u in h.defLoss || {}) { const n = Math.min(Math.floor(all[u] || 0), Math.floor(h.defLoss[u] || 0)); if (n > 0) loss[u] = n; }
-      lossSplit(b, loss);
+      lossSplitHits(s, b, loss);
       const take = [0, 1, 2].map(i => Math.max(0, Math.min(Math.floor(b.res[i]), Math.floor((h.lootRes || [])[i] || 0))));
       for (let i = 0; i < 3; i++) b.res[i] -= take[i];
       const sg = {};
@@ -2781,6 +2914,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         b.loy = Math.max(0, b.loy - h.loyDrop);
         if (h.conq && b.loy <= 0 && G.myBases(s).length > 1) {
           lost = true;
+          supEvict(s, b);
           s.bases.splice(s.bases.indexOf(b), 1);
           s.moves = s.moves.filter(x => x.home !== b.id || x.kind === 'raid');
           if (s.cur === b.id) s.cur = G.myBases(s)[0].id;
@@ -2800,6 +2934,36 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       if (h.captured) { s.moves.splice(s.moves.indexOf(m), 1); }
       else if (!Object.keys(m.units).length) s.moves.splice(s.moves.indexOf(m), 1);
       report(s, { type: 'pcv', home: m.home, city: m.tgt.id, from: fromN, action: h.action, win: !h.win, A: h.A, D: h.D, att: h.att, attLoss: h.attLoss, mine: before, mineLoss: loss, lootG: h.captured ? cargoBefore : lg, captured: !!h.captured });
+      return true;
+    }
+    if (h.k === 'sup') {
+      const b = G.base(s, h.bid), units = {};
+      for (const u in h.units || {}) if (D.U[u] && !D.U[u].pack) { const n = Math.max(0, Math.min(1e6, Math.floor(+h.units[u] || 0))); if (n > 0) units[u] = n; }
+      if (!Object.keys(units).length || !h.fromU || !h.sid) return true;
+      if (!b || b.owner !== 'me') { outbox(s, { type: 'hit', to: h.fromU, at: s.t, k: 'supret', sid: String(h.sid).slice(0, 60), units }); return true; }
+      (b.sup = b.sup || []).push({ from: 'p:' + h.fromU, uid: String(h.fromU), sid: String(h.sid).slice(0, 60), n: fromN, units });
+      report(s, { type: 'supin', home: b.id, bname: b.name, from: fromN, units });
+      return true;
+    }
+    if (h.k === 'supgone') {
+      for (const b of G.myBases(s)) if (b.sup) { const i = b.sup.findIndex(g => g.sid === h.sid && g.uid === h.fromU); if (i >= 0) { const g = b.sup[i]; b.sup.splice(i, 1); report(s, { type: 'supleft', home: b.id, bname: b.name, from: fromN, units: g.units }); } }
+      return true;
+    }
+    if (h.k === 'suploss' || h.k === 'supret') {
+      const i = (s.psup || []).findIndex(g => g.sid === h.sid && g.uid === h.fromU); if (i < 0) return true;
+      const g = s.psup[i];
+      if (h.k === 'suploss') {
+        const loss = {};
+        for (const u in h.loss || {}) { const n = Math.min(Math.floor(g.units[u] || 0), Math.max(0, Math.floor(+h.loss[u] || 0))); if (n > 0) { loss[u] = n; g.units[u] -= n; } }
+        clean(g.units); if (!Object.keys(g.units).length) s.psup.splice(i, 1);
+        report(s, { type: 'suploss', home: g.home, name: g.name, pname: g.pn, loss });
+      } else {
+        const units = {};
+        for (const u in g.units) { const n = Math.min(Math.floor(g.units[u]), Math.max(0, Math.floor(+((h.units || {})[u]) || 0))); if (n > 0) units[u] = n; }
+        s.psup.splice(i, 1);
+        const to = supReturn(s, g.xy, g.home, units, s.t);
+        report(s, { type: 'supret', home: to || g.home, name: g.name, pname: g.pn, units });
+      }
       return true;
     }
     if (h.k === 'grant') {
@@ -2906,7 +3070,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     const def = DEFU(G.defUnits(tb));
     const before = snap(def), src = G.base(s, m.home);
     const r = combat(s, m.units, def, tb.b.wall, 20 * (1 + tb.b.wall));
-    lossSplit(tb, r.defLoss);
+    lossSplitHits(s, tb, r.defLoss);
     let take = [0, 0, 0];
     if (r.win === 'att') {
       take = lootRes(tb.res, G.carry(applyLoss(Object.assign({}, m.units), r.attLoss)));
@@ -3172,6 +3336,25 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
 
   // ---------- texts
   Object.assign(L.tr, {
+    supSendT: 'Destek gönder', supSendBtn: 'Desteği gönder', supSendHint: 'Askerlerin bu köyde durur ve saldırı gelirse savunur. Oradan saldıramaz, yağma yapamazlar. İstediğin zaman İçtima meydanından geri çağırırsın; köy sahibi de geri gönderebilir.', supOnlyClan: 'Destek askeri yalnızca klan arkadaşlarına gönderilebilir.',
+    supInP: '{n} oyuncusunun desteği', supOutP: 'Birliklerin {p} oyuncusunun {n} köyünde', supSentP: 'Destek sahibine geri gönderildi.', 'err.supClan': 'Yalnızca kendi köylerine ve klan arkadaşlarına destek gönderebilirsin.', 'err.supPack': 'Katır ve deve destek olarak gönderilemez.',
+    'rp.sup': 'Destek vardı: {n}', 'rp.supNo': 'Destek varamadı: {n}', 'rp.supin': '{from} destek gönderdi', 'rp.supleft': '{from} desteğini geri çağırdı', 'rp.suploss': 'Destek kayıp verdi: {n}', 'rp.supret': 'Destek geri gönderildi: {n}',
+    'rpb.sup': 'Askerlerin {n} köyüne vardı ve orayı savunuyor.', 'rpb.supNo': 'Askerlerin {n} köyüne destek veremedi (köy değişti ya da artık klan arkadaşın değil) ve geri dönüyor.', 'rpb.supin': '{from} köyüne destek gönderdi. Bu askerler köyünü savunur.', 'rpb.supleft': '{from} köyündeki desteğini geri çağırdı.', 'rpb.suploss': '{n} köyündeki destek askerlerin saldırıda kayıp verdi:', 'rpb.supret': '{n} köyündeki askerlerin geri gönderildi, eve dönüyorlar.',
+    noTroops: 'Gönderecek askerin yok.',
+    dipTab: 'Diplomasi', dipT: 'Klan diplomasisi', dipText: 'Klan lideri diğer klanları müttefik, saldırmazlık anlaşması ya da düşman olarak işaretler (TW\'deki gibi). İşaretler haritada renkle görünür: müttefik turkuaz, saldırmazlık mor, düşman pembe-kırmızı. İşaret tek taraflıdır; karşı klan da kendi listesini tutar.',
+    dipNoClan: 'Diplomasi için önce bir klana katıl.', dipAdd: 'Klan ekle', dipClan: 'Klan', dipRemove: 'Kaldır', dipNone: 'Henüz yok.', dipNoOther: 'Eklenecek başka klan yok.',
+    dipLeadHint: 'Müttefik ve saldırmazlık anlaşması saldırıyı engellemez; saldırı ekranı seni uyarır. Klan üyelerinin hepsi bu listeyi görür.', dipOnlyLead: 'Diplomasiyi yalnızca klan lideri değiştirebilir.',
+    'dip.a': 'Müttefik', 'dip.n': 'Saldırmazlık', 'dip.e': 'Düşman', 'dip.as': 'Müttefikler', 'dip.ns': 'Saldırmazlık anlaşmaları', 'dip.es': 'Düşmanlar',
+    'dipThey.a': 'onlar sizi müttefik ekledi', 'dipThey.n': 'onlar sizinle saldırmazlık yaptı', 'dipThey.e': 'onlar sizi düşman ilan etti', dipUs: 'Sizi listesine ekleyen klanlar',
+    'dipIs.a': 'Bu oyuncunun klanı müttefikiniz.', 'dipIs.n': 'Bu oyuncunun klanıyla saldırmazlık anlaşmanız var.', 'dipIs.e': 'Bu oyuncunun klanı düşmanınız.',
+    'dipWarn.a': 'Dikkat: bu oyuncunun klanı müttefikiniz.', 'dipWarn.n': 'Dikkat: bu oyuncunun klanıyla saldırmazlık anlaşmanız var.',
+    'dipSet.a': '{n} müttefik olarak eklendi.', 'dipSet.n': '{n} ile saldırmazlık anlaşması eklendi.', 'dipSet.e': '{n} düşman ilan edildi.', dipRemoved: 'Kaldırıldı.', dipPick: 'Önce bir klan seç.', dipMax: 'En fazla 60 klan işaretleyebilirsin.',
+    'lg.al': 'Müttefik', 'lg.nap': 'Saldırmazlık', 'lg.en': 'Düşman',
+    'rk.pts': 'Puan', 'rk.clan': 'Klanlar', 'rk.pr': 'Tüccar', 'rk.lo': 'Yağmacı', 'rk.cv': 'Kervan avcısı', 'rk.sp': 'Casus', 'rk.cq': 'Fatih',
+    'rkT.pts': 'En iyi oyuncular', 'rkT.pr': 'En iyi tüccarlar', 'rkT.lo': 'En büyük yağmacılar', 'rkT.cv': 'Kervan avcıları', 'rkT.sp': 'Casuslar', 'rkT.cq': 'Fatihler',
+    'rkh.pts': 'Bina seviyelerinden gelen puan.', 'rkh.pr': 'Kervan ticaretinden kazanılan toplam kâr.', 'rkh.lo': 'Köylerden ve kervanlardan yağmalanan toplam mal ve kaynak.', 'rkh.cv': 'Yağmalanan ve kaçırılan kervan sayısı.', 'rkh.sp': 'Gönderilen casus sayısı.', 'rkh.cq': 'Fethedilen köy sayısı.',
+    'rkd.pr': 'altın kâr', 'rkd.lo': 'yağma', 'rkd.cv': 'kervan', 'rkd.sp': 'casus görevi', 'rkd.cq': 'fetih', rkEmpty: 'Bu sıralamada henüz kimse yok.',
+    blindCv: 'Casussuz saldırıda kervanın muhafızlarını bilmeden gidersin. Kaybedersen kervanın içini göremezsin.',
     moraleWarn: 'Moral %{n}: bu oyuncu senden çok küçük, askerlerin gücünün sadece %{n} kadarıyla vurur (TW moral kuralı).', moraleRep: 'Moral %{n}: hedef senden çok küçük olduğu için askerlerin %{n} güçle vurdu.', morale: 'Moral',
     lpL: 'Önce yağmalanacak kaynak', lpEven: 'Eşit paylaştır',
     spyChance: 'Başarı ihtimali', spyOddsUnknown: 'Köyde kaç casus olduğunu bilmiyorsun; daha çok casus göndermek şansını artırır.', spyOddsFrom: 'Son casus raporuna göre köyde {n} casus var ({a}).',
@@ -3195,7 +3378,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     dngFx0: 'Satış {s}. Kervandaki casuslar 3 kat güçlü, rakip casuslar yarı güçte sayılır.', dngFx1: 'Satış {s}. Kervandaki casuslar 2 kat güçlü, rakip casuslar %25 zayıf sayılır.',
     dngFx2: 'Satış {s}. Casuslar eşit güçte: kimin casusu çoksa o kazanır.', dngFx3: 'Satış {s}. Kervanın haritada herkese açık: yükü, muhafızları ve gittiği yer casussuz görünür.',
     cvSpyRule0: 'Güvenli yol: kervandaki her casus 3, senin her casusun yarım sayılır. Kervan casuslarını geçemezsen casusların yakalanır.', cvSpyRule1: 'Az tehlikeli yol: kervandaki her casus 2, senin her casusun 0,75 sayılır. Kervan casuslarını geçemezsen casusların yakalanır.',
-    cvSpyRule2: 'Tehlikeli yol: casuslar eşit güçte. Kervandakinden çok casus gönderirsen kazanırsın; eşitlikte kervan kazanır.', cvSpyRule3: 'Çok tehlikeli yol: bu kervan herkese açık, casus göndermeden saldırabilirsin. Casuslar eşit güçte.',
+    cvSpyRule2: 'Tehlikeli yol: casuslar eşit güçte. Kervandakinden çok casus gönderirsen kazanırsın; eşitlikte kervan kazanır.', cvSpyRule3: 'Çok tehlikeli yol: bu kervanın yükü ve muhafızları herkese açık. Casuslar eşit güçte.',
     cvOpen: 'Çok tehlikeli yolda: yükü, muhafızları ve gittiği yer herkese açık.', cvSpyTip: 'Kervana casus katarsan rakip casusları yakalar. Güvenli yollarda kervan casusları daha güçlüdür.', roadBonus: 'Yol primi',
     slowTag: 'ürkmüş', cvSlowNow: 'Ürkmüş: bu yolu yarı hızla gidiyor (bitiş {t})', spySlowNew: 'Kervan casusu fark edip ürktü: bu yolun kalanını yarı hızla gidecek. Yeni varış: {t}', spySlowOld: 'Kervan zaten ürkmüş, yarı hızla gidiyor. Varış: {t}',
     spyCvSlow: 'Casusun başarılı olursa kervan ürker ve bu yolun kalanını yarı hızla gider. Saldırına zaman kalır.', 'rp.pslow': '{from} kervanını gözetledi, kervan yavaşladı',
@@ -3235,6 +3418,25 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     ovTitle: 'Genel bakış', ovSub: 'Kaynaklar, birlikler ve hareketler', ovUnits: 'Köydeki birlikler', ovAway: 'Dışarıda', ovMoves: 'Hareketler', ovBuild: 'İnşaat', ovTrain: 'Eğitim', ovHint: 'Köydeki Ana Han binasına dokununca bu pencere açılır.', ovGo: 'Köye git', perH: '/sa', newsT: 'Duyuru', newsFrom: 'Yönetici', newsOk: 'Anladım', newsAdmin: 'Duyuru gönder', newsAdminD: 'Yazdığın duyuru, oyunu açan herkesin ekranında bir kez açılır. Sonradan Ayarlar\'dan tekrar okunabilir.', newsSend: 'Herkese gönder', newsDel: 'Duyuruyu kaldır', newsSent: 'Duyuru gönderildi. Oyuncular oyunu açınca görecek.', newsRemoved: 'Duyuru kaldırıldı.', newsLive: 'Yayında olan duyuru: {t}', tradeGuideT: 'Kervan ticareti nasıl çalışır?', tradeGuide: "Selam kervancılar! Ticaret sistemi yenilendi, kısaca anlatayım:\n\n1) UCUZA AL, PAHALIYA SAT\nHer şehir bazı malları ucuza satar, bazılarını pahalıya alır. Pazar sekmesindeki fiyat tablosunda yeşil ucuz, turuncu pahalı demek.\n\n2) KÂR İKİ SEFERDE GELİR\n• Kervana altın koy, malı ucuz satan bir şehre gönder ve orada mal al (ör. 400 altına yaklaşık 400 tuz).\n• Kervan malı eve getirir. Raporda yazan \"Eve dönen altın\" kazanç değil, harcanmayan bozukluktur.\n• Sonra o malı pahalı alan şehre götürüp sat. Asıl kâr burada gelir (400 tuz yaklaşık 1.500 altın eder).\nKervan ekranı ve raporlar malın en iyi nerede satıldığını gösterir.\n\n3) ERZAK VE MALZEME DE ALINIR\nKervan ekranındaki \"Orada ne alınsın?\" listesinden Erzak ya da Malzeme seçebilirsin. Ormanlık kuzey şehirlerinde malzeme, bozkırda ve baharat kıyısında erzak ucuzdur.\n\n4) ŞEHİR SİPARİŞLERİ\nPazar sekmesinde şehirlerin istediği mallar yazar. Teslim edersen normal satıştan yaklaşık 1,6 kat fazla altın + erzak + malzeme alırsın. Siparişler 24 saat geçerli.\n\n5) İTİBAR\nAynı şehirle ticaret yaptıkça itibarın artar: Yabancı → Tanıdık → Dost → Saygın → Onurlu. Her seviye satışta +%3, alışta −%3 ve sipariş ödülünde +%10 kazandırır.\n\n6) İPUÇLARI\n• Ticaretten gelen altın ambar dolu olsa da kaybolmaz.\n• Tehlikeli yollarda haydut pusuları olabilir; kervanın yanına mızraklı ya da kılıçlı kat.\n• Aynı anda gönderebileceğin kervan sayısı Pazar seviyen kadardır. Pazar'ı yükselt, daha çok kervan gönder.\n\nİyi ticaretler!", resGroup: 'Kaynak', goodsGroup: 'Mal', resTip2: 'Kervan yaklaşık {q} {r} alıp eve getirecek; kaynak eve gelince ambar dolu olsa da kaybolmaz.', resPrices: 'Kaynak fiyatı (altın/adet)', repT: 'İtibar', rep0: 'Yabancı', rep1: 'Tanıdık', rep2: 'Dost', rep3: 'Saygın', rep4: 'Onurlu', repPerk: 'satış +%{s} · alış −%{b} · sipariş +%{o}', repNone: 'Ticaret yaptıkça indirim kazanırsın', repNext: 'Sonraki: {n} · {v}/{m}', repMax: 'En yüksek itibar!', repUp: '{c} şehrinde itibarın yükseldi: {n}!', ordersT: 'Şehir siparişleri', ordersD: 'Şehirler belirli malları istiyor. Teslim edersen normal satıştan çok daha fazla öder, üstüne erzak ve malzeme verir.', ordT: '{c}: {q} {g}', ordHave: 'Ambarında {n} var, gönderebilirsin', ordNeed: 'Ambarında {n} var · ucuz alınır: {c}', ordGo: 'Gönder', ordNone: 'Şu an sipariş yok, birazdan yenisi gelir.', ordWill: 'Sipariş teslim edilecek ({q} {g}), ödül:', ordDone: 'Sipariş teslim edildi: {q} {g}', saleIncome: 'Satıştan kazanç', tradeWorth: 'Aldığın {q} {g}, en iyi fiyatı veren {c} şehrinde yaklaşık {v} altın eder. Kârını almak için malı oraya götürüp sat.', tradeTip: 'Kervan {q} {g} alıp eve getirecek. Kâr, bu malı pahalı alan bir şehre götürüp sattığında gelir: en iyisi {c} (adedi {p}) → yaklaşık {v} altın.', tradeHow: 'Nasıl kâr edilir? 1) Altınla, malı ucuz satan bir şehirden mal al. 2) Kervan malı eve getirir. 3) O malı pahalı alan şehre götürüp sat. Kâr 3. adımda gelir.', updT: 'Yeni güncelleme var!', updD: 'Yeni özellikler için sayfayı yenile.', updBtn: 'Yenile', forN: '{n} birim için', basesH: 'Kervansarayları', premT: 'Premium üyelik', premOn: 'Premium · bitiş {t}', premNo: 'Premium üye değilsin', builder: 'İnşaatçı', bBusy: 'Meşgul', bIdle: 'Boşta', bNext: 'Bitiş', premPerks: 'Premium ile', premP1: 'İnşaat sırası 2 yerine 10 olur: uyumadan önce 10 binayı sıraya koy.', premP2: 'İnşaatçı göstergesi her zaman elinin altında.', premBuy: 'Premium al', premDays: '{n} gün', premGet: 'Satın al', premPick: 'Bir paket seç', 'err.premPick': 'Önce bir paket seç.', premDone: 'Premium etkin! İnşaat sırası artık 10.', premExt: 'Premium varsa süresine eklenir.', bldrHint: 'İnşaatçı: {s} · sıra {n}/{m}', fullIn: '{t} sonra dolar', isFull: 'Ambar dolu!', resTip: 'Üretimi ya da kapasiteyi artırmak için satıra dokunup binayı yükselt.', circT: 'Klan sirküleri', circD: 'Tek mesajla bütün klan üyelerine yaz.', circNew: 'Sirküler yaz', circL: 'Sirküler', circTo: '{n} üyeye gidecek', circPh: 'Klanına duyurunu yaz…', circSend: 'Tüm üyelere gönder', circSent: 'Sirküler {n} üyeye gönderildi.', 'err.notLead': 'Bunu sadece klan lideri yapabilir.', 'err.youBlocked': 'Bu oyuncuyu engelledin. Mesajlaşmak için engeli kaldır.', ovTap: 'Birimin adını görmek için üstüne dokun.', bookT: 'Oyun kitapçığı', bookSub: 'Oyun nasıl oynanır, ne işe yarar', bookChip: 'Kitapçık', bookToc: 'İçindekiler', bookRead: 'Oyun kitapçığını oku', uInfo: 'Bilgi', 'ui.fight': 'Savaş', 'ui.move': 'Yol ve yük', 'ui.train': 'Eğitim', 'ui.noAtt': 'Saldırmaz', 'ui.defI': 'Piyadeye karşı savunma', 'ui.defC': 'Atlıya karşı savunma', 'ui.defA': 'Okçuya karşı savunma', 'ui.spd': 'Hız', 'ui.spdV': '1 kare {s} saniye', 'ui.spd10': '10 kare yol', 'ui.spdT': 'Kervanla giderken', 'ui.spdA': 'Saldırıda', 'ui.carryV': '{n} kaynak ya da mal', 'ui.noCarry': 'Ganimet taşımaz', 'ui.slow': 'Bir ordu ya da kervan, içindeki en yavaş birimin hızıyla gider. Kervanlar normal hızdan %40 hızlı, saldırılar %50 yavaş ilerler.', 'ui.cost': 'Maliyet (tek birim)', 'ui.pop': 'Nüfus', 'ui.time': 'Eğitim süresi', 'ui.where': 'Eğitildiği yer', 'ui.req': 'Gerekenler', 'ui.noCls': 'Savaşçı değil', 'ui.pack': 'Kervanlarda mal ve altın taşır. Saldırıya katılmaz; kervan saldırıya uğrarsa savunmaya biraz katkı verir.', 'ui.siege.ram': 'Suru yıkar: her sur seviyesi için seviye + 2 koçbaşı gerekir. Kaybedilen saldırıda bile yarısı kadar etki eder.', 'ui.siege.cat': 'Saldırı ekranında seçtiğin binayı yıkar. Saldırıyı kazanırsan sağ kalan mancınıklar iş görür.', 'ui.spy': 'Casuslar savaşa girmez. Hedefin askerlerini, kaynaklarını ve sur seviyesini öğrenir.', 'ui.leader': 'Kervan ele geçirmek için gerekir: her kazanılan saldırıda kervanın sadakatini düşürür.', 'ui.gov': 'Köy ele geçirmek için gerekir: her kazanılan saldırıda köyün sadakatini 25-35 düşürür (bir saldırıda yalnız bir Vali sayılır).', 'ui.cls.i': 'Piyade: savunanlar ona piyade savunmasıyla karşı koyar.', 'ui.cls.c': 'Atlı: savunanlar ona atlı savunmasıyla karşı koyar. Mızraklılar atlılara karşı çok güçlüdür.', 'ui.cls.a': 'Okçu: savunanlar ona okçu savunmasıyla karşı koyar.', loyHint: 'Sadakat 0 olursa Vali saldırısıyla köy ele geçirilir. Saatte yaklaşık 10 puan geri dolar.', 'err.denied': 'Sunucu bu işleme izin vermedi (Firebase kuralı).', 'err.noclan': 'Bir klanda değilsin.', 'u.ram': 'Koçbaşı', 'u.cat': 'Mancınık', 'ud.ram': 'Surları yıkar. Kazanırsan sur seviyesini düşürür; kaybetsen bile savaştan önce biraz zarar verir.', 'ud.cat': 'Binaları yıkar. Kazanırsan seçtiğin binanın seviyesini düşürür.', catTgt: 'Mancınık hedefi', catHint: 'Saldırıyı kazanırsan sağ kalan mancınıklar bu binanın seviyesini düşürür. Bina seviyesi yükseldikçe daha çok mancınık gerekir.', ramHint: 'Koçbaşılar savaştan önce suru zayıflatır, kazanırsan suru yıkar.', ramRes: 'Sur (koçbaşı)', catRes: '{b} (mancınık)', noDamage: 'hasar yok', 'err.siegeCv': 'Koçbaşı ve mancınık kervanlara saldıramaz.', invsT: 'Klan davetleri', invBy: '{n} seni davet etti', invT: 'Oyuncu davet et', invD: 'Davet edilen oyuncu kabul ederse klanın kapalı olsa bile katılır. Oyuncunun kartından da davet gönderebilirsin.', invPh: 'Oyuncu adı', invSend: 'Davet et', invSent: 'Gönderilen davetler', invUndo: 'Geri al', invBtn: 'Klana davet et', invDone: 'Klan davetin gönderildi', invOk: '{n} klana davet edildi.', 'err.noPlayer': 'Bu isimde bir oyuncu bulunamadı.', 'err.inThisClan': 'Bu oyuncu zaten klanında.', mvCancel: 'İptal', 'mv.cancelled': 'İptal edildi, geri dönüyor', mvCancelled: 'İptal edildi. Birlikler {t} içinde geri döner.', 'err.noCancel': 'Artık iptal edilemez: ilk 2 dakika geçti.', cancelHint: 'İlk 2 dakika içinde Hareketler listesinden iptal edebilirsin.', blindWhy: 'Askerlerinden hiçbiri geri dönmedi. Düşmanın gücü hakkında bilgi toplanamadı.', blindDef: 'Bilinmiyor: geri dönen asker olmadığı için savunanlar görülemedi.'
   });
   Object.assign(L.en, {
+    supSendT: 'Send support', supSendBtn: 'Send the support', supSendHint: 'Your troops stand in this village and defend it if it is attacked. They cannot attack or raid from there. Call them back any time from the Rally point; the owner can also send them back.', supOnlyClan: 'Support can only be sent to clan mates.',
+    supInP: 'Support from {n}', supOutP: 'Your troops in {p}\'s village {n}', supSentP: 'The support was sent back to its owner.', 'err.supClan': 'You can only support your own villages and clan mates.', 'err.supPack': 'Mules and camels cannot be sent as support.',
+    'rp.sup': 'Support arrived: {n}', 'rp.supNo': 'Support could not arrive: {n}', 'rp.supin': '{from} sent support', 'rp.supleft': '{from} called their support back', 'rp.suploss': 'Support took losses: {n}', 'rp.supret': 'Support sent back: {n}',
+    'rpb.sup': 'Your troops reached {n} and are defending it.', 'rpb.supNo': 'Your troops could not support {n} (the village changed or they are no longer your clan mate) and are heading home.', 'rpb.supin': '{from} sent support to your village. These troops defend it.', 'rpb.supleft': '{from} called back their support from your village.', 'rpb.suploss': 'Your support troops in {n} took losses in an attack:', 'rpb.supret': 'Your troops in {n} were sent back and are heading home.',
+    noTroops: 'You have no troops to send.',
+    dipTab: 'Diplomacy', dipT: 'Clan diplomacy', dipText: 'The clan leader marks other clans as ally, non-aggression pact or enemy (like Tribal Wars). The marks show as colours on the map: ally turquoise, pact purple, enemy pink-red. Marks are one-sided; the other clan keeps its own list.',
+    dipNoClan: 'Join a clan to use diplomacy.', dipAdd: 'Add a clan', dipClan: 'Clan', dipRemove: 'Remove', dipNone: 'None yet.', dipNoOther: 'There is no other clan to add.',
+    dipLeadHint: 'Allies and pacts do not block attacks; the attack screen warns you. All clan members see this list.', dipOnlyLead: 'Only the clan leader can change diplomacy.',
+    'dip.a': 'Ally', 'dip.n': 'Pact', 'dip.e': 'Enemy', 'dip.as': 'Allies', 'dip.ns': 'Non-aggression pacts', 'dip.es': 'Enemies',
+    'dipThey.a': 'they marked you as ally', 'dipThey.n': 'they made a pact with you', 'dipThey.e': 'they declared you an enemy', dipUs: 'Clans that listed you',
+    'dipIs.a': 'This player\'s clan is your ally.', 'dipIs.n': 'You have a non-aggression pact with this player\'s clan.', 'dipIs.e': 'This player\'s clan is your enemy.',
+    'dipWarn.a': 'Careful: this player\'s clan is your ally.', 'dipWarn.n': 'Careful: you have a non-aggression pact with this player\'s clan.',
+    'dipSet.a': '{n} added as ally.', 'dipSet.n': 'Pact with {n} added.', 'dipSet.e': '{n} declared an enemy.', dipRemoved: 'Removed.', dipPick: 'Pick a clan first.', dipMax: 'You can mark at most 60 clans.',
+    'lg.al': 'Ally', 'lg.nap': 'Pact', 'lg.en': 'Enemy',
+    'rk.pts': 'Points', 'rk.clan': 'Clans', 'rk.pr': 'Trader', 'rk.lo': 'Plunderer', 'rk.cv': 'Caravan hunter', 'rk.sp': 'Spy', 'rk.cq': 'Conqueror',
+    'rkT.pts': 'Top players', 'rkT.pr': 'Top traders', 'rkT.lo': 'Top plunderers', 'rkT.cv': 'Caravan hunters', 'rkT.sp': 'Spies', 'rkT.cq': 'Conquerors',
+    'rkh.pts': 'Points from building levels.', 'rkh.pr': 'Total profit from caravan trade.', 'rkh.lo': 'Total goods and resources plundered from villages and caravans.', 'rkh.cv': 'Caravans plundered and hijacked.', 'rkh.sp': 'Spy missions sent.', 'rkh.cq': 'Villages conquered.',
+    'rkd.pr': 'gold profit', 'rkd.lo': 'plundered', 'rkd.cv': 'caravans', 'rkd.sp': 'missions', 'rkd.cq': 'conquests', rkEmpty: 'Nobody in this ranking yet.',
+    blindCv: 'Without spying you go in blind to the guards. If you lose, you will not see inside the caravan.',
     moraleWarn: 'Morale {n}%: this player is much smaller than you, so your troops hit with only {n}% of their strength (Tribal Wars morale).', moraleRep: 'Morale {n}%: the target is much smaller than you, so your troops hit with {n}% strength.', morale: 'Morale',
     lpL: 'Resource to plunder first', lpEven: 'Share equally',
     spyChance: 'Chance of success', spyOddsUnknown: 'You do not know how many spies the village has; more spies raise your chances.', spyOddsFrom: 'Your last spy report saw {n} spies there ({a}).',
@@ -3258,7 +3460,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     dngFx0: 'Sales {s}. Spies with the caravan count 3 times, enemy spies only half.', dngFx1: 'Sales {s}. Spies with the caravan count twice, enemy spies 25% weaker.',
     dngFx2: 'Sales {s}. Spies are equal: whoever sends more wins.', dngFx3: 'Sales {s}. Your caravan is open to everyone on the map: cargo, guards and destination show without spying.',
     cvSpyRule0: 'Safe road: each spy with the caravan counts as 3, each of yours as half. If you cannot beat its spies, yours are caught.', cvSpyRule1: 'Low-risk road: each spy with the caravan counts as 2, each of yours as 0.75. If you cannot beat its spies, yours are caught.',
-    cvSpyRule2: 'Dangerous road: spies are equal. Send more than the caravan has to win; on a tie the caravan wins.', cvSpyRule3: 'Very dangerous road: this caravan is open to everyone; you can attack without spying. Spies are equal.',
+    cvSpyRule2: 'Dangerous road: spies are equal. Send more than the caravan has to win; on a tie the caravan wins.', cvSpyRule3: 'Very dangerous road: this caravan\'s cargo and guards are open to everyone. Spies are equal.',
     cvOpen: 'On a very dangerous road: its cargo, guards and destination are open to everyone.', cvSpyTip: 'Spies riding with the caravan catch enemy spies. On safe roads they are stronger.', roadBonus: 'Road bonus',
     slowTag: 'spooked', cvSlowNow: 'Spooked: half speed on this road (until {t})', spySlowNew: 'The caravan noticed your spy and got spooked: it moves at half speed for the rest of this road. New arrival: {t}', spySlowOld: 'The caravan is already spooked and moving at half speed. Arrival: {t}',
     spyCvSlow: 'If your spy succeeds, the caravan gets spooked and moves at half speed for the rest of this road, giving your attack time to catch it.', 'rp.pslow': '{from} spied on your caravan; it slowed down',
@@ -3364,7 +3566,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     ] },
     { ic: 'bag', t: 'Kervan yağmalamak', s: 'Rakip ve tüccar kervanlarını soymak', b: [
       'Haritada tüccar kervanları ve diğer oyuncuların kervanları dolaşır. Yüklü bir kervanı soymak tek saldırıda büyük kazanç demektir.',
-      ['**Önce casus gönder.** Casus raporu kervanın yükünü, muhafızlarını, casus sayısını ve rotasını gösterir. Bilgi olmadan saldıramazsın. Bütün kervanlar haritada görünür ve nereye gittikleri yazar; kimin olduğu, yükü ve muhafızları casusla öğrenilir. Çok tehlikeli yoldaki kervanlar herkese açıktır, casussuz saldırabilirsin.',
+      ['Bütün kervanlar haritada **yürüyen develer** olarak görünür ve nereye gittikleri yazar. Kimin olduğu, yükü ve muhafızları casusla öğrenilir; çok tehlikeli yoldaki kervanlarınki herkese açıktır.',
+        'Kervana **casus göndermeden de** yağma ya da ele geçirme atabilirsin; o zaman muhafızları bilmeden gidersin ve kaybedersen içini göremezsin.',
+        '**Casus göndermek** kervanın yükünü, muhafızlarını, casus sayısını ve rotasını gösterir ve kervanı ürkütüp yavaşlatır.',
         '**Yol, casus gücünü belirler**: güvenli yolda kervanın her casusu 3, seninkiler yarım; az tehlikelide 2 ve 0,75; tehlikeli ve çok tehlikelide eşit sayılır. Kervan casuslarını geçemezsen casusların yakalanır.',
         '**Casus kervanı ürkütür**: casusun başarılı olursa kervan bu yolun kalanını yarı hızla gider, varış süresi iki katına çıkar. Böylece saldırına zaman kalır. Bir kervan her yolda bir kez ürker.',
         'Kervana dokun ve **Yağma**\'yı seç. Ordun kervanın yolunu keser. Yetişemeyecekse ekran söyler.',
@@ -3435,7 +3639,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       ['Klan sekmesinden klan kur ya da bir klana katıl.',
         'Lider oyuncuları **davet edebilir**. Davet edilen oyuncu kabul ederse klan kapalı olsa bile girer.',
         'Klan sohbetinde planlarınızı konuşun. Lider **sirkülerle** bütün üyelere tek mesajla yazabilir.',
-        'Klan arkadaşlarının köyleri haritada mavi görünür.']
+        'Klan arkadaşlarının köyleri haritada mavi görünür.',
+        '**Diplomasi** (Klan sekmesinin Diplomasi bölümü): lider diğer klanları **müttefik**, **saldırmazlık** ya da **düşman** olarak işaretler. Haritada müttefikler turkuaz, saldırmazlık mor, düşmanlar pembe-kırmızı görünür. Bu işaretler saldırıyı engellemez; saldırı ekranı uyarır.',
+        '**Destek askeri**: klan arkadaşının köyüne dokunup **Destek gönder** dersen askerlerin orada durur ve saldırı gelirse savunur. Oradan saldıramazlar. İçtima meydanından geri çağırırsın; köy sahibi de geri gönderebilir. Destek yalnızca klan arkadaşlarına gider.',
+        '**Sıralamalar** Profil sekmesinde: puan, klanlar, tüccar, yağmacı, kervan avcısı, casus ve fatih.']
     ] },
     { ic: 'gem', t: 'Mücevher ve Premium', s: 'Hızlandırma ve Sarraf', b: [
       ['İnşaatı mücevherle **yarıya indirebilir** ya da 10 dakikanın altında kaldıysa **hemen bitirebilirsin**.',
@@ -3452,7 +3659,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     { ic: 'crown', t: 'İpuçları', s: 'Avantaj sağlayan alışkanlıklar', b: [
       ['Ambarını taşırma; kaynaklarını sürekli harca.',
         'İnşaat sırasını boş bırakma. Uzun inşaatları uyumadan önce başlat.',
-        'Saldırmadan önce casus gönder ve simülatöre bak.',
+        'Büyük saldırıdan önce casus gönder ve simülatöre bak.',
         'Kervanlarına muhafız kat; değerli yükü kısa yollarla taşı.',
         'Siparişleri kaçırma, sık gittiğin şehirlerde itibar kazan.',
         'Sur ve mızraklı-kılıçlı savunma köyünü yağmacılardan korur.',
@@ -3522,7 +3729,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     ] },
     { ic: 'bag', t: 'Raiding caravans', s: 'Robbing rival and merchant caravans', b: [
       'Merchant caravans and other players\' caravans travel the map. Robbing a loaded one is a big win in a single attack.',
-      ['**Send spies first.** The spy report shows the cargo, the guards, the number of spies and the route. Without it you cannot attack. Every caravan shows on the map with where it is heading; whose it is, its cargo and its guards take a spy. Caravans on very dangerous roads are open to everyone; you can attack without spying.',
+      ['Every caravan shows on the map as **walking camels** with where it is heading. Whose it is, its cargo and its guards take a spy; on very dangerous roads they are open to everyone.',
+        'You can plunder or hijack a caravan **without spying first**; then you go in without knowing its guards, and if you lose you cannot see inside.',
+        '**Spying** shows the cargo, the guards, the number of spies and the route, and spooks the caravan so it slows down.',
         '**The road sets spy power**: on a safe road each caravan spy counts as 3 and yours as half; on a low-risk road 2 and 0.75; on dangerous and very dangerous roads they are equal. If you cannot beat the caravan\'s spies, yours are caught.',
         '**Spies spook caravans**: if your spy succeeds, the caravan moves at half speed for the rest of this road, so it takes twice as long to arrive and your attack has time to catch it. A caravan is spooked once per road.',
         'Tap the caravan and choose **Raid**. Your army cuts across its path; the screen tells you if it cannot catch up.',
@@ -3593,7 +3802,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       ['Found or join a clan in the Clan tab.',
         'The leader can **invite players**. An invited player joins even if the clan is closed.',
         'Plan together in the clan chat. The leader can write to every member at once with a **circular**.',
-        'Clanmates\' villages show in blue on the map.']
+        'Clanmates\' villages show in blue on the map.',
+        '**Diplomacy** (the Diplomacy part of the Clan tab): the leader marks other clans as **ally**, **pact** or **enemy**. On the map allies show turquoise, pacts purple and enemies pink-red. The marks do not block attacks; the attack screen warns you.',
+        '**Support troops**: tap a clanmate\'s village and choose **Send support**; your troops stand there and defend it if it is attacked. They cannot attack from there. Call them back from the Rally point; the owner can also send them back. Support only goes to clanmates.',
+        '**Rankings** are in the Profile tab: points, clans, trader, plunderer, caravan hunter, spy and conqueror.']
     ] },
     { ic: 'gem', t: 'Gems and Premium', s: 'Speeding up and the Money Changer', b: [
       ['Gems can **halve** a building\'s remaining time or **finish it now** when under 10 minutes are left.',
@@ -3610,7 +3822,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     { ic: 'crown', t: 'Tips', s: 'Habits that give you an edge', b: [
       ['Do not let storage overflow; keep spending.',
         'Never leave the build queue empty. Start long builds before you sleep.',
-        'Spy before you attack and check the simulator.',
+        'Spy before a big attack and check the simulator.',
         'Escort your caravans; carry valuable cargo on short roads.',
         'Do not miss city orders; build reputation in the cities you visit often.',
         'Walls and a spearman-swordsman defence keep raiders off your village.',
@@ -3756,6 +3968,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     return null;
   };
   K.onlineCount = () => Object.keys(K.P).filter(K.online).length;
+  // clan diplomacy (like Tribal Wars): a clan's leader marks other clans as ally (a), non-aggression pact (n) or enemy (e)
+  K.dipOf = cid => { const c = K.C[cid], d = c && c.dip && typeof c.dip === 'object' ? c.dip : {}, o = {}; for (const k in d) if (k !== cid && K.C[k] && (d[k] === 'a' || d[k] === 'n' || d[k] === 'e')) o[k] = d[k]; return o; };
+  K.dipRel = uid => { const me = K.myClan(), o = uid ? K.clanOf(uid) : null; return me && o && o !== me ? K.dipOf(me)[o] || null : null; };
+  K.dipToUs = () => { const me = K.myClan(); if (!me) return []; return Object.keys(K.C).filter(c => c !== me && K.dipOf(c)[me]).map(c => ({ c, r: K.dipOf(c)[me] })); };
   K.tagOf = uid => { const c = K.clanOf(uid); return c ? str(K.C[c].tag, 6) : ''; };
   K.nameOf = uid => (K.P[uid] ? str(K.P[uid].n, 20) : '?');
   K.members = cid => Object.keys(K.M).filter(u => K.M[u].cid === cid && K.P[u]);
@@ -3843,16 +4059,22 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     }
     return Object.assign(base, { pts: flat(m.pts), t0: m.legT0, t1: m.t2, back: true });
   }
+  // numbers for the separate rankings: trader, plunderer, caravan hunter, spy, conqueror
+  function rankStats(S) {
+    const st = S.stats || {}, n = k => Math.max(0, Math.floor(num(st[k], 0)));
+    return { pr: n('profit'), tr: n('trades'), lo: n('looted'), cv: n('cvRaids') + n('hijacks'), sp: n('spies'), cq: n('conquests') };
+  }
   function buildPub(S) {
     return {
       v: 1, n: S.pname, pts: G.points(S), adm: !!S.admin, rt: S.t, seen: tsNow(), prot: S.prot || 0, ah: (S.ah || []).slice(-40),
       news: S.news && S.news.id ? { id: num(S.news.id, 0), t: num(S.news.t, 0), title: str(S.news.title, 80), text: String(S.news.text || '').replace(/[\u0000-\u0009\u000b-\u001f]/g, '').slice(0, 2400) } : null,
       av: str(S.av || '', 20), bio: root.KSOC ? root.KSOC.clean(str(S.bio || '', 160)) : str(S.bio || '', 160), ach: root.KSOC ? root.KSOC.achPub(S, G) : {}, days: S.days || 1,
       bases: G.myBases(S).map(b => ({ id: b.id, n: str(b.name, 24), x: r2(b.xy)[0], y: r2(b.xy)[1], b: Object.assign({}, b.b), u: snapU(G.defUnits(b)), a: snapU(G.awayUnits(S, b.id)), r: b.res.map(Math.floor), loy: Math.floor(b.loy), pts: G.basePts(b) })),
-      cvs: S.moves.filter(m => m.kind === 'trade' && m.phase !== 'done').map(cvPub)
+      cvs: S.moves.filter(m => m.kind === 'trade' && m.phase !== 'done').map(cvPub),
+      rs: rankStats(S)
     };
   }
-  const sigOf = d => JSON.stringify([d.n, d.pts, d.adm, d.prot, d.ah, d.news ? d.news.id : 0, d.av, d.bio, d.ach, d.days, d.bases.map(b => [b.id, b.n, b.x, b.y, b.b, b.u, b.a]), d.cvs.map(c => [c.id, c.t0, c.t1, c.u, c.c])]);
+  const sigOf = d => JSON.stringify([d.n, d.pts, d.adm, d.prot, d.ah, d.news ? d.news.id : 0, d.av, d.bio, d.ach, d.days, d.bases.map(b => [b.id, b.n, b.x, b.y, b.b, b.u, b.a]), d.cvs.map(c => [c.id, c.t0, c.t1, c.u, c.c]), d.rs]);
   let lastSig = '', lastPub = 0, pubBusy = false;
   K.publish = async (S, force) => {
     if (K.st !== 'on' || !S || !S.pname || pubBusy) return;
@@ -4204,6 +4426,13 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     const cid = K.myClan(); if (!isLead()) return { ok: false };
     const o = {}; if (f.d != null) o.d = str(f.d, 300); if (f.open != null) o.open = !!f.open;
     try { await K.db.doc('clans/' + cid).update(o); } catch (e) { return clanErr(e); }
+    return { ok: true };
+  };
+  K.setDip = async (cid, r) => {
+    const me = K.myClan(); if (!isLead() || !K.C[cid] || cid === me) return { ok: false };
+    const d = Object.assign({}, K.dipOf(me)); if (r === 'a' || r === 'n' || r === 'e') d[cid] = r; else delete d[cid];
+    if (Object.keys(d).length > 60) return { ok: false, err: 'dipMax' };
+    try { await K.db.doc('clans/' + me).update({ dip: d }); } catch (e) { return clanErr(e); }
     return { ok: true };
   };
   K.say = async text => {
@@ -6412,7 +6641,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   }
   const bn = k => t('b.' + k), bs = k => t('bs.' + k), un = u => t('u.' + u), gn = g => t('g.' + g);
   const when = ts => (K ? K.when(ts, ui.lang, t('today'), t('yesterday')) : ago(ts));
-  const relOf = b => (b.owner === 'me' ? 'me' : b.owner === 'pl' ? (K && K.rel(b.uid) === 'clan' ? 'clan' : 'pl') : 'ai');
+  // map colour of a village: mine, my clan, an ally / pact / enemy clan (diplomacy), another player, or bandits
+  const DIPR = { a: 'al', n: 'nap', e: 'en' };
+  const relOf = b => (b.owner === 'me' ? 'me' : b.owner === 'pl' ? (K && K.rel(b.uid) === 'clan' ? 'clan' : (K && K.dipRel && DIPR[K.dipRel(b.uid)]) || 'pl') : 'ai');
+  const relCls = r => ({ me: 'me', clan: 'k', al: 'al', nap: 'nap', en: 'en', pl: 'p' }[r] || 'ai');
   const tagTxt = uid => { const g = K && uid ? K.tagOf(uid) : ''; return g ? ` [${g}]` : ''; };
   const rkName = k => (/^r[012]$/.test(k) ? t(k) : gn(k));
   const cn = c => D.CITIES[c].n[ui.lang] || D.CITIES[c].n.en;
@@ -6812,13 +7044,18 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   const K0 = 8; // px per field at zoom 1
   const ZMIN = 0.35, ZMAX = 3;
   if (!ui.mz) ui.mz = { s: 2, tx: 0, ty: 0 };
+  function dipLegend() {
+    const me = K && K.myClan ? K.myClan() : null; if (!me) return '';
+    const has = new Set(Object.values(K.dipOf(me)));
+    return ['a', 'n', 'e'].filter(r => has.has(r)).map(r => `<span><i class="sq ${DIPR[r]}"></i>${t('lg.' + DIPR[r])}</span>`).join('');
+  }
   function vMap() {
     return `<div class="mapview" id="mapview">
       <div class="mapcanvas" id="mapcanvas"><svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${D.W} ${D.H}" width="${D.W * K0}" height="${D.H * K0}"></svg></div>
-      <div class="maplbl" id="maplbl"></div><div class="mapload" id="mapload">${t('mapLoading')}</div>
+      <div class="mapcv" id="mapcv"></div><div class="maplbl" id="maplbl"></div><div class="mapload" id="mapload">${t('mapLoading')}</div>
       <div class="mapctl"><button class="mbt" data-act="zoom" data-z="1" aria-label="+">+</button><button class="mbt" data-act="zoom" data-z="-1" aria-label="−">−</button><button class="mbt" data-act="locate" aria-label="${esc(t('map.home'))}">${ico('target')}</button><button class="mbt" data-act="cvlist" aria-label="${esc(t('map.cvs'))}">${ico('camel')}<i class="nb" id="nb-cv"></i></button></div>
       <div class="mapcross" aria-hidden="true"></div><div class="mapco" id="mapco"></div><div class="maphov" id="maphov" hidden></div>
-      <div class="maplg"><span><i class="sq me"></i>${t('lg.me')}</span>${K && K.st !== 'none' ? `<span><i class="sq k"></i>${t('lg.clan')}</span><span><i class="sq p"></i>${t('lg.pl')}</span>` : ''}<span><i class="sq ai"></i>${t('lg.ai')}</span><span><i class="sq ct"></i>${t('lg.city')}</span><span><i class="sq cv"></i>${t('lg.cv')}</span></div>
+      <div class="maplg"><span><i class="sq me"></i>${t('lg.me')}</span>${K && K.st !== 'none' ? `<span><i class="sq k"></i>${t('lg.clan')}</span>${dipLegend()}<span><i class="sq p"></i>${t('lg.pl')}</span>` : ''}<span><i class="sq ai"></i>${t('lg.ai')}</span><span><i class="sq ct"></i>${t('lg.city')}</span><span><i class="sq cv"></i>${t('lg.cv')}</span></div>
     </div>`;
   }
   const gridPath = step => { let d = ''; for (let x = step; x < D.W; x += step) d += `M${x},0V${D.H}`; for (let y = step; y < D.H; y += step) d += `M0,${y}H${D.W}`; return d; };
@@ -6899,7 +7136,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   }
   function placesLayer() {
     const g = document.getElementById('places'); if (!g) return;
-    const FL = { me: '#f2c200', clan: '#2f7be0', pl: '#c8402f', ai: '#3a3a3a' };
+    const FL = { me: '#f2c200', clan: '#2f7be0', al: '#17b6c9', nap: '#9a5ad6', en: '#d4145a', pl: '#c8402f', ai: '#3a3a3a' };
     const items = D.CORDER.map(c => ({ y: G.CXY[c][1], h: (() => { const C = D.CITIES[c], p = G.CXY[c], A = window.KVIL.city(D.REGIONS[C.r].c); return `<g class="city" data-act="city" data-id="${c}" transform="translate(${p[0]},${p[1]})"><circle r="${(A.r * 0.9).toFixed(2)}" cy="-.4" class="hit"/>${artImg(A)}${mbanner(A.flag[0], A.flag[1], A.flag[2], A.flag[3], D.REGIONS[C.r].c)}</g>`; })() }));
     for (const b of S.bases) {
       const rel = relOf(b), me = rel === 'me', A = vilArt(b);
@@ -6916,7 +7153,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     const top = b => b.xy[1] + artTop(vilArt(b));
     const items = D.CORDER.map(c => ({ x: G.CXY[c][0], y: G.CXY[c][1] + artTop(window.KVIL.city(D.REGIONS[D.CITIES[c].r].c)), txt: cn(c), cls: 'c' }));
     for (const b of G.myBases(S)) items.push({ x: b.xy[0], y: top(b), txt: baseName(b), cls: 'm' });
-    for (const b of S.bases) if (b.owner === 'pl') items.push({ x: b.xy[0], y: top(b), txt: b.pname + tagTxt(b.uid), cls: relOf(b) === 'clan' ? 'k' : 'p' });
+    for (const b of S.bases) if (b.owner === 'pl') items.push({ x: b.xy[0], y: top(b), txt: b.pname + tagTxt(b.uid), cls: relCls(relOf(b)) });
     el.innerHTML = items.map(it => `<span class="ml ${it.cls}" data-x="${it.x}" data-y="${it.y}">${esc(it.txt)}</span>`).join('');
     applyZ();
   }
@@ -6941,6 +7178,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       el.style.display = vis ? '' : 'none';
       if (vis) el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`;
     });
+    updCv(false);
     const co = $('#mapco'); if (co) { const cx = (vw / 2 - z.tx) / (K0 * z.s), cy = (vh / 2 - z.ty) / (K0 * z.s); co.textContent = `${Math.round(cx)}|${Math.round(cy)}`; updHover(cx, cy); }
   }
   let hovKey = '';
@@ -6958,7 +7196,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     el.hidden = false;
     if (city) { el.innerHTML = `<b>${esc(cn(city))}</b><span>${t('city')} · ${Math.round(G.CXY[city][0])}|${Math.round(G.CXY[city][1])}</span>`; return; }
     const rel = relOf(best), who = rel === 'me' ? t('you') : rel === 'ai' ? t('lg.ai') : best.pname + tagTxt(best.uid);
-    el.innerHTML = `<i class="sq ${rel === 'me' ? 'me' : rel === 'clan' ? 'k' : rel === 'pl' ? 'p' : 'ai'}"></i><b>${esc(baseName(best))}</b><span>${esc(who)} · <b>${fmt(ptsOf(best))}</b> ${t('points')} · ${Math.round(best.xy[0])}|${Math.round(best.xy[1])}</span>`;
+    el.innerHTML = `<i class="sq ${relCls(rel)}"></i><b>${esc(baseName(best))}</b><span>${esc(who)} · <b>${fmt(ptsOf(best))}</b> ${t('points')} · ${Math.round(best.xy[0])}|${Math.round(best.xy[1])}</span>`;
   }
   const reqZ = () => { if (!rafZ) rafZ = requestAnimationFrame(() => { rafZ = 0; applyZ(); }); };
   function zoomAt(px, py, f) {
@@ -7019,27 +7257,18 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   }
   function updDyn() {
     const g = document.getElementById('dyn'), mv = document.getElementById('mv'); if (!g) return;
-    const T = now(), seen = new Set();
-    for (const c of S.cvs) {
-      const rev = c.rev > T, id = 'cv' + c.id + (rev ? 'r' : 'u');
-      seen.add(id);
-      const p = G.cvPos(c, T), x = p[0], y = p[1];
-      let el = g.querySelector(`[data-key="${id}"]`);
-      if (!el) {
-        el = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-        el.setAttribute('data-key', id); el.setAttribute('data-act', 'cv'); el.setAttribute('data-id', String(c.id));
-        el.setAttribute('class', rev ? 'cvr' : 'cvu');
-        el.innerHTML = `<circle r="2.2" class="hit"/><ellipse cx=".1" cy=".55" rx="1.3" ry=".45" class="ring"/><path d="M-1.1,.4q0-.7.6-.7q.3-.7.8-.7t.7.7q.3.1.4-.3l.3-.8h.4l-.3,1.3v.5z" class="cml"/><path d="M-.9,.4v.5M-.5,.4v.5M.4,.4v.5M.7,.4v.5" class="cmll"/>`;
-        g.appendChild(el);
-      }
-      el.setAttribute('transform', `translate(${x.toFixed(2)},${y.toFixed(2)})`);
-    }
-    g.querySelectorAll('[data-key]').forEach(el => { if (!seen.has(el.getAttribute('data-key'))) el.remove(); });
+    const T = now();
+    g.innerHTML = '';
     let h = '';
+    // the road still ahead of each caravan, faint and dotted, so you can see where it goes
+    for (const c of S.cvs) {
+      const rest = cvRest(c, T); if (rest.length < 2) continue;
+      h += `<polyline class="cvway${c.rev > T ? ' sp' : ''}" points="${rest.map(q => q[0].toFixed(2) + ',' + q[1].toFixed(2)).join(' ')}"/>`;
+    }
     for (const m of S.moves) {
       if (m.kind === 'raid') { const tb = G.base(S, m.tgt.id); if (!tb || tb.owner !== 'me') continue; }
       const p = G.movePos(m, T), e = m.pts[m.pts.length - 1];
-      h += `<g class="mvg ${m.kind}"><line x1="${p[0].toFixed(2)}" y1="${p[1].toFixed(2)}" x2="${e[0].toFixed(2)}" y2="${e[1].toFixed(2)}"/><circle cx="${p[0].toFixed(2)}" cy="${p[1].toFixed(2)}" r=".7"/></g>`;
+      h += `<g class="mvg ${m.kind}"><line x1="${p[0].toFixed(2)}" y1="${p[1].toFixed(2)}" x2="${e[0].toFixed(2)}" y2="${e[1].toFixed(2)}"/>${m.kind === 'trade' ? '' : `<circle cx="${p[0].toFixed(2)}" cy="${p[1].toFixed(2)}" r=".7"/>`}</g>`;
     }
     for (const x of pIncoming()) {
       const tb = x.tb != null ? G.base(S, x.tb) : null, m = x.tc != null ? S.moves.find(y => y.id === x.tc) : null;
@@ -7050,6 +7279,54 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     }
     mv.innerHTML = h;
     const nb = $('#nb-cv'); if (nb) nb.textContent = S.cvs.length;
+    updCv(true);
+  }
+  // the part of a caravan's route still ahead of it, up to where it is heading now
+  function cvRest(c, T) {
+    if (!c.pts || c.pts.length < 2) return [];
+    const d0 = (G.warp(c.sl, T) - G.warp(c.sl, c.t0)) / c.spd;
+    const dEnd = c.remote && !c.back && !c.ccv ? c.L / 2 : c.L || Infinity;
+    if (!(d0 < dEnd)) return [];
+    const out = []; let acc = 0;
+    for (let i = 1; i < c.pts.length; i++) {
+      const a = c.pts[i - 1], b = c.pts[i], L = G.dist(a, b), s0 = acc, s1 = acc + L; acc = s1;
+      if (L <= 0 || s1 < d0 || s0 > dEnd) continue;
+      const f0 = Math.max(0, (d0 - s0) / L), f1 = Math.min(1, (dEnd - s0) / L);
+      if (!out.length) out.push([a[0] + (b[0] - a[0]) * f0, a[1] + (b[1] - a[1]) * f0]);
+      out.push([a[0] + (b[0] - a[0]) * f1, a[1] + (b[1] - a[1]) * f1]);
+    }
+    return out;
+  }
+  // caravans on the map: walking camels on an HTML layer, the same size on screen at any zoom
+  const CV_SVG = (() => {
+    const camel = (x, n, rider) => `<g transform="translate(${x},0)"><g class="cm c${n}"><g class="lg a"><path d="M3.2,15.2v6.3M8.6,15.4v6.1"/></g><g class="lg b"><path d="M4.6,15.4v6.1M10,15.2v6.3"/></g>
+      <path class="bd" d="M1.6,13.6q.1-2.6,2.5-3.3q.9-3.4,3.6-3.4q2.3,0,3.1,2.7q1,.6,1.5-.4l.8-3.2q.3-1.1,1.4-1.1l1.6.4q.5.2.3.8l-.4.4l-1.1-.1l-1,4.4q-.5,2-2.2,2.6q-.1,1.6-1.4,2.1h-6.3q-2.4-.3-2.4-2.9z"/>
+      <path class="cl" d="M4.6,10.5q2.6-1.2,5.6,0v2.6q-2.8,1-5.6,0z"/>${rider ? `<path class="rd" d="M6.4,4.2q1-.9,2,0l.3,4.2h-2.6z"/><circle class="rh" cx="7.4" cy="3.1" r="1.25"/><path class="rt" d="M6,2.6q1.4-1.3,2.8,0q-1.4-.5-2.8,0z"/>` : `<path class="pk" d="M5.2,8.6h4.6v2h-4.6z"/>`}</g></g>`;
+    return `<svg viewBox="0 0 46 28" width="46" height="28" aria-hidden="true"><ellipse class="rg" cx="23" cy="23.6" rx="21" ry="3.6"/><g class="tr">${camel(0, 1, false)}${camel(13, 2, false)}${camel(27, 3, true)}</g></svg>`;
+  })();
+  function updCv(anim) {
+    const L = $('#mapcv'); if (!L) return;
+    const T = now(), z = ui.mz, [vw, vh] = viewSize(), sc = Math.max(0.72, Math.min(1.3, 0.5 + 0.38 * z.s));
+    const moving = anim && !($('#mapcanvas') || { classList: { contains: () => false } }).classList.contains('mov');
+    const marks = [];
+    for (const c of S.cvs) marks.push({ k: 'c' + c.id, p: G.cvPos(c, T), q: G.cvPos(c, T + 60), cls: c.ccv ? 'cl' : c.rev > T ? 'sp' : 'un', slow: G.isSlow(c, T), act: 'cv', id: c.id, n: c.rev > T ? c.name : t('cvUnknown') + ' → ' + cvDest(c) });
+    for (const m of S.moves) if (m.kind === 'trade' && m.pts) marks.push({ k: 'm' + m.id, p: G.movePos(m, T), q: G.movePos(m, T + 60), cls: 'me', slow: !!(m.sl && G.isSlow(m, T)), act: 'ovw', n: t('caravan') + ' → ' + cn(m.tgt.id) });
+    const seen = new Set();
+    for (const k of marks) {
+      seen.add(k.k);
+      let el = L.querySelector(`[data-k="${k.k}"]`);
+      if (!el) { el = document.createElement('button'); el.type = 'button'; el.dataset.k = k.k; el.dataset.act = k.act; if (k.id != null) el.dataset.id = String(k.id); el.innerHTML = CV_SVG; L.appendChild(el); }
+      const dx = k.q[0] - k.p[0], lf = Math.abs(dx) > 1e-4 ? dx < 0 : el.classList.contains('lf');
+      el.className = `cvk ${k.cls}${k.slow ? ' slow' : ''}${lf ? ' lf' : ''}`;
+      el.setAttribute('aria-label', k.n);
+      const x = z.tx + k.p[0] * K0 * z.s, y = z.ty + k.p[1] * K0 * z.s, vis = x > -50 && x < vw + 50 && y > -50 && y < vh + 50;
+      el.style.display = vis ? '' : 'none';
+      if (!vis) continue;
+      el.style.transition = moving && el.dataset.on ? 'transform 1s linear' : 'none';
+      el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${sc.toFixed(2)})`;
+      el.dataset.on = '1';
+    }
+    L.querySelectorAll('.cvk').forEach(el => { if (!seen.has(el.dataset.k)) el.remove(); });
   }
   function cvListHTML() {
     const T = now(), b = cur();
@@ -7228,8 +7505,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   }
   function vProfile() {
     const on = K && K.st === 'on' && S.pname, unread = on ? K.unreadDM(S) : 0;
-    const tabs = `<div class="seg"><button class="${ui.ptab !== 'm' ? 'on' : ''}" data-act="ptab" data-t="p">${ico('user')}${t('profTab')}</button><button class="${ui.ptab === 'm' ? 'on' : ''}" data-act="ptab" data-t="m">${ico('mail')}${t('msgTab')}${unread ? ` <i class="nbi">${unread > 9 ? '9+' : unread}</i>` : ''}</button></div>`;
+    const pt = ['m', 'r'].includes(ui.ptab) ? ui.ptab : 'p';
+    const tabs = `<div class="seg"><button class="${pt === 'p' ? 'on' : ''}" data-act="ptab" data-t="p">${ico('user')}${t('profTab')}</button><button class="${pt === 'r' ? 'on' : ''}" data-act="ptab" data-t="r">${ico('rank')}${t('ranking')}</button><button class="${pt === 'm' ? 'on' : ''}" data-act="ptab" data-t="m">${ico('mail')}${t('msgTab')}${unread ? ` <i class="nbi">${unread > 9 ? '9+' : unread}</i>` : ''}</button></div>`;
     if (ui.ptab === 'm') return tabs + msgList();
+    if (ui.ptab === 'r') return tabs + rankHTML();
     const me = K && K.uid ? K.uid : 'me', rank = on && K.P[K.uid] ? rankOf(K.uid) : 0, cid = on ? K.myClan() : null, mu = on ? K.mutedUntil(K.uid) : 0;
     const head = `<section class="card prof"><button class="avbtn" data-act="avpick" aria-label="${esc(t('avPick'))}">${KS.avatar(S.av, me, 'xl')}<i class="avedit">${ico('edit')}</i></button>
       <div class="pinfo"><h2>${esc(S.pname || t('myBase'))}</h2><small>${cid ? esc(K.C[cid].n) + ' [' + esc(K.C[cid].tag) + ']' : t('noClan')}</small>
@@ -7435,19 +7714,44 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     const d = new Date((now() + 3 * 3600) * 1000), k = d.getUTCFullYear() * 400 + d.getUTCMonth() * 32 + d.getUTCDate();
     if (S.dayK !== k) { S.dayK = k; S.days = (S.days || 0) + 1; }
   }
+  // diplomacy tab: the leader marks other clans; members see the lists and who marked us
+  function dipHTML(cid, C) {
+    if (!C) return `<section class="card"><p class="mut">${t('dipNoClan')}</p></section>`;
+    const lead = C.lead === K.uid, d = K.dipOf(cid);
+    const others = Object.keys(K.C).filter(c => c !== cid && K.members(c).length).sort((a, b) => K.clanPts(b) - K.clanPts(a));
+    const row = (c, right) => `<div class="li"><i class="dipdot ${d[c] ? DIPR[d[c]] : ''}"></i><span class="grow"><b>${esc(K.C[c].n)} [${esc(K.C[c].tag)}]</b><small>${K.members(c).length} ${t('membersN')} · ${fmt(K.clanPts(c))} ${t('points')}${K.dipOf(c)[cid] ? ' · ' + t('dipThey.' + K.dipOf(c)[cid]) : ''}</small></span>${right || ''}</div>`;
+    const sec = r => { const list = Object.keys(d).filter(c => d[c] === r); return `<section class="card"><h3><i class="dipdot ${DIPR[r]}"></i>${t('dip.' + r + 's')} <small class="mut">${list.length}</small></h3><div class="list">${list.map(c => row(c, lead ? `<button class="btn sm" data-act="dipset" data-c="${esc(c)}" data-r="">${ico('x')}${t('dipRemove')}</button>` : '')).join('') || `<p class="mut sm">${t('dipNone')}</p>`}</div></section>`; };
+    const free = others.filter(c => !d[c]);
+    const add = lead ? `<section class="card"><h3>${t('dipAdd')}</h3>${free.length ? `<label class="fl" for="dip_c">${t('dipClan')}</label><select id="dip_c" data-f="dip_c"><option value="">—</option>${free.map(c => `<option value="${esc(c)}" ${ui.form.dip_c === c ? 'selected' : ''}>${esc(K.C[c].n)} [${esc(K.C[c].tag)}]</option>`).join('')}</select>
+        <div class="acts dipacts"><button class="btn" data-act="dipset" data-r="a"><i class="dipdot al"></i>${t('dip.a')}</button><button class="btn" data-act="dipset" data-r="n"><i class="dipdot nap"></i>${t('dip.n')}</button><button class="btn" data-act="dipset" data-r="e"><i class="dipdot en"></i>${t('dip.e')}</button></div>` : `<p class="mut sm">${t('dipNoOther')}</p>`}<p class="mut sm">${t('dipLeadHint')}</p></section>` : `<p class="mut sm dipnote">${t('dipOnlyLead')}</p>`;
+    const us = K.dipToUs();
+    return `<section class="card hero"><h3>${bdg('flag', 'mil')}${t('dipT')}</h3><p class="sm">${t('dipText')}</p></section>${add}${sec('a')}${sec('n')}${sec('e')}
+      ${us.length ? `<section class="card"><h3>${t('dipUs')}</h3><div class="list">${us.map(x => `<div class="li"><i class="dipdot ${DIPR[x.r]}"></i><span class="grow"><b>${esc(K.C[x.c].n)} [${esc(K.C[x.c].tag)}]</b><small>${t('dipThey.' + x.r)}</small></span></div>`).join('')}</div></section>` : ''}`;
+  }
+  // rankings live in the Profile tab: points, clans and one list per playing style
+  const RK_CATS = ['pts', 'clan', 'pr', 'lo', 'cv', 'sp', 'cq'];
+  function rankHTML() {
+    if (!K || K.st !== 'on' || !K.loaded.players) return `<section class="card"><p class="mut">${ico('globe')} ${t(K && K.st === 'wait' ? 'connecting' : 'offText')}</p></section>`;
+    const cat = RK_CATS.includes(ui.rcat) ? ui.rcat : 'pts', cid = K.myClan();
+    const chips = `<div class="rkc" role="tablist">${RK_CATS.map(c => `<button class="rkchip${c === cat ? ' on' : ''}" data-act="rcat" data-c="${c}" role="tab" aria-selected="${c === cat}">${t('rk.' + c)}</button>`).join('')}</div>`;
+    if (cat === 'clan') {
+      const cs = Object.keys(K.C).map(c => ({ c, p: K.clanPts(c), n: K.members(c).length })).filter(x => x.n).sort((a, b) => b.p - a.p);
+      return chips + `<section class="card"><h3>${bdg('flag', 'mil')}${t('topClans')}</h3><div class="list rk">${cs.map((x, i) => `<div class="li${x.c === cid ? ' curq' : ''}"><b class="no">${i + 1}</b><span class="grow"><b>${esc(K.C[x.c].n)} [${esc(K.C[x.c].tag)}]</b><small>${x.n} ${t('membersN')}</small></span><b>${fmt(x.p)}</b></div>`).join('') || `<p class="mut sm">${t('noClans')}</p>`}</div></section>`;
+    }
+    const val = u => (cat === 'pts' ? K.P[u].pts || 0 : Math.max(0, +((K.P[u].rs || {})[cat]) || 0));
+    const ps = Object.keys(K.P).filter(u => cat === 'pts' || val(u) > 0).sort((a, b) => val(b) - val(a));
+    const top = ps.slice(0, 100), mi = ps.indexOf(K.uid);
+    const li = (u, i) => `<button class="li${u === K.uid ? ' curq' : ''}" data-act="player" data-u="${esc(u)}"><b class="no">${i + 1}</b>${onDot(u)}<span class="grow"><b>${esc(K.nameOf(u))}${esc(tagTxt(u))}</b><small>${cat === 'pts' ? `${fmt((K.P[u].bases || []).length)} ${t('basesN')}` : t('rkd.' + cat)}</small></span><b>${fmt(val(u))}</b></button>`;
+    return chips + `<section class="card"><h3>${bdg('rank', 'trade')}${t('rkT.' + cat)}</h3><p class="mut sm">${t('rkh.' + cat)}</p><div class="list rk">${top.map(li).join('') || `<p class="mut sm">${t('rkEmpty')}</p>`}${mi >= 100 ? `<p class="mut sm rkgap">⋯</p>${li(K.uid, mi)}` : ''}</div></section>`;
+  }
   function vClan() {
     if (!K || K.st === 'none' || K.st === 'off') return `<section class="card"><h3>${ico('globe')}${t('offTitle')}</h3><p>${t('offText')}</p></section>`;
     if (K.st === 'wait' || !K.loaded.players) return `<section class="card"><p class="mut">${ico('globe')} ${t('connecting')}</p></section>`;
     if (!S.pname) return `<section class="card hero"><h3>${ico('globe')}${t('joinTitle')}</h3><p>${t('joinText')}</p><button class="btn pri wide" data-act="pname">${ico('flag')}${t('joinBtn')}</button></section>`;
-    const tab = ui.ctab || 'k';
-    const tabs = `<div class="seg"><button class="${tab === 'k' ? 'on' : ''}" data-act="ctab" data-t="k">${t('clan')}</button><button class="${tab === 'c' ? 'on' : ''}" data-act="ctab" data-t="c">${t('chat')}</button><button class="${tab === 'r' ? 'on' : ''}" data-act="ctab" data-t="r">${t('ranking')}</button></div>`;
+    const tab = ['k', 'c', 'd'].includes(ui.ctab) ? ui.ctab : 'k';
+    const tabs = `<div class="seg"><button class="${tab === 'k' ? 'on' : ''}" data-act="ctab" data-t="k">${t('clan')}</button><button class="${tab === 'c' ? 'on' : ''}" data-act="ctab" data-t="c">${t('chat')}</button><button class="${tab === 'd' ? 'on' : ''}" data-act="ctab" data-t="d">${t('dipTab')}</button></div>`;
     const cid = K.myClan(), C = cid ? K.C[cid] : null;
-    if (tab === 'r') {
-      const ps = Object.keys(K.P).sort((a, b) => (K.P[b].pts || 0) - (K.P[a].pts || 0));
-      const cs = Object.keys(K.C).map(c => ({ c, p: K.clanPts(c), n: K.members(c).length })).filter(x => x.n).sort((a, b) => b.p - a.p);
-      return tabs + `<section class="card"><h3>${bdg('rank', 'trade')}${t('topPlayers')}</h3><div class="list rk">${ps.map((u, i) => `<button class="li${u === K.uid ? ' curq' : ''}" data-act="player" data-u="${esc(u)}"><b class="no">${i + 1}</b>${onDot(u)}<span class="grow"><b>${esc(K.nameOf(u))}${esc(tagTxt(u))}</b><small>${fmt((K.P[u].bases || []).length)} ${t('basesN')}</small></span><b>${fmt(K.P[u].pts || 0)}</b></button>`).join('')}</div></section>
-        <section class="card"><h3>${bdg('flag', 'mil')}${t('topClans')}</h3><div class="list rk">${cs.map((x, i) => `<div class="li${x.c === cid ? ' curq' : ''}"><b class="no">${i + 1}</b><span class="grow"><b>${esc(K.C[x.c].n)} [${esc(K.C[x.c].tag)}]</b><small>${x.n} ${t('membersN')}</small></span><b>${fmt(x.p)}</b></div>`).join('') || `<p class="mut sm">${t('noClans')}</p>`}</div></section>`;
-    }
+    if (tab === 'd') return tabs + dipHTML(cid, C);
     if (tab === 'c') {
       if (!C) return tabs + `<section class="card"><p class="mut">${t('chatNoClan')}</p></section>`;
       return tabs + `<section class="card chatc"><h3>${bdg('chat', 'intel')}${esc(C.n)} [${esc(C.tag)}]</h3><div class="chat" id="chatlog">${chatHTML()}</div>
@@ -7493,6 +7797,11 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'pcv': return { ic: 'warn', cls: r.win ? 'ok' : 'bad', s: t(r.captured ? 'rp.pcvCapt' : r.win ? 'rp.pcvWin' : 'rp.pcvLose', { from: r.from }) };
       case 'pspy': return { ic: 'spy', cls: 'ok', s: t('rp.pspy', { from: r.from, n: r.n }) };
       case 'pslow': return { ic: 'spy', cls: 'bad', s: t('rp.pslow', { from: r.from }) };
+      case 'sup': return { ic: 'def', cls: r.ok ? 'ok' : 'bad', s: t(r.ok ? 'rp.sup' : 'rp.supNo', { n: r.pname || r.name || '' }) };
+      case 'supin': return { ic: 'def', cls: 'ok', s: t('rp.supin', { from: r.from }) };
+      case 'supleft': return { ic: 'back', cls: '', s: t('rp.supleft', { from: r.from }) };
+      case 'suploss': return { ic: 'def', cls: 'bad', s: t('rp.suploss', { n: r.pname || r.name || '' }) };
+      case 'supret': return { ic: 'back', cls: '', s: t('rp.supret', { n: r.pname || r.name || '' }) };
       case 'pay': return { ic: 'swap', cls: 'ok', s: t('rp.pay', { from: r.from }) };
       case 'grant': return { ic: 'gem', cls: 'ok', s: t('rp.grant', { from: r.from }) };
     }
@@ -7581,7 +7890,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     const hasGov = (b.units.gov || 0) >= 1, hasSpy = (b.units.spy || 0) >= 1, why = hx ? ` data-why="${hx}"` : '';
     const cq = hx || (tb.lastBase ? 'lastBase' : null);
     return `<div class="sh-h">${bdg('wall', rel === 'clan' ? 'infra' : 'mil', 'lg')}<div><h2>${esc(baseName(tb))}</h2><small>${esc(tb.pname)}${esc(tagTxt(uid))} · ${fmt(tb.pts || 0)} ${t('points')} · ${onDot(uid)}${K && K.online(uid) ? t('onlineNow') : t('lastSeen', { t: when((P && P.seen) || 0) })}</small></div></div>
-      ${rel === 'clan' ? `<p class="okp">${ico('flag')} ${t('clanMate')}</p>` : ''}${prot > 0 ? `<p class="warnp">${ico('def')} ${t('protLeft', { t: dur(prot) })}</p>` : ''}
+      ${rel === 'clan' ? `<p class="okp">${ico('flag')} ${t('clanMate')}</p>` : ''}${K && K.dipRel(uid) ? `<p class="dipp ${DIPR[K.dipRel(uid)]}"><i class="dipdot ${DIPR[K.dipRel(uid)]}"></i>${t('dipIs.' + K.dipRel(uid))}</p>` : ''}${prot > 0 ? `<p class="warnp">${ico('def')} ${t('protLeft', { t: dur(prot) })}</p>` : ''}
       <div class="kv"><span>${t('coords')}</span><b>${Math.round(tb.xy[0])}|${Math.round(tb.xy[1])}</b></div>
       <div class="kv"><span>${t('distance')}</span><span>${t('raiderTime', { t: dur(d * D.U.raider.spd) })} · ${t('spearTime', { t: dur(d * D.U.spear.spd) })}</span></div>
       <h4>${t('intel')}</h4>
@@ -7593,6 +7902,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       </div>
       ${hasSpy ? '' : `<p class="mut sm">${t('needSpies')}</p>`}${tb.lastBase ? `<p class="mut sm">${t('lastBaseHint')}</p>` : hasGov ? '' : `<p class="mut sm">${t('needGov')}</p>`}
       <button class="btn wide" data-act="sim" data-tt="base" data-id="${esc(tb.id)}">${ico('atk')}${t('simOpen')}</button>
+      ${rel === 'clan' ? `<button class="btn wide" data-act="supsend" data-id="${esc(tb.id)}">${ico('def')}${t('supSendT')}</button>` : `<p class="mut sm">${t('supOnlyClan')}</p>`}
       <button class="btn wide" data-act="player" data-u="${esc(uid)}">${ico('scroll')}${t('playerProfile')}</button>`;
   }
   const TRAIN_B = ['stable', 'barracks', 'lumber', 'spies', 'divan'];
@@ -7656,7 +7966,11 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       const head = `<div class="sh-h">${ico('camel', 'big')}<div><h2>${rev ? esc(c.name) : t('cvUnknown')}${c.remote && rev ? ` <em class="ptag">${t('playerTag')}</em>` : ''}</h2><small>${rev ? `${esc(rt[0])} → ${esc(rt[1])}` : `${t('cvGoingTo')} ${esc(cvDest(c))}`}</small></div></div>
         ${c.remote && rev ? `<p class="mut sm">${t('pCvText', { n: c.name + tagTxt(c.uid) })}</p>` : ''}${hx ? `<p class="warnp">${t('err.' + hx)}</p>` : ''}
         <div class="kv"><span>${t('arrives')}</span><b data-end="${c.t1}"></b></div><div class="kv"><span>${t('road')}</span>${dangerTag(c.dng || 0)}</div>${G.dng(c.dng).open ? `<p class="dgfx d3">${ico('spy')}<span>${t('cvSpyRule3')}</span></p>` : `<p class="mut sm">${t('cvSpyRule' + (c.dng || 0))}</p>`}${G.isSlow(c, T) ? `<p class="slowp">${ico('spd')}${t('cvSlowNow', { t: clk(c.sl[1]) })}</p>` : ''}`;
-      if (!rev) return head + `<p>${t('rumorText')}</p><button class="btn pri wide" data-act="spy" data-tt="cv" data-id="${esc(c.id)}" ${hasSpy && !hx ? '' : 'aria-disabled="true"'}${why}>${ico('spy')}${t('act.spy')}</button>${hasSpy ? '' : `<p class="mut sm">${t('needSpies')}</p>`}`;
+      if (!rev) return head + `<p>${t('rumorText')}</p>
+        <div class="acts"><button class="btn" data-act="spy" data-tt="cv" data-id="${esc(c.id)}" ${hasSpy && !hx ? '' : 'aria-disabled="true"'}${why}>${ico('spy')}${t('act.spy')}</button>
+        <button class="btn pri" data-act="atk" data-tt="cv" data-id="${esc(c.id)}" data-a="raid" ${hx ? 'aria-disabled="true"' : ''}${why}>${ico('atk')}${t('act.raid')}</button>
+        <button class="btn" data-act="atk" data-tt="cv" data-id="${esc(c.id)}" data-a="hijack" ${hasLeader && !hx ? '' : 'aria-disabled="true"'}${why}>${ico('leader')}${t('act.hijack')}</button></div>
+        ${hasSpy ? '' : `<p class="mut sm">${t('needSpies')}</p>`}<p class="mut sm">${t('blindCv')}</p>`;
       return head + `<div class="kv"><span>${t('size')}</span><b>${'●'.repeat(c.tier)}${'○'.repeat(5 - c.tier)}</b></div>${!c.remote ? `<div class="kv"><span>${un('spy')}</span><b>${c.spies || 0}</b></div>` : ''}
         <div class="kv"><span>${t('loyalty')}</span><b>${Math.floor(c.loy)}</b></div>
         <h4>${t('cargo')}</h4>${goodsList(c.cargo)}
@@ -7667,12 +7981,19 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     },
     send(p) {
       const b = cur(), isCv = p.tt === 'cv';
-      const tname = isCv ? (G.cv(S, p.id) ? (G.cv(S, p.id).rev > now() ? G.cv(S, p.id).name : t('rumor')) : t('caravan')) : baseName(G.base(S, p.id)) + (G.base(S, p.id) && G.base(S, p.id).pname ? ' · ' + G.base(S, p.id).pname : '');
+      const tname = isCv ? (G.cv(S, p.id) ? (G.cv(S, p.id).rev > now() ? G.cv(S, p.id).name : t('cvUnknown') + ' → ' + cvDest(G.cv(S, p.id))) : t('caravan')) : baseName(G.base(S, p.id)) + (G.base(S, p.id) && G.base(S, p.id).pname ? ' · ' + G.base(S, p.id).pname : '');
       if (p.mode === 'spy') {
         return `<div class="sh-h">${ico('spy', 'big')}<div><h2>${t('act.spy')}</h2><small>${esc(tname)}</small></div></div>
           <p>${t('spyIntro')}</p>
           <div class="ua"><label for="s_spy">${pu('spy', 'sm')}${esc(un('spy'))} (${fmt(b.units.spy || 0)})</label><input type="number" inputmode="numeric" min="0" id="s_spy" data-f="s_spy" value="${esc(ui.form.s_spy || '')}"><button class="btn sm" data-act="all" data-k="s_spy" data-n="${Math.floor(b.units.spy || 0)}">${t('all')}</button></div>
           <div id="pv" class="pv"></div><button class="btn pri wide" data-act="send" id="sendBtn">${ico('spy')}${t('sendSpies')}</button>`;
+      }
+      if (p.mode === 'sup') {
+        const av = D.UORDER.filter(u => !D.U[u].pack && (b.units[u] || 0) >= 1);
+        return `<div class="sh-h">${ico('def', 'big')}<div><h2>${t('supSendT')}</h2><small>${esc(tname)}</small></div></div>
+          <p class="mut sm">${t('supSendHint')}</p>
+          ${av.length ? av.map(u => `<div class="ua"><label for="s_u_${u}">${pu(u, 'sm')}${esc(un(u))} <small>(${fmt(b.units[u])})</small></label><input type="number" inputmode="numeric" min="0" id="s_u_${u}" data-f="s_u_${u}" value="${esc(ui.form['s_u_' + u] || '')}" placeholder="0"><button class="btn sm" data-act="all" data-k="s_u_${u}" data-n="${Math.floor(b.units[u])}">${t('all')}</button></div>`).join('') : `<p class="mut">${t('noTroops')}</p>`}
+          <div id="pv" class="pv"></div><button class="btn pri wide" data-act="send" id="sendBtn">${ico('def')}${t('supSendBtn')}</button>`;
       }
       const acts = isCv ? ['raid', 'hijack'] : ['raid', 'conquer'];
       const a = ui.form.s_action || p.a || 'raid';
@@ -7760,6 +8081,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
           ${Object.keys(r.lootG || {}).length ? `<h4>${t('lost')}</h4>${goodsList(r.lootG)}` : ''}`;
       } else if (r.type === 'grant') { body = `<p>${t('grantText.' + r.g, { n: fmt(r.n || 0), from: r.from })}</p><p class="mut sm">${t('grantNote')}</p>`;
       } else if (r.type === 'pspy') body = `<p>${t('pspyText', { from: r.from, n: r.n })}</p>`;
+      else if (r.type === 'sup' || r.type === 'supin' || r.type === 'supleft' || r.type === 'supret') body = `<p>${t('rpb.' + r.type + (r.type === 'sup' && !r.ok ? 'No' : ''), { n: r.pname || r.name || r.bname || '', from: r.from || '' })}</p>${unitList(r.units || {})}`;
+      else if (r.type === 'suploss') body = `<p>${t('rpb.suploss', { n: r.pname || r.name || '' })}</p>${unitList(r.loss || {})}`;
       else if (r.type === 'pslow') body = `<p>${t(r.back ? 'pslowBack' : 'pslowText', { from: r.from, city: cn(r.city), t: clk(r.to) })}</p>`;
       else if (r.type === 'pay') body = `<p>${t('payText', { from: r.from })}</p>${(r.res || []).some(x => x > 0) ? `<div class="kv"><span>${t('received')}</span>${costHTML(r.res)}</div>` : ''}${Object.keys(r.goods || {}).length ? goodsList(r.goods) : ''}`;
       setTimeout(updTop, 0);
@@ -7935,13 +8258,14 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       };
       // Tribal Wars rally point: support standing here, and my troops standing in my other villages
       const rallyHTML = b => {
-        const sin = b.sup || [], sout = G.supAway(S, b.id);
-        if (!sin.length && !sout.length) return '';
+        const sin = b.sup || [], sout = G.supAway(S, b.id), pout = (S.psup || []).filter(g => g.home === b.id);
+        if (!sin.length && !sout.length && !pout.length) return '';
         const chips = units => `<div class="ovu sup">${D.UORDER.filter(u => units[u] >= 1).map(u => `<span class="supu" data-tip="${esc(un(u))}" title="${esc(un(u))}">${pu(u, 'sm')}<b>${fmt(units[u])}</b></span>`).join('')}</div>`;
         const nm = id => { const x = G.base(S, id); return x ? baseName(x) : '?'; };
         return `<h4>${t('rallyT')}</h4><div class="rally">
-          ${sin.map((g, i) => `<div class="supg"><div class="grow"><small>${esc(t('supIn', { n: nm(g.from) }))}</small>${chips(g.units)}</div><button class="btn sm" data-act="supback" data-b="${esc(b.id)}" data-i="${i}">${ico('back')}${t('supBack')}</button></div>`).join('')}
+          ${sin.map((g, i) => `<div class="supg"><div class="grow"><small>${esc(g.uid ? t('supInP', { n: g.n || '?' }) : t('supIn', { n: nm(g.from) }))}</small>${chips(g.units)}</div><button class="btn sm" data-act="supback" data-b="${esc(b.id)}" data-i="${i}">${ico('back')}${t('supBack')}</button></div>`).join('')}
           ${sout.map(g => `<div class="supg out"><div class="grow"><small>${esc(t('supOut', { n: nm(g.at) }))}</small>${chips(g.units)}</div><button class="btn sm" data-act="supback" data-b="${esc(g.at)}" data-i="${g.i}">${ico('back')}${t('supCall')}</button></div>`).join('')}
+          ${pout.map(g => `<div class="supg out"><div class="grow"><small>${esc(t('supOutP', { n: g.name || t('pBase', { n: g.pn || '?' }), p: g.pn || '?' }))}</small>${chips(g.units)}</div><button class="btn sm" data-act="suprecall" data-sid="${esc(g.sid)}">${ico('back')}${t('supCall')}</button></div>`).join('')}
           <p class="mut sm">${t('supHint')}</p></div>`;
       };
       const block = b => {
@@ -8090,7 +8414,12 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     let ok = false, h = '';
     if (sh.type === 'send') {
       const tgt = { t: sh.tt, id: sh.tt === 'cv' ? cvid(sh.id) : sh.id };
-      if (sh.mode === 'spy') {
+      if (sh.mode === 'sup') {
+        const units = {}; for (const u of D.UORDER) { const n = num('s_u_' + u); if (n) units[u] = n; }
+        const r = G.planSup(S, b.id, tgt, units, T);
+        ok = r.ok;
+        h = r.ok ? `<div class="kv"><span>${t('st.def')}</span><b>${fmt(Object.keys(units).reduce((x, u) => x + D.U[u].def[0] * units[u], 0))}</b></div><div class="kv"><span>${t('arrival')}</span><b>${clk(r.t1)} · ${dur(r.t1 - T)}</b></div>` : `<p class="warnp">${errMsg(r)}</p>`;
+      } else if (sh.mode === 'spy') {
         const r = G.planSpy(S, b.id, tgt, num('s_spy'), T);
         ok = r.ok;
         h = r.ok ? `<div class="kv"><span>${t('arrival')}</span><b>${clk(r.t1)} · ${dur(r.t1 - T)}</b></div>${tgt.t === 'cv' && G.cv(S, tgt.id) ? `<p class="mut sm">${t('cvSpyRule' + (G.cv(S, tgt.id).dng || 0))}</p><p class="mut sm">${t('spyCvSlow')}</p>` : spyOddsHTML(G.base(S, tgt.id), num('s_spy'))}` : `<p class="warnp">${errMsg(r)}</p>`;
@@ -8107,7 +8436,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
           const r = G.planAttack(S, b.id, tgt, units, a, T);
           ok = r.ok;
           h = `<div class="kv"><span>${t('st.att')}</span><b>${fmt(G.attack(units))}</b></div><div class="kv"><span>${t('st.carry')}</span><b>${fmt(G.carry(units))}</b></div>` +
-            (r.ok ? `<div class="kv"><span>${t('arrival')}</span><b>${clk(r.t1)} · ${dur(r.t1 - T)}</b></div>${r.morale != null && r.morale < 1 ? `<p class="warnp">${t('moraleWarn', { n: Math.round(r.morale * 100) })}</p>` : ''}` : `<p class="warnp">${errMsg(r)}</p>`);
+            (r.ok ? `<div class="kv"><span>${t('arrival')}</span><b>${clk(r.t1)} · ${dur(r.t1 - T)}</b></div>${r.morale != null && r.morale < 1 ? `<p class="warnp">${t('moraleWarn', { n: Math.round(r.morale * 100) })}</p>` : ''}${dipWarnHTML(tgt)}` : `<p class="warnp">${errMsg(r)}</p>`);
         }
       }
     } else if (sh.type === 'trade') {
@@ -8167,6 +8496,12 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (btn) btn.setAttribute('aria-disabled', ok ? 'false' : 'true');
   }
 
+  // attacking someone your clan marked as ally or pact is allowed (TW), but the screen says so
+  function dipWarnHTML(tg) {
+    if (!K || !K.dipRel || !tg) return '';
+    const o = tg.t === 'cv' ? G.cv(S, tg.id) : G.base(S, tg.id), r = o && o.uid && (tg.t !== 'cv' || o.rev > now()) ? K.dipRel(o.uid) : null;
+    return r === 'a' || r === 'n' ? `<p class="warnp">${t('dipWarn.' + r)}</p>` : '';
+  }
   // village spying: the chance comes from how many spies the last report saw there
   function spyOddsHTML(tb, n) {
     const es = tb && tb.intel && tb.intel.units ? Math.floor(tb.intel.units.spy || 0) : null;
@@ -8250,6 +8585,14 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'nav':
         closeSheet(); ui.view = d.v; render(); window.scrollTo(0, 0); break;
       case 'ptab': ui.ptab = d.t; render(); break;
+      case 'rcat': ui.rcat = d.c; render(); break;
+      case 'dipset': {
+        const c = d.c || ui.form.dip_c, r = d.r || '';
+        if (!c) { toast(t('dipPick'), 'bad'); break; }
+        if (!K || K.st !== 'on') { toast(t('err.offline'), 'bad'); break; }
+        K.setDip(c, r).then(res => { if (res.ok) { ui.form.dip_c = ''; toast(r ? t('dipSet.' + r, { n: K.C[c] ? K.C[c].n : '' }) : t('dipRemoved'), 'ok'); } else toast(t(res.err === 'dipMax' ? 'dipMax' : 'err.net'), 'bad'); render(); setTimeout(render, 800); });
+        break;
+      }
       case 'resinfo': openSheet('res'); break;
       case 'newssend': {
         if (!ui.isOwner || !K) break;
@@ -8285,9 +8628,16 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         if (!room) toast(t('bFillFull'), 'bad');
         updPreview(); break;
       }
+      case 'supsend': for (const k in ui.form) if (k.startsWith('s_')) delete ui.form[k]; clearWaves(); openSheet('send', { mode: 'sup', tt: 'base', id: d.id }); break;
+      case 'suprecall': {
+        const r = G.recallSup(S, d.sid, now());
+        if (r.ok) { toast(t('supSent', { n: G.base(S, r.to) ? baseName(G.base(S, r.to)) : '' }), 'ok'); save(); render(); renderSheet(); if (K) K.flush(S); }
+        else toast(t('err.x'), 'bad');
+        break;
+      }
       case 'supback': {
         const r = G.sendSupBack(S, d.b, +d.i, now());
-        if (r.ok) { toast(r.merged ? t('supMerged') : t('supSent', { n: G.base(S, r.to) ? baseName(G.base(S, r.to)) : '' }), 'ok'); save(); render(); renderSheet(); }
+        if (r.ok) { toast(r.player ? t('supSentP') : r.merged ? t('supMerged') : t('supSent', { n: G.base(S, r.to) ? baseName(G.base(S, r.to)) : '' }), 'ok'); save(); render(); renderSheet(); if (K) K.flush(S); }
         else toast(t('err.x'), 'bad');
         break;
       }
@@ -8358,6 +8708,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'guideoff': S.guideOff = true; save(); stopGuide(); toast(t('guideOffDone')); render(); break;
       case 'guideset': S.guideOff = !S.guideOff; if (S.guideOff) stopGuide(); save(); renderSheet(); render(); break;
       case 'b': if (d.k === 'main' && el.closest('#vview')) openSheet('overview'); else openSheet('b', { k: d.k }); break;
+      case 'ovw': openSheet('overview'); break;
       case 'awaystore': { if (d.id && G.base(S, d.id) && G.base(S, d.id).owner === 'me') S.cur = d.id; closeSheet(); ui.view = 'home'; render(); openSheet('b', { k: 'store' }); break; }
       case 'up': { const r = G.upgrade(S, cur().id, d.k, T); if (r.ok) toast(t('queued', { b: bn(d.k) }), 'ok'); else toast(errMsg(r), 'bad'); render(); if (ui.sheet) renderSheet(); save(); break; }
       case 'cancelb': G.cancelBuild(S, cur().id, T); render(); save(); break;
@@ -8408,7 +8759,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'send': {
         const sh = ui.sheet, b = cur(), tgt = { t: sh.tt, id: sh.tt === 'cv' ? cvid(sh.id) : sh.id };
         let r;
-        if (sh.mode === 'spy') r = G.sendSpy(S, b.id, tgt, num('s_spy'), T);
+        if (sh.mode === 'sup') { const units = {}; for (const u of D.UORDER) { const n = num('s_u_' + u); if (n) units[u] = n; } r = G.sendSup(S, b.id, tgt, units, T); }
+        else if (sh.mode === 'spy') r = G.sendSpy(S, b.id, tgt, num('s_spy'), T);
         else if (nWaves() > 1) r = G.sendWaves(S, b.id, tgt, allWaves(), ui.form.s_action || sh.a, T, ui.form.s_cat || 'main', ui.form.s_lp ? +ui.form.s_lp : null);
         else r = G.sendAttack(S, b.id, tgt, waveUnits(1), ui.form.s_action || sh.a, T, ui.form.s_cat || 'main', ui.form.s_lp ? +ui.form.s_lp : null);
         if (r.ok) { toast((r.n > 1 ? t('wvSent', { n: r.n }) : t('sent')) + ' ' + t('cancelHint'), 'ok'); closeSheet(); for (const k in ui.form) if (k.startsWith('s_')) delete ui.form[k]; render(); save(); if (K) K.flush(S); } else toast((r.wave ? t('wvN', { n: r.wave }) + ': ' : '') + errMsg(r), 'bad');
@@ -8592,6 +8944,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       if (ui.view === 'map') { if (redraw) { placesLayer(); updDyn(); } }
       else if (ui.view === 'clan') { if (!(ui.ctab === 'c' && !redraw && !dz.state)) requestRender(); }
       else if (ui.view === 'market' && (dz.offers || dz.hits || redraw)) requestRender();
+      else if (ui.view === 'profile' && ui.ptab === 'r' && redraw) requestRender();
       else if (ui.view === 'home' && (dz.marches || dz.state || nh)) requestRender();
       else if (redraw && ui.view !== 'home') requestRender();
       if (ui.sheet && LIVE[ui.sheet.type] && redraw) renderSheet();
@@ -8612,6 +8965,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     const go = x => { if (!begun) { begun = true; begin(data, x); } };
     const timer = setTimeout(() => go(st), window.KFB ? 600000 : 9000);
     G.hooks.canHit = K.canHit;
+    G.hooks.canSup = uid => K.st === 'on' && K.rel(uid) === 'clan';
     K.onChange = what => {
       if (what === 'chat' && ui.view === 'clan' && ui.ctab === 'c') updChat();
       if (what === 'state' && begun) updTop();
