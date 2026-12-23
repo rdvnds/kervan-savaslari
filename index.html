@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261223-195046">
+<meta name="kv-build" content="20261223-195441">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1198,7 +1198,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     all: 'Tümü', sendSpies: 'Casusları gönder', 'actHint.raid': 'Kazanırsan taşıyabildiğin kadarını alırsın.',
     'actHint.hijack': 'Kazanırsan her Kervanbaşı sadakati 25–40 düşürür. Sadakat sıfırlanırsa kervan senin olur; bir Kervanbaşı ona liderlik etmek için kalır.',
     'actHint.conquer': 'Kazanırsan sadakat 20–35 düşer. Bir saldırıda kaç Vali olursa olsun yalnız biri sayılır; Valileri ayrı dalgalarla gönder (4 dalga çoğu zaman yeter, 5 dalga kesin fetih). Sıfırlanınca kervansaray senin olur; bir Vali orada kalır.',
-    noSoldiers: 'Evde savaşçı yok. Kışlada birlik eğit.', sendArmy: 'Orduyu gönder',
+    noSoldiers: 'Evde savaşçı yok. Kışlada ya da Ahırda birlik eğit.', sendArmy: 'Orduyu gönder',
     tradeSub: 'Sat, al, kârla dön', destination: 'Hedef şehir', animalsGuards: 'Hayvanlar ve muhafızlar', noAnimals: 'Evde hayvan ya da muhafız yok.',
     toSell: 'Satılacak mallar', noGoodsSell: 'Satacak malın yok; bu sefer sadece alım yapabilirsin.', goldToBuy: 'Alım için altın', buyThere: 'Orada ne alınsın?',
     buyNothing: 'Hiçbir şey', cheapTag: 'ucuz', sendCaravan: 'Kervanı yola çıkar',
@@ -1322,7 +1322,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     all: 'All', sendSpies: 'Send the spies', 'actHint.raid': 'If you win, you take as much as you can carry.',
     'actHint.hijack': 'If you win, each Caravan Master lowers loyalty by 25–40. At zero the caravan is yours; one Caravan Master stays to lead it.',
     'actHint.conquer': 'If you win, loyalty drops by 20–35. However many Governors ride in one attack, only one counts; send them in separate waves (4 waves usually do it, 5 always conquer). At zero the caravanserai is yours; one Governor stays there.',
-    noSoldiers: 'No fighters at home. Train some in the Barracks.', sendArmy: 'Send the army',
+    noSoldiers: 'No fighters at home. Train some in the Barracks or the Stable.', sendArmy: 'Send the army',
     tradeSub: 'Sell, buy, come back richer', destination: 'Destination', animalsGuards: 'Animals and guards', noAnimals: 'No animals or guards at home.',
     toSell: 'Goods to sell', noGoodsSell: 'Nothing to sell yet; this trip can only buy.', goldToBuy: 'Gold for buying', buyThere: 'What to buy there?',
     buyNothing: 'Nothing', cheapTag: 'cheap', sendCaravan: 'Send the caravan',
@@ -1535,12 +1535,12 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     sword:   { bld: 'barracks', req: { barracks: 2 },             cost: [30, 40, 70],       pop: 1,  att: 25,  cls: 'i',  def: [50, 15, 40],    carry: 15,  spd: 22, t: 35,  pts: 1 },
     axe:     { bld: 'barracks', req: { barracks: 2 },             cost: [60, 30, 40],       pop: 1,  att: 40,  cls: 'i',  def: [10, 5, 10],     carry: 10,  spd: 18, t: 30,  pts: 1 },
     archer:  { bld: 'barracks', req: { barracks: 3 },             cost: [80, 40, 50],       pop: 1,  att: 15,  cls: 'a',  def: [50, 40, 5],     carry: 10,  spd: 18, t: 35,  pts: 1 },
-    raider:  { bld: 'barracks', req: { barracks: 4, stable: 2 },  cost: [120, 90, 200],     pop: 3,  att: 120, cls: 'c',  def: [30, 40, 30],    carry: 80,  spd: 10, t: 70,  pts: 4 },
-    harcher: { bld: 'barracks', req: { barracks: 6, stable: 5 },  cost: [200, 120, 160],    pop: 4,  att: 110, cls: 'a',  def: [40, 30, 50],    carry: 50,  spd: 10, t: 90,  pts: 5 },
+    raider:  { bld: 'stable', req: { barracks: 4, stable: 2 },  cost: [120, 90, 200],     pop: 3,  att: 120, cls: 'c',  def: [30, 40, 30],    carry: 80,  spd: 10, t: 70,  pts: 4 },
+    harcher: { bld: 'stable', req: { barracks: 6, stable: 5 },  cost: [200, 120, 160],    pop: 4,  att: 110, cls: 'a',  def: [40, 30, 50],    carry: 50,  spd: 10, t: 90,  pts: 5 },
     ram:     { bld: 'lumber',   req: { lumber: 5, barracks: 3 },  cost: [300, 200, 200],    pop: 5,  att: 2,   cls: 'i',  def: [20, 50, 20],    carry: 0,   spd: 30, t: 120, pts: 5,  siege: true },
     cat:     { bld: 'lumber',   req: { lumber: 10, barracks: 5 }, cost: [320, 400, 100],    pop: 8,  att: 100, cls: 'i',  def: [100, 50, 100],  carry: 0,   spd: 30, t: 180, pts: 8,  siege: true },
     spy:     { bld: 'spies',    req: { spies: 1 },                cost: [50, 50, 40],       pop: 2,  att: 0,   cls: null, def: [2, 1, 2],       carry: 0,   spd: 9,  t: 30,  pts: 2 },
-    leader:  { bld: 'barracks', req: { barracks: 5, market: 3 },  cost: [1500, 1800, 2500], pop: 20, att: 30,  cls: 'i',  def: [100, 50, 100],  carry: 0,   spd: 20, t: 300, pts: 20 },
+    leader:  { bld: 'market', req: { barracks: 5, market: 3 },  cost: [1500, 1800, 2500], pop: 20, att: 30,  cls: 'i',  def: [100, 50, 100],  carry: 0,   spd: 20, t: 300, pts: 20 },
     gov:     { bld: 'divan',    req: { divan: 1 },                cost: [4000, 5000, 6000], pop: 40, att: 30,  cls: 'i',  def: [100, 50, 100],  carry: 0,   spd: 35, t: 600, pts: 50 }
   };
   const UORDER = ['mule', 'camel', 'spear', 'sword', 'axe', 'archer', 'raider', 'harcher', 'ram', 'cat', 'spy', 'leader', 'gov'];
@@ -1775,7 +1775,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
 
   // ---------- bases
   const EMPTYB = () => { const b = {}; for (const k of D.BORDER) b[k] = 0; return b; };
-  const EMPTYRQ = () => ({ stable: [], barracks: [], spies: [], divan: [], lumber: [] });
+  const EMPTYRQ = () => ({ stable: [], barracks: [], spies: [], divan: [], lumber: [], market: [] });
   function mkBase(id, owner, p, name, b, res, units) {
     return { id, owner, xy: p.slice(), name, b: Object.assign(EMPTYB(), b), res: res.slice(), goods: {}, units: Object.assign({}, units), bq: [], rq: EMPTYRQ(), loy: 100, lvl: 0, gmax: null, intel: null };
   }
@@ -2164,7 +2164,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   }
   G.advance = function (s, now) {
     let n = 0;
-    for (const b of s.bases) { if (b.rq && !b.rq.lumber) b.rq.lumber = []; if (b.b && b.b.treasury == null) b.b.treasury = 0; }
+    for (const b of s.bases) { if (b.rq && !b.rq.lumber) b.rq.lumber = []; if (b.rq && !b.rq.market) b.rq.market = []; if (b.b && b.b.treasury == null) b.b.treasury = 0; }
     if (!G.BANDIT_RAIDS && s.moves.some(m => m.kind === 'raid')) s.moves = s.moves.filter(m => m.kind !== 'raid');
     if (!G.AMBUSH) for (const m of s.moves) if (m.amb && m.amb.length) m.amb = [];
     if (s.qv !== 2) G.questMigrate(s);
@@ -3725,7 +3725,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     ] },
     { ic: 'leader', t: 'Kervan ele geçirmek', s: 'Kervanbaşı ile hayvanlar ve tüm yük senin', b: [
       'Yağma yükün bir kısmını alır. **Ele geçirme** ise kervanın tamamını alır: bütün mal ve bütün katır ve develer.',
-      ['Ordunda en az bir **Kervanbaşı** olmalı (Kışla 5 ve Pazar 3 gerekir). Saldırı ekranında **Ele geçir**\'i seç.',
+      ['Ordunda en az bir **Kervanbaşı** olmalı (Pazar\'da eğitilir; Kışla 5 ve Pazar 3 gerekir). Saldırı ekranında **Ele geçir**\'i seç.',
         'Her kazanılan saldırı kervanın **sadakatini 25-40** düşürür.',
         'Sadakat 0 olunca kervan senindir. Yük ve hayvanlar ordunla eve gelir, bir Kervanbaşı harcanır.',
         'Kervanın sadakati saatte yaklaşık 20 geri dolar. Bu yüzden saldırıları peş peşe gönder.',
@@ -3736,8 +3736,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         '**Tarlalar / Atölye / Han Odaları**: erzak / malzeme / altın üretir.',
         '**Ambar**: depolama sınırı. **Hazine**: ambar doluyken gelenleri saklar. **Koğuş**: nüfus sınırı.',
         '**Pazar**: aynı anda yolda olabilecek kervan sayısı.',
-        '**Ahır**: katır ve deve eğitir, akıncılar için gerekir.',
-        '**Kışla**: piyade, okçu, akıncı, atlı okçu ve Kervanbaşı eğitir.',
+        '**Ahır**: katır, deve, akıncı ve atlı okçu eğitir.',
+        '**Kışla**: mızraklı, kılıçlı, baltacı ve okçu eğitir. **Pazar** Kervanbaşı eğitir.',
         '**Atölye** ayrıca koçbaşı ve mancınık yapar.',
         '**Sur**: savunmaya her seviyede %5 ekler. Koçbaşıyla yıkılır.',
         '**Casus Loncası**: casus eğitir. **Divanhane**: Vali eğitir.'],
@@ -3900,7 +3900,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     ] },
     { ic: 'leader', t: 'Capturing caravans', s: 'With a Caravan Master, the animals and all cargo are yours', b: [
       'A raid takes part of the load. **Capturing** takes the whole caravan: all goods and all the mules and camels.',
-      ['Your army needs at least one **Caravan Master** (Barracks 5 and Market 3). Choose **Capture** on the attack screen.',
+      ['Your army needs at least one **Caravan Master** (trained at the Market; needs Barracks 5 and Market 3). Choose **Capture** on the attack screen.',
         'Each won attack lowers the caravan\'s **loyalty by 25-40**.',
         'At 0 the caravan is yours: the cargo and animals come home with your army and one Caravan Master is used up.',
         'Caravan loyalty refills by about 20 an hour, so send the attacks one after another.',
@@ -3911,8 +3911,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         '**Fields / Workshop / Guest Rooms**: produce provisions / materials / gold.',
         '**Storehouse**: storage limit. **Treasury**: keeps what arrives while the storehouse is full. **Lodgings**: population limit.',
         '**Market**: how many caravans can be on the road at once.',
-        '**Stable**: trains mules and camels, needed for raiders.',
-        '**Barracks**: infantry, archers, raiders, horse archers and the Caravan Master.',
+        '**Stable**: trains mules, camels, raiders and horse archers.',
+        '**Barracks**: trains spearmen, swordsmen, axemen and archers. The **Market** trains the Caravan Master.',
         'The **Workshop** also builds rams and catapults.',
         '**Walls**: +5% defence per level. Rams knock them down.',
         '**Spy Guild**: trains spies. **Council Hall**: trains Governors.'],
@@ -7946,7 +7946,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // the guide follows only the taps it asks for: doing the job, or tapping anything else, ends it
   const GKEEP = { guide: 1, nav: 1, b: 1, rmax: 1, trade: 1, ai: 1, atk: 1, spy: 1, all: 1, goarmy: 1, close: 1, seta: 1, zoom: 1, vzoom: 1, locate: 1, guideoff: 1 };
   const GEND = { up: 1, rec: 1, tsend: 1, send: 1, claim: 1 };
-  const GB = { farm2: 'farm', lumber2: 'lumber', inn2: 'inn', store3: 'store', stable1: 'stable', barracks1: 'barracks', spies1: 'spies', mule10: 'stable', spear15: 'barracks', store6: 'store', leader1: 'barracks', divan1: 'divan' };
+  const GB = { farm2: 'farm', lumber2: 'lumber', inn2: 'inn', store3: 'store', stable1: 'stable', barracks1: 'barracks', spies1: 'spies', mule10: 'stable', spear15: 'barracks', store6: 'store', leader1: 'market', divan1: 'divan' };
   function guideOnAct(a, d) {
     if (!ui.guide) return;
     if (GEND[a]) { setTimeout(stopGuide, 60); return; }
@@ -8261,7 +8261,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       ${rel === 'clan' ? `<button class="btn wide" data-act="supsend" data-id="${esc(tb.id)}">${ico('def')}${t('supSendT')}</button>` : `<p class="mut sm">${t('supOnlyClan')}</p>`}
       <button class="btn wide" data-act="player" data-u="${esc(uid)}">${ico('scroll')}${t('playerProfile')}</button>`;
   }
-  const TRAIN_B = ['stable', 'barracks', 'lumber', 'spies', 'divan'];
+  const TRAIN_B = ['stable', 'barracks', 'lumber', 'spies', 'divan', 'market'];
   const SH = {
     b(p) {
       const b = cur(), k = p.k, l = b.b[k], r = G.canUpgrade(S, b, k), B = D.B[k];
@@ -8273,7 +8273,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       else action = `<div class="kv"><span>${t('costFor', { n: r.lvl })}</span>${costHTML(r.cost, b)}</div><div class="kv"><span>${t('duration')}</span><b>${dur(G.bTime(k, r.lvl, b))}</b></div>
         ${r.why === 'res' ? `<p class="warnp">${t('err.res')}</p>` : r.why === 'queue' ? `<p class="warnp">${t('err.queue')}</p>` : ''}
         <button class="btn pri wide" data-act="up" data-k="${k}" ${r.ok ? '' : 'aria-disabled="true"'}>${ico('up')}${l === 0 ? t('build') : t('upgradeTo', { n: r.lvl })}</button>`;
-      const extra = TRAIN_B.includes(k) && (l > 0 || k === 'lumber') ? `<div class="bsrec">${recruitGroup(b, k)}</div>` : k === 'market' ? `<button class="btn wide" data-act="trade">${ico('camel')}${t('newTrade')}</button>` : '';
+      const extra = (k === 'market' && l > 0 ? `<button class="btn wide" data-act="trade">${ico('camel')}${t('newTrade')}</button>` : '') + (TRAIN_B.includes(k) && (l > 0 || k === 'lumber') ? `<div class="bsrec">${recruitGroup(b, k)}</div>` : '');
       return `<div class="sh-h">${bdg(k, B.cat, 'lg')}<div><h2>${esc(bn(k))}</h2><small>${l ? t('lvl', { n: l }) : t('notBuilt')}</small></div></div>
         <p>${esc(t('bd.' + k))}</p>
         <div class="eff"><span>${t('now')}: <b>${esc(effect(k, l))}</b></span>${r.why !== 'max' && r.lvl ? `<span>${t('next')}: <b>${esc(effect(k, r.lvl))}</b></span>` : ''}</div>
