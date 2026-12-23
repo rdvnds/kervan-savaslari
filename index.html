@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261223-211718">
+<meta name="kv-build" content="20261223-212711">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -7933,7 +7933,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (atEnd) cl.scrollTop = cl.scrollHeight;
     if (K.chat.length) S.chatSeen = K.chat[K.chat.length - 1].t;
   }
-  const onDot = uid => `<i class="odot ${K.online(uid) ? 'on' : 'none'}"></i>`;
+  const seeOn = () => !!ui.isOwner;
+  const onDot = uid => (seeOn() ? `<i class="odot ${K.online(uid) ? 'on' : 'none'}"></i>` : '');
+  const onText = (uid, seen) => (seeOn() ? (K.online(uid) ? t('onlineNow') : t('lastSeen', { t: when(seen || 0) })) : '');
   // ---------- PROFILE, MESSAGES, ACHIEVEMENTS
   const KS = window.KSOC;
   const avOf = (u, cls) => KS.avatar(u === (K && K.uid) ? S.av : (K && K.P[u] && K.P[u].av), u || 'me', cls);
@@ -8149,6 +8151,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   }
   // update notes: every new version shows its notes once; Settings keeps the last 5
   const CHANGELOG = [
+    { id: 34, d: '2026-12-23', tr: ['Oyuncuların çevrimiçi olup olmadığı artık hiçbir yerde görünmüyor (sıralama, profil, klan, köy kartı); böylece kimse çevrimdışı olduğun anı kollayamaz.'],
+      en: ['Whether a player is online is no longer shown anywhere (rankings, profile, clan, village card), so nobody can wait for you to go offline.'] },
     { id: 33, d: '2026-12-23', tr: ['Gelen saldırılar artık ayrıntılı: kim, hangi köyünden (koordinatıyla), hangi köyüne, ne zaman. Saldırıya dokununca ayrıntı açılır ve yol hızına göre içindeki en yavaş birim tahmin edilir (Vali hızında gelen saldırıyı fark edersin). Üstteki kırmızı uyarıya dokununca bütün gelen saldırılar köy köy listelenir.', 'Koğuş nüfusu artırıldı: 30. seviyede yaklaşık 50.000 (eskiden 14.600).'],
       en: ['Incoming attacks are detailed now: who, from which village (with coordinates), to which of your villages, and when. Tap one for details, including the slowest unit that fits its speed (spot a Governor-speed attack). Tap the red alert at the top to list every incoming attack village by village.', 'More Lodgings population: about 50,000 at level 30 (was 14,600).'] },
     { id: 32, d: '2026-12-23', tr: ['Haritadaki kervan listesinde ve kervan kartında artık kervanın kime ait olduğu casussuz da görünüyor. Yükü ve muhafızları için yine casus gerekir.'],
@@ -8294,7 +8298,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       ${lead && (reqs.length || !C.open) ? `<section class="card reqc"><h3>${ico('mail')} ${t('requests')} <small class="mut">${reqs.length}</small></h3>${reqs.length ? '' : `<p class="mut sm">${t('reqNone')}</p>`}<div class="list">${reqs.map(u => `<div class="li">${onDot(u)}<button class="lnk grow tl" data-act="player" data-u="${esc(u)}"><b>${esc(rqName(u))}</b><small>${K.P[u] ? `${fmt(K.P[u].pts || 0)} ${t('points')} · ` : ''}${when(K.Q[u].t || 0)}</small></button><button class="btn sm" data-act="crej" data-u="${esc(u)}">${t('reject')}</button><button class="btn pri sm" data-act="cacc" data-u="${esc(u)}">${t('accept')}</button></div>`).join('')}</div></section>` : ''}
       ${lead ? (() => { const sent = K.sentInvites(); return `<section class="card"><h3>${ico('user')} ${t('invT')}</h3><p class="mut sm">${t('invD')}</p><div class="ua"><input type="text" id="k_inv" data-f="k_inv" maxlength="24" value="${esc(ui.form.k_inv || '')}" placeholder="${esc(t('invPh'))}" enterkeyhint="send"><button class="btn pri" data-act="cinvname">${t('invSend')}</button></div>${sent.length ? `<h4>${t('invSent')}</h4><div class="list">${sent.map(v => `<div class="li">${onDot(v.u)}<button class="lnk grow tl" data-act="player" data-u="${esc(v.u)}"><b>${esc(K.nameOf(v.u))}</b><small>${fmt(K.P[v.u].pts || 0)} ${t('points')} · ${when(+v.t || 0)}</small></button><button class="btn sm" data-act="cinvx" data-u="${esc(v.u)}">${t('invUndo')}</button></div>`).join('')}</div>` : ''}</section>`; })() : ''}
       ${lead && mem.length > 1 ? `<section class="card"><div class="row"><span class="grow"><b>${ico('mail')} ${t('circT')}</b><br><small class="mut">${t('circD')}</small></span><button class="btn pri" data-act="circ">${t('circNew')}</button></div></section>` : ''}
-      <section class="card"><h3>${t('members')}</h3><div class="list">${mem.map(u => `<div class="li">${onDot(u)}<button class="lnk grow tl" data-act="player" data-u="${esc(u)}"><b>${esc(K.nameOf(u))}${C.lead === u ? ` ${ico('crown', 'gold')}` : ''}</b><small>${fmt(K.P[u].pts || 0)} ${t('points')} · ${K.online(u) ? t('onlineNow') : t('lastSeen', { t: when(K.P[u].seen || 0) })}</small></button>${lead && u !== K.uid ? `<button class="btn sm" data-act="ckick" data-u="${esc(u)}">${t('kick')}</button>` : ''}</div>`).join('')}</div></section>
+      <section class="card"><h3>${t('members')}</h3><div class="list">${mem.map(u => `<div class="li">${onDot(u)}<button class="lnk grow tl" data-act="player" data-u="${esc(u)}"><b>${esc(K.nameOf(u))}${C.lead === u ? ` ${ico('crown', 'gold')}` : ''}</b><small>${fmt(K.P[u].pts || 0)} ${t('points')} · ${onText(u, K.P[u].seen)}</small></button>${lead && u !== K.uid ? `<button class="btn sm" data-act="ckick" data-u="${esc(u)}">${t('kick')}</button>` : ''}</div>`).join('')}</div></section>
       ${lead ? `<section class="card"><h3>${t('clanSettings')}</h3><label class="fl" for="k_desc">${t('clanDesc')}</label><textarea id="k_desc" data-f="k_desc" maxlength="300" rows="3">${esc(ui.form.k_desc != null ? ui.form.k_desc : (C.d || ''))}</textarea>
         <div class="acts"><button class="btn" data-act="copen">${C.open ? t('makeClosed') : t('makeOpen')}</button><button class="btn pri" data-act="cdesc">${t('save')}</button></div></section>` : ''}
       <section class="card">${ui.confirmLeave ? `<p class="warnp">${t('leaveSure')}</p><div class="acts"><button class="btn" data-act="cleave0">${t('cancel')}</button><button class="btn danger" data-act="cleave2">${t('leaveClan')}</button></div>` : `<button class="btn wide" data-act="cleave">${t('leaveClan')}</button>`}</section>`;
@@ -8425,7 +8429,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     const d = G.dist(b.xy, tb.xy), it = tb.intel, P = K && K.P[uid];
     const hasGov = (b.units.gov || 0) >= 1, hasSpy = (b.units.spy || 0) >= 1, why = hx ? ` data-why="${hx}"` : '';
     const cq = hx || (tb.lastBase ? 'lastBase' : null);
-    return `<div class="sh-h">${bdg('wall', rel === 'clan' ? 'infra' : 'mil', 'lg')}<div><h2>${esc(baseName(tb))}</h2><small>${esc(tb.pname)}${esc(tagTxt(uid))} · ${fmt(tb.pts || 0)} ${t('points')} · ${onDot(uid)}${K && K.online(uid) ? t('onlineNow') : t('lastSeen', { t: when((P && P.seen) || 0) })}</small></div></div>
+    return `<div class="sh-h">${bdg('wall', rel === 'clan' ? 'infra' : 'mil', 'lg')}<div><h2>${esc(baseName(tb))}</h2><small>${esc(tb.pname)}${esc(tagTxt(uid))} · ${fmt(tb.pts || 0)} ${t('points')}${seeOn() ? ' · ' + onDot(uid) + onText(uid, P && P.seen) : ''}</small></div></div>
       ${rel === 'clan' ? `<p class="okp">${ico('flag')} ${t('clanMate')}</p>` : ''}${K && K.dipRel(uid) ? `<p class="dipp ${DIPR[K.dipRel(uid)]}"><i class="dipdot ${DIPR[K.dipRel(uid)]}"></i>${t('dipIs.' + K.dipRel(uid))}</p>` : ''}${prot > 0 ? `<p class="warnp">${ico('def')} ${t('protLeft', { t: dur(prot) })}</p>` : ''}
       <div class="kv"><span>${t('coords')}</span><b>${Math.round(tb.xy[0])}|${Math.round(tb.xy[1])}</b></div>
       <div class="kv"><span>${t('distance')}</span><span>${t('raiderTime', { t: dur(d * D.U.raider.spd) })} · ${t('spearTime', { t: dur(d * D.U.spear.spd) })}</span></div>
@@ -8661,7 +8665,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     },
     online() {
       const T = now(), st = K ? K.st : 'none';
-      const on = K && K.st !== 'none' ? Object.keys(K.P).filter(K.online) : [];
+      const on = K && K.st !== 'none' && seeOn() ? Object.keys(K.P).filter(K.online) : [];
       return `<div class="sh-h">${ico('clock', 'big')}<div><h2>${clk(T)}</h2><small>${t('trTime')} · ${esc(when(T).split(' ')[0])}</small></div></div>
         <p class="sm">${t('clockText')}</p>
         <h4>${t('onlineStatus')}</h4><p><i class="odot ${st}"></i> ${t('st.' + st)}</p>
@@ -8677,7 +8681,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       const u = p.u, P = K && K.P[u]; if (!P) return `<p class="mut">${t('none')}</p>`;
       const cid = K.clanOf(u), me = u === K.uid, mu = K.mutedUntil(u), blk = K.blocks.includes(u);
       const bio = mu ? '' : KS.clean(String(P.bio || '').slice(0, 160)), ach = pubAch(P);
-      return `<div class="sh-h phead">${avOf(u, 'lg')}<div><h2>${esc(K.nameOf(u))}${mu ? ` <em class="mtag">${t('mutedTag')}</em>` : ''}</h2><small>${cid ? esc(K.C[cid].n) + ' [' + esc(K.C[cid].tag) + ']' : t('noClan')} · ${onDot(u)}${K.online(u) ? t('onlineNow') : t('lastSeen', { t: when(P.seen || 0) })}</small></div></div>
+      return `<div class="sh-h phead">${avOf(u, 'lg')}<div><h2>${esc(K.nameOf(u))}${mu ? ` <em class="mtag">${t('mutedTag')}</em>` : ''}</h2><small>${cid ? esc(K.C[cid].n) + ' [' + esc(K.C[cid].tag) + ']' : t('noClan')}${seeOn() ? ' · ' + onDot(u) + onText(u, P.seen) : ''}</small></div></div>
         <div class="pstats"><span>${ico('pw')}<b>${fmt(P.pts || 0)}</b> ${t('points')}</span><span>${ico('rank')}${t('rankN', { n: rankOf(u) })}</span><span>${ico('clock')}${t('daysN', { n: Math.max(1, Math.floor(+P.days || 1)) })}</span></div>
         ${K.prot(u) > 0 ? `<p class="mut sm">${ico('def')} ${t('protLeft', { t: dur(K.prot(u)) })}</p>` : ''}
         ${me ? '' : `<button class="btn pri wide" data-act="dm" data-u="${esc(u)}" ${blk ? 'aria-disabled="true" data-why="youBlocked"' : ''}>${ico('mail')}${t('msgSend')}</button>`}
@@ -8734,7 +8738,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       }
       const u = p.u, P = K.P[u], blk = K.blocks.includes(u), mu = K.mutedUntil(K.uid);
       const nm = P ? K.nameOf(u) : ((K.convs(S).find(c => c.u === u) || {}).name || '?');
-      return `<div class="sh-h phead">${avOf(u, 'md')}<div><h2>${esc(nm)}${esc(tagTxt(u))}</h2><small>${P ? onDot(u) + (K.online(u) ? t('onlineNow') : t('lastSeen', { t: when(P.seen || 0) })) : ''}</small></div></div>
+      return `<div class="sh-h phead">${avOf(u, 'md')}<div><h2>${esc(nm)}${esc(tagTxt(u))}</h2><small>${P && seeOn() ? onDot(u) + onText(u, P.seen) : ''}</small></div></div>
         <div class="dmlog" id="dmlog">${dmHTML(u)}</div>
         ${blk ? `<p class="warnp">${t('youBlocked')}</p>` : mu ? `<p class="warnp">${t('mutedYou', { t: muteTxt(mu) })}</p>` : `<div class="ua chatin"><input type="text" id="dm_txt" data-f="dm_txt" maxlength="400" value="${esc(ui.form.dm_txt || '')}" placeholder="${esc(t('msgPh'))}" enterkeyhint="send" autocomplete="off"><button class="btn pri" data-act="dmsend" aria-label="${esc(t('send'))}">${ico('send')}</button></div>`}
         <div class="acts sm2">${P ? `<button class="btn sm" data-act="player" data-u="${esc(u)}">${ico('user')}${t('viewProfile')}</button>` : ''}<button class="btn sm" data-act="${blk ? 'unblock' : 'block'}" data-u="${esc(u)}">${ico('ban')}${t(blk ? 'unblock' : 'block')}</button><button class="btn sm" data-act="complain" data-u="${esc(u)}" data-kind="msg">${ico('warn')}${t('report')}</button><button class="btn sm" data-act="delchat" data-u="${esc(u)}">${ico('trash')}${t('delChat')}</button></div>`;
