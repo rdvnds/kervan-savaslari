@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261223-114714">
+<meta name="kv-build" content="20261223-123710">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -949,6 +949,30 @@ input,select{background:#fbf3df;border:1px solid #a88a56;color:var(--ink);border
 .ovt{display:flex;align-items:center;gap:8px;width:100%;margin-top:8px;padding:7px 8px;border:1px solid rgba(160,120,50,.45);border-radius:8px;background:rgba(201,162,74,.14);color:inherit;font:inherit;text-align:left;cursor:pointer}
 .ovt b{font-size:13.5px}.ovt small{display:block;font-size:12px;color:var(--mut)}.ovt small .i{width:13px;height:13px;vertical-align:-2px;margin:0 1px 0 3px}
 .ovb{background:var(--parch),rgba(255,250,235,.35)}
+
+/* --- map labels as small parchment ribbons, a brass reticle in the middle --- */
+.ml{font:700 10px/1.25 "Cinzel","Philosopher",Georgia,serif;letter-spacing:.02em;padding:2px 9px;margin-top:-3px;border:0;border-radius:0;color:var(--ink);
+  background:var(--parch),linear-gradient(#f7ebcf,#e6cf9f);background-color:#f1e1bd;
+  clip-path:polygon(0 0,100% 0,calc(100% - 5px) 50%,100% 100%,0 100%,5px 50%);
+  filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.55));box-shadow:inset 0 1px 0 rgba(160,120,50,.6),inset 0 -1px 0 rgba(160,120,50,.6)}
+.ml::after{display:none}
+.ml.c{font-size:10.5px;color:var(--wine);font-variant:small-caps;letter-spacing:.05em}
+.ml.m{background:linear-gradient(#7a2a22,#561a14);color:var(--gold2);box-shadow:inset 0 1px 0 rgba(232,200,118,.7),inset 0 -1px 0 rgba(232,200,118,.7)}
+.ml.k{color:#1f3f72;box-shadow:inset 0 1.5px 0 #2b568c,inset 0 -1.5px 0 #2b568c}
+.ml.p{color:#7a1f14;box-shadow:inset 0 1.5px 0 #9a2c20,inset 0 -1.5px 0 #9a2c20}
+.mapcross{width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border:1.5px solid var(--gold2);background:radial-gradient(circle,#3a2410 0 1.6px,transparent 2.1px);box-shadow:0 0 0 1px rgba(40,20,0,.75),inset 0 0 0 1px rgba(40,20,0,.45)}
+.mapcross::before,.mapcross::after{background:var(--gold2);box-shadow:none}
+.mapcross::before{top:-6px;height:4px;width:1.5px;box-shadow:0 15px 0 var(--gold2)}
+.mapcross::after{left:-6px;width:4px;height:1.5px;box-shadow:15px 0 0 var(--gold2)}
+.ml.k,.ml.p{background:var(--parch),linear-gradient(#f7ebcf,#e6cf9f);background-color:#f1e1bd}
+.mapcross{width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-width:1.3px;background:radial-gradient(circle,#3a2410 0 1.1px,transparent 1.6px)}
+.mapcross::before{top:-4.5px;height:3px;width:1.3px;margin-left:-.65px;box-shadow:0 12px 0 var(--gold2)}
+.mapcross::after{left:-4.5px;width:3px;height:1.3px;margin-top:-.65px;box-shadow:12px 0 0 var(--gold2)}
+.mapcross::before{box-shadow:0 14.4px 0 var(--gold2)}.mapcross::after{box-shadow:14.4px 0 0 var(--gold2)}
+.mapcross{filter:drop-shadow(0 0 .8px rgba(30,15,0,.9))}
+.slowp{display:flex;align-items:center;gap:6px;margin:6px 0;padding:6px 9px;border-radius:8px;background:rgba(122,42,34,.09);border:1px solid rgba(122,42,34,.3);color:var(--wine,#7a2a22);font-weight:700;font-size:13px}
+.slowp .ic{width:16px;height:16px;flex:none}
+.ptag.slw{background:#7a2a22;color:#f3dfa8}
 
 </style>
 </head>
@@ -1986,12 +2010,29 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   };
 
   // ---------- movements
-  G.movePos = (m, t) => pointAt(m.pts, (t - m.legT0) / m.spd);
-  G.cvPos = (c, t) => pointAt(c.pts, (t - c.t0) / c.spd);
+  // spooked caravans: sl = [from, until, f] — between from and until the caravan moves f times slower
+  G.SPY_SLOW = 2;
+  const warp = (sl, t) => !sl || t <= sl[0] ? t : t <= sl[1] ? sl[0] + (t - sl[0]) / sl[2] : t - (sl[1] - sl[0]) * (1 - 1 / sl[2]);
+  const unwarp = (sl, p) => { if (!sl || p <= sl[0]) return p; const pe = sl[0] + (sl[1] - sl[0]) / sl[2]; return p <= pe ? sl[0] + (p - sl[0]) * sl[2] : p + (sl[1] - sl[0]) * (1 - 1 / sl[2]); };
+  G.warp = warp; G.unwarp = unwarp;
+  G.slowLost = sl => sl ? (sl[1] - sl[0]) * (1 - 1 / sl[2]) : 0;
+  G.movePos = (m, t) => pointAt(m.pts, (warp(m.sl, t) - warp(m.sl, m.legT0)) / m.spd);
+  G.cvPos = (c, t) => pointAt(c.pts, (warp(c.sl, t) - warp(c.sl, c.t0)) / c.spd);
   G.cv = (s, id) => s.cvs.find(c => c.id === id);
+  // a caravan on the map gets spooked: the rest of its current leg (to the city, or home) takes f times as long; once per leg
+  G.slowCv = (c, ts, f) => {
+    if (!c || c.sl || c.ccv || !(f > 1)) return false;
+    let end = c.t1;
+    if (c.remote && !c.back) { const city = c.t0 + (c.L / 2) * c.spd; if (city > ts) end = city; }
+    if (!(end > ts)) return false;
+    c.sl = [ts, ts + (end - ts) * f, f];
+    c.t1 += G.slowLost(c.sl);
+    return true;
+  };
+  G.isSlow = (c, t) => !!(c && c.sl && t < c.sl[1]);
   G.intercept = (from, spd, cv, now) => {
     for (let t = now + 1; t <= cv.t1; t += 2) {
-      const p = pointAt(cv.pts, (t - cv.t0) / cv.spd);
+      const p = G.cvPos(cv, t);
       if (dist(from, p) * spd <= t - now) return { t, p };
     }
     return null;
@@ -2178,11 +2219,11 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     G.advance(s, now);
     const m = s.moves.find(x => x.id === id);
     if (!G.canCancel(m, now)) return { ok: false, err: 'noCancel' };
-    const el = Math.max(0, now - m.t0), dd = (now - m.legT0) / m.spd, cur = G.movePos(m, now);
+    const dd = (warp(m.sl, now) - warp(m.sl, m.legT0)) / m.spd, el = m.sl ? Math.max(0, dd * m.spd) : Math.max(0, now - m.t0), cur = G.movePos(m, now);
     const passed = [m.pts[0]]; let cum = 0;
     for (let i = 1; i < m.pts.length; i++) { const L = dist(m.pts[i - 1], m.pts[i]); if (cum + L < dd) { passed.push(m.pts[i]); cum += L; } else break; }
     m.pts = [cur].concat(passed.reverse());
-    m.legT0 = now; m.t2 = now + el; m.phase = 'back'; m.amb = []; m.cancelled = true;
+    m.legT0 = now; m.t2 = now + el; m.phase = 'back'; m.amb = []; m.cancelled = true; delete m.sl;
     if (m.kind === 'trade' && s.stats.trades > 0) s.stats.trades--;
     if (m.kind === 'spy' && s.stats.spies > 0) s.stats.spies--;
     if (m.pvp) { outbox(s, { type: 'unmarch', mid: m.id }); delete m.pvp; }
@@ -2280,6 +2321,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   function goBack(s, m) {
     if (!Object.keys(clean(m.units)).length) { s.moves.splice(s.moves.indexOf(m), 1); return; }
     m.spd = G.speed(m.units) * kindSpd(m.kind) || m.spd;
+    delete m.sl;
     if (m.kind === 'trade') {
       m.pts = m.path.slice().reverse(); m.legT0 = s.t; m.t2 = s.t + m.L * m.spd;
       m.amb = rollAmbush(s, revSegs(m.segs, m.L), m.spd, s.t);
@@ -2383,8 +2425,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (rnd(s) < p) {
       let info;
       if (isCv) {
+        const slowed = G.slowCv(obj, s.t, G.SPY_SLOW);
+        if (slowed && obj.uid) outbox(s, { type: 'hit', to: obj.uid, at: s.t, k: 'cvslow', mid: obj.mid, f: G.SPY_SLOW, from: m.home });
         obj.rev = obj.t1;
-        info = { units: snap(obj.units), cargo: Object.assign({}, obj.cargo), loy: Math.floor(obj.loy), a: obj.a, b: obj.b, t1: obj.t1, name: obj.name };
+        info = { units: snap(obj.units), cargo: Object.assign({}, obj.cargo), loy: Math.floor(obj.loy), a: obj.a, b: obj.b, t1: obj.t1, name: obj.name, slow: G.isSlow(obj, s.t) ? obj.sl[1] : 0, slowNew: slowed };
       } else {
         info = { units: snap(obj.units), res: obj.res.map(Math.floor), wall: obj.b.wall, loy: Math.floor(obj.loy), b: Object.assign({}, obj.b), t: s.t };
         obj.intel = info;
@@ -2544,6 +2588,17 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       else return true;
       s.admin = true;
       report(s, { type: 'grant', home: b.id, from: fromN, g: h.g, n });
+      return true;
+    }
+    if (h.k === 'cvslow') {
+      const m = s.moves.find(x => x.id === h.mid && x.kind === 'trade'), f = Math.max(1, Math.min(4, +h.f || G.SPY_SLOW)), ts = Math.max(+h.at || s.t, m ? m.legT0 : 0);
+      if (!m || m.sl || !(f > 1)) return true;
+      const end = m.phase === 'out' ? m.t1 : m.t2;
+      if (!(end > ts)) return true;
+      m.sl = [ts, ts + (end - ts) * f, f];
+      if (m.phase === 'out') m.t1 = m.sl[1]; else m.t2 = m.sl[1];
+      for (const a of m.amb || []) if (!a.done && a.t > ts) a.t = unwarp(m.sl, a.t);
+      report(s, { type: 'pslow', home: m.home, city: m.tgt.id, back: m.phase !== 'out', from: fromN, to: m.sl[1] });
       return true;
     }
     if (h.k === 'spyc') { report(s, { type: 'pspy', from: fromN, n: Math.floor(h.n || 0), home: h.bid || null }); return true; }
@@ -2882,6 +2937,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
 
   // ---------- texts
   Object.assign(L.tr, {
+    slowTag: 'ürkmüş', cvSlowNow: 'Ürkmüş: bu yolu yarı hızla gidiyor (bitiş {t})', spySlowNew: 'Kervan casusu fark edip ürktü: bu yolun kalanını yarı hızla gidecek. Yeni varış: {t}', spySlowOld: 'Kervan zaten ürkmüş, yarı hızla gidiyor. Varış: {t}',
+    spyCvSlow: 'Casusun başarılı olursa kervan ürker ve bu yolun kalanını yarı hızla gider. Saldırına zaman kalır.', 'rp.pslow': '{from} kervanını gözetledi, kervan yavaşladı',
+    pslowText: '{from} kervanını gözetledi. Kervan ürktü, {city} yolunun kalanını yarı hızla gidiyor. Şehre varış: {t}. Saldırı gelebilir!', pslowBack: '{from} kervanını gözetledi. Kervan ürktü, eve dönüş yolunu yarı hızla gidiyor. Eve varış: {t}. Saldırı gelebilir!',
     'nav.profile': 'Profil', profTab: 'Profilim', msgTab: 'Mesajlar', profJoin: 'Profilin, online dünyaya katılınca diğer oyunculara görünür.',
     rankN: '{n}. sırada', daysN: '{n} gündür oyunda', about: 'Hakkımda', bioPh: 'Kendini tanıt ya da rakiplerine meydan oku…', bioEmpty: 'Henüz bir şey yazmadın.', bioNone: 'Henüz bir şey yazmamış.',
     edit: 'Düzenle', saved: 'Kaydedildi', avPick: 'Profil resmini seç', avHint: 'Resme dokunup değiştirebilirsin',
@@ -2917,6 +2975,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     ovTitle: 'Genel bakış', ovSub: 'Kaynaklar, birlikler ve hareketler', ovUnits: 'Köydeki birlikler', ovAway: 'Dışarıda', ovMoves: 'Hareketler', ovBuild: 'İnşaat', ovTrain: 'Eğitim', ovHint: 'Han butonuna köydeyken tekrar basınca bu panel açılır.', ovGo: 'Köye git', perH: '/sa', newsT: 'Duyuru', newsFrom: 'Yönetici', newsOk: 'Anladım', newsAdmin: 'Duyuru gönder', newsAdminD: 'Yazdığın duyuru, oyunu açan herkesin ekranında bir kez açılır. Sonradan Ayarlar\'dan tekrar okunabilir.', newsSend: 'Herkese gönder', newsDel: 'Duyuruyu kaldır', newsSent: 'Duyuru gönderildi. Oyuncular oyunu açınca görecek.', newsRemoved: 'Duyuru kaldırıldı.', newsLive: 'Yayında olan duyuru: {t}', tradeGuideT: 'Kervan ticareti nasıl çalışır?', tradeGuide: "Selam kervancılar! Ticaret sistemi yenilendi, kısaca anlatayım:\n\n1) UCUZA AL, PAHALIYA SAT\nHer şehir bazı malları ucuza satar, bazılarını pahalıya alır. Pazar sekmesindeki fiyat tablosunda yeşil ucuz, turuncu pahalı demek.\n\n2) KÂR İKİ SEFERDE GELİR\n• Kervana altın koy, malı ucuz satan bir şehre gönder ve orada mal al (ör. 400 altına yaklaşık 400 tuz).\n• Kervan malı eve getirir. Raporda yazan \"Eve dönen altın\" kazanç değil, harcanmayan bozukluktur.\n• Sonra o malı pahalı alan şehre götürüp sat. Asıl kâr burada gelir (400 tuz yaklaşık 1.500 altın eder).\nKervan ekranı ve raporlar malın en iyi nerede satıldığını gösterir.\n\n3) ERZAK VE MALZEME DE ALINIR\nKervan ekranındaki \"Orada ne alınsın?\" listesinden Erzak ya da Malzeme seçebilirsin. Ormanlık kuzey şehirlerinde malzeme, bozkırda ve baharat kıyısında erzak ucuzdur.\n\n4) ŞEHİR SİPARİŞLERİ\nPazar sekmesinde şehirlerin istediği mallar yazar. Teslim edersen normal satıştan yaklaşık 1,6 kat fazla altın + erzak + malzeme alırsın. Siparişler 24 saat geçerli.\n\n5) İTİBAR\nAynı şehirle ticaret yaptıkça itibarın artar: Yabancı → Tanıdık → Dost → Saygın → Onurlu. Her seviye satışta +%3, alışta −%3 ve sipariş ödülünde +%10 kazandırır.\n\n6) İPUÇLARI\n• Ticaretten gelen altın ambar dolu olsa da kaybolmaz.\n• Tehlikeli yollarda haydut pusuları olabilir; kervanın yanına mızraklı ya da kılıçlı kat.\n• Aynı anda gönderebileceğin kervan sayısı Pazar seviyen kadardır. Pazar'ı yükselt, daha çok kervan gönder.\n\nİyi ticaretler!", resGroup: 'Kaynak', goodsGroup: 'Mal', resTip2: 'Kervan yaklaşık {q} {r} alıp eve getirecek; kaynak eve gelince ambar dolu olsa da kaybolmaz.', resPrices: 'Kaynak fiyatı (altın/adet)', repT: 'İtibar', rep0: 'Yabancı', rep1: 'Tanıdık', rep2: 'Dost', rep3: 'Saygın', rep4: 'Onurlu', repPerk: 'satış +%{s} · alış −%{b} · sipariş +%{o}', repNone: 'Ticaret yaptıkça indirim kazanırsın', repNext: 'Sonraki: {n} · {v}/{m}', repMax: 'En yüksek itibar!', repUp: '{c} şehrinde itibarın yükseldi: {n}!', ordersT: 'Şehir siparişleri', ordersD: 'Şehirler belirli malları istiyor. Teslim edersen normal satıştan çok daha fazla öder, üstüne erzak ve malzeme verir.', ordT: '{c}: {q} {g}', ordHave: 'Ambarında {n} var, gönderebilirsin', ordNeed: 'Ambarında {n} var · ucuz alınır: {c}', ordGo: 'Gönder', ordNone: 'Şu an sipariş yok, birazdan yenisi gelir.', ordWill: 'Sipariş teslim edilecek ({q} {g}), ödül:', ordDone: 'Sipariş teslim edildi: {q} {g}', saleIncome: 'Satıştan kazanç', tradeWorth: 'Aldığın {q} {g}, en iyi fiyatı veren {c} şehrinde yaklaşık {v} altın eder. Kârını almak için malı oraya götürüp sat.', tradeTip: 'Kervan {q} {g} alıp eve getirecek. Kâr, bu malı pahalı alan bir şehre götürüp sattığında gelir: en iyisi {c} (adedi {p}) → yaklaşık {v} altın.', tradeHow: 'Nasıl kâr edilir? 1) Altınla, malı ucuz satan bir şehirden mal al. 2) Kervan malı eve getirir. 3) O malı pahalı alan şehre götürüp sat. Kâr 3. adımda gelir.', updT: 'Yeni güncelleme var!', updD: 'Yeni özellikler için sayfayı yenile.', updBtn: 'Yenile', forN: '{n} birim için', basesH: 'Kervansarayları', premT: 'Premium üyelik', premOn: 'Premium · bitiş {t}', premNo: 'Premium üye değilsin', builder: 'İnşaatçı', bBusy: 'Meşgul', bIdle: 'Boşta', bNext: 'Bitiş', premPerks: 'Premium ile', premP1: 'İnşaat sırası 2 yerine 10 olur: uyumadan önce 10 binayı sıraya koy.', premP2: 'İnşaatçı göstergesi her zaman elinin altında.', premBuy: 'Premium al', premDays: '{n} gün', premGet: 'Satın al', premPick: 'Bir paket seç', 'err.premPick': 'Önce bir paket seç.', premDone: 'Premium etkin! İnşaat sırası artık 10.', premExt: 'Premium varsa süresine eklenir.', bldrHint: 'İnşaatçı: {s} · sıra {n}/{m}', fullIn: '{t} sonra dolar', isFull: 'Ambar dolu!', resTip: 'Üretimi ya da kapasiteyi artırmak için satıra dokunup binayı yükselt.', circT: 'Klan sirküleri', circD: 'Tek mesajla bütün klan üyelerine yaz.', circNew: 'Sirküler yaz', circL: 'Sirküler', circTo: '{n} üyeye gidecek', circPh: 'Klanına duyurunu yaz…', circSend: 'Tüm üyelere gönder', circSent: 'Sirküler {n} üyeye gönderildi.', 'err.notLead': 'Bunu sadece klan lideri yapabilir.', 'err.youBlocked': 'Bu oyuncuyu engelledin. Mesajlaşmak için engeli kaldır.', ovTap: 'Birimin adını görmek için üstüne dokun.', bookT: 'Oyun kitapçığı', bookSub: 'Oyun nasıl oynanır, ne işe yarar', bookChip: 'Kitapçık', bookToc: 'İçindekiler', bookRead: 'Oyun kitapçığını oku', uInfo: 'Bilgi', 'ui.fight': 'Savaş', 'ui.move': 'Yol ve yük', 'ui.train': 'Eğitim', 'ui.noAtt': 'Saldırmaz', 'ui.defI': 'Piyadeye karşı savunma', 'ui.defC': 'Atlıya karşı savunma', 'ui.defA': 'Okçuya karşı savunma', 'ui.spd': 'Hız', 'ui.spdV': '1 kare {s} saniye', 'ui.spd10': '10 kare yol', 'ui.spdT': 'Kervanla giderken', 'ui.spdA': 'Saldırıda', 'ui.carryV': '{n} kaynak ya da mal', 'ui.noCarry': 'Ganimet taşımaz', 'ui.slow': 'Bir ordu ya da kervan, içindeki en yavaş birimin hızıyla gider. Kervanlar normal hızdan %40 hızlı, saldırılar %50 yavaş ilerler.', 'ui.cost': 'Maliyet (tek birim)', 'ui.pop': 'Nüfus', 'ui.time': 'Eğitim süresi', 'ui.where': 'Eğitildiği yer', 'ui.req': 'Gerekenler', 'ui.noCls': 'Savaşçı değil', 'ui.pack': 'Kervanlarda mal ve altın taşır. Saldırıya katılmaz; kervan saldırıya uğrarsa savunmaya biraz katkı verir.', 'ui.siege.ram': 'Suru yıkar: her sur seviyesi için seviye + 2 koçbaşı gerekir. Kaybedilen saldırıda bile yarısı kadar etki eder.', 'ui.siege.cat': 'Saldırı ekranında seçtiğin binayı yıkar. Saldırıyı kazanırsan sağ kalan mancınıklar iş görür.', 'ui.spy': 'Casuslar savaşa girmez. Hedefin askerlerini, kaynaklarını ve sur seviyesini öğrenir.', 'ui.leader': 'Kervan ele geçirmek için gerekir: her kazanılan saldırıda kervanın sadakatini düşürür.', 'ui.gov': 'Köy ele geçirmek için gerekir: her kazanılan saldırıda köyün sadakatini 25-35 düşürür (bir saldırıda yalnız bir Vali sayılır).', 'ui.cls.i': 'Piyade: savunanlar ona piyade savunmasıyla karşı koyar.', 'ui.cls.c': 'Atlı: savunanlar ona atlı savunmasıyla karşı koyar. Mızraklılar atlılara karşı çok güçlüdür.', 'ui.cls.a': 'Okçu: savunanlar ona okçu savunmasıyla karşı koyar.', loyHint: 'Sadakat 0 olursa Vali saldırısıyla köy ele geçirilir. Saatte yaklaşık 10 puan geri dolar.', 'err.denied': 'Sunucu bu işleme izin vermedi (Firebase kuralı).', 'err.noclan': 'Bir klanda değilsin.', 'u.ram': 'Koçbaşı', 'u.cat': 'Mancınık', 'ud.ram': 'Surları yıkar. Kazanırsan sur seviyesini düşürür; kaybetsen bile savaştan önce biraz zarar verir.', 'ud.cat': 'Binaları yıkar. Kazanırsan seçtiğin binanın seviyesini düşürür.', catTgt: 'Mancınık hedefi', catHint: 'Saldırıyı kazanırsan sağ kalan mancınıklar bu binanın seviyesini düşürür. Bina seviyesi yükseldikçe daha çok mancınık gerekir.', ramHint: 'Koçbaşılar savaştan önce suru zayıflatır, kazanırsan suru yıkar.', ramRes: 'Sur (koçbaşı)', catRes: '{b} (mancınık)', noDamage: 'hasar yok', 'err.siegeCv': 'Koçbaşı ve mancınık kervanlara saldıramaz.', invsT: 'Klan davetleri', invBy: '{n} seni davet etti', invT: 'Oyuncu davet et', invD: 'Davet edilen oyuncu kabul ederse klanın kapalı olsa bile katılır. Oyuncunun kartından da davet gönderebilirsin.', invPh: 'Oyuncu adı', invSend: 'Davet et', invSent: 'Gönderilen davetler', invUndo: 'Geri al', invBtn: 'Klana davet et', invDone: 'Klan davetin gönderildi', invOk: '{n} klana davet edildi.', 'err.noPlayer': 'Bu isimde bir oyuncu bulunamadı.', 'err.inThisClan': 'Bu oyuncu zaten klanında.', mvCancel: 'İptal', 'mv.cancelled': 'İptal edildi, geri dönüyor', mvCancelled: 'İptal edildi. Birlikler {t} içinde geri döner.', 'err.noCancel': 'Artık iptal edilemez: ilk 2 dakika geçti.', cancelHint: 'İlk 2 dakika içinde Hareketler listesinden iptal edebilirsin.', blindWhy: 'Askerlerinden hiçbiri geri dönmedi. Düşmanın gücü hakkında bilgi toplanamadı.', blindDef: 'Bilinmiyor: geri dönen asker olmadığı için savunanlar görülemedi.'
   });
   Object.assign(L.en, {
+    slowTag: 'spooked', cvSlowNow: 'Spooked: half speed on this road (until {t})', spySlowNew: 'The caravan noticed your spy and got spooked: it moves at half speed for the rest of this road. New arrival: {t}', spySlowOld: 'The caravan is already spooked and moving at half speed. Arrival: {t}',
+    spyCvSlow: 'If your spy succeeds, the caravan gets spooked and moves at half speed for the rest of this road, giving your attack time to catch it.', 'rp.pslow': '{from} spied on your caravan; it slowed down',
+    pslowText: '{from} spied on your caravan. It got spooked and moves at half speed for the rest of the road to {city}. Arrival at the city: {t}. An attack may follow!', pslowBack: '{from} spied on your caravan. It got spooked and moves at half speed on the way home. Arrival home: {t}. An attack may follow!',
     'nav.profile': 'Profile', profTab: 'My profile', msgTab: 'Messages', profJoin: 'Your profile becomes visible to other players once you join the online world.',
     rankN: 'Rank #{n}', daysN: 'Playing for {n} days', about: 'About me', bioPh: 'Introduce yourself or challenge your rivals…', bioEmpty: 'Nothing written yet.', bioNone: 'Nothing written yet.',
     edit: 'Edit', saved: 'Saved', avPick: 'Choose your picture', avHint: 'Tap the picture to change it',
@@ -3001,6 +3062,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         '**Tehlikeli yollar**: bazı yollarda haydutlar pusu kurar. Kervan ekranı yolun tehlikesini gösterir. Pusu kaybedilirse malın ve altının bir kısmı gider.',
         '**Kısa ve güvenli rota**: yolda ne kadar az kalırsan o kadar güvendesin. Yakın şehirler daha güvenlidir.',
         'Diğer oyuncular kervanına saldırmadan önce **casusla yerini öğrenmek zorundadır**. Bu da sana zaman kazandırır.',
+        '**Casuslanan kervan ürker**: casus başarılı olursa kervanın o yolun kalanını (şehre ya da eve kadar) **yarı hızla** gider. Sana "kervanın gözetlendi" raporu gelir; saldırı gelebilir demektir.',
         'Katırlar ve develer savaşmaz ama kervan saldırıya uğrarsa savunmaya biraz katkı verir.'],
       '## Savunmacı tüccar',
       'Saldırmayı sevmiyorsan askerlerini kervanlarına bağla. Bol muhafızlı büyük kervanlarla ticaret yap, kârla büyü. İyi korunan kervan, yağmacının saldırmaya cesaret edemediği kervandır.'
@@ -3008,6 +3070,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     { ic: 'bag', t: 'Kervan yağmalamak', s: 'Rakip ve tüccar kervanlarını soymak', b: [
       'Haritada tüccar kervanları ve diğer oyuncuların kervanları dolaşır. Yüklü bir kervanı soymak tek saldırıda büyük kazanç demektir.',
       ['**Önce casus gönder.** Casus raporu kervanın yükünü, muhafızlarını ve rotasını gösterir. Bilgi olmadan saldıramazsın; bilgisiz kervan "söylenti" olarak görünür.',
+        '**Casus kervanı ürkütür**: casusun başarılı olursa kervan bu yolun kalanını yarı hızla gider, varış süresi iki katına çıkar. Böylece saldırına zaman kalır. Bir kervan her yolda bir kez ürker.',
         'Kervana dokun ve **Yağma**\'yı seç. Ordun kervanın yolunu keser. Yetişemeyecekse ekran söyler.',
         'Kazanırsan muhafızlar düşer ve askerlerinin **taşıyabildiği kadar** mal alırsın (akıncı 80, atlı okçu 50, mızraklı 25, kılıçlı 15...). Katır ve develer ölmez.',
         'Akıncılar hızlıdır ve çok yük taşır, kervan yağmasının ustasıdır.',
@@ -3057,7 +3120,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     { ic: 'spy', t: 'Casusluk', s: 'Saldırmadan önce bil', b: [
       ['Casuslar savaşmaz. Hedefin askerlerini, kaynaklarını, sur seviyesini ve sadakatini; kervanlarda ise yükü, muhafızları ve rotayı öğrenir.',
         'Karşı tarafta casus varsa casusların yakalanabilir. Daha çok casus göndermek başarı şansını artırır.',
-        'Kervanlara saldırmak için casus bilgisi şarttır.']
+        'Kervanlara saldırmak için casus bilgisi şarttır.',
+        'Başarılı casus kervanı ürkütür: kervan o yolun kalanını yarı hızla gider.']
     ] },
     { ic: 'warn', t: 'Haydutlar', s: 'Haydut kaleleri ve pusular', b: [
       ['Haritadaki **haydut kaleleri** (puan kutulu, gri köyler) yağmalanabilir ve fethedilebilir. Güçlendikçe daha çok asker tutarlar.',
@@ -3129,6 +3193,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         '**Dangerous roads**: bandits ambush on some roads. The trade screen shows the danger. A lost ambush costs part of the goods and gold.',
         '**Short, safe routes**: the less time on the road, the safer. Nearby cities are safer.',
         'Other players **must spy on your caravan first** before they can attack it, which buys you time.',
+        '**A spied caravan gets spooked**: if the spy succeeds, your caravan moves at **half speed** for the rest of that road (to the city or home). You get a "caravan spied" report, so an attack may follow.',
         'Mules and camels do not fight, but add a little defence if the caravan is attacked.'],
       '## The defensive trader',
       'If you do not like attacking, bind your troops to your caravans. Trade with big, well-guarded caravans and grow from the profit. A well-guarded caravan is one raiders do not dare to touch.'
@@ -3136,6 +3201,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     { ic: 'bag', t: 'Raiding caravans', s: 'Robbing rival and merchant caravans', b: [
       'Merchant caravans and other players\' caravans travel the map. Robbing a loaded one is a big win in a single attack.',
       ['**Send spies first.** The spy report shows the cargo, the guards and the route. Without it you cannot attack; an unknown caravan shows as a "rumour".',
+        '**Spies spook caravans**: if your spy succeeds, the caravan moves at half speed for the rest of this road, so it takes twice as long to arrive and your attack has time to catch it. A caravan is spooked once per road.',
         'Tap the caravan and choose **Raid**. Your army cuts across its path; the screen tells you if it cannot catch up.',
         'If you win, the guards fall and you take **as much as your troops can carry** (raider 80, horse archer 50, spearman 25, swordsman 15...). Mules and camels are not killed.',
         'Raiders are fast and carry a lot: the masters of caravan raids.',
@@ -3185,7 +3251,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     { ic: 'spy', t: 'Spying', s: 'Know before you attack', b: [
       ['Spies do not fight. They learn the troops, resources, wall level and loyalty of a village, and the cargo, guards and route of a caravan.',
         'Enemy spies can catch yours. Sending more spies raises your chances.',
-        'You need spy information before attacking a caravan.']
+        'You need spy information before attacking a caravan.',
+        'A successful spy spooks a caravan: it moves at half speed for the rest of that road.']
     ] },
     { ic: 'warn', t: 'Bandits', s: 'Bandit forts and ambushes', b: [
       ['**Bandit forts** on the map (the grey villages with point boxes) can be raided and conquered. They hold more troops as they grow.',
@@ -3430,9 +3497,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // ---------- my public record
   function cvPub(m) {
     const base = { id: m.id, spd: m.spd, u: snapU(m.units), c: cleanG(m.cargo), city: m.tgt.id, home: m.home };
+    if (m.sl) base.sl = m.sl.slice();
     if (m.phase === 'out') {
       const back = m.path.slice().reverse().slice(1);
-      return Object.assign(base, { pts: flat(m.path.concat(back)), t0: m.legT0, t1: m.legT0 + 2 * m.L * m.spd });
+      return Object.assign(base, { pts: flat(m.path.concat(back)), t0: m.legT0, t1: m.legT0 + 2 * m.L * m.spd + G.slowLost(m.sl) });
     }
     return Object.assign(base, { pts: flat(m.pts), t0: m.legT0, t1: m.t2, back: true });
   }
@@ -3473,6 +3541,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
           const body = Object.assign({}, x, { id: x.hid, fromU: K.uid, fromN: x.fromN || S.pname || '?', fromB: fb ? str(fb.name, 24) : '' });
           delete body.type; delete body.hid; delete body.from;
           await K.db.doc('hits/' + x.hid).set(body);
+          if (x.k === 'cvslow' && x.to !== K.uid) {
+            S.pend = S.pend || {};
+            (S.pend[x.to] = S.pend[x.to] || []).push({ id: x.hid, k: 'cvslow', mid: x.mid, at: x.at, f: x.f, t: tsNow() });
+          }
           if ((x.k === 'base' || x.k === 'cv') && x.to !== K.uid) {
             S.pend = S.pend || {};
             (S.pend[x.to] = S.pend[x.to] || []).push({ id: x.hid, k: x.k, bid: x.bid, mid: x.mid, defLoss: x.defLoss || {}, lootRes: x.lootRes || null, lootG: x.lootG || null, loyDrop: x.loyDrop || 0, captured: !!x.captured, conq: !!x.conq, wallDrop: x.wallDrop || 0, catK: x.catK || null, catDrop: x.catDrop || 0, t: tsNow() });
@@ -3556,8 +3628,11 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         S.bases.push(b); occupied.push(xy);
       }
       for (const c of (Array.isArray(p.cvs) ? p.cvs : []).slice(0, 30)) {
-        const id = 'r~' + uid + '~' + c.id, t0 = num(c.t0, 0), t1 = num(c.t1, 0), spd = num(c.spd, 0);
-        if (!(t1 > T) || !(spd > 0) || !Array.isArray(c.pts) || c.pts.length < 2) continue;
+        const id = 'r~' + uid + '~' + c.id, t0 = num(c.t0, 0), spd = num(c.spd, 0);
+        const t1 = num(c.t1, 0);
+        const csl = Array.isArray(c.sl) && c.sl.length === 3 ? c.sl.map(q => num(q, 0)) : null;
+        const pubSl = csl && csl[1] > csl[0] && csl[2] > 1 && csl[2] <= 4 ? csl : null;
+        if (!(spd > 0) || !Array.isArray(c.pts) || c.pts.length < 2) continue;
         let pts;
         if (Array.isArray(c.pts[0])) pts = c.pts.map(q => [num(q[0], 0), num(q[1], 0)]);
         else { pts = []; for (let i = 0; i + 1 < c.pts.length; i += 2) pts.push([num(c.pts[i], 0), num(c.pts[i + 1], 0)]); }
@@ -3574,7 +3649,17 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         const city = D.CITIES[c.city] ? c.city : null, o = oldC[id];
         const size = Object.keys(units).reduce((a, u) => a + D.U[u].pts * units[u], 0);
         let h = 7; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
-        S.cvs.push({ id, remote: true, uid, mid: c.id, a: c.back ? city : null, b: c.back ? null : city, back: !!c.back, homeN: '', pts, L, spd, t0, t1, units, cargo, spies: 0, loy: o ? o.loy : 100, rev: o ? o.rev : 0, jx: ((h % 100) / 100 - 0.5) * 8, jy: (((h >> 8) % 100) / 100 - 0.5) * 8, tier: Math.max(1, Math.min(5, Math.ceil(size / 40))), name: pname });
+        const cv = { id, remote: true, uid, mid: c.id, a: c.back ? city : null, b: c.back ? null : city, back: !!c.back, homeN: '', pts, L, spd, t0, t1, units, cargo, spies: 0, loy: o ? o.loy : 100, rev: o ? o.rev : 0, jx: ((h % 100) / 100 - 0.5) * 8, jy: (((h >> 8) % 100) / 100 - 0.5) * 8, tier: Math.max(1, Math.min(5, Math.ceil(size / 40))), name: pname };
+        if (pubSl) cv.sl = pubSl;
+        else {
+          // my spy spooked it but the owner has not confirmed yet: keep it slow on my map
+          const ps = pend.find(x => x.k === 'cvslow' && x.mid === c.id);
+          if (ps) G.slowCv(cv, num(ps.at, T), num(ps.f, G.SPY_SLOW));
+          else if (o && o.sl && o.t0 === t0) G.slowCv(cv, o.sl[0], o.sl[2]);
+        }
+        if (!(cv.t1 > T)) continue;
+        if (o && o.rev >= o.t1 - 1) cv.rev = Math.max(cv.rev, cv.t1);
+        S.cvs.push(cv);
       }
     }
     if (occupied.length) S.bases = S.bases.filter(b => b.owner !== 'ai' || !occupied.some(xy => G.dist(xy, b.xy) < 1.5));
@@ -6166,6 +6251,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     ui.pending = false;
     document.documentElement.lang = ui.lang;
     document.title = t('gameName');
+    if (!S) return; // not signed in yet (login screen)
     renderTop();
     document.querySelectorAll('#nav button').forEach(el => el.classList.toggle('on', el.dataset.v === ui.view));
     document.querySelectorAll('#nav [data-l]').forEach(el => { el.textContent = t(el.dataset.l); });
@@ -6607,7 +6693,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     return list.map(c => {
       const rev = c.rev > T, p = G.cvPos(c, T);
       const rt = cvRoute(c);
-      return `<button class="li" data-act="cv" data-id="${esc(c.id)}">${ico(rev ? 'camel' : 'dust', rev ? 'tur' : 'mut')}<span class="grow"><b>${rev ? esc(c.name) : t('rumor')}${c.remote ? ` <em class="ptag">${t('playerTag')}</em>` : ''}</b><small>${esc(rt[0])} → ${esc(rt[1])} · ${Math.round(p[0])}|${Math.round(p[1])}</small></span><span class="cd" data-end="${c.t1}"></span></button>`;
+      return `<button class="li" data-act="cv" data-id="${esc(c.id)}">${ico(rev ? 'camel' : 'dust', rev ? 'tur' : 'mut')}<span class="grow"><b>${rev ? esc(c.name) : t('rumor')}${c.remote ? ` <em class="ptag">${t('playerTag')}</em>` : ''}${G.isSlow(c, T) ? ` <em class="ptag slw">${t('slowTag')}</em>` : ''}</b><small>${esc(rt[0])} → ${esc(rt[1])} · ${Math.round(p[0])}|${Math.round(p[1])}</small></span><span class="cd" data-end="${c.t1}"></span></button>`;
     }).join('') || `<p class="mut">${t('none')}</p>`;
   }
 
@@ -6630,6 +6716,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       ic = m.kind === 'trade' ? 'camel' : m.kind === 'spy' ? 'spy' : m.action === 'conquer' ? 'gov' : m.action === 'hijack' ? 'leader' : 'atk';
       txt = (m.phase === 'back' ? t(m.cancelled ? 'mv.cancelled' : 'mv.back') : t('mv.' + (m.kind === 'atk' ? m.action : m.kind))) + ' · ' + tname + (m.wv && m.phase !== 'back' ? ' · ' + t('wvTag', { i: m.wv[0], n: m.wv[1] }) : '');
       end = m.phase === 'back' ? m.t2 : m.t1;
+      if (G.isSlow(m, T)) txt += ' · ' + t('slowTag');
     }
     const cx = G.canCancel(m, T) ? `<button class="btn sm mvx" data-act="mvcancel" data-id="${m.id}" data-until="${m.t0 + G.CANCEL_S}">${ico('x')}${t('mvCancel')}</button>` : '';
     return `<div class="li${m.kind === 'raid' ? ' danger' : ''}">${ico(ic)}<span class="grow"><b>${esc(txt)}</b><small>${esc(Object.keys(m.units).map(u => `${m.units[u]} ${un(u)}`).join(', '))} · ${t('arrAt', { t: clk(end) })}</small></span><span class="cd" data-end="${end}"></span>${cx}</div>`;
@@ -7029,6 +7116,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'pdef': return { ic: 'def', cls: r.win ? 'ok' : 'bad', s: r.lost ? t('rp.pLost', { from: r.from }) : t(r.win ? 'rp.pdefWin' : 'rp.pdefLose', { from: r.from }) };
       case 'pcv': return { ic: 'warn', cls: r.win ? 'ok' : 'bad', s: t(r.captured ? 'rp.pcvCapt' : r.win ? 'rp.pcvWin' : 'rp.pcvLose', { from: r.from }) };
       case 'pspy': return { ic: 'spy', cls: 'ok', s: t('rp.pspy', { from: r.from, n: r.n }) };
+      case 'pslow': return { ic: 'spy', cls: 'bad', s: t('rp.pslow', { from: r.from }) };
       case 'pay': return { ic: 'swap', cls: 'ok', s: t('rp.pay', { from: r.from }) };
       case 'grant': return { ic: 'gem', cls: 'ok', s: t('rp.grant', { from: r.from }) };
     }
@@ -7193,7 +7281,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       const hx = c.remote && K ? K.canHit(c.uid) : null, why = hx ? ` data-why="${hx}"` : '';
       const head = `<div class="sh-h">${ico(rev ? 'camel' : 'dust', 'big')}<div><h2>${rev ? esc(c.name) : t('rumor')}${c.remote && rev ? ` <em class="ptag">${t('playerTag')}</em>` : ''}</h2><small>${esc(rt[0])} → ${esc(rt[1])}</small></div></div>
         ${c.remote && rev ? `<p class="mut sm">${t('pCvText', { n: c.name + tagTxt(c.uid) })}</p>` : ''}${hx ? `<p class="warnp">${t('err.' + hx)}</p>` : ''}
-        <div class="kv"><span>${t('arrives')}</span><b data-end="${c.t1}"></b></div>`;
+        <div class="kv"><span>${t('arrives')}</span><b data-end="${c.t1}"></b></div>${G.isSlow(c, T) ? `<p class="slowp">${ico('spd')}${t('cvSlowNow', { t: clk(c.sl[1]) })}</p>` : ''}`;
       if (!rev) return head + `<p>${t('rumorText')}</p><button class="btn pri wide" data-act="spy" data-tt="cv" data-id="${esc(c.id)}" ${hasSpy && !hx ? '' : 'aria-disabled="true"'}${why}>${ico('spy')}${t('act.spy')}</button>${hasSpy ? '' : `<p class="mut sm">${t('needSpies')}</p>`}`;
       return head + `<div class="kv"><span>${t('size')}</span><b>${'●'.repeat(c.tier)}${'○'.repeat(5 - c.tier)}</b></div>
         <div class="kv"><span>${t('loyalty')}</span><b>${Math.floor(c.loy)}</b></div>
@@ -7267,7 +7355,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       } else if (r.type === 'spy') {
         if (r.gone) body = `<p>${t('goneText')}</p>`;
         else if (!r.ok) body = `<p>${t('spyFailText', { n: r.lost })}</p>`;
-        else if (r.tgt.t === 'cv') body = `<p>${r.info.a && r.info.b ? t('spyCvText', { a: cn(r.info.a), b: cn(r.info.b) }) : t('spyPCvText', { n: r.name || '' })}</p><h4>${t('cargo')}</h4>${goodsList(r.info.cargo)}<h4>${t('guards')}</h4>${unitList(r.info.units)}<div class="kv"><span>${t('loyalty')}</span><b>${r.info.loy}</b></div><button class="btn pri wide" data-act="cv" data-id="${esc(r.tgt.id)}">${ico('target')}${t('toTarget')}</button>`;
+        else if (r.tgt.t === 'cv') body = `<p>${r.info.a && r.info.b ? t('spyCvText', { a: cn(r.info.a), b: cn(r.info.b) }) : t('spyPCvText', { n: r.name || '' })}</p><h4>${t('cargo')}</h4>${goodsList(r.info.cargo)}<h4>${t('guards')}</h4>${unitList(r.info.units)}<div class="kv"><span>${t('loyalty')}</span><b>${r.info.loy}</b></div>${r.info.slow ? `<p class="slowp">${ico('spd')}${t(r.info.slowNew ? 'spySlowNew' : 'spySlowOld', { t: clk(r.info.slow) })}</p>` : ''}<button class="btn pri wide" data-act="cv" data-id="${esc(r.tgt.id)}">${ico('target')}${t('toTarget')}</button>`;
         else body = `<h4>${t('defenders')}</h4>${unitList(r.info.units)}<div class="kv"><span>${t('resources')}</span>${costHTML(r.info.res)}</div><div class="kv"><span>${bn('wall')}</span><b>${r.info.wall}</b></div><div class="kv"><span>${t('loyalty')}</span><b>${r.info.loy}</b></div><button class="btn pri wide" data-act="ai" data-id="${esc(r.tgt.id)}">${ico('target')}${t('toTarget')}</button>`;
       } else if (r.type === 'atk') {
         if (r.gone) body = `<p>${t('goneText')}</p>`;
@@ -7297,6 +7385,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
           ${Object.keys(r.lootG || {}).length ? `<h4>${t('lost')}</h4>${goodsList(r.lootG)}` : ''}`;
       } else if (r.type === 'grant') { body = `<p>${t('grantText.' + r.g, { n: fmt(r.n || 0), from: r.from })}</p><p class="mut sm">${t('grantNote')}</p>`;
       } else if (r.type === 'pspy') body = `<p>${t('pspyText', { from: r.from, n: r.n })}</p>`;
+      else if (r.type === 'pslow') body = `<p>${t(r.back ? 'pslowBack' : 'pslowText', { from: r.from, city: cn(r.city), t: clk(r.to) })}</p>`;
       else if (r.type === 'pay') body = `<p>${t('payText', { from: r.from })}</p>${(r.res || []).some(x => x > 0) ? `<div class="kv"><span>${t('received')}</span>${costHTML(r.res)}</div>` : ''}${Object.keys(r.goods || {}).length ? goodsList(r.goods) : ''}`;
       setTimeout(updTop, 0);
       const bs = window.KBATTLE ? battleSpec(r) : null;
@@ -7593,7 +7682,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       if (sh.mode === 'spy') {
         const r = G.planSpy(S, b.id, tgt, num('s_spy'), T);
         ok = r.ok;
-        h = r.ok ? `<div class="kv"><span>${t('arrival')}</span><b>${clk(r.t1)} · ${dur(r.t1 - T)}</b></div><p class="mut sm">${t('spyOdds')}</p>` : `<p class="warnp">${errMsg(r)}</p>`;
+        h = r.ok ? `<div class="kv"><span>${t('arrival')}</span><b>${clk(r.t1)} · ${dur(r.t1 - T)}</b></div><p class="mut sm">${t('spyOdds')}</p>${tgt.t === 'cv' ? `<p class="mut sm">${t('spyCvSlow')}</p>` : ''}` : `<p class="warnp">${errMsg(r)}</p>`;
       } else {
         const a = ui.form.s_action || sh.a || 'raid';
         if (nWaves() > 1) {
