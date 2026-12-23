@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261223-201816">
+<meta name="kv-build" content="20261223-202255">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1529,7 +1529,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     barracks: { max: 25, cost: [200, 170, 90],     f: 1.26,  t: 60,  req: { main: 3 }, cat: 'mil' },
     wall:     { max: 20, cost: [60, 120, 30],      f: 1.26,  t: 50,  req: { barracks: 1 }, cat: 'mil' },
     spies:    { max: 10, cost: [220, 180, 240],    f: 1.3,   t: 80,  req: { main: 4 }, cat: 'intel' },
-    divan:    { max: 3,  cost: [3000, 3500, 4000], f: 2,     t: 3600, req: { main: 8, barracks: 5 }, cat: 'intel' }
+    divan:    { max: 3,  cost: [15000, 25000, 10000], f: 2,  t: 7200, req: { main: 20, lumber: 20, market: 10 }, cat: 'intel' }
   };
   const BORDER = ['main', 'farm', 'lumber', 'inn', 'store', 'treasury', 'dorm', 'market', 'stable', 'barracks', 'wall', 'spies', 'divan'];
 
@@ -1547,8 +1547,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     ram:     { bld: 'lumber',   req: { lumber: 5, barracks: 3 },  cost: [300, 200, 200],    pop: 5,  att: 2,   cls: 'i',  def: [20, 50, 20],    carry: 0,   spd: 30, t: 120, pts: 5,  siege: true },
     cat:     { bld: 'lumber',   req: { lumber: 10, barracks: 5 }, cost: [320, 400, 100],    pop: 8,  att: 100, cls: 'i',  def: [100, 50, 100],  carry: 0,   spd: 30, t: 180, pts: 8,  siege: true },
     spy:     { bld: 'spies',    req: { spies: 1 },                cost: [50, 50, 40],       pop: 2,  att: 0,   cls: null, def: [2, 1, 2],       carry: 0,   spd: 9,  t: 30,  pts: 2 },
-    leader:  { bld: 'market', req: { barracks: 5, market: 3 },  cost: [1500, 1800, 2500], pop: 20, att: 30,  cls: 'i',  def: [100, 50, 100],  carry: 0,   spd: 20, t: 300, pts: 20 },
-    gov:     { bld: 'divan',    req: { divan: 1 },                cost: [4000, 5000, 6000], pop: 40, att: 30,  cls: 'i',  def: [100, 50, 100],  carry: 0,   spd: 35, t: 600, pts: 50 }
+    leader:  { bld: 'market', req: { barracks: 10, market: 10 },  cost: [8000, 10000, 12000], pop: 40, att: 30,  cls: 'i',  def: [100, 50, 100],  carry: 0,   spd: 20, t: 3600, pts: 20 },
+    gov:     { bld: 'divan',    req: { divan: 1 },                cost: [40000, 50000, 50000], pop: 100, att: 30,  cls: 'i',  def: [100, 50, 100],  carry: 0,   spd: 35, t: 10800, pts: 50 }
   };
   const UORDER = ['mule', 'camel', 'spear', 'sword', 'axe', 'archer', 'raider', 'harcher', 'ram', 'cat', 'spy', 'leader', 'gov'];
   const SIEGE = ['ram', 'cat'];
@@ -2344,9 +2344,26 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     return { ok: true };
   };
   G.uAvail = (base, u) => G.reqOk(base, D.U[u].req);
+  // Governors get dearer the more you have (like the noble coins): every Governor alive, in training,
+  // or already spent on a conquered village adds half the base price to the next one
+  G.GOV_STEP = 0.5;
+  G.govCount = s => {
+    let k = Math.max(0, G.myBases(s).length - 1);
+    for (const b of G.myBases(s)) { k += Math.floor(b.units.gov || 0); for (const q of Object.values(b.rq || {})) for (const it of q) if (it.u === 'gov') k += it.n - it.done; for (const g of b.sup || []) if (!g.uid) k += Math.floor(g.units.gov || 0); }
+    for (const m of s.moves) k += Math.floor((m.units && m.units.gov) || 0);
+    return k;
+  };
+  // price of the next n units of u (Governors climb one by one)
+  G.costN = (s, u, n) => {
+    const U = D.U[u]; n = Math.max(0, Math.floor(n));
+    if (u !== 'gov') return U.cost.map(c => c * n);
+    const k = G.govCount(s); let f = 0; for (let i = 0; i < n; i++) f += 1 + G.GOV_STEP * (k + i);
+    return U.cost.map(c => Math.round(c * f));
+  };
   G.maxRecruit = (s, base, u) => {
     const U = D.U[u]; let n = Infinity;
-    U.cost.forEach((c, i) => { if (c > 0) n = Math.min(n, Math.floor(base.res[i] / c)); });
+    if (u === 'gov') { n = 0; while (n < 50 && G.costN(s, u, n + 1).every((c, i) => c <= base.res[i])) n++; }
+    else U.cost.forEach((c, i) => { if (c > 0) n = Math.min(n, Math.floor(base.res[i] / c)); });
     n = Math.min(n, Math.floor((G.popCap(base) - G.popUsed(s, base)) / U.pop));
     return Math.max(0, isFinite(n) ? n : 0);
   };
@@ -2360,10 +2377,11 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       const popFree = Math.floor((G.popCap(base) - G.popUsed(s, base)) / U.pop);
       return { ok: false, why: n > popFree ? 'pop' : 'res' };
     }
-    U.cost.forEach((c, i) => base.res[i] -= c * n);
+    const paid = G.costN(s, u, n);
+    paid.forEach((c, i) => base.res[i] -= c);
     const q = base.rq[U.bld], last = q[q.length - 1];
     const start = last ? last.start + last.per * last.n : now;
-    q.push({ u, n, done: 0, per: G.uTime(u, base), start });
+    q.push({ u, n, done: 0, per: G.uTime(u, base), start, paid });
     return { ok: true };
   };
   G.cancelRecruit = (s, baseId, k, now) => {
@@ -2371,8 +2389,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     const base = G.base(s, baseId), q = base.rq[k];
     if (!q || !q.length) return { ok: false };
     const it = q[q.length - 1];
-    if (q.length === 1) { const left = it.n - it.done; addRes(base, D.U[it.u].cost.map(c => c * left)); q.pop(); }
-    else { addRes(base, D.U[it.u].cost.map(c => c * it.n)); q.pop(); }
+    const back = left => (it.paid ? it.paid.map(c => Math.floor(c * left / it.n)) : D.U[it.u].cost.map(c => c * left));
+    if (q.length === 1) { addRes(base, back(it.n - it.done)); q.pop(); }
+    else { addRes(base, back(it.n)); q.pop(); }
     return { ok: true };
   };
 
@@ -3453,6 +3472,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
 
   // ---------- texts
   Object.assign(L.tr, {
+    govClimb: 'Her yeni Vali daha pahalı: şu an {n} Vali sayılıyor (elindekiler, eğitimdekiler ve fetihte harcananlar).',
     updNewT: 'Oyun güncellendi', updNewS: 'Bu güncellemede neler değişti', updLater: 'Bunu sonra Ayarlar → Güncellemeler\'den yine okuyabilirsin.', updsT: 'Güncellemeler', updsS: 'Son 5 güncellemede değişenler',
     repDel: 'Raporu sil', repDeleted: 'Rapor silindi.', msgDel: 'Mesajı sil', msgDeleted: 'Mesaj silindi.',
     warBtn: 'Seçili klana savaş ilan et', warSure: 'Emin misin? Savaş ilan et', warAsk: '{n} klanına savaş ilan edilecek: o klanın bütün üyelerine bildiri gider. Onaylamak için bir daha bas.', warDone: '{n} klanına savaş ilan edildi.', warEnd: 'Savaşı bitir',
@@ -3558,6 +3578,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     ovTitle: 'Genel bakış', ovSub: 'Kaynaklar, birlikler ve hareketler', ovUnits: 'Köydeki birlikler', ovAway: 'Dışarıda', ovMoves: 'Hareketler', ovBuild: 'İnşaat', ovTrain: 'Eğitim', ovHint: 'Köydeki Ana Han binasına dokununca bu pencere açılır.', ovGo: 'Köye git', perH: '/sa', newsT: 'Duyuru', newsFrom: 'Yönetici', newsOk: 'Anladım', newsAdmin: 'Duyuru gönder', newsAdminD: 'Yazdığın duyuru, oyunu açan herkesin ekranında bir kez açılır. Sonradan Ayarlar\'dan tekrar okunabilir.', newsSend: 'Herkese gönder', newsDel: 'Duyuruyu kaldır', newsSent: 'Duyuru gönderildi. Oyuncular oyunu açınca görecek.', newsRemoved: 'Duyuru kaldırıldı.', newsLive: 'Yayında olan duyuru: {t}', tradeGuideT: 'Kervan ticareti nasıl çalışır?', tradeGuide: "Selam kervancılar! Ticaret sistemi yenilendi, kısaca anlatayım:\n\n1) UCUZA AL, PAHALIYA SAT\nHer şehir bazı malları ucuza satar, bazılarını pahalıya alır. Pazar sekmesindeki fiyat tablosunda yeşil ucuz, turuncu pahalı demek.\n\n2) KÂR İKİ SEFERDE GELİR\n• Kervana altın koy, malı ucuz satan bir şehre gönder ve orada mal al (ör. 400 altına yaklaşık 400 tuz).\n• Kervan malı eve getirir. Raporda yazan \"Eve dönen altın\" kazanç değil, harcanmayan bozukluktur.\n• Sonra o malı pahalı alan şehre götürüp sat. Asıl kâr burada gelir (400 tuz yaklaşık 1.500 altın eder).\nKervan ekranı ve raporlar malın en iyi nerede satıldığını gösterir.\n\n3) ERZAK VE MALZEME DE ALINIR\nKervan ekranındaki \"Orada ne alınsın?\" listesinden Erzak ya da Malzeme seçebilirsin. Ormanlık kuzey şehirlerinde malzeme, bozkırda ve baharat kıyısında erzak ucuzdur.\n\n4) ŞEHİR SİPARİŞLERİ\nPazar sekmesinde şehirlerin istediği mallar yazar. Teslim edersen normal satıştan yaklaşık 1,6 kat fazla altın + erzak + malzeme alırsın. Siparişler 24 saat geçerli.\n\n5) İTİBAR\nAynı şehirle ticaret yaptıkça itibarın artar: Yabancı → Tanıdık → Dost → Saygın → Onurlu. Her seviye satışta +%3, alışta −%3 ve sipariş ödülünde +%10 kazandırır.\n\n6) İPUÇLARI\n• Ticaretten gelen altın ambar dolu olsa da kaybolmaz.\n• Tehlikeli yollarda haydut pusuları olabilir; kervanın yanına mızraklı ya da kılıçlı kat.\n• Aynı anda gönderebileceğin kervan sayısı Pazar seviyen kadardır. Pazar'ı yükselt, daha çok kervan gönder.\n\nİyi ticaretler!", resGroup: 'Kaynak', goodsGroup: 'Mal', resTip2: 'Kervan yaklaşık {q} {r} alıp eve getirecek; kaynak eve gelince ambar dolu olsa da kaybolmaz.', resPrices: 'Kaynak fiyatı (altın/adet)', repT: 'İtibar', rep0: 'Yabancı', rep1: 'Tanıdık', rep2: 'Dost', rep3: 'Saygın', rep4: 'Onurlu', repPerk: 'satış +%{s} · alış −%{b} · sipariş +%{o}', repNone: 'Ticaret yaptıkça indirim kazanırsın', repNext: 'Sonraki: {n} · {v}/{m}', repMax: 'En yüksek itibar!', repUp: '{c} şehrinde itibarın yükseldi: {n}!', ordersT: 'Şehir siparişleri', ordersD: 'Şehirler belirli malları istiyor. Teslim edersen normal satıştan çok daha fazla öder, üstüne erzak ve malzeme verir.', ordT: '{c}: {q} {g}', ordHave: 'Ambarında {n} var, gönderebilirsin', ordNeed: 'Ambarında {n} var · ucuz alınır: {c}', ordGo: 'Gönder', ordNone: 'Şu an sipariş yok, birazdan yenisi gelir.', ordWill: 'Sipariş teslim edilecek ({q} {g}), ödül:', ordDone: 'Sipariş teslim edildi: {q} {g}', saleIncome: 'Satıştan kazanç', tradeWorth: 'Aldığın {q} {g}, en iyi fiyatı veren {c} şehrinde yaklaşık {v} altın eder. Kârını almak için malı oraya götürüp sat.', tradeTip: 'Kervan {q} {g} alıp eve getirecek. Kâr, bu malı pahalı alan bir şehre götürüp sattığında gelir: en iyisi {c} (adedi {p}) → yaklaşık {v} altın.', tradeHow: 'Nasıl kâr edilir? 1) Altınla, malı ucuz satan bir şehirden mal al. 2) Kervan malı eve getirir. 3) O malı pahalı alan şehre götürüp sat. Kâr 3. adımda gelir.', updT: 'Yeni güncelleme var!', updD: 'Yeni özellikler için sayfayı yenile.', updBtn: 'Yenile', forN: '{n} birim için', basesH: 'Kervansarayları', premT: 'Premium üyelik', premOn: 'Premium · bitiş {t}', premNo: 'Premium üye değilsin', builder: 'İnşaatçı', bBusy: 'Meşgul', bIdle: 'Boşta', bNext: 'Bitiş', premPerks: 'Premium ile', premP1: 'İnşaat sırası 2 yerine 10 olur: uyumadan önce 10 binayı sıraya koy.', premP2: 'İnşaatçı göstergesi her zaman elinin altında.', premBuy: 'Premium al', premDays: '{n} gün', premGet: 'Satın al', premPick: 'Bir paket seç', 'err.premPick': 'Önce bir paket seç.', premDone: 'Premium etkin! İnşaat sırası artık 10.', premExt: 'Premium varsa süresine eklenir.', bldrHint: 'İnşaatçı: {s} · sıra {n}/{m}', fullIn: '{t} sonra dolar', isFull: 'Ambar dolu!', resTip: 'Üretimi ya da kapasiteyi artırmak için satıra dokunup binayı yükselt.', circT: 'Klan sirküleri', circD: 'Tek mesajla bütün klan üyelerine yaz.', circNew: 'Sirküler yaz', circL: 'Sirküler', circTo: '{n} üyeye gidecek', circPh: 'Klanına duyurunu yaz…', circSend: 'Tüm üyelere gönder', circSent: 'Sirküler {n} üyeye gönderildi.', 'err.notLead': 'Bunu sadece klan lideri yapabilir.', 'err.youBlocked': 'Bu oyuncuyu engelledin. Mesajlaşmak için engeli kaldır.', ovTap: 'Birimin adını görmek için üstüne dokun.', bookT: 'Oyun kitapçığı', bookSub: 'Oyun nasıl oynanır, ne işe yarar', bookChip: 'Kitapçık', bookToc: 'İçindekiler', bookRead: 'Oyun kitapçığını oku', uInfo: 'Bilgi', 'ui.fight': 'Savaş', 'ui.move': 'Yol ve yük', 'ui.train': 'Eğitim', 'ui.noAtt': 'Saldırmaz', 'ui.defI': 'Piyadeye karşı savunma', 'ui.defC': 'Atlıya karşı savunma', 'ui.defA': 'Okçuya karşı savunma', 'ui.spd': 'Hız', 'ui.spdV': '1 kare {s} saniye', 'ui.spd10': '10 kare yol', 'ui.spdT': 'Kervanla giderken', 'ui.spdA': 'Saldırıda', 'ui.carryV': '{n} kaynak ya da mal', 'ui.noCarry': 'Ganimet taşımaz', 'ui.slow': 'Bir ordu ya da kervan, içindeki en yavaş birimin hızıyla gider. Kervanlar normal hızdan %40 hızlı, saldırılar %50 yavaş ilerler.', 'ui.cost': 'Maliyet (tek birim)', 'ui.pop': 'Nüfus', 'ui.time': 'Eğitim süresi', 'ui.where': 'Eğitildiği yer', 'ui.req': 'Gerekenler', 'ui.noCls': 'Savaşçı değil', 'ui.pack': 'Kervanlarda mal ve altın taşır. Saldırıya katılmaz; kervan saldırıya uğrarsa savunmaya biraz katkı verir.', 'ui.siege.ram': 'Suru yıkar: her sur seviyesi için seviye + 2 koçbaşı gerekir. Kaybedilen saldırıda bile yarısı kadar etki eder.', 'ui.siege.cat': 'Saldırı ekranında seçtiğin binayı yıkar. Saldırıyı kazanırsan sağ kalan mancınıklar iş görür.', 'ui.spy': 'Casuslar savaşa girmez. Hedefin askerlerini, kaynaklarını ve sur seviyesini öğrenir.', 'ui.leader': 'Kervan ele geçirmek için gerekir: her kazanılan saldırıda kervanın sadakatini düşürür.', 'ui.gov': 'Köy ele geçirmek için gerekir: her kazanılan saldırıda köyün sadakatini 25-35 düşürür (bir saldırıda yalnız bir Vali sayılır).', 'ui.cls.i': 'Piyade: savunanlar ona piyade savunmasıyla karşı koyar.', 'ui.cls.c': 'Atlı: savunanlar ona atlı savunmasıyla karşı koyar. Mızraklılar atlılara karşı çok güçlüdür.', 'ui.cls.a': 'Okçu: savunanlar ona okçu savunmasıyla karşı koyar.', loyHint: 'Sadakat 0 olursa Vali saldırısıyla köy ele geçirilir. Saatte yaklaşık 10 puan geri dolar.', 'err.denied': 'Sunucu bu işleme izin vermedi (Firebase kuralı).', 'err.noclan': 'Bir klanda değilsin.', 'u.ram': 'Koçbaşı', 'u.cat': 'Mancınık', 'ud.ram': 'Surları yıkar. Kazanırsan sur seviyesini düşürür; kaybetsen bile savaştan önce biraz zarar verir.', 'ud.cat': 'Binaları yıkar. Kazanırsan seçtiğin binanın seviyesini düşürür.', catTgt: 'Mancınık hedefi', catHint: 'Saldırıyı kazanırsan sağ kalan mancınıklar bu binanın seviyesini düşürür. Bina seviyesi yükseldikçe daha çok mancınık gerekir.', ramHint: 'Koçbaşılar savaştan önce suru zayıflatır, kazanırsan suru yıkar.', ramRes: 'Sur (koçbaşı)', catRes: '{b} (mancınık)', noDamage: 'hasar yok', 'err.siegeCv': 'Koçbaşı ve mancınık kervanlara saldıramaz.', invsT: 'Klan davetleri', invBy: '{n} seni davet etti', invT: 'Oyuncu davet et', invD: 'Davet edilen oyuncu kabul ederse klanın kapalı olsa bile katılır. Oyuncunun kartından da davet gönderebilirsin.', invPh: 'Oyuncu adı', invSend: 'Davet et', invSent: 'Gönderilen davetler', invUndo: 'Geri al', invBtn: 'Klana davet et', invDone: 'Klan davetin gönderildi', invOk: '{n} klana davet edildi.', 'err.noPlayer': 'Bu isimde bir oyuncu bulunamadı.', 'err.inThisClan': 'Bu oyuncu zaten klanında.', mvCancel: 'İptal', 'mv.cancelled': 'İptal edildi, geri dönüyor', mvCancelled: 'İptal edildi. Birlikler {t} içinde geri döner.', 'err.noCancel': 'Artık iptal edilemez: ilk 2 dakika geçti.', cancelHint: 'İlk 2 dakika içinde Hareketler listesinden iptal edebilirsin.', blindWhy: 'Askerlerinden hiçbiri geri dönmedi. Düşmanın gücü hakkında bilgi toplanamadı.', blindDef: 'Bilinmiyor: geri dönen asker olmadığı için savunanlar görülemedi.'
   });
   Object.assign(L.en, {
+    govClimb: 'Every new Governor costs more: {n} Governors count right now (yours, in training and spent on conquests).',
     updNewT: 'The game was updated', updNewS: 'What changed in this update', updLater: 'You can read this again later in Settings → Updates.', updsT: 'Updates', updsS: 'What changed in the last 5 updates',
     repDel: 'Delete report', repDeleted: 'Report deleted.', msgDel: 'Delete message', msgDeleted: 'Message deleted.',
     warBtn: 'Declare war on the chosen clan', warSure: 'Sure? Declare war', warAsk: 'You are about to declare war on {n}: every member of that clan is told. Tap again to confirm.', warDone: 'War declared on {n}.', warEnd: 'End the war',
@@ -3689,7 +3710,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         '**Altın** (Han Odaları üretir): her yapımın bir parçasıdır ve kervanla mal satın almanın tek yoludur. Ticaretten gelen altın ambar dolu olsa da kaybolmaz.',
         '**Ambar** her kaynaktan ne kadar saklayabileceğini belirler. Ambar dolunca üretim durur, kaynaklarını harca.',
         '**Hazine** binasını kur (Ana Han 3, Ambar 3): ambar doluyken kervandan, yağmadan ve ödüllerden gelenler çöpe gitmez, Hazine\'ye girer ve ambarda yer açıldıkça kendiliğinden ambara geçer. Hazine yağmalanamaz; seviyesi arttıkça daha çok alır. Hazine yoksa ambar doluyken gelenler kaybolur.',
-        '**Nüfus**: Koğuş nüfus sınırını belirler. Her birim nüfus kullanır (katır 1, mızraklı 1, akıncı 3, koçbaşı 5, mancınık 8, Vali 40). Sınır dolunca asker eğitemezsin.',
+        '**Nüfus**: Koğuş nüfus sınırını belirler. Her birim nüfus kullanır (katır 1, mızraklı 1, akıncı 3, koçbaşı 5, mancınık 8, Kervanbaşı 40, Vali 100). Sınır dolunca asker eğitemezsin.',
         '**Mallar** (tuz, ipek, baharat, halı, kehribar, cam, kürk, yağ): sadece ticaret içindir. Bir şehirde ucuz alınır, başka şehirde pahalı satılır.',
         '**Mücevher**: inşaatı hızlandırmak ve Premium almak için kullanılır. Pazardaki **Sarraf**\'ta hammaddeyle alınıp satılabilir.'],
       'Saatlik üretimini görmek için üstteki kaynak kutularına dokun.'
@@ -3747,7 +3768,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     ] },
     { ic: 'leader', t: 'Kervan ele geçirmek', s: 'Kervanbaşı ile hayvanlar ve tüm yük senin', b: [
       'Yağma yükün bir kısmını alır. **Ele geçirme** ise kervanın tamamını alır: bütün mal ve bütün katır ve develer.',
-      ['Ordunda en az bir **Kervanbaşı** olmalı (Pazar\'da eğitilir; Kışla 5 ve Pazar 3 gerekir). Saldırı ekranında **Ele geçir**\'i seç.',
+      ['Ordunda en az bir **Kervanbaşı** olmalı (Pazar\'da eğitilir; Kışla 10 ve Pazar 10 gerekir, eğitimi 1 saat sürer). Saldırı ekranında **Ele geçir**\'i seç.',
         'Her kazanılan saldırı kervanın **sadakatini 25-40** düşürür.',
         'Sadakat 0 olunca kervan senindir. Yük ve hayvanlar ordunla eve gelir, bir Kervanbaşı harcanır.',
         'Kervanın sadakati saatte yaklaşık 20 geri dolar. Bu yüzden saldırıları peş peşe gönder.',
@@ -3779,7 +3800,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Her birimin hızını, taşıma gücünü ve değerlerini, birimi eğittiğin binanın ekranındaki "Bilgi" düğmesinde görürsün.']
     ] },
     { ic: 'gov', t: 'Fetih', s: 'Başka bir köyü ele geçirmek', b: [
-      ['**Divanhane** kur (Ana Han 8 ve Kışla 5 gerekir) ve **Vali** eğit.',
+      ['**Divanhane** kur (Ana Han 20, Atölye 20 ve Pazar 10 gerekir) ve **Vali** eğit. Bir Vali 40.000 erzak, 50.000 malzeme ve 50.000 altın tutar, 100 nüfus kullanır ve eğitimi 3 saat sürer.',
+        '**Her yeni Vali daha pahalıdır**: elindeki, eğitimdeki ve fetihte harcadığın her Vali bir sonrakinin fiyatına taban fiyatın yarısını ekler. Valileri boşa harcama.',
         'Hedefe Vali\'li bir ordu gönder ve **Fetih**\'i seç. Her kazanılan saldırı köyün sadakatini **20-35** düşürür.',
         'Bir saldırıda kaç Vali olursa olsun **yalnız biri sayılır**. Vali\'leri ayrı saldırılarla gönder: 4 dalga çoğu zaman yeter, **5 dalga** sadakati en az 100 düşürür ve köy kesin senin olur.',
         'Saldırı ekranında **Saldırı ekle** ile dalga dalga saldırı kur: her basış son dalganın kopyasını ekler, sayıları istediğin gibi değiştirirsin. Dalgalar birlikte yürür ve hedefe sırayla, milisaniye arayla girer. Sınır yok.',
@@ -3867,7 +3889,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         '**Gold** (Guest Rooms): part of every cost and the only way to buy goods with caravans. Gold from trade is never lost, even with full storage.',
         'The **Storehouse** sets how much of each resource you can keep. When it is full, production stops, so spend.',
         'Build the **Treasury** (Main Hall 3, Storehouse 3): while the storehouse is full, what comes from caravans, loot and rewards is not thrown away; it goes into the Treasury and flows into the storehouse by itself as room appears. It cannot be looted and holds more at higher levels. Without it, what arrives while the storehouse is full is lost.',
-        '**Population**: the Lodgings set the limit. Every unit uses some (mule 1, spearman 1, raider 3, ram 5, catapult 8, Governor 40).',
+        '**Population**: the Lodgings set the limit. Every unit uses some (mule 1, spearman 1, raider 3, ram 5, catapult 8, Caravan Master 40, Governor 100).',
         '**Goods** (salt, silk, spice, carpet, amber, glass, fur, oil) are only for trade: buy cheap in one city, sell dear in another.',
         '**Gems** speed up building and buy Premium. You can also trade them for resources at the **Money Changer** in the Market.'],
       'Tap the resource boxes at the top to see your hourly production.'
@@ -3925,7 +3947,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     ] },
     { ic: 'leader', t: 'Capturing caravans', s: 'With a Caravan Master, the animals and all cargo are yours', b: [
       'A raid takes part of the load. **Capturing** takes the whole caravan: all goods and all the mules and camels.',
-      ['Your army needs at least one **Caravan Master** (trained at the Market; needs Barracks 5 and Market 3). Choose **Capture** on the attack screen.',
+      ['Your army needs at least one **Caravan Master** (trained at the Market; needs Barracks 10 and Market 10, training takes 1 hour). Choose **Capture** on the attack screen.',
         'Each won attack lowers the caravan\'s **loyalty by 25-40**.',
         'At 0 the caravan is yours: the cargo and animals come home with your army and one Caravan Master is used up.',
         'Caravan loyalty refills by about 20 an hour, so send the attacks one after another.',
@@ -3957,7 +3979,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'See every unit\'s speed, carry and values with the "Info" button in the screen of the building that trains it.']
     ] },
     { ic: 'gov', t: 'Conquest', s: 'Taking another village', b: [
-      ['Build a **Council Hall** (Main Hall 8 and Barracks 5) and train a **Governor**.',
+      ['Build a **Council Hall** (Main Hall 20, Workshop 20 and Market 10) and train a **Governor**. A Governor costs 40,000 provisions, 50,000 materials and 50,000 gold, uses 100 population and takes 3 hours to train.',
+        '**Every new Governor costs more**: each Governor you have, have in training or spent on a conquest adds half the base price to the next one. Do not waste them.',
         'Send an army with a Governor and choose **Conquer**. Each won attack lowers the village\'s loyalty by **20-35**.',
         'However many Governors ride in one attack, **only one counts**. Send Governors in separate attacks: 4 waves are usually enough, and **5 waves** drop loyalty by at least 100, so the village is surely yours.',
         'On the attack screen, build waves with **Add attack**: each tap adds a copy of the last wave and you change the numbers as you like. The waves march together and hit the target one after another, milliseconds apart. No limit.',
@@ -7655,7 +7678,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // training cost: shown for the number typed in the box (one unit when empty)
   function ucHTML(b, u) {
     const U = D.U[u], n = Math.max(1, Math.floor(+(ui.form['r_' + u] || 0) || 0));
-    return `${costHTML(U.cost, b, n)}<span class="tm">${ico('clock')}${dur(G.uTime(u, b) * n)}</span>${n > 1 ? `<small class="forn">${t('forN', { n: fmt(n) })}</small>` : ''}`;
+    return `${u === 'gov' ? costHTML(G.costN(S, u, n), b) : costHTML(U.cost, b, n)}<span class="tm">${ico('clock')}${dur(G.uTime(u, b) * n)}</span>${n > 1 ? `<small class="forn">${t('forN', { n: fmt(n) })}</small>` : ''}`;
   }
   function recruitGroup(b, k) {
     const us = D.UORDER.filter(u => D.U[u].bld === k);
@@ -8075,6 +8098,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   }
   // update notes: every new version shows its notes once; Settings keeps the last 5
   const CHANGELOG = [
+    { id: 29, d: '2026-12-23', tr: ['Vali ve Kervanbaşı artık çok daha zor: Divanhane için Ana Han 20, Atölye 20 ve Pazar 10 gerekir. Vali 40.000 / 50.000 / 50.000 tutar, 100 nüfus kullanır, eğitimi 3 saat sürer ve her yeni Vali bir öncekinden pahalıdır.', 'Kervanbaşı için Kışla 10 ve Pazar 10 gerekir; 8.000 / 10.000 / 12.000 tutar, 40 nüfus kullanır, eğitimi 1 saat sürer.'],
+      en: ['Governors and Caravan Masters are much harder now: the Council Hall needs Main Hall 20, Workshop 20 and Market 10. A Governor costs 40,000 / 50,000 / 50,000, uses 100 population, trains for 3 hours, and every new one costs more than the last.', 'The Caravan Master needs Barracks 10 and Market 10; it costs 8,000 / 10,000 / 12,000, uses 40 population and trains for 1 hour.'] },
     { id: 28, d: '2026-12-23', tr: ['Ayarlar\'a "Güncellemeler" eklendi: her güncellemede neyin değiştiği bir kez gösterilir, son 5 güncelleme buradan okunur.', 'Raporlar en fazla 15 tane tutulur; açtığın raporu "Raporu sil" ile silebilirsin.', 'Özel mesajlarda tek tek mesaj ve bütün sohbet silinebilir.', 'Diplomasiye "Savaş ilan et" eklendi: karşı klana bildiri gider ve iki tarafın haritasında da düşman olarak görünürsünüz.', 'Sıralamada sağdaki sekmelere basınca şerit artık başa kaymıyor.'],
       en: ['Settings has "Updates": each update shows what changed once, and the last 5 updates can be read there.', 'At most 15 reports are kept; delete any report you open with "Delete report".', 'Private messages: delete single messages or the whole conversation.', 'Diplomacy has "Declare war": the other clan is told, and both sides see each other as enemies on the map.', 'Rankings: tapping the tabs on the right no longer jumps the row back to the start.'] },
     { id: 27, d: '2026-12-23', tr: ['Akıncı ve atlı okçu artık Ahır\'da, Kervanbaşı Pazar\'da eğitiliyor; Kışla\'da piyade ve okçu kaldı. Her binanın kendi sırası olduğu için aynı anda daha çok asker basılır.', 'Yazı hataları düzeltildi.'],
@@ -8603,7 +8628,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         ${kv(`${ico('bag')}${t('st.carry')}`, U.carry ? t('ui.carryV', { n: fmt(U.carry) }) : t('ui.noCarry'))}
         <p class="mut sm">${t('ui.slow')}</p>
         <h4>${t('ui.train')}</h4>
-        ${kv(t('ui.cost'), costHTML(U.cost, b))}${kv(`${ico('pop')}${t('ui.pop')}`, fmt(U.pop))}${kv(`${ico('clock')}${t('ui.time')}`, dur(G.uTime(u, b)))}
+        ${kv(t('ui.cost'), costHTML(u === 'gov' ? G.costN(S, u, 1) : U.cost, b))}${u === 'gov' ? `<p class="mut sm">${t('govClimb', { n: G.govCount(S) })}</p>` : ''}${kv(`${ico('pop')}${t('ui.pop')}`, fmt(U.pop))}${kv(`${ico('clock')}${t('ui.time')}`, dur(G.uTime(u, b)))}
         ${kv(t('ui.where'), esc(bn(U.bld)))}${Object.keys(U.req).length ? kv(t('ui.req'), esc(reqText(U.req))) : ''}`;
     },
     ach(p) {
