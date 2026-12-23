@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261223-210837">
+<meta name="kv-build" content="20261223-211718">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1832,7 +1832,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   const prodLvl = l => (l <= 0 ? 2 : 8 * Math.pow(1.165, l - 1)) / 60;
   G.prod = b => [prodLvl(b.b.farm), prodLvl(b.b.lumber), prodLvl(b.b.inn)].map(x => x * (b.owner === 'ai' ? 0.6 : b.owner === 'me' ? 1 + G.PERK.prod : 1));
   G.cap = b => Math.round(1000 * Math.pow(1.23, Math.max(1, b.b.store) - 1));
-  G.popCap = b => Math.round(120 * Math.pow(1.18, Math.max(1, b.b.dorm) - 1));
+  // Lodgings: 120 people at level 1, about 50,000 at level 30
+  G.popCap = b => Math.round(120 * Math.pow(1.2313, Math.max(1, b.b.dorm) - 1));
   G.goodsTotal = b => Object.values(b.goods).reduce((a, x) => a + x, 0);
   G.bCost = (k, l) => D.B[k].cost.map(c => Math.round(c * Math.pow(D.B[k].f, l - 1)));
   // Tribal Wars-like pace: the first levels stay quick, later ones take hours; each Main Hall level speeds building up by 4%
@@ -3482,6 +3483,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
 
   // ---------- texts
   Object.assign(L.tr, {
+    incBanner: '{n} saldırı', incAll: 'Bütün gelen saldırılar ({n})', incLike: '{u} hızında', incT: 'Gelen saldırılar ({n})', incS: 'Köy köy, varış sırasına göre', incCv: 'Kervanlarına gelenler', incHint: 'Bir saldırıya dokununca ayrıntısı açılır. Gelen birliklerin sayısı görünmez; yalnızca yol hızından içindeki en yavaş birim tahmin edilir.',
+    incOne: 'Gelen saldırı', incGone: 'Bu saldırı vardı ya da geri çekildi.', incFromP: 'Saldıran', incFromB: 'Saldıranın köyü', incTo: 'Hedef', incFields: '{n} kare', incLeft: 'Yola çıkış', incRemain: 'Kalan süre', incSlowest: 'Bu hızla gelen en yavaş birim: {u}', incSlowestHint: 'Ordu içindeki en yavaş birimin hızıyla gelir. Vali hızındaysa köyünü fethetmeye geliyor olabilir.', incCvHint: 'Kervanına gelen saldırının hızı, kervanın yolunu kestiği için hesaplanamaz.', incGoVil: 'Hedef köye geç', incBack: 'Bütün gelen saldırılar',
     cvMerchant: 'Tüccar {n}',
     csTab: 'Kale', csT: 'Klan kalesi', csNoClan: 'Klan kalesi için önce bir klana katıl.', csIntro: 'Klan kalesi bütün üyelere ortak güç verir: üretim, inşaat hızı, eğitim hızı, kervan hızı, yağma ve fetih geliştirmeleri. Kaleyi lider kurar; kale ve geliştirmeleri, klan kervanlarının kaleye taşıdığı mallarla yükseltilir.', csFound: 'Kaleyi kur', csOnlyLead: 'Kaleyi ve geliştirmeleri yalnızca lider yönetir; sen kale kervanına mal ekleyerek katkı verirsin.',
     csIntro2: 'Kalenin seviyesi geliştirmelerin üst sınırıdır: kale 5. seviyedeyse her geliştirme en fazla +%5 olur. Geliştirmeler klanın bütün üyelerine işler.', csStore: 'Kale ambarı', csStoreEmpty: 'Ambar boş. Mal getirmek için kale kervanı gönderin.', csNext: '{n}. seviye için gereken', csUp: 'Kaleyi {n}. seviyeye yükselt', csMax: 'Kale en üst seviyede.', csPerks: 'Geliştirmeler', csPerksHint: 'Her geliştirme seviyesi +%1 verir; kalenin seviyesini geçemez.', csPerkCap: 'Kalenin seviyesine ulaştı; önce kaleyi yükseltin.',
@@ -3594,6 +3597,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     ovTitle: 'Genel bakış', ovSub: 'Kaynaklar, birlikler ve hareketler', ovUnits: 'Köydeki birlikler', ovAway: 'Dışarıda', ovMoves: 'Hareketler', ovBuild: 'İnşaat', ovTrain: 'Eğitim', ovHint: 'Köydeki Ana Han binasına dokununca bu pencere açılır.', ovGo: 'Köye git', perH: '/sa', newsT: 'Duyuru', newsFrom: 'Yönetici', newsOk: 'Anladım', newsAdmin: 'Duyuru gönder', newsAdminD: 'Yazdığın duyuru, oyunu açan herkesin ekranında bir kez açılır. Sonradan Ayarlar\'dan tekrar okunabilir.', newsSend: 'Herkese gönder', newsDel: 'Duyuruyu kaldır', newsSent: 'Duyuru gönderildi. Oyuncular oyunu açınca görecek.', newsRemoved: 'Duyuru kaldırıldı.', newsLive: 'Yayında olan duyuru: {t}', tradeGuideT: 'Kervan ticareti nasıl çalışır?', tradeGuide: "Selam kervancılar! Ticaret sistemi yenilendi, kısaca anlatayım:\n\n1) UCUZA AL, PAHALIYA SAT\nHer şehir bazı malları ucuza satar, bazılarını pahalıya alır. Pazar sekmesindeki fiyat tablosunda yeşil ucuz, turuncu pahalı demek.\n\n2) KÂR İKİ SEFERDE GELİR\n• Kervana altın koy, malı ucuz satan bir şehre gönder ve orada mal al (ör. 400 altına yaklaşık 400 tuz).\n• Kervan malı eve getirir. Raporda yazan \"Eve dönen altın\" kazanç değil, harcanmayan bozukluktur.\n• Sonra o malı pahalı alan şehre götürüp sat. Asıl kâr burada gelir (400 tuz yaklaşık 1.500 altın eder).\nKervan ekranı ve raporlar malın en iyi nerede satıldığını gösterir.\n\n3) ERZAK VE MALZEME DE ALINIR\nKervan ekranındaki \"Orada ne alınsın?\" listesinden Erzak ya da Malzeme seçebilirsin. Ormanlık kuzey şehirlerinde malzeme, bozkırda ve baharat kıyısında erzak ucuzdur.\n\n4) ŞEHİR SİPARİŞLERİ\nPazar sekmesinde şehirlerin istediği mallar yazar. Teslim edersen normal satıştan yaklaşık 1,6 kat fazla altın + erzak + malzeme alırsın. Siparişler 24 saat geçerli.\n\n5) İTİBAR\nAynı şehirle ticaret yaptıkça itibarın artar: Yabancı → Tanıdık → Dost → Saygın → Onurlu. Her seviye satışta +%3, alışta −%3 ve sipariş ödülünde +%10 kazandırır.\n\n6) İPUÇLARI\n• Ticaretten gelen altın ambar dolu olsa da kaybolmaz.\n• Tehlikeli yollarda haydut pusuları olabilir; kervanın yanına mızraklı ya da kılıçlı kat.\n• Aynı anda gönderebileceğin kervan sayısı Pazar seviyen kadardır. Pazar'ı yükselt, daha çok kervan gönder.\n\nİyi ticaretler!", resGroup: 'Kaynak', goodsGroup: 'Mal', resTip2: 'Kervan yaklaşık {q} {r} alıp eve getirecek; kaynak eve gelince ambar dolu olsa da kaybolmaz.', resPrices: 'Kaynak fiyatı (altın/adet)', repT: 'İtibar', rep0: 'Yabancı', rep1: 'Tanıdık', rep2: 'Dost', rep3: 'Saygın', rep4: 'Onurlu', repPerk: 'satış +%{s} · alış −%{b} · sipariş +%{o}', repNone: 'Ticaret yaptıkça indirim kazanırsın', repNext: 'Sonraki: {n} · {v}/{m}', repMax: 'En yüksek itibar!', repUp: '{c} şehrinde itibarın yükseldi: {n}!', ordersT: 'Şehir siparişleri', ordersD: 'Şehirler belirli malları istiyor. Teslim edersen normal satıştan çok daha fazla öder, üstüne erzak ve malzeme verir.', ordT: '{c}: {q} {g}', ordHave: 'Ambarında {n} var, gönderebilirsin', ordNeed: 'Ambarında {n} var · ucuz alınır: {c}', ordGo: 'Gönder', ordNone: 'Şu an sipariş yok, birazdan yenisi gelir.', ordWill: 'Sipariş teslim edilecek ({q} {g}), ödül:', ordDone: 'Sipariş teslim edildi: {q} {g}', saleIncome: 'Satıştan kazanç', tradeWorth: 'Aldığın {q} {g}, en iyi fiyatı veren {c} şehrinde yaklaşık {v} altın eder. Kârını almak için malı oraya götürüp sat.', tradeTip: 'Kervan {q} {g} alıp eve getirecek. Kâr, bu malı pahalı alan bir şehre götürüp sattığında gelir: en iyisi {c} (adedi {p}) → yaklaşık {v} altın.', tradeHow: 'Nasıl kâr edilir? 1) Altınla, malı ucuz satan bir şehirden mal al. 2) Kervan malı eve getirir. 3) O malı pahalı alan şehre götürüp sat. Kâr 3. adımda gelir.', updT: 'Yeni güncelleme var!', updD: 'Yeni özellikler için sayfayı yenile.', updBtn: 'Yenile', forN: '{n} birim için', basesH: 'Kervansarayları', premT: 'Premium üyelik', premOn: 'Premium · bitiş {t}', premNo: 'Premium üye değilsin', builder: 'İnşaatçı', bBusy: 'Meşgul', bIdle: 'Boşta', bNext: 'Bitiş', premPerks: 'Premium ile', premP1: 'İnşaat sırası 2 yerine 10 olur: uyumadan önce 10 binayı sıraya koy.', premP2: 'İnşaatçı göstergesi her zaman elinin altında.', premBuy: 'Premium al', premDays: '{n} gün', premGet: 'Satın al', premPick: 'Bir paket seç', 'err.premPick': 'Önce bir paket seç.', premDone: 'Premium etkin! İnşaat sırası artık 10.', premExt: 'Premium varsa süresine eklenir.', bldrHint: 'İnşaatçı: {s} · sıra {n}/{m}', fullIn: '{t} sonra dolar', isFull: 'Ambar dolu!', resTip: 'Üretimi ya da kapasiteyi artırmak için satıra dokunup binayı yükselt.', circT: 'Klan sirküleri', circD: 'Tek mesajla bütün klan üyelerine yaz.', circNew: 'Sirküler yaz', circL: 'Sirküler', circTo: '{n} üyeye gidecek', circPh: 'Klanına duyurunu yaz…', circSend: 'Tüm üyelere gönder', circSent: 'Sirküler {n} üyeye gönderildi.', 'err.notLead': 'Bunu sadece klan lideri yapabilir.', 'err.youBlocked': 'Bu oyuncuyu engelledin. Mesajlaşmak için engeli kaldır.', ovTap: 'Birimin adını görmek için üstüne dokun.', bookT: 'Oyun kitapçığı', bookSub: 'Oyun nasıl oynanır, ne işe yarar', bookChip: 'Kitapçık', bookToc: 'İçindekiler', bookRead: 'Oyun kitapçığını oku', uInfo: 'Bilgi', 'ui.fight': 'Savaş', 'ui.move': 'Yol ve yük', 'ui.train': 'Eğitim', 'ui.noAtt': 'Saldırmaz', 'ui.defI': 'Piyadeye karşı savunma', 'ui.defC': 'Atlıya karşı savunma', 'ui.defA': 'Okçuya karşı savunma', 'ui.spd': 'Hız', 'ui.spdV': '1 kare {s} saniye', 'ui.spd10': '10 kare yol', 'ui.spdT': 'Kervanla giderken', 'ui.spdA': 'Saldırıda', 'ui.carryV': '{n} kaynak ya da mal', 'ui.noCarry': 'Ganimet taşımaz', 'ui.slow': 'Bir ordu ya da kervan, içindeki en yavaş birimin hızıyla gider. Kervanlar normal hızdan %40 hızlı, saldırılar %50 yavaş ilerler.', 'ui.cost': 'Maliyet (tek birim)', 'ui.pop': 'Nüfus', 'ui.time': 'Eğitim süresi', 'ui.where': 'Eğitildiği yer', 'ui.req': 'Gerekenler', 'ui.noCls': 'Savaşçı değil', 'ui.pack': 'Kervanlarda mal ve altın taşır. Saldırıya katılmaz; kervan saldırıya uğrarsa savunmaya biraz katkı verir.', 'ui.siege.ram': 'Suru yıkar: her sur seviyesi için seviye + 2 koçbaşı gerekir. Kaybedilen saldırıda bile yarısı kadar etki eder.', 'ui.siege.cat': 'Saldırı ekranında seçtiğin binayı yıkar. Saldırıyı kazanırsan sağ kalan mancınıklar iş görür.', 'ui.spy': 'Casuslar savaşa girmez. Hedefin askerlerini, kaynaklarını ve sur seviyesini öğrenir.', 'ui.leader': 'Kervan ele geçirmek için gerekir: her kazanılan saldırıda kervanın sadakatini düşürür.', 'ui.gov': 'Köy ele geçirmek için gerekir: her kazanılan saldırıda köyün sadakatini 25-35 düşürür (bir saldırıda yalnız bir Vali sayılır).', 'ui.cls.i': 'Piyade: savunanlar ona piyade savunmasıyla karşı koyar.', 'ui.cls.c': 'Atlı: savunanlar ona atlı savunmasıyla karşı koyar. Mızraklılar atlılara karşı çok güçlüdür.', 'ui.cls.a': 'Okçu: savunanlar ona okçu savunmasıyla karşı koyar.', loyHint: 'Sadakat 0 olursa Vali saldırısıyla köy ele geçirilir. Saatte yaklaşık 10 puan geri dolar.', 'err.denied': 'Sunucu bu işleme izin vermedi (Firebase kuralı).', 'err.noclan': 'Bir klanda değilsin.', 'u.ram': 'Koçbaşı', 'u.cat': 'Mancınık', 'ud.ram': 'Surları yıkar. Kazanırsan sur seviyesini düşürür; kaybetsen bile savaştan önce biraz zarar verir.', 'ud.cat': 'Binaları yıkar. Kazanırsan seçtiğin binanın seviyesini düşürür.', catTgt: 'Mancınık hedefi', catHint: 'Saldırıyı kazanırsan sağ kalan mancınıklar bu binanın seviyesini düşürür. Bina seviyesi yükseldikçe daha çok mancınık gerekir.', ramHint: 'Koçbaşılar savaştan önce suru zayıflatır, kazanırsan suru yıkar.', ramRes: 'Sur (koçbaşı)', catRes: '{b} (mancınık)', noDamage: 'hasar yok', 'err.siegeCv': 'Koçbaşı ve mancınık kervanlara saldıramaz.', invsT: 'Klan davetleri', invBy: '{n} seni davet etti', invT: 'Oyuncu davet et', invD: 'Davet edilen oyuncu kabul ederse klanın kapalı olsa bile katılır. Oyuncunun kartından da davet gönderebilirsin.', invPh: 'Oyuncu adı', invSend: 'Davet et', invSent: 'Gönderilen davetler', invUndo: 'Geri al', invBtn: 'Klana davet et', invDone: 'Klan davetin gönderildi', invOk: '{n} klana davet edildi.', 'err.noPlayer': 'Bu isimde bir oyuncu bulunamadı.', 'err.inThisClan': 'Bu oyuncu zaten klanında.', mvCancel: 'İptal', 'mv.cancelled': 'İptal edildi, geri dönüyor', mvCancelled: 'İptal edildi. Birlikler {t} içinde geri döner.', 'err.noCancel': 'Artık iptal edilemez: ilk 2 dakika geçti.', cancelHint: 'İlk 2 dakika içinde Hareketler listesinden iptal edebilirsin.', blindWhy: 'Askerlerinden hiçbiri geri dönmedi. Düşmanın gücü hakkında bilgi toplanamadı.', blindDef: 'Bilinmiyor: geri dönen asker olmadığı için savunanlar görülemedi.'
   });
   Object.assign(L.en, {
+    incBanner: '{n} attacks', incAll: 'All incoming attacks ({n})', incLike: 'at {u} speed', incT: 'Incoming attacks ({n})', incS: 'Village by village, in arrival order', incCv: 'Against your caravans', incHint: 'Tap an attack for details. The number of incoming troops is hidden; only the slowest unit is guessed from the march speed.',
+    incOne: 'Incoming attack', incGone: 'This attack has arrived or was called off.', incFromP: 'Attacker', incFromB: 'Attacker\'s village', incTo: 'Target', incFields: '{n} fields', incLeft: 'Set off', incRemain: 'Time left', incSlowest: 'The slowest unit at this speed: {u}', incSlowestHint: 'An army moves at the speed of its slowest unit. At Governor speed it may be coming to conquer your village.', incCvHint: 'The speed of an attack on your caravan cannot be worked out, because it cuts the caravan\'s road.', incGoVil: 'Switch to the target village', incBack: 'All incoming attacks',
     cvMerchant: 'Merchant {n}',
     csTab: 'Castle', csT: 'Clan castle', csNoClan: 'Join a clan to use the clan castle.', csIntro: 'The clan castle gives every member shared strength: production, building speed, training speed, caravan speed, plunder and conquest upgrades. The leader founds it; the castle and its upgrades are paid with goods clan caravans carry into it.', csFound: 'Found the castle', csOnlyLead: 'Only the leader runs the castle and its upgrades; you help by adding goods to the castle caravan.',
     csIntro2: 'The castle level caps the upgrades: at castle level 5 each upgrade can be at most +5%. Upgrades work for every member of the clan.', csStore: 'Castle store', csStoreEmpty: 'The store is empty. Send a castle caravan to bring goods.', csNext: 'Needed for level {n}', csUp: 'Upgrade the castle to level {n}', csMax: 'The castle is at its top level.', csPerks: 'Upgrades', csPerksHint: 'Each upgrade level gives +1%; it cannot pass the castle level.', csPerkCap: 'At the castle level; upgrade the castle first.',
@@ -3732,7 +3737,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         '**Altın** (Han Odaları üretir): her yapımın bir parçasıdır ve kervanla mal satın almanın tek yoludur. Ticaretten gelen altın ambar dolu olsa da kaybolmaz.',
         '**Ambar** her kaynaktan ne kadar saklayabileceğini belirler. Ambar dolunca üretim durur, kaynaklarını harca.',
         '**Hazine** binasını kur (Ana Han 3, Ambar 3): ambar doluyken kervandan, yağmadan ve ödüllerden gelenler çöpe gitmez, Hazine\'ye girer ve ambarda yer açıldıkça kendiliğinden ambara geçer. Hazine yağmalanamaz; seviyesi arttıkça daha çok alır. Hazine yoksa ambar doluyken gelenler kaybolur.',
-        '**Nüfus**: Koğuş nüfus sınırını belirler. Her birim nüfus kullanır (katır 1, mızraklı 1, akıncı 3, koçbaşı 5, mancınık 8, Kervanbaşı 40, Vali 100). Sınır dolunca asker eğitemezsin.',
+        '**Nüfus**: Koğuş nüfus sınırını belirler (1. seviyede 120, 30. seviyede yaklaşık 50.000). Her birim nüfus kullanır (katır 1, mızraklı 1, akıncı 3, koçbaşı 5, mancınık 8, Kervanbaşı 40, Vali 100). Sınır dolunca asker eğitemezsin.',
         '**Mallar** (tuz, ipek, baharat, halı, kehribar, cam, kürk, yağ): sadece ticaret içindir. Bir şehirde ucuz alınır, başka şehirde pahalı satılır.',
         '**Mücevher**: inşaatı hızlandırmak ve Premium almak için kullanılır. Pazardaki **Sarraf**\'ta hammaddeyle alınıp satılabilir.'],
       'Saatlik üretimini görmek için üstteki kaynak kutularına dokun.'
@@ -3886,6 +3891,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Kervanlarına muhafız kat; değerli yükü kısa yollarla taşı.',
         'Siparişleri kaçırma, sık gittiğin şehirlerde itibar kazan.',
         'Sur ve mızraklı-kılıçlı savunma köyünü yağmacılardan korur.',
+        'Üstteki kırmızı uyarıya dokununca **gelen saldırılar** köy köy listelenir: kim, hangi köyünden, ne zaman. Saldırıya dokununca yol hızından içindeki en yavaş birim tahmin edilir; Vali hızında gelen saldırı fetih olabilir.',
         'Rakibin kervan rotalarını izle: yüklü kervan, en tatlı ganimettir.',
         'Klanınla haberleş; birlikte saldırın, birbirinizin kervanlarını koruyun.',
         'Oyuncu ismini katıldıktan sonra **en fazla 2 kez** değiştirebilirsin.',
@@ -3914,7 +3920,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         '**Gold** (Guest Rooms): part of every cost and the only way to buy goods with caravans. Gold from trade is never lost, even with full storage.',
         'The **Storehouse** sets how much of each resource you can keep. When it is full, production stops, so spend.',
         'Build the **Treasury** (Main Hall 3, Storehouse 3): while the storehouse is full, what comes from caravans, loot and rewards is not thrown away; it goes into the Treasury and flows into the storehouse by itself as room appears. It cannot be looted and holds more at higher levels. Without it, what arrives while the storehouse is full is lost.',
-        '**Population**: the Lodgings set the limit. Every unit uses some (mule 1, spearman 1, raider 3, ram 5, catapult 8, Caravan Master 40, Governor 100).',
+        '**Population**: the Lodgings set the limit (120 at level 1, about 50,000 at level 30). Every unit uses some (mule 1, spearman 1, raider 3, ram 5, catapult 8, Caravan Master 40, Governor 100).',
         '**Goods** (salt, silk, spice, carpet, amber, glass, fur, oil) are only for trade: buy cheap in one city, sell dear in another.',
         '**Gems** speed up building and buy Premium. You can also trade them for resources at the **Money Changer** in the Market.'],
       'Tap the resource boxes at the top to see your hourly production.'
@@ -4068,6 +4074,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Escort your caravans; carry valuable cargo on short roads.',
         'Do not miss city orders; build reputation in the cities you visit often.',
         'Walls and a spearman-swordsman defence keep raiders off your village.',
+        'Tap the red alert at the top to list **incoming attacks** village by village: who, from which village, when. Tap one to see the slowest unit that fits its speed; an attack at Governor speed may be a conquest.',
         'Watch your rivals\' caravan routes: a loaded caravan is the sweetest loot.',
         'Talk to your clan; attack together and guard each other\'s caravans.',
         'After joining you can change your player name **at most twice**.',
@@ -7146,7 +7153,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     const inc = S.moves.filter(m => m.kind === 'raid' && G.base(S, m.tgt.id) && G.base(S, m.tgt.id).owner === 'me').sort((a, c) => a.t1 - c.t1)[0];
     const pinc = pIncoming().filter(x => x.t1 > T)[0];
     const al = $('#alert');
-    if (pinc && (!inc || pinc.t1 < inc.t1)) { al.hidden = false; al.innerHTML = `${ico('warn')}<span>${esc(t(pinc.tc != null ? 'pCvIncoming' : 'pIncoming', { from: pinc.fromN, base: pTargetName(pinc) }))}</span><b>${dur(pinc.t1 - T)}</b>`; }
+    const npi = pIncoming().filter(x => x.t1 > T).length;
+    if (pinc && (!inc || pinc.t1 < inc.t1)) { al.hidden = false; al.innerHTML = `${ico('warn')}<span>${npi > 1 ? esc(t('incBanner', { n: npi })) + ' · ' : ''}${esc(t(pinc.tc != null ? 'pCvIncoming' : 'pIncoming', { from: pinc.fromN, base: pTargetName(pinc) }))}</span><b>${dur(pinc.t1 - T)}</b>`; }
     else if (inc) { al.hidden = false; al.innerHTML = `${ico('warn')}<span>${esc(t('raidIncoming', { base: baseName(G.base(S, inc.tgt.id)) }))}</span><b>${dur(inc.t1 - T)}</b>`; }
     else al.hidden = true;
     const cb = $('#nb-clan');
@@ -7159,6 +7167,20 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (pb) { const n = K && K.st === 'on' && S.pname ? K.unreadDM(S) : 0; pb.hidden = !n; pb.textContent = n > 9 ? '9+' : n; }
   }
 
+  // ---------- incoming attacks (like Tribal Wars): who, from which village, to which village, when; and the
+  // slowest unit that fits the march's speed, worked out from distance and travel time
+  const incId = x => x.id || (x.fromU + '~' + x.t1);
+  function incSpeed(x) {
+    const tb = x.tb != null ? G.base(S, x.tb) : null; if (!tb || !(x.t1 > x.t0)) return null;
+    const d = G.dist([+x.fx || 0, +x.fy || 0], tb.xy); if (!(d > 0.5)) return null;
+    const spf = (x.t1 - x.t0) / d / G.ATK_SPD;
+    const us = D.UORDER.filter(u => !D.U[u].pack && u !== 'spy' && Math.abs(D.U[u].spd - spf) / D.U[u].spd < 0.03);
+    return us.length ? us : null;
+  }
+  function incRow(x) {
+    const sp = incSpeed(x);
+    return `<button class="li danger incr" data-act="incd" data-id="${esc(incId(x))}">${ico('atk')}<span class="grow"><b>${esc(x.fromN)}${esc(tagTxt(x.fromU))}</b><small>${esc(x.fromB || t('pBase', { n: x.fromN || '?' }))} (${Math.round(+x.fx || 0)}|${Math.round(+x.fy || 0)}) → ${esc(pTargetName(x))}</small><small>${t('arrAt', { t: clk(x.t1) })}${sp ? ' · ' + esc(t('incLike', { u: sp.map(un).join(' / ') })) : ''}</small></span><span class="cd" data-end="${x.t1}"></span></button>`;
+  }
   function pIncoming() {
     if (!K || !K.marches.length) return [];
     return K.marches.filter(x => x.kind === 'atk' && ((x.tb != null && G.base(S, x.tb) && G.base(S, x.tb).owner === 'me') || (x.tc != null && S.moves.some(m => m.id === x.tc)))).sort((a, b) => a.t1 - b.t1);
@@ -7370,7 +7392,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (!S.pname) return K.ready() ? `<section class="card oc hero"><h3>${ico('globe')}${t('joinTitle')}</h3><p class="sm">${t('joinText')}</p><button class="btn pri wide" data-act="pname">${ico('flag')}${t('joinBtn')}</button></section>` : '';
     const inc = pIncoming().filter(x => x.t1 > T);
     let h = '';
-    if (inc.length) h += `<section class="card oc dangerc"><h3>${ico('warn')}${t('incTitle', { n: inc.length })}</h3><div class="list">${inc.slice(0, 4).map(x => `<div class="li danger">${ico('atk')}<span class="grow"><b>${esc(x.fromN)}</b><small>→ ${esc(pTargetName(x))} · ${t('arrAt', { t: clk(x.t1) })}</small></span><span class="cd" data-end="${x.t1}"></span></div>`).join('')}</div><p class="mut sm">${t('incTip')}</p></section>`;
+    if (inc.length) h += `<section class="card oc dangerc"><h3>${ico('warn')}${t('incTitle', { n: inc.length })}</h3><div class="list">${inc.slice(0, 5).map(incRow).join('')}</div>${inc.length > 5 ? `<button class="btn wide" data-act="alert">${ico('list')}${t('incAll', { n: inc.length })}</button>` : ''}<p class="mut sm">${t('incTip')}</p></section>`;
     if ((S.prot || 0) > T) h += `<section class="card oc protc"><p class="sm">${ico('def')} <b>${t('protTitle')}</b> · <span data-end="${S.prot}"></span><br><span class="mut">${t('protText')}</span></p></section>`;
     return h;
   }
@@ -8127,6 +8149,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   }
   // update notes: every new version shows its notes once; Settings keeps the last 5
   const CHANGELOG = [
+    { id: 33, d: '2026-12-23', tr: ['Gelen saldırılar artık ayrıntılı: kim, hangi köyünden (koordinatıyla), hangi köyüne, ne zaman. Saldırıya dokununca ayrıntı açılır ve yol hızına göre içindeki en yavaş birim tahmin edilir (Vali hızında gelen saldırıyı fark edersin). Üstteki kırmızı uyarıya dokununca bütün gelen saldırılar köy köy listelenir.', 'Koğuş nüfusu artırıldı: 30. seviyede yaklaşık 50.000 (eskiden 14.600).'],
+      en: ['Incoming attacks are detailed now: who, from which village (with coordinates), to which of your villages, and when. Tap one for details, including the slowest unit that fits its speed (spot a Governor-speed attack). Tap the red alert at the top to list every incoming attack village by village.', 'More Lodgings population: about 50,000 at level 30 (was 14,600).'] },
     { id: 32, d: '2026-12-23', tr: ['Haritadaki kervan listesinde ve kervan kartında artık kervanın kime ait olduğu casussuz da görünüyor. Yükü ve muhafızları için yine casus gerekir.'],
       en: ['The caravan list and caravan card now show whose caravan it is without spying. Its cargo and guards still take a spy.'] },
     { id: 31, d: '2026-12-23', tr: ['Birden çok köyün varsa genel bakış artık yalnızca seçili köyü gösterir: o köyün birlikleri, dışarıdakileri ve hareketleri. Köyler arasında pencerenin üstündeki köy adlarıyla geçersin.'],
@@ -8382,7 +8406,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (ui.sheet.type === 'admin' && K && K.watchReports) K.watchReports();
     updPreview(); updCountdowns();
   }
-  const LIVE = { b: 1, ai: 1, cv: 1, city: 1, bases: 1, cvlist: 1, player: 1, online: 1, overview: 1, res: 1, prem: 1 };
+  const LIVE = { b: 1, ai: 1, cv: 1, city: 1, bases: 1, cvlist: 1, player: 1, online: 1, overview: 1, res: 1, prem: 1, incoming: 1, incd: 1 };
 
   function effect(k, l) {
     switch (k) {
@@ -8724,6 +8748,29 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         <h4>${t('premBuy')}</h4><div class="plans">${G.PREM_PLANS.map(p => `<button class="plan${sel === p.d ? ' on' : ''}" data-act="premsel" data-d="${p.d}"><b>${t('premDays', { n: p.d })}</b>${gemHTML(p.g)}</button>`).join('')}</div>
         <button class="btn pri wide" data-act="buyprem" ${sel ? '' : 'aria-disabled="true" data-why="premPick"'}>${ico('crown')}${sel ? t('premGet') + ' · ' + G.PREM_PLANS.find(p => p.d === sel).g + ' 💎' : t('premPick')}</button>
         <p class="mut sm">${t('balance')}: ${gemHTML(S.gems || 0)} · ${t('premExt')}</p>`;
+    },
+    incoming() {
+      const T = now(), inc = pIncoming().filter(x => x.t1 > T);
+      const groups = {}; for (const x of inc) { const k = x.tb != null ? 'b' + x.tb : 'c'; (groups[k] = groups[k] || []).push(x); }
+      return `<div class="sh-h">${ico('warn', 'big bad')}<div><h2>${t('incT', { n: inc.length })}</h2><small>${t('incS')}</small></div></div>
+        ${Object.keys(groups).map(k => `<h4>${esc(k === 'c' ? t('incCv') : pTargetName(groups[k][0]))} <small class="mut">${groups[k].length}</small></h4><div class="list">${groups[k].map(incRow).join('')}</div>`).join('') || `<p class="mut">${t('none')}</p>`}
+        <p class="mut sm">${t('incHint')}</p>`;
+    },
+    incd(p) {
+      const x = pIncoming().find(y => incId(y) === p.id);
+      if (!x) return `<h2>${t('incOne')}</h2><p class="mut">${t('incGone')}</p>`;
+      const tb = x.tb != null ? G.base(S, x.tb) : null, sp = incSpeed(x), d = tb ? G.dist([+x.fx || 0, +x.fy || 0], tb.xy) : null;
+      return `<div class="sh-h">${ico('atk', 'big bad')}<div><h2>${t('incOne')}</h2><small>${esc(x.fromN)}${esc(tagTxt(x.fromU))} → ${esc(pTargetName(x))}</small></div></div>
+        <div class="kv"><span>${t('incFromP')}</span><button class="lnk" data-act="player" data-u="${esc(x.fromU)}"><b>${esc(x.fromN)}${esc(tagTxt(x.fromU))}</b></button></div>
+        <div class="kv"><span>${t('incFromB')}</span><button class="lnk" data-act="goto" data-x="${+x.fx || 0}" data-y="${+x.fy || 0}"><b>${esc(x.fromB || t('pBase', { n: x.fromN || '?' }))} (${Math.round(+x.fx || 0)}|${Math.round(+x.fy || 0)})</b></button></div>
+        <div class="kv"><span>${t('incTo')}</span><b>${esc(pTargetName(x))}</b></div>
+        ${d != null ? `<div class="kv"><span>${t('distance')}</span><b>${t('incFields', { n: d.toFixed(1) })}</b></div>` : ''}
+        <div class="kv"><span>${t('incLeft')}</span><b>${clk(x.t0)}</b></div>
+        <div class="kv"><span>${t('arrival')}</span><b>${clk(x.t1)}</b></div>
+        <div class="kv"><span>${t('incRemain')}</span><b class="cd" data-end="${x.t1}"></b></div>
+        ${sp ? `<div class="tip warn">${ico('help')}<span><b>${esc(t('incSlowest', { u: sp.map(un).join(' / ') }))}</b><br>${t('incSlowestHint')}</span></div>` : x.tc != null ? `<p class="mut sm">${t('incCvHint')}</p>` : ''}
+        ${tb ? `<button class="btn wide" data-act="mybase" data-id="${esc(tb.id)}">${ico('home')}${t('incGoVil')}</button>` : ''}
+        <button class="btn wide" data-act="alert">${ico('list')}${t('incBack')}</button>`;
     },
     updnew(p) {
       const list = CHANGELOG.filter(e => e.id > (p.from || 0)).slice(0, 3);
@@ -9486,7 +9533,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'switch': S.cur = d.id; closeSheet(); ui.centered = false; render(); break;
       case 'gear': ui.confirmReset = false; openSheet('settings'); break;
       case 'bases': if (G.myBases(S).length > 1) openSheet('bases'); else openSheet('b', { k: 'main' }); break;
-      case 'alert': closeSheet(); ui.view = 'army'; render(); window.scrollTo(0, 0); break;
+      case 'alert': if (pIncoming().some(x => x.t1 > now())) openSheet('incoming'); else { closeSheet(); ui.view = 'home'; render(); window.scrollTo(0, 0); } break;
+      case 'incd': openSheet('incd', { id: d.id }); break;
       case 'close': closeSheet(); break;
     }
   }
