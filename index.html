@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261223-203143">
+<meta name="kv-build" content="20261223-204122">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1107,6 +1107,11 @@ input,select{background:#fbf3df;border:1px solid #a88a56;color:var(--ink);border
 .csp .cost{display:flex;gap:8px;flex-wrap:wrap;margin-top:3px}
 .csneed{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
 .csneed .lack,.csp .lack{color:#a01e14}
+/* overview: one village at a time */
+.ovpick{display:flex;gap:6px;overflow-x:auto;margin:4px 0 10px;scrollbar-width:none}
+.ovpick::-webkit-scrollbar{display:none}
+.ovpick button{flex:none;min-height:36px;padding:0 13px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:13px;color:var(--ink);cursor:pointer;white-space:nowrap}
+.ovpick button.on{background:var(--tur);border-color:var(--tur);color:#fff}
 
 </style>
 </head>
@@ -3821,6 +3826,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Bir saldırıda kaç Vali olursa olsun **yalnız biri sayılır**. Vali\'leri ayrı saldırılarla gönder: 4 dalga çoğu zaman yeter, **5 dalga** sadakati en az 100 düşürür ve köy kesin senin olur.',
         'Saldırı ekranında **Saldırı ekle** ile dalga dalga saldırı kur: her basış son dalganın kopyasını ekler, sayıları istediğin gibi değiştirirsin. Dalgalar birlikte yürür ve hedefe sırayla, milisaniye arayla girer. Sınır yok.',
         'Sadakat 0 olunca köy senin olur ve bir Vali harcanır.',
+        'Her köyün birlikleri, kaynakları ve sıraları kendinedir. Genel bakış seçili köyü gösterir; köyler arasında pencerenin üstündeki köy adlarıyla ya da sol üstteki köy adından geçersin.',
         'İlk dalgayı Vali\'siz güçlü bir temizlik saldırısı yap, Vali\'leri arkasından gönder. Sadakat saatte yaklaşık 10 geri dolar.',
         'Bir oyuncunun **son köyü fethedilemez**. Haydut kaleleri de fethedilebilir.',
         '**Fetheden birlikler köyde kalır**: köyü alan saldırı dalgasının sağ kalan askerleri (Vali hariç) eve dönmez, yeni köyde **destek** olarak kalır. Genel bakıştaki **İçtima meydanı** bölümünde görünürler.',
@@ -4002,6 +4008,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'However many Governors ride in one attack, **only one counts**. Send Governors in separate attacks: 4 waves are usually enough, and **5 waves** drop loyalty by at least 100, so the village is surely yours.',
         'On the attack screen, build waves with **Add attack**: each tap adds a copy of the last wave and you change the numbers as you like. The waves march together and hit the target one after another, milliseconds apart. No limit.',
         'At 0 the village is yours and one Governor is used up.',
+        'Each village has its own troops, resources and queues. The overview shows the chosen village; switch with the village names at the top of that window or with the village name at the top left.',
         'Make the first wave a strong clearing attack without a Governor and send the Governors behind it. Loyalty refills by about 10 an hour.',
         'A player\'s **last village cannot be conquered**. Bandit forts can be conquered too.',
         '**The conquering troops stay**: the surviving soldiers of the wave that takes a village (minus the Governor) do not go home; they stay in the new village as **support**. They show in the **Rally point** part of the overview.',
@@ -8117,6 +8124,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   }
   // update notes: every new version shows its notes once; Settings keeps the last 5
   const CHANGELOG = [
+    { id: 31, d: '2026-12-23', tr: ['Birden çok köyün varsa genel bakış artık yalnızca seçili köyü gösterir: o köyün birlikleri, dışarıdakileri ve hareketleri. Köyler arasında pencerenin üstündeki köy adlarıyla geçersin.'],
+      en: ['With several villages, the overview now shows only the chosen village: its troops, its troops away and its marches. Switch villages with the names at the top of the window.'] },
     { id: 30, d: '2026-12-23', tr: ['Klan kalesi açıldı (Klan → Kale): lider kaleyi kurar; kale kervanıyla getirilen mallarla kale 20 seviyeye kadar yükselir ve üretim, inşaat, eğitim, kervan hızı, yağma ve fetih geliştirmeleri bütün üyelere işler.'],
       en: ['The clan castle is open (Clan → Castle): the leader founds it; goods brought by the castle caravan raise it up to level 20, and its production, building, training, caravan speed, plunder and conquest upgrades work for every member.'] },
     { id: 29, d: '2026-12-23', tr: ['Vali ve Kervanbaşı artık çok daha zor: Divanhane için Ana Han 20, Atölye 20 ve Pazar 10 gerekir. Vali 40.000 / 50.000 / 50.000 tutar, 100 nüfus kullanır, eğitimi 3 saat sürer ve her yeni Vali bir öncekinden pahalıdır.', 'Kervanbaşı için Kışla 10 ve Pazar 10 gerekir; 8.000 / 10.000 / 12.000 tutar, 40 nüfus kullanır, eğitimi 1 saat sürer.'],
@@ -8790,15 +8799,15 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
           ${b.bq.length ? `<h4>${t('ovBuild')}</h4><div class="list">${b.bq.map(q => `<div class="li">${bdg(q.k, D.B[q.k].cat, 'sm')}<span class="grow"><b>${esc(bn(q.k))} → ${q.l}</b></span><span class="cd" data-end="${q.end}"></span></div>`).join('')}</div>` : ''}
           ${rq.length ? `<h4>${t('ovTrain')}</h4><div class="list">${rq.map(x => `<div class="li">${pu(x.it.u, 'sm')}<span class="grow"><b>${x.it.n - x.it.done} × ${esc(un(x.it.u))}</b></span><span class="cd" data-end="${x.end}"></span></div>`).join('')}</div>` : ''}</section>`;
       };
-      const away = {};
-      for (const m of S.moves) if (m.kind !== 'raid') for (const u in m.units) away[u] = (away[u] || 0) + Math.floor(m.units[u] || 0);
-      for (const b of bases) for (const g of b.sup || []) for (const u in g.units) away[u] = (away[u] || 0) + Math.floor(g.units[u] || 0);
-      const mv = S.moves.filter(m => m.kind !== 'raid' || (G.base(S, m.tgt.id) && G.base(S, m.tgt.id).owner === 'me')).sort((a, b) => (a.phase === 'back' ? a.t2 : a.t1) - (b.phase === 'back' ? b.t2 : b.t1));
-      const inc = pIncoming().filter(x => x.t1 > T);
+      // each village shows only its own troops and marches (Tribal Wars village overview); switch villages at the top
+      const cb = cur(), away = G.awayUnits(S, cb.id);
+      const mv = S.moves.filter(m => (m.kind === 'raid' ? m.tgt.id === cb.id : m.home === cb.id)).sort((a, b) => (a.phase === 'back' ? a.t2 : a.t1) - (b.phase === 'back' ? b.t2 : b.t1));
+      const inc = pIncoming().filter(x => x.t1 > T && (x.tb != null ? x.tb === cb.id : (S.moves.find(y => y.id === x.tc) || {}).home === cb.id));
+      const pick = bases.length > 1 ? `<div class="ovpick">${bases.map(b => `<button class="${b.id === cb.id ? 'on' : ''}" data-act="ovpick" data-id="${esc(b.id)}">${esc(baseName(b))}</button>`).join('')}</div>` : '';
       const awayK = D.UORDER.filter(u => away[u] > 0);
       return `<div class="sh-h">${bdg('list', 'infra', 'lg')}<div><h2>${t('ovTitle')}</h2><small>${t('ovSub')}</small></div></div>
         <button class="ovt ovmain" data-act="b" data-k="main">${bdg('main', 'infra', 'xs')}<span class="grow"><b>${esc(bn('main'))} · ${esc(t('lvl', { n: cur().b.main }))}</b><small>${t('ovMainHint')}</small></span>${ico('up')}</button>
-        ${bases.map(block).join('')}
+        ${pick}${block(cb)}
         ${awayK.length ? `<h4>${t('ovAway')}</h4><div class="ovu">${awayK.map(u => `<span>${pu(u, 'sm')}<b>${fmt(away[u])}</b></span>`).join('')}</div>` : ''}
         <h4>${t('ovMoves')}</h4><div class="list">${inc.map(x => `<div class="li danger">${ico('warn')}<span class="grow"><b>${esc(t('mv.pinc', { from: x.fromN }))}</b><small>${esc(pTargetName(x))} · ${t('arrAt', { t: clk(x.t1) })}</small></span><span class="cd" data-end="${x.t1}"></span></div>`).join('')}${mv.map(moveRow).join('') || (inc.length ? '' : `<p class="mut">${t('noMoves')}</p>`)}</div>
         <button class="btn wide" data-act="sim">${ico('atk')}${t('simOpen')}</button>
@@ -9270,6 +9279,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'guideset': S.guideOff = !S.guideOff; if (S.guideOff) stopGuide(); save(); renderSheet(); render(); break;
       case 'b': if (d.k === 'main' && el.closest('#vview')) openSheet('overview'); else openSheet('b', { k: d.k }); break;
       case 'ovw': openSheet('overview'); break;
+      case 'ovpick': if (G.base(S, d.id) && G.base(S, d.id).owner === 'me') { S.cur = d.id; save(); render(); renderSheet(); } break;
       case 'awaystore': { if (d.id && G.base(S, d.id) && G.base(S, d.id).owner === 'me') S.cur = d.id; closeSheet(); ui.view = 'home'; render(); openSheet('b', { k: 'store' }); break; }
       case 'up': { const r = G.upgrade(S, cur().id, d.k, T); if (r.ok) toast(t('queued', { b: bn(d.k) }), 'ok'); else toast(errMsg(r), 'bad'); render(); if (ui.sheet) renderSheet(); save(); break; }
       case 'cancelb': G.cancelBuild(S, cur().id, T); render(); save(); break;
