@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261223-222911">
+<meta name="kv-build" content="20261223-225738">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1166,6 +1166,57 @@ input,select{background:#fbf3df;border:1px solid #a88a56;color:var(--ink);border
 .simnt.on{border-color:#3b4fa8;background:#e8ebff;color:#1d2766}
 .simnt b{text-align:right;font-size:12.5px}
 .msact .mspv{flex:1;flex-direction:row;justify-content:center;text-align:center}
+/* ---------- tab bar with drawn icons: Menu · Village · Map · Quests · Account */
+#nav{grid-template-columns:repeat(5,1fr)}
+#nav button{font-size:12px;padding:2px 0 0;gap:1px}
+#nav .ni{display:block;width:34px;height:34px;transition:transform .15s}
+#nav .nvi{width:34px;height:34px;display:block}
+#nav button.on .ni{transform:translateY(-2px) scale(1.08)}
+#nav button:not(.on) .ni{filter:saturate(.75) brightness(.92)}
+/* ---------- menu */
+.menuv{padding:2px 0 6px}
+.mhead{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 8px}
+.mhead h2{margin:0;font-family:"Cinzel","Alegreya",Georgia,serif;font-size:24px;color:var(--gold2);text-shadow:0 1px 0 #000}
+.mhint{margin:0 2px 8px;color:#f0dcb0;font-size:13.5px}
+.mpages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mpages::-webkit-scrollbar{display:none}
+.mpage{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:repeat(3,1fr);gap:6px 4px;align-content:start;min-height:430px}
+.mt{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 6px;border:0;border-radius:14px;background:none;color:#f6e7c8;font-family:"Alegreya","Nunito",Georgia,serif;font-size:14px;font-weight:700;line-height:1.15;text-align:center;cursor:pointer;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.mt .mi{width:70px;height:70px;transition:transform .12s}
+.mt:active .mi{transform:scale(.92)}
+.mt span{min-height:2.3em;display:flex;align-items:flex-start;justify-content:center}
+.mnb{position:absolute;top:4px;right:calc(50% - 40px);min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#d4281e;color:#fff;font:800 12px/22px "Nunito",sans-serif;font-style:normal;box-shadow:0 0 0 2px #2b190c;text-shadow:none}
+.mt.ed{animation:mwig .28s ease-in-out infinite alternate;background:rgba(255,255,255,.05)}
+.mt.ed:nth-child(2n){animation-delay:-.14s}
+.mt.sel{background:rgba(232,200,118,.28);box-shadow:0 0 0 2px var(--gold2);animation:none}
+@keyframes mwig{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@media (prefers-reduced-motion:reduce){.mt.ed{animation:none}}
+.mdots{display:flex;justify-content:center;gap:10px;margin:6px 0 10px}
+.mdots button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:rgba(240,222,180,.35);cursor:pointer}
+.mdots button.on{background:var(--gold2)}
+/* ---------- back bar on screens opened from the menu */
+.vback{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.vbk{display:flex;align-items:center;gap:4px;min-height:38px;padding:0 12px 0 8px;border-radius:19px;border:1px solid #9c7c45;background:linear-gradient(#5b3a22,#3b2412);color:var(--gold2);font:700 14px "Alegreya","Nunito",serif;cursor:pointer}
+.vbk .i{width:18px;height:18px}
+.vback h2{margin:0;font-family:"Cinzel","Alegreya",Georgia,serif;font-size:20px;color:var(--gold2);text-shadow:0 1px 0 #000;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* ---------- account */
+.accv{padding-bottom:6px}
+.acard{display:flex;align-items:center;gap:12px;width:100%;padding:12px;margin-bottom:6px;border-radius:10px;border:1px solid #9c7c45;background:var(--parch),linear-gradient(#f6e9cb,#e6d0a2);color:#2a1a0c;text-align:left;cursor:pointer;font:inherit;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.acard .grow{display:flex;flex-direction:column}
+.acard b{font:800 18px "Alegreya","Nunito",serif}
+.acard small{color:#6a5236;font-size:13px}
+.ash{margin:14px 4px 6px;color:var(--gold2);font:700 15px "Alegreya","Nunito",serif;text-shadow:0 1px 0 #000;text-transform:uppercase;letter-spacing:.04em}
+.agrp{border-radius:10px;overflow:hidden;border:1px solid #9c7c45;background:var(--parch),linear-gradient(#f6e9cb,#e9d6ad);box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.arow{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:6px 12px;border:0;border-bottom:1px solid rgba(156,124,69,.45);background:none;color:#2a1a0c;text-align:left;cursor:pointer;font:inherit}
+.arow:last-child{border-bottom:0}
+.arow .ari{width:42px;height:42px;flex:none}
+.arow .grow{display:flex;flex-direction:column}
+.arow b{font:700 16px "Alegreya","Nunito",serif}
+.arow small{color:#6a5236;font-size:12.5px}
+.chev{font-style:normal;font-size:26px;color:#9c7c45;line-height:1}
+.acv{text-align:center;color:#d9c49a;margin-top:12px}
+/* drawn icon in sheet headers */
+.sh-h .shi{width:54px;height:54px;flex:none}
 
 </style>
 </head>
@@ -1178,20 +1229,17 @@ input,select{background:#fbf3df;border:1px solid #a88a56;color:var(--ink);border
       <button id="clock" data-act="online" aria-label="Saat / Clock"><i class="odot" id="odot"></i><b id="clockv">--:--:--</b></button>
       <button id="gemBtn" data-act="gems" aria-label="Mücevher / Gems"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11l4 5.5L12 21 2.5 9z"/><path d="M2.5 9h19M9 3.5L12 9l3-5.5M12 9v12"/></svg><b id="gemv"></b></button>
       <span class="power"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4l-5.3 3 1.2-6-4.5-4.1 6-.7z"/></svg><b id="pw"></b></span>
-      <button id="gear" data-act="gear" aria-label="Ayarlar / Settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.31 9.93 L21.82 10.11 L21.82 13.89 L19.31 14.07 L18.64 15.70 L20.28 17.61 L17.61 20.28 L15.70 18.64 L14.07 19.31 L13.89 21.82 L10.11 21.82 L9.93 19.31 L8.30 18.64 L6.39 20.28 L3.72 17.61 L5.36 15.70 L4.69 14.07 L2.18 13.89 L2.18 10.11 L4.69 9.93 L5.36 8.30 L3.72 6.39 L6.39 3.72 L8.30 5.36 L9.93 4.69 L10.11 2.18 L13.89 2.18 L14.07 4.69 L15.70 5.36 L17.61 3.72 L20.28 6.39 L18.64 8.30Z" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.3"/></svg></button>
     </div>
     <div id="resbar"></div>
     <button id="alert" data-act="alert" hidden></button>
   </header>
   <main id="view"><p style="padding:24px;text-align:center">Kervan Savaşları yükleniyor…</p></main>
   <nav id="nav">
-    <button data-act="nav" data-v="home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9.5L12 4l9 5.5V21"/><path d="M9 21v-6a3 3 0 0 1 6 0v6"/></svg><span data-l="nav.home">Han</span><i class="nb" id="nb-home" hidden>!</i></button>
-    <button data-act="nav" data-v="map"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span data-l="nav.map">Harita</span></button>
-    <button data-act="nav" data-v="quests"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h11a2 2 0 0 1 2 2V7h-3.5"/><path d="M7 3.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h8.5a2 2 0 0 0 2-2V7"/><path d="M8.5 9.5l1.5 1.5 3-3M8.5 15h6"/></svg><span data-l="nav.quests">Görevler</span><i class="nb" id="nb-q" hidden></i></button>
-    <button data-act="nav" data-v="market"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l2-6h14l2 6"/><path d="M3 10c0 1.5 1.3 2.5 3 2.5S9 11.5 9 10c0 1.5 1.3 2.5 3 2.5s3-1 3-2.5c0 1.5 1.3 2.5 3 2.5s3-1 3-2.5"/><path d="M5 12.5V20h14v-7.5M10 20v-4h4v4"/></svg><span data-l="nav.market">Pazar</span></button>
-    <button data-act="nav" data-v="clan"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3.5"/><path d="M5 4h11l-2 4 2 4H5"/></svg><span data-l="nav.clan">Klan</span><i class="nb" id="nb-clan" hidden></i></button>
-    <button data-act="nav" data-v="reports"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span data-l="nav.reports">Rapor</span><i class="nb" id="nb-rep" hidden></i></button>
-    <button data-act="nav" data-v="profile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5"/></svg><span data-l="nav.profile">Profil</span><i class="nb" id="nb-prof" hidden></i></button>
+    <button data-act="nav" data-v="menu"><span class="ni" data-ic="nmenu"></span><span data-l="nav.menu">Menü</span><i class="nb" id="nb-menu" hidden></i></button>
+    <button data-act="nav" data-v="home"><span class="ni" data-ic="nvil"></span><span data-l="nav.home">Köy</span><i class="nb" id="nb-home" hidden>!</i></button>
+    <button data-act="nav" data-v="map"><span class="ni" data-ic="nmap"></span><span data-l="nav.map">Harita</span></button>
+    <button data-act="nav" data-v="quests"><span class="ni" data-ic="nquest"></span><span data-l="nav.quests">Görevler</span><i class="nb" id="nb-q" hidden></i></button>
+    <button data-act="nav" data-v="account"><span class="ni" data-ic="nacc"></span><span data-l="nav.account">Hesap</span></button>
   </nav>
   <div id="sheet" hidden><div class="scrim" data-act="close"></div><div class="panel" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheetBody"></div></div></div>
   <div id="toast" role="status" aria-live="polite"></div>
@@ -1286,7 +1334,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     version: 'Sürüm 0.5 (online) · Türkçe ve İngilizce. Fransızca, Almanca, İspanyolca, Rusça, Hollandaca ve Portekizce yakında.',
     myBases: 'Kervansaraylarım', welcome: 'Kervan Savaşları\'na hoş geldin', welcomeSub: 'Ticaret yollarında kervanını büyüt',
     h1t: 'Kervansarayını büyüt', h1: 'Tarlalar, Atölye ve Han Odaları erzak, malzeme ve altın üretir. Yükselttikçe üretim artar.',
-    h2t: 'Ucuza al, pahalıya sat', h2: 'Pazar sekmesinden kervan gönder. Her şehir bazı malları ucuza satar, bazılarını pahalıya alır.',
+    h2t: 'Ucuza al, pahalıya sat', h2: 'Menü → Pazar\'dan kervan gönder. Her şehir bazı malları ucuza satar, bazılarını pahalıya alır.',
     h3t: 'Kervanını koru', h3: 'Diğer oyuncular kervanını casuslayıp yağmalayabilir. Kervanının yanına muhafız kat.',
     h4t: 'Kervan avı', h4: 'Haritada yürüyen develer rakip kervanlardır. Doğrudan yağmalayabilir ya da Kervanbaşı ile kaçırabilirsin; önce casus gönderirsen muhafızları görür, kervanı yavaşlatırsın.',
     h5t: 'Fethet', h5: 'Divanhane\'de Vali yetiştir ve haydut kervansaraylarını fethet. Baskınlara karşı evde Sur ve muhafız tut.',
@@ -1410,7 +1458,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     version: 'Version 0.5 (online) · Turkish and English. French, German, Spanish, Russian, Dutch and Portuguese coming soon.',
     myBases: 'My caravanserais', welcome: 'Welcome to Caravan Wars', welcomeSub: 'Grow your caravan along the trade roads',
     h1t: 'Grow your caravanserai', h1: 'Fields, Workshop and Guest Rooms produce provisions, materials and gold. Upgrade them to produce more.',
-    h2t: 'Buy low, sell high', h2: 'Send caravans from the Market tab. Each city sells some goods cheaply and pays well for others.',
+    h2t: 'Buy low, sell high', h2: 'Send caravans from Menu → Market. Each city sells some goods cheaply and pays well for others.',
     h3t: 'Guard your caravan', h3: 'Other players can spy on your caravan and raid it. Send guards along with your caravan.',
     h4t: 'Caravan hunting', h4: 'The walking camels on the map are rival caravans. Plunder them or hijack them with a Caravan Master; spy first to see the guards and slow the caravan down.',
     h5t: 'Conquer', h5: 'Raise Governors in the Council Hall and take over bandit caravanserais. Keep walls and guards at home against raids.',
@@ -3596,6 +3644,13 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
 
   // ---------- texts
   Object.assign(L.tr, {
+    // new layout: tabs, menu and account
+    'nav.menu': 'Menü', 'nav.home': 'Köy', 'nav.account': 'Hesap', menuT: 'Menü', mEdit: 'Düzenle', mEditDone: 'Bitti', mEditHint: 'Yerlerini değiştirmek istediğin iki simgeye sırayla dokun. Bitince "Bitti"ye bas.', mReset: 'İlk sıraya dön', mResetDone: 'Menü ilk sırasına döndü',
+    'mn.main': 'Ana Han', 'mn.recruit': 'Asker topla', 'mn.rally': 'İçtima meydanı', 'mn.mail': 'Mesajlar', 'mn.reports': 'Raporlar', 'mn.clan': 'Klan', 'mn.chat': 'Klan sohbeti', 'mn.inc': 'Gelen saldırılar', 'mn.rank': 'Sıralama', 'mn.profile': 'Profil', 'mn.overview': 'Genel bakış', 'mn.market': 'Pazar',
+    'mn.trade': 'Kervan seferi', 'mn.ledger': 'Kervan defteri', 'mn.gemx': 'Sarraf', 'mn.mass': 'Toplu işlemler', 'mn.sim': 'Simülatör', 'mn.marks': 'Harita işaretleri', 'mn.castle': 'Klan kalesi', 'mn.dip': 'Diplomasi', 'mn.book': 'Kitapçık', 'mn.bug': 'Hata bildir', 'mn.settings': 'Ayarlar',
+    recS: 'bütün eğitim binaları', recNo: 'Henüz kurulmadı: {b}', rallyS: 'askerler ve seferler', rallyMap: 'Haritadan hedef seç', rallyHint: 'Saldırı ve destek göndermek için haritada bir köye ya da kervana dokun.',
+    accNoName: 'İsimsiz oyuncu', accRank: '{n}. sırada', accVils: '{n} köy', accGemsH: 'Mücevher ve Premium', accGemsL: 'Mücevherler', accBal: 'Bakiye: {n}', accShopS: 'Mücevher paketleri', accPasif: 'Pasif', accGemxS: 'Hammaddeyi mücevhere çevir',
+    accAccH: 'Hesap', accLogin: 'Hesap ve giriş', accClock: 'saat ve bağlantı', accSetH: 'Ayarlar', accSetS: 'Dil, köy adı, rehber, yeni oyun', accUpdS: 'Son 5 güncelleme', accHelpH: 'Yardım', accBugS: 'Yöneticiye yaz',
     // incoming tags, report sharing, map marks and filter, mass actions, night bonus
     itagT: 'Etiket', itagPh: 'Kendi notun (ör. 2. dalga)', itagDel: 'Etiketi kaldır', itagHint: 'Etiketler sadece senin telefonunda görünür; saldırı listesinde hangisinin ne olduğunu ayırmana yarar.', itagSaved: 'Etiket kaydedildi', itagRemoved: 'Etiket kaldırıldı',
     'itag.gov': 'Vali', 'itag.fake': 'Sahte', 'itag.clear': 'Temizlik', 'itag.spy': 'Casus', 'itag.big': 'Büyük ordu',
@@ -3626,7 +3681,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     cskT: 'Kale kervanı', cskIntro: 'Lider kale kervanını açar; toplanma süresinde üyeler katır, deve, muhafız ve mal ekler. Kervan yola çıkar ve vardığında mallar kale ambarına girer; hayvanlar ve askerler sahiplerine döner. Yolda soyulabilir: soyan klanın ganimeti üyeleri arasında bölünür.', cskStart: 'Kale kervanını aç', cskOnlyLead: 'Kale kervanını yalnızca lider açabilir.', cskGoes: 'Bu kervanın malları kale ambarına gider.', cskRule: 'Eklediğin mallar kaleye bağışlanır, geri gelmez. Hayvanlar ve askerler kervan dönünce geri gelir. Saldırı olursa kayıplar herkese oranla dağılır.', cskRoad: 'Kale kervanı yolda. Vardığında mallar kale ambarına girer.', cskBusy: 'Klanının şu an bir kale kervanı var; aynı anda tek klan kervanı olabilir.', csGo: 'Kaleye git',
     csFounded: 'Klan kalesi kuruldu.', csUpDone: 'Kale yükseltildi.', csPerkDone: '{n} geliştirildi.', cskStarted: 'Kale kervanı açıldı; üyeler mal ekleyebilir.', 'err.castleGoods': 'Kale ambarında yeterli mal yok.', 'err.perkCap': 'Geliştirme kalenin seviyesini geçemez.', 'err.noCastle': 'Önce kaleyi kurun.', 'err.max': 'En üst seviyede.', 'rp.cskDone': 'Kale kervanı kaleye vardı', cskDoneText: 'Kale kervanı vardı; eklediğin mallar kale ambarına kondu.',
     govClimb: 'Her yeni Vali daha pahalı: şu an {n} Vali sayılıyor (elindekiler, eğitimdekiler ve fetihte harcananlar).',
-    updNewT: 'Oyun güncellendi', updNewS: 'Bu güncellemede neler değişti', updLater: 'Bunu sonra Ayarlar → Güncellemeler\'den yine okuyabilirsin.', updsT: 'Güncellemeler', updsS: 'Son 5 güncellemede değişenler',
+    updNewT: 'Oyun güncellendi', updNewS: 'Bu güncellemede neler değişti', updLater: 'Bunu sonra Hesap → Güncellemeler\'den yine okuyabilirsin.', updsT: 'Güncellemeler', updsS: 'Son 5 güncellemede değişenler',
     repDel: 'Raporu sil', repDeleted: 'Rapor silindi.', msgDel: 'Mesajı sil', msgDeleted: 'Mesaj silindi.',
     warBtn: 'Seçili klana savaş ilan et', warSure: 'Emin misin? Savaş ilan et', warAsk: '{n} klanına savaş ilan edilecek: o klanın bütün üyelerine bildiri gider. Onaylamak için bir daha bas.', warDone: '{n} klanına savaş ilan edildi.', warEnd: 'Savaşı bitir',
     'dip.w': 'Savaş', 'dip.ws': 'Savaştakiler', 'dipThey.w': 'size savaş ilan etti', 'dipIs.w': 'Bu oyuncunun klanıyla savaştasınız.', 'dipSet.w': '{n} klanına savaş ilan edildi.',
@@ -3723,14 +3778,20 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     'err.muted': 'Susturuldun, şu an mesaj atamazsın. Bitiş: {t}', 'err.blocked': 'Bu oyuncu senden mesaj almıyor.', 'err.slow': 'Çok hızlı yazıyorsun, biraz bekle.', 'err.empty': 'Bir şey yaz.', 'err.pbad': 'Bu isim uygun değil, başka bir isim seç.',
     mutedTag: 'Susturuldu', mutedYou: 'Susturuldun. Bitiş: {t}', mutePerm: 'süresiz',
     adminReports: 'Şikayetler', noCompl: 'Şikayet yok.', mute1: '1 gün sustur', mute7: '7 gün sustur', muteP: 'Süresiz sustur', unmute: 'Susturmayı kaldır', dismiss: 'Kapat', mutedList: 'Susturulanlar', mutedDone: 'Oyuncu susturuldu.', unmutedDone: 'Susturma kaldırıldı.', reportedTxt: 'Şikayet edilen içerik', repBy: '{a} şikayet etti',
-    guideOff: 'Rehberi kapat', guideOffDone: 'Rehber kapatıldı. Ayarlar\'dan yeniden açabilirsin.', guideSet: 'Görev rehberi', guideOn: 'Açık', guideOffL: 'Kapalı', guideShow: 'Göster', guideTap: 'Buraya dokun', guideWait: 'Bitmesini bekle, sonra ödülünü al',
+    guideOff: 'Rehberi kapat', guideOffDone: 'Rehber kapatıldı. Hesap → Ayarlar\'dan yeniden açabilirsin.', guideSet: 'Görev rehberi', guideOn: 'Açık', guideOffL: 'Kapalı', guideShow: 'Göster', guideTap: 'Buraya dokun', guideWait: 'Bitmesini bekle, sonra ödülünü al',
     ovGoods: 'mal', invDepot: 'Ambar dolu: {n} mal Hazine\'de bekliyor, yer açılınca ambara geçer.',
     depotT: 'Hazine', depotEmpty: 'Boş', depotNone: 'Hazine binası yok: ambar doluyken gelenler çöpe gider. Kurmak için dokun.', depotCapS: 'sığar', prodPaused: 'durdu', depotTip: 'Ambar doluyken kervandan, yağmadan, ödüllerden ve iadelerden gelenler çöpe gitmez: Hazine binasına girer. Ambarda yer açıldıkça kendiliğinden ambara geçer. Hazine yağmalanamaz; seviyesi arttıkça daha çok alır. Üretim ise ambar dolunca durur.',
     qEnds: 'Bitiş {t}', qWait: 'Sırada', qFinish: 'Bitir', bInQ: 'İnşaatta → {n}', 'err.busy': 'Bu bina zaten inşaatta. Bitince bir sonraki seviyeyi sıraya ekleyebilirsin; o arada başka binaları ekleyebilirsin.',
     wvAdd: 'Saldırı ekle', wvN: '{n}. dalga', wvMore: 'Diğer dalgalar ({n})', wvDel: 'Dalgayı sil', wvCount: 'Dalga', wvTag: 'dalga {i}/{n}', wvSent: '{n} dalga yola çıktı.', wvHint: 'Her basışta son dalganın bir kopyası eklenir; sayıları dalga dalga değiştirebilirsin. Dalgalar birlikte yürür ve hedefe sırayla, milisaniye arayla girer.', wvArr: '{n} dalga, ilki ile sonuncusu arasında {ms} milisaniye.',
-    ovTitle: 'Genel bakış', ovSub: 'Kaynaklar, birlikler ve hareketler', ovUnits: 'Köydeki birlikler', ovAway: 'Dışarıda', ovMoves: 'Hareketler', ovBuild: 'İnşaat', ovTrain: 'Eğitim', ovHint: 'Köydeki Ana Han binasına dokununca bu pencere açılır.', ovGo: 'Köye git', perH: '/sa', newsT: 'Duyuru', newsFrom: 'Yönetici', newsOk: 'Anladım', newsAdmin: 'Duyuru gönder', newsAdminD: 'Yazdığın duyuru, oyunu açan herkesin ekranında bir kez açılır. Sonradan Ayarlar\'dan tekrar okunabilir.', newsSend: 'Herkese gönder', newsDel: 'Duyuruyu kaldır', newsSent: 'Duyuru gönderildi. Oyuncular oyunu açınca görecek.', newsRemoved: 'Duyuru kaldırıldı.', newsLive: 'Yayında olan duyuru: {t}', tradeGuideT: 'Kervan ticareti nasıl çalışır?', tradeGuide: "Selam kervancılar! Ticaret sistemi yenilendi, kısaca anlatayım:\n\n1) UCUZA AL, PAHALIYA SAT\nHer şehir bazı malları ucuza satar, bazılarını pahalıya alır. Pazar sekmesindeki fiyat tablosunda yeşil ucuz, turuncu pahalı demek.\n\n2) KÂR İKİ SEFERDE GELİR\n• Kervana altın koy, malı ucuz satan bir şehre gönder ve orada mal al (ör. 400 altına yaklaşık 400 tuz).\n• Kervan malı eve getirir. Raporda yazan \"Eve dönen altın\" kazanç değil, harcanmayan bozukluktur.\n• Sonra o malı pahalı alan şehre götürüp sat. Asıl kâr burada gelir (400 tuz yaklaşık 1.500 altın eder).\nKervan ekranı ve raporlar malın en iyi nerede satıldığını gösterir.\n\n3) ERZAK VE MALZEME DE ALINIR\nKervan ekranındaki \"Orada ne alınsın?\" listesinden Erzak ya da Malzeme seçebilirsin. Ormanlık kuzey şehirlerinde malzeme, bozkırda ve baharat kıyısında erzak ucuzdur.\n\n4) ŞEHİR SİPARİŞLERİ\nPazar sekmesinde şehirlerin istediği mallar yazar. Teslim edersen normal satıştan yaklaşık 1,6 kat fazla altın + erzak + malzeme alırsın. Siparişler 24 saat geçerli.\n\n5) İTİBAR\nAynı şehirle ticaret yaptıkça itibarın artar: Yabancı → Tanıdık → Dost → Saygın → Onurlu. Her seviye satışta +%3, alışta −%3 ve sipariş ödülünde +%10 kazandırır.\n\n6) İPUÇLARI\n• Ticaretten gelen altın ambar dolu olsa da kaybolmaz.\n• Tehlikeli yollarda haydut pusuları olabilir; kervanın yanına mızraklı ya da kılıçlı kat.\n• Aynı anda gönderebileceğin kervan sayısı Pazar seviyen kadardır. Pazar'ı yükselt, daha çok kervan gönder.\n\nİyi ticaretler!", resGroup: 'Kaynak', goodsGroup: 'Mal', resTip2: 'Kervan yaklaşık {q} {r} alıp eve getirecek; kaynak eve gelince ambar dolu olsa da kaybolmaz.', resPrices: 'Kaynak fiyatı (altın/adet)', repT: 'İtibar', rep0: 'Yabancı', rep1: 'Tanıdık', rep2: 'Dost', rep3: 'Saygın', rep4: 'Onurlu', repPerk: 'satış +%{s} · alış −%{b} · sipariş +%{o}', repNone: 'Ticaret yaptıkça indirim kazanırsın', repNext: 'Sonraki: {n} · {v}/{m}', repMax: 'En yüksek itibar!', repUp: '{c} şehrinde itibarın yükseldi: {n}!', ordersT: 'Şehir siparişleri', ordersD: 'Şehirler belirli malları istiyor. Teslim edersen normal satıştan çok daha fazla öder, üstüne erzak ve malzeme verir.', ordT: '{c}: {q} {g}', ordHave: 'Ambarında {n} var, gönderebilirsin', ordNeed: 'Ambarında {n} var · ucuz alınır: {c}', ordGo: 'Gönder', ordNone: 'Şu an sipariş yok, birazdan yenisi gelir.', ordWill: 'Sipariş teslim edilecek ({q} {g}), ödül:', ordDone: 'Sipariş teslim edildi: {q} {g}', saleIncome: 'Satıştan kazanç', tradeWorth: 'Aldığın {q} {g}, en iyi fiyatı veren {c} şehrinde yaklaşık {v} altın eder. Kârını almak için malı oraya götürüp sat.', tradeTip: 'Kervan {q} {g} alıp eve getirecek. Kâr, bu malı pahalı alan bir şehre götürüp sattığında gelir: en iyisi {c} (adedi {p}) → yaklaşık {v} altın.', tradeHow: 'Nasıl kâr edilir? 1) Altınla, malı ucuz satan bir şehirden mal al. 2) Kervan malı eve getirir. 3) O malı pahalı alan şehre götürüp sat. Kâr 3. adımda gelir.', updT: 'Yeni güncelleme var!', updD: 'Yeni özellikler için sayfayı yenile.', updBtn: 'Yenile', forN: '{n} birim için', basesH: 'Kervansarayları', premT: 'Premium üyelik', premOn: 'Premium · bitiş {t}', premNo: 'Premium üye değilsin', builder: 'İnşaatçı', bBusy: 'Meşgul', bIdle: 'Boşta', bNext: 'Bitiş', premPerks: 'Premium ile', premP1: 'İnşaat sırası 2 yerine 10 olur: uyumadan önce 10 binayı sıraya koy.', premP2: 'İnşaatçı göstergesi her zaman elinin altında.', premBuy: 'Premium al', premDays: '{n} gün', premGet: 'Satın al', premPick: 'Bir paket seç', 'err.premPick': 'Önce bir paket seç.', premDone: 'Premium etkin! İnşaat sırası artık 10.', premExt: 'Premium varsa süresine eklenir.', bldrHint: 'İnşaatçı: {s} · sıra {n}/{m}', fullIn: '{t} sonra dolar', isFull: 'Ambar dolu!', resTip: 'Üretimi ya da kapasiteyi artırmak için satıra dokunup binayı yükselt.', circT: 'Klan sirküleri', circD: 'Tek mesajla bütün klan üyelerine yaz.', circNew: 'Sirküler yaz', circL: 'Sirküler', circTo: '{n} üyeye gidecek', circPh: 'Klanına duyurunu yaz…', circSend: 'Tüm üyelere gönder', circSent: 'Sirküler {n} üyeye gönderildi.', 'err.notLead': 'Bunu sadece klan lideri yapabilir.', 'err.youBlocked': 'Bu oyuncuyu engelledin. Mesajlaşmak için engeli kaldır.', ovTap: 'Birimin adını görmek için üstüne dokun.', bookT: 'Oyun kitapçığı', bookSub: 'Oyun nasıl oynanır, ne işe yarar', bookChip: 'Kitapçık', bookToc: 'İçindekiler', bookRead: 'Oyun kitapçığını oku', uInfo: 'Bilgi', 'ui.fight': 'Savaş', 'ui.move': 'Yol ve yük', 'ui.train': 'Eğitim', 'ui.noAtt': 'Saldırmaz', 'ui.defI': 'Piyadeye karşı savunma', 'ui.defC': 'Atlıya karşı savunma', 'ui.defA': 'Okçuya karşı savunma', 'ui.spd': 'Hız', 'ui.spdV': '1 kare {s} saniye', 'ui.spd10': '10 kare yol', 'ui.spdT': 'Kervanla giderken', 'ui.spdA': 'Saldırıda', 'ui.carryV': '{n} kaynak ya da mal', 'ui.noCarry': 'Ganimet taşımaz', 'ui.slow': 'Bir ordu ya da kervan, içindeki en yavaş birimin hızıyla gider. Kervanlar normal hızdan %40 hızlı, saldırılar %50 yavaş ilerler.', 'ui.cost': 'Maliyet (tek birim)', 'ui.pop': 'Nüfus', 'ui.time': 'Eğitim süresi', 'ui.where': 'Eğitildiği yer', 'ui.req': 'Gerekenler', 'ui.noCls': 'Savaşçı değil', 'ui.pack': 'Kervanlarda mal ve altın taşır. Saldırıya katılmaz; kervan saldırıya uğrarsa savunmaya biraz katkı verir.', 'ui.siege.ram': 'Suru yıkar: her sur seviyesi için seviye + 2 koçbaşı gerekir. Kaybedilen saldırıda bile yarısı kadar etki eder.', 'ui.siege.cat': 'Saldırı ekranında seçtiğin binayı yıkar. Saldırıyı kazanırsan sağ kalan mancınıklar iş görür.', 'ui.spy': 'Casuslar savaşa girmez. Hedefin askerlerini, kaynaklarını ve sur seviyesini öğrenir.', 'ui.leader': 'Kervan ele geçirmek için gerekir: her kazanılan saldırıda kervanın sadakatini düşürür.', 'ui.gov': 'Köy ele geçirmek için gerekir: her kazanılan saldırıda köyün sadakatini 25-35 düşürür (bir saldırıda yalnız bir Vali sayılır).', 'ui.cls.i': 'Piyade: savunanlar ona piyade savunmasıyla karşı koyar.', 'ui.cls.c': 'Atlı: savunanlar ona atlı savunmasıyla karşı koyar. Mızraklılar atlılara karşı çok güçlüdür.', 'ui.cls.a': 'Okçu: savunanlar ona okçu savunmasıyla karşı koyar.', loyHint: 'Sadakat 0 olursa Vali saldırısıyla köy ele geçirilir. Saatte yaklaşık 10 puan geri dolar.', 'err.denied': 'Sunucu bu işleme izin vermedi (Firebase kuralı).', 'err.noclan': 'Bir klanda değilsin.', 'u.ram': 'Koçbaşı', 'u.cat': 'Mancınık', 'ud.ram': 'Surları yıkar. Kazanırsan sur seviyesini düşürür; kaybetsen bile savaştan önce biraz zarar verir.', 'ud.cat': 'Binaları yıkar. Kazanırsan seçtiğin binanın seviyesini düşürür.', catTgt: 'Mancınık hedefi', catHint: 'Saldırıyı kazanırsan sağ kalan mancınıklar bu binanın seviyesini düşürür. Bina seviyesi yükseldikçe daha çok mancınık gerekir.', ramHint: 'Koçbaşılar savaştan önce suru zayıflatır, kazanırsan suru yıkar.', ramRes: 'Sur (koçbaşı)', catRes: '{b} (mancınık)', noDamage: 'hasar yok', 'err.siegeCv': 'Koçbaşı ve mancınık kervanlara saldıramaz.', invsT: 'Klan davetleri', invBy: '{n} seni davet etti', invT: 'Oyuncu davet et', invD: 'Davet edilen oyuncu kabul ederse klanın kapalı olsa bile katılır. Oyuncunun kartından da davet gönderebilirsin.', invPh: 'Oyuncu adı', invSend: 'Davet et', invSent: 'Gönderilen davetler', invUndo: 'Geri al', invBtn: 'Klana davet et', invDone: 'Klan davetin gönderildi', invOk: '{n} klana davet edildi.', 'err.noPlayer': 'Bu isimde bir oyuncu bulunamadı.', 'err.inThisClan': 'Bu oyuncu zaten klanında.', mvCancel: 'İptal', 'mv.cancelled': 'İptal edildi, geri dönüyor', mvCancelled: 'İptal edildi. Birlikler {t} içinde geri döner.', 'err.noCancel': 'Artık iptal edilemez: ilk 2 dakika geçti.', cancelHint: 'İlk 2 dakika içinde Hareketler listesinden iptal edebilirsin.', blindWhy: 'Askerlerinden hiçbiri geri dönmedi. Düşmanın gücü hakkında bilgi toplanamadı.', blindDef: 'Bilinmiyor: geri dönen asker olmadığı için savunanlar görülemedi.'
+    ovTitle: 'Genel bakış', ovSub: 'Kaynaklar, birlikler ve hareketler', ovUnits: 'Köydeki birlikler', ovAway: 'Dışarıda', ovMoves: 'Hareketler', ovBuild: 'İnşaat', ovTrain: 'Eğitim', ovHint: 'Köydeki Ana Han binasına dokununca bu pencere açılır.', ovGo: 'Köye git', perH: '/sa', newsT: 'Duyuru', newsFrom: 'Yönetici', newsOk: 'Anladım', newsAdmin: 'Duyuru gönder', newsAdminD: 'Yazdığın duyuru, oyunu açan herkesin ekranında bir kez açılır. Sonradan Hesap sekmesinden tekrar okunabilir.', newsSend: 'Herkese gönder', newsDel: 'Duyuruyu kaldır', newsSent: 'Duyuru gönderildi. Oyuncular oyunu açınca görecek.', newsRemoved: 'Duyuru kaldırıldı.', newsLive: 'Yayında olan duyuru: {t}', tradeGuideT: 'Kervan ticareti nasıl çalışır?', tradeGuide: "Selam kervancılar! Ticaret sistemi yenilendi, kısaca anlatayım:\n\n1) UCUZA AL, PAHALIYA SAT\nHer şehir bazı malları ucuza satar, bazılarını pahalıya alır. Pazar sekmesindeki fiyat tablosunda yeşil ucuz, turuncu pahalı demek.\n\n2) KÂR İKİ SEFERDE GELİR\n• Kervana altın koy, malı ucuz satan bir şehre gönder ve orada mal al (ör. 400 altına yaklaşık 400 tuz).\n• Kervan malı eve getirir. Raporda yazan \"Eve dönen altın\" kazanç değil, harcanmayan bozukluktur.\n• Sonra o malı pahalı alan şehre götürüp sat. Asıl kâr burada gelir (400 tuz yaklaşık 1.500 altın eder).\nKervan ekranı ve raporlar malın en iyi nerede satıldığını gösterir.\n\n3) ERZAK VE MALZEME DE ALINIR\nKervan ekranındaki \"Orada ne alınsın?\" listesinden Erzak ya da Malzeme seçebilirsin. Ormanlık kuzey şehirlerinde malzeme, bozkırda ve baharat kıyısında erzak ucuzdur.\n\n4) ŞEHİR SİPARİŞLERİ\nPazar sekmesinde şehirlerin istediği mallar yazar. Teslim edersen normal satıştan yaklaşık 1,6 kat fazla altın + erzak + malzeme alırsın. Siparişler 24 saat geçerli.\n\n5) İTİBAR\nAynı şehirle ticaret yaptıkça itibarın artar: Yabancı → Tanıdık → Dost → Saygın → Onurlu. Her seviye satışta +%3, alışta −%3 ve sipariş ödülünde +%10 kazandırır.\n\n6) İPUÇLARI\n• Ticaretten gelen altın ambar dolu olsa da kaybolmaz.\n• Tehlikeli yollarda haydut pusuları olabilir; kervanın yanına mızraklı ya da kılıçlı kat.\n• Aynı anda gönderebileceğin kervan sayısı Pazar seviyen kadardır. Pazar'ı yükselt, daha çok kervan gönder.\n\nİyi ticaretler!", resGroup: 'Kaynak', goodsGroup: 'Mal', resTip2: 'Kervan yaklaşık {q} {r} alıp eve getirecek; kaynak eve gelince ambar dolu olsa da kaybolmaz.', resPrices: 'Kaynak fiyatı (altın/adet)', repT: 'İtibar', rep0: 'Yabancı', rep1: 'Tanıdık', rep2: 'Dost', rep3: 'Saygın', rep4: 'Onurlu', repPerk: 'satış +%{s} · alış −%{b} · sipariş +%{o}', repNone: 'Ticaret yaptıkça indirim kazanırsın', repNext: 'Sonraki: {n} · {v}/{m}', repMax: 'En yüksek itibar!', repUp: '{c} şehrinde itibarın yükseldi: {n}!', ordersT: 'Şehir siparişleri', ordersD: 'Şehirler belirli malları istiyor. Teslim edersen normal satıştan çok daha fazla öder, üstüne erzak ve malzeme verir.', ordT: '{c}: {q} {g}', ordHave: 'Ambarında {n} var, gönderebilirsin', ordNeed: 'Ambarında {n} var · ucuz alınır: {c}', ordGo: 'Gönder', ordNone: 'Şu an sipariş yok, birazdan yenisi gelir.', ordWill: 'Sipariş teslim edilecek ({q} {g}), ödül:', ordDone: 'Sipariş teslim edildi: {q} {g}', saleIncome: 'Satıştan kazanç', tradeWorth: 'Aldığın {q} {g}, en iyi fiyatı veren {c} şehrinde yaklaşık {v} altın eder. Kârını almak için malı oraya götürüp sat.', tradeTip: 'Kervan {q} {g} alıp eve getirecek. Kâr, bu malı pahalı alan bir şehre götürüp sattığında gelir: en iyisi {c} (adedi {p}) → yaklaşık {v} altın.', tradeHow: 'Nasıl kâr edilir? 1) Altınla, malı ucuz satan bir şehirden mal al. 2) Kervan malı eve getirir. 3) O malı pahalı alan şehre götürüp sat. Kâr 3. adımda gelir.', updT: 'Yeni güncelleme var!', updD: 'Yeni özellikler için sayfayı yenile.', updBtn: 'Yenile', forN: '{n} birim için', basesH: 'Kervansarayları', premT: 'Premium üyelik', premOn: 'Premium · bitiş {t}', premNo: 'Premium üye değilsin', builder: 'İnşaatçı', bBusy: 'Meşgul', bIdle: 'Boşta', bNext: 'Bitiş', premPerks: 'Premium ile', premP1: 'İnşaat sırası 2 yerine 10 olur: uyumadan önce 10 binayı sıraya koy.', premP2: 'İnşaatçı göstergesi her zaman elinin altında.', premBuy: 'Premium al', premDays: '{n} gün', premGet: 'Satın al', premPick: 'Bir paket seç', 'err.premPick': 'Önce bir paket seç.', premDone: 'Premium etkin! İnşaat sırası artık 10.', premExt: 'Premium varsa süresine eklenir.', bldrHint: 'İnşaatçı: {s} · sıra {n}/{m}', fullIn: '{t} sonra dolar', isFull: 'Ambar dolu!', resTip: 'Üretimi ya da kapasiteyi artırmak için satıra dokunup binayı yükselt.', circT: 'Klan sirküleri', circD: 'Tek mesajla bütün klan üyelerine yaz.', circNew: 'Sirküler yaz', circL: 'Sirküler', circTo: '{n} üyeye gidecek', circPh: 'Klanına duyurunu yaz…', circSend: 'Tüm üyelere gönder', circSent: 'Sirküler {n} üyeye gönderildi.', 'err.notLead': 'Bunu sadece klan lideri yapabilir.', 'err.youBlocked': 'Bu oyuncuyu engelledin. Mesajlaşmak için engeli kaldır.', ovTap: 'Birimin adını görmek için üstüne dokun.', bookT: 'Oyun kitapçığı', bookSub: 'Oyun nasıl oynanır, ne işe yarar', bookChip: 'Kitapçık', bookToc: 'İçindekiler', bookRead: 'Oyun kitapçığını oku', uInfo: 'Bilgi', 'ui.fight': 'Savaş', 'ui.move': 'Yol ve yük', 'ui.train': 'Eğitim', 'ui.noAtt': 'Saldırmaz', 'ui.defI': 'Piyadeye karşı savunma', 'ui.defC': 'Atlıya karşı savunma', 'ui.defA': 'Okçuya karşı savunma', 'ui.spd': 'Hız', 'ui.spdV': '1 kare {s} saniye', 'ui.spd10': '10 kare yol', 'ui.spdT': 'Kervanla giderken', 'ui.spdA': 'Saldırıda', 'ui.carryV': '{n} kaynak ya da mal', 'ui.noCarry': 'Ganimet taşımaz', 'ui.slow': 'Bir ordu ya da kervan, içindeki en yavaş birimin hızıyla gider. Kervanlar normal hızdan %40 hızlı, saldırılar %50 yavaş ilerler.', 'ui.cost': 'Maliyet (tek birim)', 'ui.pop': 'Nüfus', 'ui.time': 'Eğitim süresi', 'ui.where': 'Eğitildiği yer', 'ui.req': 'Gerekenler', 'ui.noCls': 'Savaşçı değil', 'ui.pack': 'Kervanlarda mal ve altın taşır. Saldırıya katılmaz; kervan saldırıya uğrarsa savunmaya biraz katkı verir.', 'ui.siege.ram': 'Suru yıkar: her sur seviyesi için seviye + 2 koçbaşı gerekir. Kaybedilen saldırıda bile yarısı kadar etki eder.', 'ui.siege.cat': 'Saldırı ekranında seçtiğin binayı yıkar. Saldırıyı kazanırsan sağ kalan mancınıklar iş görür.', 'ui.spy': 'Casuslar savaşa girmez. Hedefin askerlerini, kaynaklarını ve sur seviyesini öğrenir.', 'ui.leader': 'Kervan ele geçirmek için gerekir: her kazanılan saldırıda kervanın sadakatini düşürür.', 'ui.gov': 'Köy ele geçirmek için gerekir: her kazanılan saldırıda köyün sadakatini 25-35 düşürür (bir saldırıda yalnız bir Vali sayılır).', 'ui.cls.i': 'Piyade: savunanlar ona piyade savunmasıyla karşı koyar.', 'ui.cls.c': 'Atlı: savunanlar ona atlı savunmasıyla karşı koyar. Mızraklılar atlılara karşı çok güçlüdür.', 'ui.cls.a': 'Okçu: savunanlar ona okçu savunmasıyla karşı koyar.', loyHint: 'Sadakat 0 olursa Vali saldırısıyla köy ele geçirilir. Saatte yaklaşık 10 puan geri dolar.', 'err.denied': 'Sunucu bu işleme izin vermedi (Firebase kuralı).', 'err.noclan': 'Bir klanda değilsin.', 'u.ram': 'Koçbaşı', 'u.cat': 'Mancınık', 'ud.ram': 'Surları yıkar. Kazanırsan sur seviyesini düşürür; kaybetsen bile savaştan önce biraz zarar verir.', 'ud.cat': 'Binaları yıkar. Kazanırsan seçtiğin binanın seviyesini düşürür.', catTgt: 'Mancınık hedefi', catHint: 'Saldırıyı kazanırsan sağ kalan mancınıklar bu binanın seviyesini düşürür. Bina seviyesi yükseldikçe daha çok mancınık gerekir.', ramHint: 'Koçbaşılar savaştan önce suru zayıflatır, kazanırsan suru yıkar.', ramRes: 'Sur (koçbaşı)', catRes: '{b} (mancınık)', noDamage: 'hasar yok', 'err.siegeCv': 'Koçbaşı ve mancınık kervanlara saldıramaz.', invsT: 'Klan davetleri', invBy: '{n} seni davet etti', invT: 'Oyuncu davet et', invD: 'Davet edilen oyuncu kabul ederse klanın kapalı olsa bile katılır. Oyuncunun kartından da davet gönderebilirsin.', invPh: 'Oyuncu adı', invSend: 'Davet et', invSent: 'Gönderilen davetler', invUndo: 'Geri al', invBtn: 'Klana davet et', invDone: 'Klan davetin gönderildi', invOk: '{n} klana davet edildi.', 'err.noPlayer': 'Bu isimde bir oyuncu bulunamadı.', 'err.inThisClan': 'Bu oyuncu zaten klanında.', mvCancel: 'İptal', 'mv.cancelled': 'İptal edildi, geri dönüyor', mvCancelled: 'İptal edildi. Birlikler {t} içinde geri döner.', 'err.noCancel': 'Artık iptal edilemez: ilk 2 dakika geçti.', cancelHint: 'İlk 2 dakika içinde Hareketler listesinden iptal edebilirsin.', blindWhy: 'Askerlerinden hiçbiri geri dönmedi. Düşmanın gücü hakkında bilgi toplanamadı.', blindDef: 'Bilinmiyor: geri dönen asker olmadığı için savunanlar görülemedi.'
   });
   Object.assign(L.en, {
+    'nav.menu': 'Menu', 'nav.home': 'Village', 'nav.account': 'Account', menuT: 'Menu', mEdit: 'Edit', mEditDone: 'Done', mEditHint: 'Tap two icons one after the other to swap them. Tap "Done" when you are finished.', mReset: 'Back to the first order', mResetDone: 'The menu is back in its first order',
+    'mn.main': 'Main Hall', 'mn.recruit': 'Recruit', 'mn.rally': 'Rally point', 'mn.mail': 'Messages', 'mn.reports': 'Reports', 'mn.clan': 'Clan', 'mn.chat': 'Clan chat', 'mn.inc': 'Incoming', 'mn.rank': 'Rankings', 'mn.profile': 'Profile', 'mn.overview': 'Overview', 'mn.market': 'Market',
+    'mn.trade': 'New caravan', 'mn.ledger': 'Caravan ledger', 'mn.gemx': 'Money Changer', 'mn.mass': 'Mass actions', 'mn.sim': 'Simulator', 'mn.marks': 'Map marks', 'mn.castle': 'Clan castle', 'mn.dip': 'Diplomacy', 'mn.book': 'Guidebook', 'mn.bug': 'Report a bug', 'mn.settings': 'Settings',
+    recS: 'all training buildings', recNo: 'Not built yet: {b}', rallyS: 'troops and marches', rallyMap: 'Pick a target on the map', rallyHint: 'To send an attack or support, tap a village or a caravan on the map.',
+    accNoName: 'Unnamed player', accRank: 'rank {n}', accVils: '{n} villages', accGemsH: 'Gems and Premium', accGemsL: 'Gems', accBal: 'Balance: {n}', accShopS: 'Gem packs', accPasif: 'Inactive', accGemxS: 'Turn resources into gems',
+    accAccH: 'Account', accLogin: 'Account and sign-in', accClock: 'clock and connection', accSetH: 'Settings', accSetS: 'Language, village name, guide, new game', accUpdS: 'The last 5 updates', accHelpH: 'Help', accBugS: 'Write to the admin',
     itagT: 'Tag', itagPh: 'Your own note (e.g. 2nd wave)', itagDel: 'Remove tag', itagHint: 'Tags are only shown on your phone; they help you tell the attacks in the list apart.', itagSaved: 'Tag saved', itagRemoved: 'Tag removed',
     'itag.gov': 'Governor', 'itag.fake': 'Fake', 'itag.clear': 'Clearing', 'itag.spy': 'Spy', 'itag.big': 'Big army',
     incShare: 'Tell my clan', incShareMsg: '⚔ Attack coming: {from} · {b} → {to} · arrives {t}', incShared: 'Posted in clan chat',
@@ -3760,11 +3821,11 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     cskT: 'Castle caravan', cskIntro: 'The leader opens the castle caravan; while it gathers members add mules, camels, guards and goods. When it arrives the goods go into the castle store and the animals and troops go back to their owners. It can be robbed on the way: the robbing clan shares the loot among its members.', cskStart: 'Open the castle caravan', cskOnlyLead: 'Only the leader can open the castle caravan.', cskGoes: 'This caravan\'s goods go into the castle store.', cskRule: 'The goods you add are given to the castle and do not come back. Animals and troops come back when it returns. If it is attacked, losses are shared in proportion.', cskRoad: 'The castle caravan is on the road. When it arrives the goods go into the castle store.', cskBusy: 'Your clan has a castle caravan out; only one clan caravan at a time.', csGo: 'Go to the castle',
     csFounded: 'The clan castle was founded.', csUpDone: 'The castle was upgraded.', csPerkDone: '{n} upgraded.', cskStarted: 'Castle caravan opened; members can add goods.', 'err.castleGoods': 'Not enough goods in the castle store.', 'err.perkCap': 'An upgrade cannot pass the castle level.', 'err.noCastle': 'Found the castle first.', 'err.max': 'At the top level.', 'rp.cskDone': 'The castle caravan reached the castle', cskDoneText: 'The castle caravan arrived; the goods you added are in the castle store.',
     govClimb: 'Every new Governor costs more: {n} Governors count right now (yours, in training and spent on conquests).',
-    updNewT: 'The game was updated', updNewS: 'What changed in this update', updLater: 'You can read this again later in Settings → Updates.', updsT: 'Updates', updsS: 'What changed in the last 5 updates',
+    updNewT: 'The game was updated', updNewS: 'What changed in this update', updLater: 'You can read this again later in Account → Updates.', updsT: 'Updates', updsS: 'What changed in the last 5 updates',
     repDel: 'Delete report', repDeleted: 'Report deleted.', msgDel: 'Delete message', msgDeleted: 'Message deleted.',
     warBtn: 'Declare war on the chosen clan', warSure: 'Sure? Declare war', warAsk: 'You are about to declare war on {n}: every member of that clan is told. Tap again to confirm.', warDone: 'War declared on {n}.', warEnd: 'End the war',
     'dip.w': 'War', 'dip.ws': 'At war', 'dipThey.w': 'declared war on you', 'dipIs.w': 'You are at war with this player\'s clan.', 'dipSet.w': 'War declared on {n}.',
-    'rp.war': '{n} declared war on you', warText: 'The clan {n} declared war on your clan (declared by {by}). You now see each other in the enemy colour on the map. See the Diplomacy part of the Clan tab.',
+    'rp.war': '{n} declared war on you', warText: 'The clan {n} declared war on your clan (declared by {by}). You now see each other in the enemy colour on the map. See Menu → Diplomacy.',
     reqNone: 'No applications yet. When someone applies they show here; accept or reject them.', rkOld: 'shows once they update the game',
     cvyT: 'Clan convoy', cvyIntro: 'Someone in your clan opens a convoy to a city; while it gathers everyone adds mules, camels, guards and goods. It travels as one big caravan and the guards defend it together. At the city everyone sells their own goods at their own prices, and the gold and animals go back to their owners.', cvyGather: 'Gathering time', cvyStart: 'Open a convoy',
     cvyBy: 'Opened by', cvyLeaves: 'Leaves in', cvyLoad: 'Load / capacity', cvyMembers: 'Members', cvyNobody: 'Nobody has joined yet.', cvyJoin: 'Join the convoy', cvyAddMore: 'Add more', cvyJoinBtn: 'Add', cvyRule: 'What you add leaves your village at once. If the convoy is attacked, losses are shared in proportion. It needs enough mules or camels to carry the load.', cvyRoad: 'The convoy is on the road. When it arrives everyone sells and gets back their share.',
@@ -3857,12 +3918,12 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     'err.muted': 'You are muted and cannot send messages right now. Ends: {t}', 'err.blocked': 'This player does not accept your messages.', 'err.slow': 'You are typing too fast, wait a moment.', 'err.empty': 'Write something.', 'err.pbad': 'That name is not allowed, pick another.',
     mutedTag: 'Muted', mutedYou: 'You are muted. Ends: {t}', mutePerm: 'indefinitely',
     adminReports: 'Reports', noCompl: 'No reports.', mute1: 'Mute 1 day', mute7: 'Mute 7 days', muteP: 'Mute indefinitely', unmute: 'Unmute', dismiss: 'Dismiss', mutedList: 'Muted players', mutedDone: 'Player muted.', unmutedDone: 'Player unmuted.', reportedTxt: 'Reported content', repBy: 'reported by {a}',
-    guideOff: 'Turn off guide', guideOffDone: 'Guide turned off. You can turn it back on in Settings.', guideSet: 'Quest guide', guideOn: 'On', guideOffL: 'Off', guideShow: 'Show me', guideTap: 'Tap here', guideWait: 'Wait for it to finish, then claim',
+    guideOff: 'Turn off guide', guideOffDone: 'Guide turned off. You can turn it back on in Account → Settings.', guideSet: 'Quest guide', guideOn: 'On', guideOffL: 'Off', guideShow: 'Show me', guideTap: 'Tap here', guideWait: 'Wait for it to finish, then claim',
     ovGoods: 'goods', invDepot: 'Storehouse full: {n} goods wait in the Treasury and move in as room appears.',
     depotT: 'Treasury', depotEmpty: 'Empty', depotNone: 'No Treasury yet: what arrives while the storehouse is full is lost. Tap to build it.', depotCapS: 'fits', prodPaused: 'paused', depotTip: 'While the storehouse is full, what comes from caravans, loot, rewards and refunds is not thrown away: it goes into the Treasury building and flows into the storehouse by itself as room appears. The Treasury cannot be looted and holds more at higher levels. Production stops while the storehouse is full.',
     qEnds: 'Done at {t}', qWait: 'Waiting', qFinish: 'Finish', bInQ: 'Building → {n}', 'err.busy': 'This building is already under construction. Queue its next level when it is done; meanwhile you can queue other buildings.',
     wvAdd: 'Add attack', wvN: 'Wave {n}', wvMore: 'More waves ({n})', wvDel: 'Remove wave', wvCount: 'Waves', wvTag: 'wave {i}/{n}', wvSent: '{n} waves are on their way.', wvHint: 'Each tap adds a copy of the last wave; change the numbers wave by wave. The waves march together and hit the target one after another, milliseconds apart.', wvArr: '{n} waves, {ms} milliseconds between the first and the last.',
-    ovTitle: 'Overview', ovSub: 'Resources, units and movements', ovUnits: 'Units at home', ovAway: 'Away', ovMoves: 'Movements', ovBuild: 'Construction', ovTrain: 'Training', ovHint: 'Tap the Main Hall in your village to open this window.', ovGo: 'Go to village', perH: '/h', newsT: 'Announcement', newsFrom: 'Admin', newsOk: 'Got it', newsAdmin: 'Send an announcement', newsAdminD: 'Your announcement pops up once for everyone who opens the game. It can be read again in Settings.', newsSend: 'Send to everyone', newsDel: 'Remove announcement', newsSent: 'Announcement sent. Players will see it when they open the game.', newsRemoved: 'Announcement removed.', newsLive: 'Live announcement: {t}', tradeGuideT: 'How caravan trading works', tradeGuide: "Hello caravaneers! Trading has been updated, here is how it works:\n\n1) BUY LOW, SELL HIGH\nEvery city sells some goods cheap and pays well for others. In the Market price table green means cheap, orange means dear.\n\n2) PROFIT COMES IN TWO TRIPS\n\u2022 Load gold, send the caravan to a city that sells a good cheap and buy it there (e.g. about 400 salt for 400 gold).\n\u2022 The caravan brings the goods home. \"Unspent gold coming home\" in the report is change, not profit.\n\u2022 Then take the goods to a city that pays well and sell them. That is where the profit comes (400 salt \u2248 1,500 gold).\nThe trade screen and reports show where a good sells best.\n\n3) YOU CAN BUY PROVISIONS AND MATERIALS\nPick Provisions or Materials under \"What to buy there?\". Materials are cheap in the northern woods, provisions on the steppe and the spice coast.\n\n4) CITY ORDERS\nThe Market tab lists goods that cities want. Deliver them for about 1.6\u00d7 the market value in gold plus provisions and materials. Orders last 24 hours.\n\n5) REPUTATION\nTrading with the same city raises your standing: Stranger \u2192 Known \u2192 Friend \u2192 Respected \u2192 Honoured. Each level gives +3% when selling, \u22123% when buying and +10% on order rewards.\n\n6) TIPS\n\u2022 Gold from trade is never lost, even with full storage.\n\u2022 Dangerous roads can have bandit ambushes; send spearmen or swordsmen along.\n\u2022 You can run as many caravans at once as your Market level. Upgrade the Market to send more.\n\nHappy trading!", resGroup: 'Resources', goodsGroup: 'Goods', resTip2: 'The caravan will bring home about {q} {r}; it is never lost, even if your storage is full.', resPrices: 'Resource price (gold each)', repT: 'Reputation', rep0: 'Stranger', rep1: 'Known', rep2: 'Friend', rep3: 'Respected', rep4: 'Honoured', repPerk: 'sell +{s}% · buy −{b}% · orders +{o}%', repNone: 'Trade here to earn better prices', repNext: 'Next: {n} · {v}/{m}', repMax: 'Highest reputation!', repUp: 'Your reputation in {c} rose: {n}!', ordersT: 'City orders', ordersD: 'Cities ask for certain goods. Deliver them and they pay far more than the market, plus provisions and materials.', ordT: '{c}: {q} {g}', ordHave: 'You have {n} in storage, ready to send', ordNeed: 'You have {n} · cheap in {c}', ordGo: 'Send', ordNone: 'No orders right now, a new one comes soon.', ordWill: 'Order will be delivered ({q} {g}), reward:', ordDone: 'Order delivered: {q} {g}', saleIncome: 'Income from sales', tradeWorth: 'The {q} {g} you bought are worth about {v} gold in {c}, which pays the most. Take them there and sell to make your profit.', tradeTip: 'The caravan will bring home {q} {g}. Profit comes when you sell them in a city that pays well: best is {c} ({p} each) → about {v} gold.', tradeHow: 'How to profit: 1) Use gold to buy goods where they are cheap. 2) The caravan brings them home. 3) Take them to a city that pays well and sell. Profit comes in step 3.', updT: 'A new update is out!', updD: 'Reload the page to get the new features.', updBtn: 'Reload', forN: 'for {n} units', basesH: 'Caravanserais', premT: 'Premium membership', premOn: 'Premium · ends {t}', premNo: 'You are not a Premium member', builder: 'Builder', bBusy: 'Busy', bIdle: 'Idle', bNext: 'Done in', premPerks: 'With Premium', premP1: 'Build queue of 10 instead of 2: line up 10 buildings before you sleep.', premP2: 'The builder status is always at hand.', premBuy: 'Get Premium', premDays: '{n} days', premGet: 'Buy', premPick: 'Pick a plan', 'err.premPick': 'Pick a plan first.', premDone: 'Premium active! Your build queue is now 10.', premExt: 'If you already have Premium, the time is added.', bldrHint: 'Builder: {s} · queue {n}/{m}', fullIn: 'full in {t}', isFull: 'Storage full!', resTip: 'Tap a row and upgrade the building to raise production or capacity.', circT: 'Clan circular', circD: 'Write to every clan member with one message.', circNew: 'Write circular', circL: 'Circular', circTo: 'Goes to {n} members', circPh: 'Write your announcement to the clan…', circSend: 'Send to all members', circSent: 'Circular sent to {n} members.', 'err.notLead': 'Only the clan leader can do this.', 'err.youBlocked': 'You blocked this player. Unblock to message them.', ovTap: 'Tap a unit to see its name.', bookT: 'Guidebook', bookSub: 'How to play and what everything does', bookChip: 'Guide', bookToc: 'Contents', bookRead: 'Read the guidebook', uInfo: 'Info', 'ui.fight': 'Combat', 'ui.move': 'Travel and load', 'ui.train': 'Training', 'ui.noAtt': 'Does not attack', 'ui.defI': 'Defence vs infantry', 'ui.defC': 'Defence vs cavalry', 'ui.defA': 'Defence vs archers', 'ui.spd': 'Speed', 'ui.spdV': '{s} seconds per field', 'ui.spd10': '10 fields away', 'ui.spdT': 'With a caravan', 'ui.spdA': 'In an attack', 'ui.carryV': '{n} resources or goods', 'ui.noCarry': 'Carries no loot', 'ui.slow': 'An army or caravan moves at the speed of its slowest unit. Caravans travel 40% faster than the base pace, attacks 50% slower.', 'ui.cost': 'Cost (one unit)', 'ui.pop': 'Population', 'ui.time': 'Training time', 'ui.where': 'Trained in', 'ui.req': 'Requires', 'ui.noCls': 'Not a fighter', 'ui.pack': 'Carries goods and gold in caravans. It does not attack; if the caravan is attacked it adds a little defence.', 'ui.siege.ram': 'Breaks walls: each wall level needs level + 2 rams. Even in a lost attack it does half the work.', 'ui.siege.cat': 'Destroys the building you pick in the attack screen. If you win, the surviving catapults do the damage.', 'ui.spy': 'Spies do not fight. They learn the target\'s troops, resources and wall level.', 'ui.leader': 'Needed to capture caravans: each won attack lowers the caravan\'s loyalty.', 'ui.gov': 'Needed to capture villages: each won attack lowers the village\'s loyalty by 25-35 (only one Governor counts per attack).', 'ui.cls.i': 'Infantry: defenders meet it with their infantry defence.', 'ui.cls.c': 'Cavalry: defenders meet it with their cavalry defence. Spearmen are very strong against cavalry.', 'ui.cls.a': 'Archer: defenders meet it with their archer defence.', loyHint: 'At 0 loyalty a Governor attack takes the village. It refills by about 10 points an hour.', 'err.denied': 'The server refused this (Firebase rule).', 'err.noclan': 'You are not in a clan.', 'u.ram': 'Ram', 'u.cat': 'Catapult', 'ud.ram': 'Breaks walls. If you win it lowers the wall; even in defeat it does some damage before the battle.', 'ud.cat': 'Destroys buildings. If you win it lowers the building you chose.', catTgt: 'Catapult target', catHint: 'If you win, the surviving catapults lower this building. Higher levels need more catapults.', ramHint: 'Rams weaken the wall before the battle and break it if you win.', ramRes: 'Wall (rams)', catRes: '{b} (catapults)', noDamage: 'no damage', 'err.siegeCv': 'Rams and catapults cannot attack caravans.', invsT: 'Clan invitations', invBy: '{n} invited you', invT: 'Invite a player', invD: 'If the player accepts, they join even if your clan is closed. You can also invite from a player\'s card.', invPh: 'Player name', invSend: 'Invite', invSent: 'Sent invitations', invUndo: 'Withdraw', invBtn: 'Invite to clan', invDone: 'Clan invitation sent', invOk: '{n} was invited to the clan.', 'err.noPlayer': 'No player with that name.', 'err.inThisClan': 'This player is already in your clan.', mvCancel: 'Cancel', 'mv.cancelled': 'Cancelled, returning', mvCancelled: 'Cancelled. The troops will be back in {t}.', 'err.noCancel': 'Too late to cancel: the first 2 minutes have passed.', cancelHint: 'You can cancel it from the Movements list within 2 minutes.', blindWhy: 'None of your troops returned. No information about the enemy strength could be gathered.', blindDef: 'Unknown: no troops came back, so the defenders could not be seen.'
+    ovTitle: 'Overview', ovSub: 'Resources, units and movements', ovUnits: 'Units at home', ovAway: 'Away', ovMoves: 'Movements', ovBuild: 'Construction', ovTrain: 'Training', ovHint: 'Tap the Main Hall in your village to open this window.', ovGo: 'Go to village', perH: '/h', newsT: 'Announcement', newsFrom: 'Admin', newsOk: 'Got it', newsAdmin: 'Send an announcement', newsAdminD: 'Your announcement pops up once for everyone who opens the game. It can be read again in the Account tab.', newsSend: 'Send to everyone', newsDel: 'Remove announcement', newsSent: 'Announcement sent. Players will see it when they open the game.', newsRemoved: 'Announcement removed.', newsLive: 'Live announcement: {t}', tradeGuideT: 'How caravan trading works', tradeGuide: "Hello caravaneers! Trading has been updated, here is how it works:\n\n1) BUY LOW, SELL HIGH\nEvery city sells some goods cheap and pays well for others. In the Market price table green means cheap, orange means dear.\n\n2) PROFIT COMES IN TWO TRIPS\n\u2022 Load gold, send the caravan to a city that sells a good cheap and buy it there (e.g. about 400 salt for 400 gold).\n\u2022 The caravan brings the goods home. \"Unspent gold coming home\" in the report is change, not profit.\n\u2022 Then take the goods to a city that pays well and sell them. That is where the profit comes (400 salt \u2248 1,500 gold).\nThe trade screen and reports show where a good sells best.\n\n3) YOU CAN BUY PROVISIONS AND MATERIALS\nPick Provisions or Materials under \"What to buy there?\". Materials are cheap in the northern woods, provisions on the steppe and the spice coast.\n\n4) CITY ORDERS\nThe Market tab lists goods that cities want. Deliver them for about 1.6\u00d7 the market value in gold plus provisions and materials. Orders last 24 hours.\n\n5) REPUTATION\nTrading with the same city raises your standing: Stranger \u2192 Known \u2192 Friend \u2192 Respected \u2192 Honoured. Each level gives +3% when selling, \u22123% when buying and +10% on order rewards.\n\n6) TIPS\n\u2022 Gold from trade is never lost, even with full storage.\n\u2022 Dangerous roads can have bandit ambushes; send spearmen or swordsmen along.\n\u2022 You can run as many caravans at once as your Market level. Upgrade the Market to send more.\n\nHappy trading!", resGroup: 'Resources', goodsGroup: 'Goods', resTip2: 'The caravan will bring home about {q} {r}; it is never lost, even if your storage is full.', resPrices: 'Resource price (gold each)', repT: 'Reputation', rep0: 'Stranger', rep1: 'Known', rep2: 'Friend', rep3: 'Respected', rep4: 'Honoured', repPerk: 'sell +{s}% · buy −{b}% · orders +{o}%', repNone: 'Trade here to earn better prices', repNext: 'Next: {n} · {v}/{m}', repMax: 'Highest reputation!', repUp: 'Your reputation in {c} rose: {n}!', ordersT: 'City orders', ordersD: 'Cities ask for certain goods. Deliver them and they pay far more than the market, plus provisions and materials.', ordT: '{c}: {q} {g}', ordHave: 'You have {n} in storage, ready to send', ordNeed: 'You have {n} · cheap in {c}', ordGo: 'Send', ordNone: 'No orders right now, a new one comes soon.', ordWill: 'Order will be delivered ({q} {g}), reward:', ordDone: 'Order delivered: {q} {g}', saleIncome: 'Income from sales', tradeWorth: 'The {q} {g} you bought are worth about {v} gold in {c}, which pays the most. Take them there and sell to make your profit.', tradeTip: 'The caravan will bring home {q} {g}. Profit comes when you sell them in a city that pays well: best is {c} ({p} each) → about {v} gold.', tradeHow: 'How to profit: 1) Use gold to buy goods where they are cheap. 2) The caravan brings them home. 3) Take them to a city that pays well and sell. Profit comes in step 3.', updT: 'A new update is out!', updD: 'Reload the page to get the new features.', updBtn: 'Reload', forN: 'for {n} units', basesH: 'Caravanserais', premT: 'Premium membership', premOn: 'Premium · ends {t}', premNo: 'You are not a Premium member', builder: 'Builder', bBusy: 'Busy', bIdle: 'Idle', bNext: 'Done in', premPerks: 'With Premium', premP1: 'Build queue of 10 instead of 2: line up 10 buildings before you sleep.', premP2: 'The builder status is always at hand.', premBuy: 'Get Premium', premDays: '{n} days', premGet: 'Buy', premPick: 'Pick a plan', 'err.premPick': 'Pick a plan first.', premDone: 'Premium active! Your build queue is now 10.', premExt: 'If you already have Premium, the time is added.', bldrHint: 'Builder: {s} · queue {n}/{m}', fullIn: 'full in {t}', isFull: 'Storage full!', resTip: 'Tap a row and upgrade the building to raise production or capacity.', circT: 'Clan circular', circD: 'Write to every clan member with one message.', circNew: 'Write circular', circL: 'Circular', circTo: 'Goes to {n} members', circPh: 'Write your announcement to the clan…', circSend: 'Send to all members', circSent: 'Circular sent to {n} members.', 'err.notLead': 'Only the clan leader can do this.', 'err.youBlocked': 'You blocked this player. Unblock to message them.', ovTap: 'Tap a unit to see its name.', bookT: 'Guidebook', bookSub: 'How to play and what everything does', bookChip: 'Guide', bookToc: 'Contents', bookRead: 'Read the guidebook', uInfo: 'Info', 'ui.fight': 'Combat', 'ui.move': 'Travel and load', 'ui.train': 'Training', 'ui.noAtt': 'Does not attack', 'ui.defI': 'Defence vs infantry', 'ui.defC': 'Defence vs cavalry', 'ui.defA': 'Defence vs archers', 'ui.spd': 'Speed', 'ui.spdV': '{s} seconds per field', 'ui.spd10': '10 fields away', 'ui.spdT': 'With a caravan', 'ui.spdA': 'In an attack', 'ui.carryV': '{n} resources or goods', 'ui.noCarry': 'Carries no loot', 'ui.slow': 'An army or caravan moves at the speed of its slowest unit. Caravans travel 40% faster than the base pace, attacks 50% slower.', 'ui.cost': 'Cost (one unit)', 'ui.pop': 'Population', 'ui.time': 'Training time', 'ui.where': 'Trained in', 'ui.req': 'Requires', 'ui.noCls': 'Not a fighter', 'ui.pack': 'Carries goods and gold in caravans. It does not attack; if the caravan is attacked it adds a little defence.', 'ui.siege.ram': 'Breaks walls: each wall level needs level + 2 rams. Even in a lost attack it does half the work.', 'ui.siege.cat': 'Destroys the building you pick in the attack screen. If you win, the surviving catapults do the damage.', 'ui.spy': 'Spies do not fight. They learn the target\'s troops, resources and wall level.', 'ui.leader': 'Needed to capture caravans: each won attack lowers the caravan\'s loyalty.', 'ui.gov': 'Needed to capture villages: each won attack lowers the village\'s loyalty by 25-35 (only one Governor counts per attack).', 'ui.cls.i': 'Infantry: defenders meet it with their infantry defence.', 'ui.cls.c': 'Cavalry: defenders meet it with their cavalry defence. Spearmen are very strong against cavalry.', 'ui.cls.a': 'Archer: defenders meet it with their archer defence.', loyHint: 'At 0 loyalty a Governor attack takes the village. It refills by about 10 points an hour.', 'err.denied': 'The server refused this (Firebase rule).', 'err.noclan': 'You are not in a clan.', 'u.ram': 'Ram', 'u.cat': 'Catapult', 'ud.ram': 'Breaks walls. If you win it lowers the wall; even in defeat it does some damage before the battle.', 'ud.cat': 'Destroys buildings. If you win it lowers the building you chose.', catTgt: 'Catapult target', catHint: 'If you win, the surviving catapults lower this building. Higher levels need more catapults.', ramHint: 'Rams weaken the wall before the battle and break it if you win.', ramRes: 'Wall (rams)', catRes: '{b} (catapults)', noDamage: 'no damage', 'err.siegeCv': 'Rams and catapults cannot attack caravans.', invsT: 'Clan invitations', invBy: '{n} invited you', invT: 'Invite a player', invD: 'If the player accepts, they join even if your clan is closed. You can also invite from a player\'s card.', invPh: 'Player name', invSend: 'Invite', invSent: 'Sent invitations', invUndo: 'Withdraw', invBtn: 'Invite to clan', invDone: 'Clan invitation sent', invOk: '{n} was invited to the clan.', 'err.noPlayer': 'No player with that name.', 'err.inThisClan': 'This player is already in your clan.', mvCancel: 'Cancel', 'mv.cancelled': 'Cancelled, returning', mvCancelled: 'Cancelled. The troops will be back in {t}.', 'err.noCancel': 'Too late to cancel: the first 2 minutes have passed.', cancelHint: 'You can cancel it from the Movements list within 2 minutes.', blindWhy: 'None of your troops returned. No information about the enemy strength could be gathered.', blindDef: 'Unknown: no troops came back, so the defenders could not be seen.'
   });
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -3876,9 +3937,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       'Kervan Savaşları\'nda bir **kervansarayın** sahibisin. Oyunun kalbi kervanlardır: kervanlarla şehirler arasında ticaret yapar, zengin olursun. Rakiplerin de yüklü kervanlarının peşine düşer. Sen de onların kervanlarını yağmalar, ele geçirirsin.',
       'Oyun gerçek zamanlıdır. Sen oyunda değilken de üretim, inşaat, asker eğitimi ve kervan yolculukları devam eder.',
       '## İlk adımlar',
-      ['Alttaki **Görevler** sekmesindeki görev kartını takip et. "Göster"e basınca parmak hangi binaya dokunacağını gösterir. Görevler kaynak ödülü verir; hazır görev olunca sekmede sayı çıkar.',
+      ['**Alt sekmeler**: Menü, Köy, Harita, Görevler ve Hesap. **Menü**\'de oyunun bütün ekranları simgelerle durur (Pazar, Klan, Raporlar, Mesajlar, Sıralama...). İki sayfadır, yana kaydırılır; **Düzenle** ile simgelerin yerini değiştirirsin. Menüden açılan ekranlarda soldaki **Menü** düğmesi geri götürür. Mücevher, Premium, hesap, ayarlar ve güncellemeler **Hesap** sekmesindedir.',
+        'Alttaki **Görevler** sekmesindeki görev kartını takip et. "Göster"e basınca parmak hangi binaya dokunacağını gösterir. Görevler kaynak ödülü verir; hazır görev olunca sekmede sayı çıkar.',
         'Köydeki **Ana Han** binasına dokununca **genel bakış** açılır: köylerinin kaynakları, ambarı, birlikleri, İçtima meydanı ve hareketler. Ana Han\'ı yükseltmek için genel bakışın en üstündeki düğmeye bas.',
-        'Asker ve hayvan eğitimi binanın kendi ekranındadır: **Kışla, Ahır, Atölye, Casus Loncası** ya da **Divanhane**\'ye dokun, eğitmek istediğin sayıyı yaz.',
+        'Asker ve hayvan eğitimi binanın kendi ekranındadır: **Kışla, Ahır, Atölye, Casus Loncası** ya da **Divanhane**\'ye dokun, eğitmek istediğin sayıyı yaz. Hepsi birden Menü → **Asker topla** ekranında da durur.',
         'Önce kaynak binalarını (**Tarlalar, Atölye, Han Odaları**) ve **Ambar**\'ı yükselt.',
         '**Ahır** kur, katır eğit, **Pazar**\'ı yükselt ve ilk kervanını gönder.',
         '**Ana Han**\'ı yükselt: her seviye bütün inşaatları %4 hızlandırır.',
@@ -3897,16 +3959,16 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       'Saatlik üretimini görmek için üstteki kaynak kutularına dokun.'
     ] },
     { ic: 'mkt', t: 'Kervan ticareti', s: 'Ucuza al, pahalıya sat', b: [
-      'Her şehir bazı malları ucuza satar, bazılarını pahalıya alır. Pazar sekmesindeki fiyat tablosunda **yeşil ucuz, turuncu pahalı** demektir.',
+      'Her şehir bazı malları ucuza satar, bazılarını pahalıya alır. Pazar\'daki (Menü → Pazar) fiyat tablosunda **yeşil ucuz, turuncu pahalı** demektir.',
       '## Kâr iki seferde gelir',
       ['1. Kervana altın koy, malı ucuz satan bir şehre gönder ve "Orada ne alınsın?" bölümünde almak istediğin malların miktarını yaz. **Birden fazla mal ya da kaynak** seçebilirsin; "Doldur" kalan yük yerini o mala ayırır. Kervan listede yukarıdan aşağı sırayla, altını ve yük yeri yettiği kadar alır.',
         '2. Kervan malı eve getirir. Raporda yazan "Eve dönen altın" kazanç değil, harcanmayan bozukluktur.',
         '3. Malı pahalı alan şehre götürüp sat. **Asıl kâr burada gelir.** Kervan ekranı ve raporlar malın en iyi nerede satıldığını gösterir.'],
       '## Daha fazla kazanç',
-      ['**Şehir siparişleri**: Pazar sekmesinde şehirlerin istediği mallar yazar. Teslim edersen normal satıştan çok daha fazla altın, üstüne erzak ve malzeme alırsın. Siparişler 24 saat geçerlidir.',
+      ['**Şehir siparişleri**: Pazar\'da (Menü → Pazar) şehirlerin istediği mallar yazar. Teslim edersen normal satıştan çok daha fazla altın, üstüne erzak ve malzeme alırsın. Siparişler 24 saat geçerlidir.',
         '**Büyük sipariş**: Pazar 3 olunca ara ara bir şehir 2 gün içinde çok miktarda tek bir mal ister. Birden çok kervanla parça parça teslim edersin; her teslimat hemen ödenir, hepsi zamanında gelirse büyük altın ve kaynak ödülü verir.',
         '**Rota hesaplayıcı**: kervan ekranında aynı yükü bütün şehirler için karşılaştırır: süre, yol tehlikesi, tahmini satış ve saatlik kazanç.',
-        '**Kervan defteri**: Pazar sekmesinde son 40 seferin yazar: nereye gitti, ne sattı, ne aldı, eve ne getirdi, yolda saldırı yedi mi.',
+        '**Kervan defteri** (Menü → Kervan defteri): son 40 seferin yazar: nereye gitti, ne sattı, ne aldı, eve ne getirdi, yolda saldırı yedi mi.',
         '**Geri çağırma**: yoldaki kervanı Hareketler listesinden **Geri çağır** ile olduğu yerden eve döndürebilirsin (iki kez basarak onaylarsın). Mallar satılmadan geri gelir. Geri dönen kervana daha önce gönderilmiş saldırılar onu bulamaz.',
         '**İtibar**: aynı şehirle ticaret yaptıkça itibarın artar (Yabancı → Tanıdık → Dost → Saygın → Onurlu). Her seviye satışta +%3, alışta −%3, siparişte +%10 kazandırır.',
         '**Büyük kervan** daha kârlıdır: çok mal satınca fiyat yavaş düşer. Katır 50, deve 150 yük taşır.',
@@ -4009,19 +4071,19 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Haydutlar **köylere saldırmaz, kervanlara da pusu kurmaz**. Kervan savaşları yalnızca oyuncular arasında geçer.']
     ] },
     { ic: 'flag', t: 'Klan', s: 'Birlikte daha güçlüsünüz', b: [
-      ['Klan sekmesinden klan kur ya da bir klana katıl.',
+      ['Menü → **Klan**\'dan klan kur ya da bir klana katıl.',
         'Lider oyuncuları **davet edebilir**. Davet edilen oyuncu kabul ederse klan kapalı olsa bile girer.',
         'Klan sohbetinde planlarınızı konuşun. Lider **sirkülerle** bütün üyelere tek mesajla yazabilir.',
         'Klan arkadaşlarının köyleri haritada mavi görünür.',
-        '**Diplomasi** (Klan sekmesinin Diplomasi bölümü): lider diğer klanları **müttefik**, **saldırmazlık** ya da **düşman** olarak işaretler. Haritada müttefikler turkuaz, saldırmazlık mor, düşmanlar pembe-kırmızı görünür. Bu işaretler saldırıyı engellemez; saldırı ekranı uyarır.',
+        '**Diplomasi** (Menü → Diplomasi): lider diğer klanları **müttefik**, **saldırmazlık** ya da **düşman** olarak işaretler. Haritada müttefikler turkuaz, saldırmazlık mor, düşmanlar pembe-kırmızı görünür. Bu işaretler saldırıyı engellemez; saldırı ekranı uyarır.',
         '**Savaş ilanı**: lider Diplomasi\'de bir klanı seçip **Savaş ilan et**\'e basar (iki kez basarak onaylar). O klanın bütün üyelerine bildiri gider ve iki taraf da haritada birbirini düşman renginde görür. **Savaşı bitir** ile kaldırılır.',
         '**Destek askeri**: klan arkadaşının köyüne dokunup **Destek gönder** dersen askerlerin orada durur ve saldırı gelirse savunur. Oradan saldıramazlar. İçtima meydanından geri çağırırsın; köy sahibi de geri gönderebilir. Destek yalnızca klan arkadaşlarına gider.',
-        '**Sıralamalar** Profil sekmesinde: puan, klanlar, tüccar, yağmacı, kervan avcısı, casus ve fatih.',
-        '**Klan konvoyu** (Pazar sekmesi): klandan biri bir şehre konvoy açar, toplanma süresinde herkes katır, deve, muhafız ve mal ekler. Konvoy tek büyük kervan olarak gider, muhafızlar birlikte savunur. Şehirde herkes kendi malını kendi fiyatıyla satar; altın ve sağ kalan hayvanlar sahiplerine döner. Başka bir klan konvoyu soyarsa ganimet o klanın saldıranları arasında eşit bölünür.',
-        '**Dünya hakimiyeti**: bir klan bütün oyuncu köylerinin **%70**\'ini **14 gün** elinde tutarsa dünyayı kazanır. Durum Profil → Sıralama\'nın üstünde yazar. Yarış dünyada 20 oyuncu köyü olunca başlar.',
-        '**Klan kalesi** (Klan → Kale): lider kaleyi kurar. Kale 20 seviyedir ve 6 geliştirmesi vardır: üretim, inşaat hızı, eğitim hızı, kervan hızı, yağma ve fetih. Her geliştirme seviyesi bütün üyelere +%1 verir, kalenin seviyesini geçemez. Kale ve geliştirmeler kale ambarındaki mallarla ödenir.',
+        '**Sıralamalar** Menü → Sıralama\'da: puan, klanlar, tüccar, yağmacı, kervan avcısı, casus ve fatih.',
+        '**Klan konvoyu** (Menü → Pazar): klandan biri bir şehre konvoy açar, toplanma süresinde herkes katır, deve, muhafız ve mal ekler. Konvoy tek büyük kervan olarak gider, muhafızlar birlikte savunur. Şehirde herkes kendi malını kendi fiyatıyla satar; altın ve sağ kalan hayvanlar sahiplerine döner. Başka bir klan konvoyu soyarsa ganimet o klanın saldıranları arasında eşit bölünür.',
+        '**Dünya hakimiyeti**: bir klan bütün oyuncu köylerinin **%70**\'ini **14 gün** elinde tutarsa dünyayı kazanır. Durum Menü → Sıralama\'nın üstünde yazar. Yarış dünyada 20 oyuncu köyü olunca başlar.',
+        '**Klan kalesi** (Menü → Klan kalesi): lider kaleyi kurar. Kale 20 seviyedir ve 6 geliştirmesi vardır: üretim, inşaat hızı, eğitim hızı, kervan hızı, yağma ve fetih. Her geliştirme seviyesi bütün üyelere +%1 verir, kalenin seviyesini geçemez. Kale ve geliştirmeler kale ambarındaki mallarla ödenir.',
         '**Kale kervanı**: lider açar, toplanma süresinde üyeler katır, deve, muhafız ve mal ekler. Vardığında mallar kale ambarına girer, hayvanlar ve askerler sahiplerine döner. Yolda soyulabilir; soyan klanın ganimeti üyeleri arasında bölünür. Aynı anda klanın tek kervanı (konvoy ya da kale kervanı) olabilir.',
-        '**Başvurular**: klanı başvuruyla alıma açarsan (kapalı klan), Klan sekmesinde **Başvurular** paneli görünür; gelen başvuruları kabul ya da ret edersin.',
+        '**Başvurular**: klanı başvuruyla alıma açarsan (kapalı klan), Klan ekranında **Başvurular** paneli görünür; gelen başvuruları kabul ya da ret edersin.',
         '**Rapor paylaşma**: bir savaş ya da casus raporunu açıp **Klana paylaş**\'a bas. Rapor klan sohbetinde kart olarak görünür; arkadaşların dokunup askerleri, kayıpları, ganimeti ve casus bilgisini görür, **Haritada göster** ile hedefe gider.']
     ] },
     { ic: 'gem', t: 'Mücevher ve Premium', s: 'Hızlandırma ve Sarraf', b: [
@@ -4029,14 +4091,14 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         '3 dakikanın altında kalan inşaat ücretsiz bitirilir.',
         '**Premium**: inşaat sırası 2 yerine 10 olur. Uyumadan önce 10 binayı sıraya koyabilirsin.'],
       '## Sarraf',
-      'Pazar sekmesindeki Sarraf\'ta erzak, malzeme ve altını **mücevhere çevirebilir**, mücevherle **anında hammadde alabilirsin**. Günlük sınır yoktur.',
+      'Sarraf\'ta (Menü → Sarraf) erzak, malzeme ve altını **mücevhere çevirebilir**, mücevherle **anında hammadde alabilirsin**. Günlük sınır yoktur.',
       ['Mücevher sayısını **çubuğu sağa sola kaydırarak** ya da yanındaki kutuya yazarak seçersin; Sarraf karşılığında ne kadar kaynak vereceğini ya da alacağını gösterir. İstersen kaynak miktarını yazarsın, Sarraf bunu tam mücevher sayısına çevirir.',
         '**Fiyat değişkendir**: bir kaynağı çok satarsan değeri düşer (1 mücevher için daha çok kaynak gerekir), çok alırsan değeri yükselir. Fiyat birkaç saat içinde kendiliğinden eski haline döner.',
         'Fiyat köylerinin üretimine göre ayarlanır: normalde 1 mücevher, o kaynaktan yaklaşık 15 dakikalık üretimin kadar eder.',
         'Sarraf her işlemden %5 pay alır; aynı malı satıp geri almak kâr getirmez.',
         'Satın aldığın kaynak ambara girer; ambarında yer yoksa alamazsın.'],
       '## Oyuncu pazarı',
-      'Pazar sekmesinde diğer oyuncularla erzak, malzeme, altın ve mal takası yaparsın. Teklif verdiğin mal teklif kalkana kadar kilitlenir; biri kabul edince iki taraf da kervanla teslim alır.',
+      'Pazar\'da (Menü → Pazar) diğer oyuncularla erzak, malzeme, altın ve mal takası yaparsın. Teklif verdiğin mal teklif kalkana kadar kilitlenir; biri kabul edince iki taraf da kervanla teslim alır.',
       ['Takasın iki tarafının değeri arasında **en fazla 2 kat** fark olabilir (erzak, malzeme ve altın 1, mallar kendi fiyatı kadar sayılır). Böylece başka hesaba bedava kaynak aktarılamaz.',
         '**Teklif geçmişi**: verdiğin, geri çektiğin, aldığın ve satılan tekliflerin son 30 tanesi listelenir.']
     ] },
@@ -4051,12 +4113,12 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Rakibin kervan rotalarını izle: yüklü kervan, en tatlı ganimettir.',
         'Klanınla haberleş; birlikte saldırın, birbirinizin kervanlarını koruyun.',
         'Oyuncu ismini katıldıktan sonra **en fazla 2 kez** değiştirebilirsin.',
-        'Bir hata görürsen Ayarlar\'daki **Hata bildir** ile yöneticiye yaz.',
-        'Oyun güncellenince neyin değiştiği bir kez gösterilir; son 5 güncellemeyi Ayarlar → **Güncellemeler**\'den okursun.',
+        'Bir hata görürsen Hesap sekmesindeki **Hata bildir** ile yöneticiye yaz.',
+        'Oyun güncellenince neyin değiştiği bir kez gösterilir; son 5 güncellemeyi Hesap → **Güncellemeler**\'den okursun.',
         'Raporlardan en yeni 15 tanesi tutulur; açtığın raporu **Raporu sil** ile silebilirsin. Özel mesajlarda mesajın yanındaki çöp kutusu o mesajı, sohbet listesindeki çöp kutusu bütün sohbeti siler.',
         '**Gelen saldırılara etiket**: saldırıya dokun, **Vali**, **Sahte**, **Temizlik**, **Casus** ya da **Büyük ordu** etiketini seç veya kendi notunu yaz. Etiket listede saldırının yanında görünür ve sadece sen görürsün. **Klana bildir** saldırıyı klan sohbetine yazar.',
         '**Harita işaretleri**: bir köye dokunup en alttaki **Haritada işaretle** bölümünden renk (Hedef, Dikkat, Dost, Mavi, Mor) ve not seç. Haritanın sağındaki **filtre** düğmesiyle haydutları, oyuncuları, klanını, düşmanları ve kervanları gizleyip gösterebilir ya da sadece işaretli köyleri görebilirsin. İşaretlerinin listesi de orada.',
-        '**Toplu işlemler** (Ana Han → Genel bakış → Toplu işlemler): **Toplu asker**de birimi seç, köylerin yanına sayı yaz (ya da **Her köye** yazıp **Doldur**) ve **Hepsini eğit**. **Kaynak gönder**de hedef köyü seç; diğer köylerinin katır ve develeri kaynakları taşır, teslim edince boş döner. Depoya sığmayan kısım geri gelir. Pazar binasından da açılır.',
+        '**Toplu işlemler** (Menü → Toplu işlemler): **Toplu asker**de birimi seç, köylerin yanına sayı yaz (ya da **Her köye** yazıp **Doldur**) ve **Hepsini eğit**. **Kaynak gönder**de hedef köyü seç; diğer köylerinin katır ve develeri kaynakları taşır, teslim edince boş döner. Depoya sığmayan kısım geri gelir. Pazar binasından da açılır.',
         'Oyuncuların çevrimiçi olup olmadığı kimseye gösterilmez; böylece kimse çevrimdışı olduğun anı kollayamaz.']
     ] }
   ];
@@ -4065,9 +4127,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       'In Caravan Wars you own a **caravanserai**. Caravans are the heart of the game: you trade between cities with them and grow rich, while rivals hunt your loaded caravans and you raid and capture theirs.',
       'The game runs in real time. Production, building, training and caravan journeys go on while you are away.',
       '## First steps',
-      ['Follow the quest card in the **Quests** tab at the bottom. "Show" points at the building to tap. Quests give resource rewards; the tab shows a number when one is ready.',
+      ['**Bottom tabs**: Menu, Village, Map, Quests and Account. The **Menu** holds every screen of the game as icons (Market, Clan, Reports, Messages, Rankings...). It has two pages you swipe; with **Edit** you move the icons around. On screens opened from the menu, the **Menu** button on the left takes you back. Gems, Premium, your account, settings and updates are in the **Account** tab.',
+        'Follow the quest card in the **Quests** tab at the bottom. "Show" points at the building to tap. Quests give resource rewards; the tab shows a number when one is ready.',
         'Tap the **Main Hall** in your village to open the **overview**: resources, storehouse, troops, Rally point and movements of all your villages. To upgrade the Main Hall, use the button at the top of the overview.',
-        'Units are trained in their building\'s own screen: tap the **Barracks, Stable, Workshop, Spy Guild** or **Council Hall** and type how many to train.',
+        'Units are trained in their building\'s own screen: tap the **Barracks, Stable, Workshop, Spy Guild** or **Council Hall** and type how many to train. All of them are also together in Menu → **Recruit**.',
         'Upgrade the resource buildings (**Fields, Workshop, Guest Rooms**) and the **Storehouse** first.',
         'Build a **Stable**, train mules, upgrade the **Market** and send your first caravan.',
         'Upgrade the **Main Hall**: each level makes all building 4% faster.',
@@ -4198,19 +4261,19 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Bandits **do not attack villages and do not ambush caravans**. Caravan wars are fought only between players.']
     ] },
     { ic: 'flag', t: 'Clan', s: 'Stronger together', b: [
-      ['Found or join a clan in the Clan tab.',
+      ['Found or join a clan in Menu → **Clan**.',
         'The leader can **invite players**. An invited player joins even if the clan is closed.',
         'Plan together in the clan chat. The leader can write to every member at once with a **circular**.',
         'Clanmates\' villages show in blue on the map.',
-        '**Diplomacy** (the Diplomacy part of the Clan tab): the leader marks other clans as **ally**, **pact** or **enemy**. On the map allies show turquoise, pacts purple and enemies pink-red. The marks do not block attacks; the attack screen warns you.',
+        '**Diplomacy** (Menu → Diplomacy): the leader marks other clans as **ally**, **pact** or **enemy**. On the map allies show turquoise, pacts purple and enemies pink-red. The marks do not block attacks; the attack screen warns you.',
         '**Declaring war**: the leader picks a clan in Diplomacy and taps **Declare war** (tap twice to confirm). Every member of that clan is told, and both sides see each other in the enemy colour on the map. **End the war** removes it.',
         '**Support troops**: tap a clanmate\'s village and choose **Send support**; your troops stand there and defend it if it is attacked. They cannot attack from there. Call them back from the Rally point; the owner can also send them back. Support only goes to clanmates.',
-        '**Rankings** are in the Profile tab: points, clans, trader, plunderer, caravan hunter, spy and conqueror.',
-        '**Clan convoy** (Market tab): someone opens a convoy to a city; while it gathers everyone adds mules, camels, guards and goods. It travels as one big caravan and the guards defend it together. At the city everyone sells their own goods at their own prices; the gold and the animals that survived go back to their owners. If another clan robs the convoy, the loot is shared equally among that clan\'s attackers.',
-        '**World domination**: a clan that holds **70%** of all player villages for **14 days** wins the world. The standing shows at the top of Profile → Rankings. The race starts once the world has 20 player villages.',
-        '**Clan castle** (Clan → Castle): the leader founds it. It has 20 levels and 6 upgrades: production, building speed, training speed, caravan speed, plunder and conquest. Each upgrade level gives every member +1% and cannot pass the castle level. The castle and its upgrades are paid with goods from the castle store.',
+        '**Rankings** are in Menu → Rankings: points, clans, trader, plunderer, caravan hunter, spy and conqueror.',
+        '**Clan convoy** (Menu → Market): someone opens a convoy to a city; while it gathers everyone adds mules, camels, guards and goods. It travels as one big caravan and the guards defend it together. At the city everyone sells their own goods at their own prices; the gold and the animals that survived go back to their owners. If another clan robs the convoy, the loot is shared equally among that clan\'s attackers.',
+        '**World domination**: a clan that holds **70%** of all player villages for **14 days** wins the world. The standing shows at the top of Menu → Rankings. The race starts once the world has 20 player villages.',
+        '**Clan castle** (Menu → Clan castle): the leader founds it. It has 20 levels and 6 upgrades: production, building speed, training speed, caravan speed, plunder and conquest. Each upgrade level gives every member +1% and cannot pass the castle level. The castle and its upgrades are paid with goods from the castle store.',
         '**Castle caravan**: the leader opens it; while it gathers members add mules, camels, guards and goods. When it arrives the goods go into the castle store and the animals and troops go back to their owners. It can be robbed on the way; the robbing clan shares the loot among its members. A clan has one caravan out at a time (convoy or castle caravan).',
-        '**Applications**: if your clan takes applications (closed clan), the Clan tab shows an **Applications** panel where you accept or reject them.',
+        '**Applications**: if your clan takes applications (closed clan), the Clan screen shows an **Applications** panel where you accept or reject them.',
         '**Sharing reports**: open a battle or spy report and tap **Share with my clan**. The report appears as a card in clan chat; your clan mates tap it to see the troops, losses, loot and spy information, and go to the target with **Show on the map**.']
     ] },
     { ic: 'gem', t: 'Gems and Premium', s: 'Speeding up and the Money Changer', b: [
@@ -4218,14 +4281,14 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Building with under 3 minutes left finishes for free.',
         '**Premium**: a build queue of 10 instead of 2. Line up 10 buildings before you sleep.'],
       '## Money Changer',
-      'At the Money Changer in the Market tab you can **turn provisions, materials and gold into gems**, and **buy resources instantly with gems**. There is no daily limit.',
+      'At the Money Changer (Menu → Money Changer) you can **turn provisions, materials and gold into gems**, and **buy resources instantly with gems**. There is no daily limit.',
       ['Pick the number of gems by **sliding the bar** left and right or typing in the box next to it; the Money Changer shows how many resources you give or get. You can also type a resource amount and it is turned into whole gems.',
         '**Prices move**: sell a lot of one resource and it gets cheaper (1 gem takes more of it), buy a lot and it gets dearer. Prices return to normal on their own within a few hours.',
         'Prices follow your villages\' production: normally 1 gem is worth about 15 minutes of that resource\'s production.',
         'The Money Changer keeps 5% of every trade, so selling and buying back never pays.',
         'Bought resources go into your storehouse; without room you cannot buy.'],
       '## Player market',
-      'In the Market tab you trade provisions, materials, gold and goods with other players. What you offer is locked until the offer is gone; when someone accepts, both sides receive theirs by caravan.',
+      'In the Market (Menu → Market) you trade provisions, materials, gold and goods with other players. What you offer is locked until the offer is gone; when someone accepts, both sides receive theirs by caravan.',
       ['The two sides of a trade can differ in value by **at most 2 times** (provisions, materials and gold count 1, goods count their price), so free resources cannot be pushed to another account.',
         '**Offer history**: your last 30 posted, withdrawn, taken and sold offers.']
     ] },
@@ -4240,12 +4303,12 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Watch your rivals\' caravan routes: a loaded caravan is the sweetest loot.',
         'Talk to your clan; attack together and guard each other\'s caravans.',
         'After joining you can change your player name **at most twice**.',
-        'If you spot a bug, use **Report a bug** in Settings to write to the admin.',
-        'When the game is updated, what changed is shown once; read the last 5 updates in Settings → **Updates**.',
+        'If you spot a bug, use **Report a bug** in the Account tab to write to the admin.',
+        'When the game is updated, what changed is shown once; read the last 5 updates in Account → **Updates**.',
         'The newest 15 reports are kept; delete any report you open with **Delete report**. In private messages the bin next to a message deletes it, and the bin in the conversation list deletes the whole conversation.',
         '**Tag incoming attacks**: tap an attack and pick **Governor**, **Fake**, **Clearing**, **Spy** or **Big army**, or write your own note. The tag shows next to the attack in the list, and only you see it. **Tell my clan** posts the attack in clan chat.',
         '**Map marks**: tap a village and pick a colour (Target, Careful, Friend, Blue, Purple) and a note under **Mark on the map** at the bottom. The **filter** button on the right of the map hides or shows bandits, players, your clan, enemies and caravans, or shows only marked villages. Your list of marks is there too.',
-        '**Mass actions** (Main Hall → Overview → Mass actions): in **Mass recruit** pick a unit, write a number next to your villages (or write **Per village** and tap **Fill in**) and tap **Train all**. In **Send resources** pick the target village; the mules and camels of your other villages carry the resources and walk back empty. Whatever does not fit in the storehouse comes back. You can also open it from the Market.',
+        '**Mass actions** (Menu → Mass actions): in **Mass recruit** pick a unit, write a number next to your villages (or write **Per village** and tap **Fill in**) and tap **Train all**. In **Send resources** pick the target village; the mules and camels of your other villages carry the resources and walk back empty. Whatever does not fit in the storehouse comes back. You can also open it from the Market.',
         'Nobody is shown whether a player is online, so nobody can wait for the moment you go offline.']
     ] }
   ];
@@ -7106,6 +7169,225 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
 
 </script>
 <script>
+/* Kervan Savaşları — coloured menu and tab icons, drawn by code (our own historical theme) */
+(function (root) {
+  const O = 'stroke="#3b2412" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"';
+  const o = 'stroke="#3b2412" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"';
+  const G = (id, a, b, x2, y2) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2 == null ? 0 : x2}" y2="${y2 == null ? 1 : y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+  const DEFS = `<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs>
+    ${G('maGold', '#ffe58a', '#c98712')}${G('maGoldS', '#fff1b8', '#d9a52a', 1, 1)}${G('maRed', '#ff7a5c', '#a3201a')}${G('maTeal', '#5fd8c6', '#0a6a61')}
+    ${G('maBlue', '#7ab4ff', '#1d4ea6')}${G('maWood', '#d39556', '#7a4520')}${G('maWoodH', '#c98a4b', '#7a4a22', 1, 0)}${G('maParch', '#fff6dc', '#e2c48a')}
+    ${G('maStone', '#e6e0d2', '#9b9283')}${G('maIron', '#f2f5f7', '#7e8b97')}${G('maGreen', '#8fdc72', '#2c7a2f')}${G('maPurple', '#d2a8ff', '#5a2a9c')}
+    ${G('maLeather', '#c0703a', '#6a3214')}${G('maCloth', '#fff7ea', '#e3d2b6')}${G('maSilver', '#ffffff', '#a6b0b8')}${G('maBronze', '#f2b27a', '#9a5a25')}
+    ${G('maDark', '#5b3a22', '#2b190c')}${G('maSand', '#f4d99a', '#c99b4c')}
+    <radialGradient id="maShine" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <filter id="maSh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.3" flood-color="#1b0f05" flood-opacity=".38"/></filter>
+  </defs></svg>`;
+  const shadow = (cx, cy, rx) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${(rx * 0.22).toFixed(1)}" fill="#1b0f05" opacity=".18"/>`;
+  const seal = (cx, cy, r, fill) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${fill || 'maRed'})" ${o}/><circle cx="${cx}" cy="${cy}" r="${(r * 0.55).toFixed(1)}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1"/><circle cx="${cx - r * 0.35}" cy="${cy - r * 0.35}" r="${(r * 0.25).toFixed(1)}" fill="#fff" opacity=".35"/>`;
+  const han = s => `${shadow(32, 57, 26)}
+    <rect x="6" y="24" width="9" height="31" fill="url(#maStone)" ${O}/><rect x="49" y="24" width="9" height="31" fill="url(#maStone)" ${O}/>
+    <path d="M5 25l5.5-8 5.5 8z" fill="url(#maRed)" ${O}/><path d="M48 25l5.5-8 5.5 8z" fill="url(#maRed)" ${O}/>
+    <rect x="12" y="32" width="40" height="23" fill="url(#maStone)" ${O}/>
+    <path d="M12 32v-3h4v3M19 32v-3h4v3M41 32v-3h4v3M48 32v-3h4v3" fill="url(#maStone)" ${o}/>
+    <rect x="21" y="26" width="22" height="7" fill="url(#maSand)" ${O}/>
+    <path d="M20 26.5a12 12 0 0 1 24 0z" fill="url(#maTeal)" ${O}/><path d="M24 23a8 8 0 0 1 6-5" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M32 14.5v-4" ${O}/><circle cx="32" cy="9.5" r="2" fill="url(#maGold)" ${o}/>
+    <path d="M26.5 55V45a5.5 5.5 0 0 1 11 0v10z" fill="url(#maDark)" ${O}/><path d="M32 45v10" stroke="#8a5a30" stroke-width="1"/>
+    <rect x="16" y="38" width="4" height="5" rx="2" fill="#3b2412"/><rect x="44" y="38" width="4" height="5" rx="2" fill="#3b2412"/>
+    ${s ? '' : `<path d="M53.5 17V9" ${O}/><path d="M53.5 9h7l-2 2.2 2 2.2h-7z" fill="url(#maTeal)" ${o}/>`}`;
+  const IC = {
+    main: han(),
+    recruit: `${shadow(32, 58, 22)}
+      <path d="M11 55L51 11" stroke="#6a3c18" stroke-width="3.4" stroke-linecap="round"/><path d="M11 55L51 11" stroke="url(#maWood)" stroke-width="2"/>
+      <path d="M53 9l-1-8-5 6z" fill="url(#maIron)" ${o} transform="rotate(-2 51 8)"/>
+      <path d="M53 55L13 11" stroke="#6a3c18" stroke-width="3.4" stroke-linecap="round"/><path d="M53 55L13 11" stroke="url(#maWood)" stroke-width="2"/>
+      <path d="M11 9l1-8 5 6z" fill="url(#maIron)" ${o}/>
+      <circle cx="32" cy="36" r="17" fill="url(#maRed)" ${O}/><circle cx="32" cy="36" r="17" fill="none" stroke="url(#maGold)" stroke-width="3.2"/><circle cx="32" cy="36" r="18.6" fill="none" stroke="#3b2412" stroke-width="1"/>
+      ${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<circle cx="${(32 + 12 * Math.cos(a * Math.PI / 180)).toFixed(1)}" cy="${(36 + 12 * Math.sin(a * Math.PI / 180)).toFixed(1)}" r="1.3" fill="url(#maGold)"/>`).join('')}
+      <circle cx="32" cy="36" r="6" fill="url(#maIron)" ${O}/><circle cx="30" cy="34" r="2" fill="#fff" opacity=".7"/><ellipse cx="26" cy="29" rx="7" ry="5" fill="url(#maShine)" opacity=".6"/>`,
+    rally: `${shadow(32, 56, 25)}
+      <path d="M9 54Q9 33 32 28Q55 33 55 54z" fill="url(#maCloth)" ${O}/>
+      <path d="M12 44Q32 38 52 44" fill="none" stroke="#c0392b" stroke-width="3"/><path d="M10.5 50Q32 44 53.5 50" fill="none" stroke="#c0392b" stroke-width="2"/>
+      <path d="M15 34Q32 25 49 34" fill="none" stroke="#c0392b" stroke-width="2.4"/>
+      <path d="M26 54l6-14 6 14z" fill="url(#maDark)" ${O}/>
+      <path d="M32 28V7" stroke="#6a3c18" stroke-width="2.4" stroke-linecap="round"/><circle cx="32" cy="6.5" r="2" fill="url(#maGold)" ${o}/>
+      <path d="M33 9h15l-4 4 4 4H33z" fill="url(#maTeal)" ${O}/>`,
+    mail: `${shadow(32, 54, 24)}
+      <path d="M8 18h48v30H8z" fill="url(#maParch)" ${O}/>
+      <path d="M8 18l24 18 24-18" fill="none" ${O}/><path d="M8 48l18-15M56 48L38 33" fill="none" stroke="#a37a44" stroke-width="1.1"/>
+      <path d="M26 41l-3 10 5-3 2 5 2-11z" fill="url(#maRed)" ${o}/>
+      ${seal(32, 37, 7)}`,
+    reports: `${shadow(32, 60, 20)}
+      <rect x="15" y="11" width="34" height="42" fill="url(#maParch)" ${O}/>
+      <path d="M20 20h24M20 25.5h24M20 31h18M20 36.5h22M20 42h14" stroke="#9a7444" stroke-width="1.6" stroke-linecap="round"/>
+      <rect x="11" y="6" width="42" height="8" rx="4" fill="url(#maSand)" ${O}/><circle cx="11" cy="10" r="3" fill="url(#maWood)" ${o}/><circle cx="53" cy="10" r="3" fill="url(#maWood)" ${o}/>
+      <rect x="11" y="50" width="42" height="8" rx="4" fill="url(#maSand)" ${O}/><circle cx="11" cy="54" r="3" fill="url(#maWood)" ${o}/><circle cx="53" cy="54" r="3" fill="url(#maWood)" ${o}/>
+      <path d="M41 44l-2 10 3.5-2.5 2 3.5 1-10z" fill="url(#maRed)" ${o}/>${seal(43, 44, 5)}`,
+    clan: `${shadow(26, 60, 14)}
+      <path d="M17 59V8" stroke="#5a3214" stroke-width="3.6" stroke-linecap="round"/><path d="M17 59V8" stroke="url(#maWoodH)" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="17" cy="6" r="3" fill="url(#maGold)" ${o}/>
+      <path d="M19 10h35l-7 12 7 12H19z" fill="url(#maTeal)" ${O}/>
+      <path d="M19 13h31M19 31h31" stroke="url(#maGold)" stroke-width="1.8"/>
+      <circle cx="31" cy="22" r="5.5" fill="url(#maGold)" ${o}/>${[0, 60, 120, 180, 240, 300].map(a => `<path d="M${(31 + 7 * Math.cos(a * Math.PI / 180)).toFixed(1)} ${(22 + 7 * Math.sin(a * Math.PI / 180)).toFixed(1)}l${(2.5 * Math.cos(a * Math.PI / 180)).toFixed(1)} ${(2.5 * Math.sin(a * Math.PI / 180)).toFixed(1)}" stroke="#ffd34d" stroke-width="1.6" stroke-linecap="round"/>`).join('')}
+      <path d="M19 34c6 6 14 6 20 2" fill="none" stroke="#3b2412" stroke-width=".8" opacity=".35"/>`,
+    chat: `${shadow(32, 58, 22)}
+      <path d="M8 12h32a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H20l-7 6 1-6h-6a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z" fill="url(#maParch)" ${O}/>
+      <circle cx="16" cy="23" r="2" fill="#9a7444"/><circle cx="24" cy="23" r="2" fill="#9a7444"/><circle cx="32" cy="23" r="2" fill="#9a7444"/>
+      <path d="M26 30h28a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4h-4l1 6-7-6H26a4 4 0 0 1-4-4V34a4 4 0 0 1 4-4z" fill="url(#maTeal)" ${O}/>
+      <path d="M28 37h22M28 43h14" stroke="#e8fffb" stroke-width="2" stroke-linecap="round"/>`,
+    inc: `${shadow(40, 58, 18)}
+      <path d="M40 22l16 5v12c0 9-7 14-16 18-9-4-16-9-16-18V27z" fill="url(#maIron)" ${O}/><path d="M40 26v27c-6-3-12-7-12-14V30z" fill="url(#maRed)" opacity=".9"/>
+      ${[[6, 8, 33, 33], [4, 22, 29, 42], [16, 4, 38, 30]].map(([x1, y1, x2, y2]) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#5a3214" stroke-width="2.4" stroke-linecap="round"/><path d="M${x2} ${y2}l-4.5-1 1-4.5z" fill="url(#maIron)" ${o} transform="rotate(0)"/><path d="M${x1} ${y1}l5 1.5-1.5 2.5zM${x1} ${y1}l1.5 5 2.5-1.5z" fill="url(#maRed)" ${o}/>`).join('')}`,
+    rank: `${shadow(32, 58, 26)}
+      <rect x="22" y="26" width="20" height="30" fill="url(#maGold)" ${O}/><rect x="6" y="36" width="17" height="20" fill="url(#maSilver)" ${O}/><rect x="41" y="42" width="17" height="14" fill="url(#maBronze)" ${O}/>
+      <text x="32" y="47" font-family="Georgia,serif" font-weight="700" font-size="15" text-anchor="middle" fill="#6b4200">1</text>
+      <text x="14.5" y="52" font-family="Georgia,serif" font-weight="700" font-size="11" text-anchor="middle" fill="#4f5a63">2</text>
+      <text x="49.5" y="53.5" font-family="Georgia,serif" font-weight="700" font-size="10" text-anchor="middle" fill="#6a3a12">3</text>
+      <path d="M24 20c-4-3-4-8-1-11M40 20c4-3 4-8 1-11" fill="none" stroke="#2c7a2f" stroke-width="2.2" stroke-linecap="round"/>
+      ${[[22.5, 16], [21.5, 12], [23, 9], [41.5, 16], [42.5, 12], [41, 9]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="2.4" ry="1.3" fill="url(#maGreen)" transform="rotate(${x < 32 ? -40 : 40} ${x} ${y})"/>`).join('')}
+      <circle cx="32" cy="15" r="5" fill="url(#maGold)" ${o}/><path d="M30 14.5l1.5 1.8 3-3.5" fill="none" stroke="#6b4200" stroke-width="1.4" stroke-linecap="round"/>`,
+    profile: `${shadow(32, 60, 20)}
+      <circle cx="32" cy="32" r="25" fill="url(#maGold)" ${O}/><circle cx="32" cy="32" r="20" fill="url(#maParch)" ${O}/>
+      <path d="M17 47c2-8 8-11 15-11s13 3 15 11a20 20 0 0 1-30 0z" fill="url(#maLeather)" ${o}/>
+      <circle cx="32" cy="27" r="7.5" fill="#e6b98a" ${o}/>
+      <path d="M23.5 25c0-8 17-8 17 0-3-1.5-14-1.5-17 0z" fill="url(#maRed)" ${o}/><path d="M24 25.2h16" stroke="#3b2412" stroke-width=".8"/>
+      <path d="M27 31.5c2.5 2 7.5 2 10 0" fill="#5a3214" opacity=".8"/>
+      <ellipse cx="24" cy="20" rx="9" ry="6" fill="url(#maShine)" opacity=".5"/>`,
+    overview: `${shadow(32, 59, 16)}
+      <path d="M21 58l3-36h16l3 36z" fill="url(#maStone)" ${O}/>
+      <path d="M19 22h26v-6h-4v3h-4v-3h-4v3h-4v-3h-4v3h-2v-3h-4z" fill="url(#maStone)" ${O}/>
+      <path d="M18 22h28" ${O}/><path d="M27 58v-9a5 5 0 0 1 10 0v9z" fill="url(#maDark)" ${O}/>
+      <rect x="29.5" y="28" width="5" height="8" rx="2.5" fill="#3b2412"/><rect x="29.5" y="38" width="5" height="5" rx="2.5" fill="#3b2412" opacity=".8"/>
+      <path d="M32 16V5" stroke="#5a3214" stroke-width="2" stroke-linecap="round"/><path d="M33 5h12l-3 3.5 3 3.5H33z" fill="url(#maRed)" ${o}/>
+      <path d="M24.5 26l-1.5 30" stroke="#fff" stroke-opacity=".45" stroke-width="1.6"/>`,
+    market: `${shadow(32, 59, 20)}
+      <path d="M32 12v42" stroke="#6b4200" stroke-width="3.6" stroke-linecap="round"/><path d="M32 12v42" stroke="url(#maGold)" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M22 58h20l-3-5H25z" fill="url(#maWood)" ${O}/>
+      <path d="M10 17h44" stroke="#6b4200" stroke-width="3.4" stroke-linecap="round"/><path d="M10 17h44" stroke="url(#maGold)" stroke-width="2"/>
+      <circle cx="32" cy="12" r="3.2" fill="url(#maGold)" ${o}/>
+      <path d="M10 17L4 36M10 17l6 19M54 17l-6 19M54 17l6 19" stroke="#6b4200" stroke-width="1.1"/>
+      <path d="M3 36h14a7 4 0 0 1-14 0z" fill="url(#maGold)" ${O}/><path d="M47 36h14a7 4 0 0 1-14 0z" fill="url(#maGold)" ${O}/>
+      <ellipse cx="8.5" cy="34" rx="3.2" ry="1.4" fill="url(#maGoldS)" ${o}/><ellipse cx="11.5" cy="32.5" rx="3.2" ry="1.4" fill="url(#maGoldS)" ${o}/>
+      <path d="M49 36c1-5 4-7 5-7s4 2 5 7z" fill="url(#maRed)" ${o}/>`,
+    trade: `${shadow(32, 58, 25)}
+      <path d="M13 40c0-9 6-14 14-14 3-7 9-8 12-1 6 1 9 6 9 12l-2 4H14z" fill="url(#maSand)" ${O}/>
+      <path d="M46 34c2-4 3-10 2-15l3-3c3 0 5 1 6 3l-1 2-4 1c0 5-1 10-3 14z" fill="url(#maSand)" ${O}/>
+      <circle cx="54" cy="18" r=".9" fill="#3b2412"/>
+      <path d="M17 41l-1 15M23 42l1 14M40 42l-1 14M46 40l2 16" stroke="#9a6a2a" stroke-width="3.2" stroke-linecap="round"/><path d="M17 41l-1 15M23 42l1 14M40 42l-1 14M46 40l2 16" stroke="url(#maSand)" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M22 26h20l2 10H20z" fill="url(#maRed)" ${O}/><path d="M22 30h21" stroke="url(#maGold)" stroke-width="1.6"/>
+      <rect x="17" y="30" width="7" height="10" rx="2" fill="url(#maTeal)" ${o}/><rect x="40" y="30" width="7" height="10" rx="2" fill="url(#maPurple)" ${o}/>
+      <path d="M13 38c-3 1-4 4-4 7" fill="none" ${o}/>`,
+    ledger: `${shadow(32, 56, 25)}
+      <path d="M5 48l27 4 27-4V18L32 22 5 18z" fill="url(#maLeather)" ${O}/>
+      <path d="M8 44l24 4V20L8 16z" fill="url(#maParch)" ${O}/><path d="M56 44l-24 4V20l24-4z" fill="url(#maParch)" ${O}/>
+      <path d="M12 23l15 2M12 28l15 2M12 33l12 1.6M37 25l15-2M37 30l15-2M37 35l10-1.4" stroke="#9a7444" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M42 46L58 6c2 3 1 9-2 13l-8 21z" fill="url(#maCloth)" ${o}/><path d="M42 46l15-36" stroke="#6a3c18" stroke-width="1"/><path d="M42 46l-1.5 5" stroke="#3b2412" stroke-width="1.6" stroke-linecap="round"/>`,
+    gemx: `${shadow(30, 58, 24)}
+      ${[50, 44, 38, 32].map((y, i) => `<ellipse cx="22" cy="${y}" rx="14" ry="5" fill="url(#maGold)" ${o}/><path d="M8 ${y}v-3.5M36 ${y}v-3.5" stroke="#3b2412" stroke-width="1.1"/><ellipse cx="22" cy="${y - 3.5}" rx="14" ry="5" fill="url(#maGoldS)" ${o}/>`).join('')}
+      <path d="M17 28.5h10" stroke="#a36c0c" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M41 30l6-8h10l6 8-11 17z" fill="url(#maPurple)" ${O} transform="translate(-4 4)"/><path d="M37 34h22M43 26l4 8 4-8M47 34l5 17M53 26l-2 8" fill="none" stroke="#f1e2ff" stroke-width=".9" opacity=".8"/>`,
+    mass: `${shadow(32, 58, 25)}
+      <rect x="7" y="10" width="50" height="44" rx="3" fill="none" stroke="#5a3214" stroke-width="5.5"/><rect x="7" y="10" width="50" height="44" rx="3" fill="none" stroke="url(#maWood)" stroke-width="3.5"/>
+      <rect x="10" y="13" width="44" height="38" fill="url(#maParch)" opacity=".55"/>
+      ${[21, 32, 43].map(y => `<path d="M10 ${y}h44" stroke="#7e8b97" stroke-width="1.6"/>`).join('')}
+      ${[[21, [14, 19, 24, 40], 'maRed'], [32, [14, 19, 36, 41, 46], 'maTeal'], [43, [14, 30, 35, 40], 'maGold']].map(([y, xs, c]) => xs.map(x => `<ellipse cx="${x}" cy="${y}" rx="2.8" ry="3.6" fill="url(#${c})" ${o}/>`).join('')).join('')}`,
+    sim: `${shadow(32, 58, 26)}
+      <path d="M32 26L58 40 32 54 6 40z" fill="url(#maSand)" ${O}/>
+      <path d="M19 33l26 14M25.5 29.5l26 14M12.5 36.5l26 14M45 33L19 47M38.5 29.5l-26 14M51.5 36.5l-26 14" stroke="#9a7444" stroke-width=".9"/>
+      <path d="M17 43c0-3 1-5 2-6a3.4 3.4 0 1 1 4 0c1 1 2 3 2 6z" fill="url(#maRed)" ${O}/>
+      <path d="M38 36c0-3 1-5 2-6a3.4 3.4 0 1 1 4 0c1 1 2 3 2 6z" fill="url(#maBlue)" ${O}/>
+      <path d="M28 33c0-3 1-5 2-6a3.4 3.4 0 1 1 4 0c1 1 2 3 2 6z" fill="url(#maRed)" ${O} transform="translate(-2 -6) scale(1)"/>
+      <path d="M23 13l18 14M41 13L23 27" stroke="#5a3214" stroke-width="2.6" stroke-linecap="round"/><path d="M23 13l18 14M41 13L23 27" stroke="url(#maIron)" stroke-width="1.4" stroke-linecap="round"/>`,
+    marks: `${shadow(32, 58, 26)}
+      <path d="M5 16l17-5 20 5 17-5v38l-17 5-20-5-17 5z" fill="url(#maParch)" ${O}/>
+      <path d="M22 11v38M42 16v38" stroke="#b9945a" stroke-width="1.1"/>
+      <path d="M10 42c6-2 6-10 14-12s10 4 16 1" fill="none" stroke="#a0522d" stroke-width="1.8" stroke-dasharray="2.5 2.5" stroke-linecap="round"/>
+      <path d="M12 22c3 1 5 0 6-2M48 40c2-2 5-2 7-1" fill="none" stroke="#2f7d9a" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M44 34s-8-8-8-13a8 8 0 0 1 16 0c0 5-8 13-8 13z" fill="url(#maRed)" ${O}/><circle cx="44" cy="21" r="3" fill="#fff6dc" ${o}/>`,
+    castle: `${shadow(32, 58, 27)}
+      <rect x="4" y="22" width="12" height="34" fill="url(#maStone)" ${O}/><rect x="48" y="22" width="12" height="34" fill="url(#maStone)" ${O}/>
+      <path d="M3 23l7-12 7 12zM47 23l7-12 7 12z" fill="url(#maTeal)" ${O}/>
+      <rect x="15" y="30" width="34" height="26" fill="url(#maStone)" ${O}/>
+      <path d="M15 30v-4h5v4M24 30v-4h5v4M35 30v-4h5v4M44 30v-4h5v4" fill="url(#maStone)" ${o}/>
+      <path d="M26 56V45a6 6 0 0 1 12 0v11z" fill="url(#maDark)" ${O}/><path d="M26 49h12M30 44v12M34 44v12" stroke="#a37a44" stroke-width=".9"/>
+      <rect x="8" y="32" width="4" height="6" rx="2" fill="#3b2412"/><rect x="52" y="32" width="4" height="6" rx="2" fill="#3b2412"/>
+      <path d="M32 26V12" stroke="#5a3214" stroke-width="2" stroke-linecap="round"/><path d="M33 12h13l-3 3.5 3 3.5H33z" fill="url(#maGold)" ${o}/>`,
+    dip: `${shadow(32, 56, 26)}
+      <path d="M8 22h44v22H8z" fill="url(#maParch)" ${O}/>
+      <rect x="4" y="19" width="8" height="28" rx="4" fill="url(#maSand)" ${O}/><rect x="48" y="19" width="8" height="28" rx="4" fill="url(#maSand)" ${O}/>
+      <path d="M16 28h24M16 33h22M16 38h14" stroke="#9a7444" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M26 44l-3 10 4-2 2 4 1-12zM40 44l-1 12 2.5-3.5 3.5 2.5-2-11z" fill="url(#maRed)" ${o}/>
+      ${seal(28, 44, 5)}${seal(40, 44, 5, 'maBlue')}
+      <path d="M44 34L60 6c1.5 3 .5 8-2 11l-9 16z" fill="url(#maCloth)" ${o}/><path d="M44 34l14-26" stroke="#6a3c18" stroke-width=".9"/>`,
+    book: `${shadow(32, 58, 22)}
+      <path d="M14 8h32a4 4 0 0 1 4 4v42H18a4 4 0 0 1-4-4z" fill="url(#maLeather)" ${O}/>
+      <path d="M18 54a4 4 0 0 1 0-8h32" fill="url(#maParch)" ${O}/>
+      <rect x="21" y="15" width="22" height="10" rx="1.5" fill="none" stroke="url(#maGold)" stroke-width="1.8"/>
+      <path d="M25 20h14" stroke="url(#maGold)" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M46 8v38h4V12" fill="url(#maGold)" opacity=".0"/>
+      <path d="M14 12l6-4M50 12l-4-4" stroke="url(#maGold)" stroke-width="2.4" stroke-linecap="round"/>
+      <rect x="44" y="28" width="9" height="7" rx="1.5" fill="url(#maGold)" ${o}/>
+      <path d="M17 11c-1 10-1 26 0 33" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" fill="none"/>`,
+    bug: `${shadow(30, 58, 22)}
+      <path d="M10 8h30l8 8v40H10z" fill="url(#maParch)" ${O}/><path d="M40 8v8h8" fill="url(#maSand)" ${O}/>
+      <path d="M16 22h20M16 28h24M16 34h18M16 40h12" stroke="#9a7444" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="44" cy="46" r="11" fill="url(#maRed)" ${O}/><path d="M44 39.5v8" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="44" cy="52" r="1.8" fill="#fff"/>`,
+    settings: `${shadow(32, 60, 20)}
+      <path d="M28 8a4 4 0 1 1 8 0" fill="none" stroke="url(#maGold)" stroke-width="2.6"/><rect x="29" y="8" width="6" height="5" fill="url(#maGold)" ${o}/>
+      <circle cx="32" cy="36" r="23" fill="url(#maGold)" ${O}/><circle cx="32" cy="36" r="17.5" fill="url(#maBronze)" ${O}/>
+      ${Array.from({ length: 24 }, (_, i) => { const a = i * 15 * Math.PI / 180, r1 = 19.5, r2 = i % 2 ? 21 : 22.3; return `<path d="M${(32 + r1 * Math.cos(a)).toFixed(1)} ${(36 + r1 * Math.sin(a)).toFixed(1)}L${(32 + r2 * Math.cos(a)).toFixed(1)} ${(36 + r2 * Math.sin(a)).toFixed(1)}" stroke="#6b4200" stroke-width="1"/>`; }).join('')}
+      <circle cx="32" cy="36" r="11" fill="none" stroke="url(#maGoldS)" stroke-width="2.2"/>
+      <path d="M17 36h30M32 21v30" stroke="url(#maGoldS)" stroke-width="1.6"/>
+      <path d="M21 26l22 20" stroke="#5a3214" stroke-width="3.2" stroke-linecap="round"/><path d="M21 26l22 20" stroke="url(#maGoldS)" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="32" cy="36" r="2.6" fill="url(#maIron)" ${o}/><ellipse cx="23" cy="25" rx="9" ry="6" fill="url(#maShine)" opacity=".55"/>`,
+    pouch: `${shadow(32, 59, 20)}
+      <path d="M22 18c-9 6-14 15-13 25 1 9 10 14 23 14s22-5 23-14c1-10-4-19-13-25z" fill="url(#maLeather)" ${O}/>
+      <path d="M22 18c3-3 17-3 20 0l-3 4H25z" fill="url(#maLeather)" ${O}/><path d="M22 20c6 3 14 3 20 0" stroke="url(#maGold)" stroke-width="2.4" fill="none"/>
+      <path d="M24 12c2 3 3 5 3 7M40 12c-2 3-3 5-3 7" stroke="#5a3214" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="20" cy="15" rx="6" ry="3" fill="url(#maGold)" ${o} transform="rotate(-20 20 15)"/><ellipse cx="44" cy="14" rx="6" ry="3" fill="url(#maGoldS)" ${o} transform="rotate(15 44 14)"/>
+      <circle cx="32" cy="40" r="7" fill="url(#maGold)" ${o}/><path d="M32 36v8M29.5 38h4a2 2 0 0 1 0 4h-4" stroke="#6b4200" stroke-width="1.3" fill="none"/>
+      <ellipse cx="22" cy="34" rx="5" ry="9" fill="url(#maShine)" opacity=".45"/>`,
+    crown: `${shadow(32, 56, 24)}
+      <path d="M10 46L6 18l14 12 12-18 12 18 14-12-4 28z" fill="url(#maGold)" ${O}/>
+      <rect x="9" y="45" width="46" height="8" rx="2" fill="url(#maGold)" ${O}/>
+      <circle cx="32" cy="49" r="2.6" fill="url(#maRed)" ${o}/><circle cx="20" cy="49" r="2.2" fill="url(#maTeal)" ${o}/><circle cx="44" cy="49" r="2.2" fill="url(#maTeal)" ${o}/>
+      <circle cx="6" cy="17" r="2.6" fill="url(#maGoldS)" ${o}/><circle cx="32" cy="11" r="2.8" fill="url(#maGoldS)" ${o}/><circle cx="58" cy="17" r="2.6" fill="url(#maGoldS)" ${o}/>
+      <path d="M32 24l3.5 7-3.5 7-3.5-7z" fill="url(#maPurple)" ${o}/><ellipse cx="20" cy="33" rx="6" ry="4" fill="url(#maShine)" opacity=".5"/>`,
+    hour: `${shadow(32, 60, 18)}
+      <rect x="14" y="5" width="36" height="6" rx="2" fill="url(#maWood)" ${O}/><rect x="14" y="53" width="36" height="6" rx="2" fill="url(#maWood)" ${O}/>
+      <path d="M17 11v4M47 11v4M17 49v4M47 49v4" stroke="#5a3214" stroke-width="2.6"/>
+      <path d="M20 11h24c0 10-8 14-9 21 1 7 9 11 9 21H20c0-10 8-14 9-21-1-7-9-11-9-21z" fill="#eaf6ff" fill-opacity=".55" ${O}/>
+      <path d="M25 19h14c-2 4-5 6-7 9-2-3-5-5-7-9zM23 51c1-5 5-8 9-9 4 1 8 4 9 9z" fill="url(#maSand)"/><path d="M32 30v12" stroke="#d9a75a" stroke-width="1.4" stroke-dasharray="1.5 1.5"/>
+      <path d="M23 13c0 6 4 10 6 14" stroke="#fff" stroke-opacity=".7" stroke-width="1.4" fill="none"/>`,
+    // tab bar
+    nmenu: `<rect x="7" y="7" width="23" height="23" rx="4" fill="url(#maTeal)" ${O}/><rect x="34" y="7" width="23" height="23" rx="4" fill="url(#maGold)" ${O}/>
+      <rect x="7" y="34" width="23" height="23" rx="4" fill="url(#maRed)" ${O}/><rect x="34" y="34" width="23" height="23" rx="4" fill="url(#maBlue)" ${O}/>
+      ${[[18.5, 18.5], [45.5, 18.5], [18.5, 45.5], [45.5, 45.5]].map(([x, y]) => `<path d="M${x} ${y - 7}l2.5 4.5 4.5 2.5-4.5 2.5-2.5 4.5-2.5-4.5-4.5-2.5 4.5-2.5z" fill="#fff" opacity=".8"/>`).join('')}`,
+    nvil: han(true),
+    nmap: `${shadow(32, 58, 26)}
+      <path d="M5 14l17-5 20 5 17-5v40l-17 5-20-5-17 5z" fill="url(#maParch)" ${O}/>
+      <path d="M22 9v40M42 14v40" stroke="#b9945a" stroke-width="1.1"/>
+      <circle cx="32" cy="31" r="10" fill="none" stroke="#a0522d" stroke-width="1.4"/>
+      <path d="M32 18l3 13-3 13-3-13z" fill="url(#maRed)" ${o}/><path d="M19 31l13-3 13 3-13 3z" fill="url(#maTeal)" ${o}/>
+      <circle cx="32" cy="31" r="1.8" fill="url(#maGold)" ${o}/>`,
+    nquest: `${shadow(32, 60, 20)}
+      <rect x="15" y="11" width="34" height="42" fill="url(#maParch)" ${O}/>
+      <rect x="11" y="6" width="42" height="8" rx="4" fill="url(#maSand)" ${O}/><rect x="11" y="50" width="42" height="8" rx="4" fill="url(#maSand)" ${O}/>
+      <path d="M20 22h12M20 30h10M20 38h12" stroke="#9a7444" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="42" cy="32" r="9" fill="url(#maGreen)" ${O}/><path d="M37.5 32l3.2 3.4 6-7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+    nacc: `${shadow(32, 60, 20)}
+      <circle cx="21" cy="21" r="13" fill="url(#maGold)" ${O}/><circle cx="21" cy="21" r="6" fill="url(#maDark)" ${O}/>
+      <path d="M30 30l22 22" stroke="#6b4200" stroke-width="7" stroke-linecap="round"/><path d="M30 30l22 22" stroke="url(#maGold)" stroke-width="4.6" stroke-linecap="round"/>
+      <path d="M42 42l6-6 4 4-6 6M48 48l5-5 3 3-5 5" fill="url(#maGold)" ${O}/>
+      <ellipse cx="16" cy="15" rx="6" ry="4" fill="url(#maShine)" opacity=".7"/>`
+  };
+  const svg = (k, cls) => `<svg class="${cls || 'mi'}" viewBox="0 0 64 64" aria-hidden="true"><g filter="url(#maSh)">${IC[k] || ''}</g></svg>`;
+  root.KMENU = { DEFS, IC, svg };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
 /* Kervan Savaşları — mobile UI */
 (function () {
   'use strict';
@@ -7344,14 +7626,11 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (pinc && (!inc || pinc.t1 < inc.t1)) { al.hidden = false; al.innerHTML = `${ico('warn')}<span>${npi > 1 ? esc(t('incBanner', { n: npi })) + ' · ' : ''}${esc(t(pinc.tc != null ? 'pCvIncoming' : 'pIncoming', { from: pinc.fromN, base: pTargetName(pinc) }))}</span><b>${dur(pinc.t1 - T)}</b>`; }
     else if (inc) { al.hidden = false; al.innerHTML = `${ico('warn')}<span>${esc(t('raidIncoming', { base: baseName(G.base(S, inc.tgt.id)) }))}</span><b>${dur(inc.t1 - T)}</b>`; }
     else al.hidden = true;
-    const cb = $('#nb-clan');
-    if (cb) { const n = clanBadge(); cb.hidden = !n; cb.textContent = n > 9 ? '9+' : n; }
-    const unread = S.reports.filter(r => !r.read).length;
-    const bd = $('#nb-rep'); bd.textContent = unread > 9 ? '9+' : unread; bd.hidden = !unread;
+    const unread = S.reports.filter(r => !r.read).length, dmN = K && K.st === 'on' && S.pname ? K.unreadDM(S) : 0;
+    const mb = $('#nb-menu'); if (mb) { const n = unread + clanBadge() + dmN; mb.hidden = !n; mb.textContent = n > 99 ? '99+' : n; }
+    if (ui.view === 'menu') updMenuBadges();
     const q = G.quest(S), qn = (q && q.done ? 1 : 0) + G.sideQuests(S).filter(x => x.done).length, qb = $('#nb-q');
     if (qb) { qb.hidden = !qn; qb.textContent = qn > 9 ? '9+' : qn; }
-    const pb = $('#nb-prof');
-    if (pb) { const n = K && K.st === 'on' && S.pname ? K.unreadDM(S) : 0; pb.hidden = !n; pb.textContent = n > 9 ? '9+' : n; }
   }
 
   // ---------- incoming attacks (like Tribal Wars): who, from which village, to which village, when; and the
@@ -7386,13 +7665,120 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (x.tb != null) return baseName(G.base(S, x.tb));
     const m = S.moves.find(y => y.id === x.tc); return m ? t('cvTo', { c: cn(m.tgt.id) }) : t('caravan');
   }
-  function clanBadge() {
+  function clanReqN() {
     if (!K || K.st === 'none') return 0;
     const cid = K.myClan(); if (!cid) return K.myInvites().length;
-    let n = K.isLead() ? Object.values(K.Q).filter(q => q.cid === cid).length : 0;
+    return K.isLead() ? Object.values(K.Q).filter(q => q.cid === cid).length : 0;
+  }
+  function chatUnreadN() {
+    if (!K || K.st === 'none' || !K.myClan()) return 0;
     const last = K.chat.length ? K.chat[K.chat.length - 1] : null;
-    if (last && last.uid !== K.uid && last.t > (S.chatSeen || 0) && !(ui.view === 'clan' && ui.ctab === 'c')) n++;
-    return n;
+    return last && last.uid !== K.uid && last.t > (S.chatSeen || 0) && !(ui.view === 'clan' && ui.ctab === 'c') ? 1 : 0;
+  }
+  const clanBadge = () => clanReqN() + chatUnreadN();
+  // ---------- the menu (a grid of our own drawn icons, two pages, order kept per player)
+  const KM = window.KMENU;
+  const SUBV = ['market', 'clan', 'reports', 'profile'];
+  const MENU = ['main', 'recruit', 'rally', 'mail', 'reports', 'clan', 'chat', 'inc', 'rank', 'profile', 'overview', 'market', 'trade', 'ledger', 'gemx', 'mass', 'sim', 'marks', 'castle', 'dip', 'book', 'bug', 'settings'];
+  const menuOrder = () => { const o = Array.isArray(S.menuOrder) ? S.menuOrder.filter((k, i, a) => MENU.includes(k) && a.indexOf(k) === i) : []; for (const k of MENU) if (!o.includes(k)) o.push(k); return o; };
+  function menuBadge(k) {
+    switch (k) {
+      case 'mail': return K && K.st === 'on' && S.pname ? K.unreadDM(S) : 0;
+      case 'reports': return S.reports.filter(r => !r.read).length;
+      case 'clan': return clanReqN();
+      case 'chat': return chatUnreadN();
+      case 'inc': return pIncoming().filter(x => x.t1 > now()).length;
+    }
+    return 0;
+  }
+  const nbTxt = n => (n > 99 ? '99+' : String(n));
+  function updMenuBadges() {
+    document.querySelectorAll('#view .mt[data-k]').forEach(el => {
+      const n = ui.mEdit ? 0 : menuBadge(el.dataset.k); let b = el.querySelector('.mnb');
+      if (!n) { if (b) b.remove(); return; }
+      if (!b) { b = document.createElement('i'); b.className = 'mnb'; el.appendChild(b); }
+      b.textContent = nbTxt(n);
+    });
+  }
+  function vMenu() {
+    const ord = menuOrder(), ed = !!ui.mEdit, pages = [];
+    for (let i = 0; i < ord.length; i += 12) pages.push(ord.slice(i, i + 12));
+    const pg = Math.min(ui.mPage || 0, pages.length - 1);
+    const tile = k => { const n = ed ? 0 : menuBadge(k); return `<button class="mt${ed ? ' ed' : ''}${ui.mSel === k ? ' sel' : ''}" data-act="${ed ? 'msel' : 'mgo'}" data-k="${k}">${KM.svg(k)}<span>${esc(t('mn.' + k))}</span>${n ? `<i class="mnb">${nbTxt(n)}</i>` : ''}</button>`; };
+    return `<section class="menuv"><div class="mhead"><h2>${t('menuT')}</h2><button class="btn sm${ed ? ' pri' : ''}" data-act="medit">${ed ? t('mEditDone') : t('mEdit')}</button></div>
+      ${ed ? `<p class="mhint">${t('mEditHint')}</p>` : ''}
+      <div class="mpages" id="mpages">${pages.map(p => `<div class="mpage">${p.map(tile).join('')}</div>`).join('')}</div>
+      <div class="mdots">${pages.map((_, i) => `<button class="${i === pg ? 'on' : ''}" data-act="mpage" data-i="${i}" aria-label="${i + 1}"></button>`).join('')}</div>
+      ${ed ? `<button class="btn wide" data-act="mreset">${ico('back')}${t('mReset')}</button>` : ''}</section>`;
+  }
+  function mountMenu() {
+    const el = $('#mpages'); if (!el) return;
+    const pg = ui.mPage || 0; el.scrollLeft = pg * el.clientWidth;
+    el.onscroll = () => {
+      const i = Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
+      if (i !== ui.mPage) { ui.mPage = i; document.querySelectorAll('.mdots button').forEach((d, k) => d.classList.toggle('on', k === i)); }
+    };
+  }
+  // the same as tapping a button with these data-* values
+  const fire = (a, data) => { const x = document.createElement('button'); x.hidden = true; x.dataset.act = a; for (const k in data || {}) x.dataset[k] = data[k]; document.body.appendChild(x); x.click(); x.remove(); };
+  function menuGo(k) {
+    const go = (v, extra) => { closeSheet(); Object.assign(ui, extra || {}); ui.view = v; render(); window.scrollTo(0, 0); };
+    switch (k) {
+      case 'main': fire('b', { k: 'main' }); break;
+      case 'recruit': openSheet('recruit'); break;
+      case 'rally': openSheet('rally'); break;
+      case 'mail': go('profile', { ptab: 'm' }); break;
+      case 'reports': go('reports', { rtab: 'r' }); break;
+      case 'clan': go('clan', { ctab: 'k' }); break;
+      case 'chat': go('clan', { ctab: 'c' }); break;
+      case 'inc': openSheet('incoming'); break;
+      case 'rank': go('profile', { ptab: 'r' }); break;
+      case 'profile': go('profile', { ptab: 'p' }); break;
+      case 'overview': fire('ovw'); break;
+      case 'market': go('market'); break;
+      case 'trade': fire('trade'); break;
+      case 'ledger': fire('ledger'); break;
+      case 'gemx': fire('gemx'); break;
+      case 'mass': fire('mass'); break;
+      case 'sim': fire('sim'); break;
+      case 'marks': fire('mapf'); break;
+      case 'castle': go('clan', { ctab: 'f' }); break;
+      case 'dip': go('clan', { ctab: 'd' }); break;
+      case 'book': fire('book'); break;
+      case 'bug': fire('bug'); break;
+      case 'settings': fire('gear'); break;
+    }
+  }
+  // ACCOUNT tab: profile card, gems and premium, account, settings and help
+  function vAccount() {
+    const row = (act, ic, l, sub, data) => `<button class="arow" data-act="${act}"${data || ''}>${KM.svg(ic, 'ari')}<span class="grow"><b>${esc(l)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span><i class="chev" aria-hidden="true">›</i></button>`;
+    const uid = K && K.uid, rk = K && K.st !== 'none' && uid && K.P[uid] ? rankOf(uid) : 0, prem = G.isPrem(S);
+    const acc = window.KFB && window.KFB.uid ? (window.KFB.anon ? t('accGuest') : t('accGoogle')) : t('st.' + (K ? K.st : 'none'));
+    return `<section class="accv">
+      <button class="acard" data-act="mgo" data-k="profile">${avOf(uid, 'lg')}<span class="grow"><b>${esc(S.pname || t('accNoName'))}${uid ? esc(tagTxt(uid)) : ''}</b><small>${fmt(G.points(S))} ${t('points')}${rk ? ' · ' + esc(t('accRank', { n: rk })) : ''} · ${esc(t('accVils', { n: G.myBases(S).length }))}</small></span><i class="chev" aria-hidden="true">›</i></button>
+      <h4 class="ash">${t('accGemsH')}</h4><div class="agrp">
+        ${row('gems', 'gemx', t('accGemsL'), t('accBal', { n: fmt(S.gems || 0) }))}
+        ${row('shop', 'pouch', t('shop'), t('accShopS'))}
+        ${row('prem', 'crown', t('premT'), prem ? t('premOn', { t: when(S.prem) }) : t('accPasif'))}
+        ${row('gemx', 'gemx', t('mn.gemx'), t('accGemxS'))}</div>
+      <h4 class="ash">${t('accAccH')}</h4><div class="agrp">
+        ${S.pname ? row('pname', 'profile', t('pnameL'), S.pname + ' · ' + t('pnameLeft', { n: Math.max(0, 2 - (S.nameCh || 0)) })) : ''}
+        ${row('online', 'hour', t('accLogin'), acc + ' · ' + t('accClock'))}</div>
+      <h4 class="ash">${t('accSetH')}</h4><div class="agrp">
+        ${row('gear', 'settings', t('settings'), t('accSetS'))}
+        ${row('updates', 'reports', t('updsT'), t('accUpdS'))}
+        ${latestNews() ? row('news', 'mail', t('newsT'), String(latestNews().title || '')) : ''}</div>
+      <h4 class="ash">${t('accHelpH')}</h4><div class="agrp">
+        ${row('book', 'book', t('mn.book'), t('bookSub'))}
+        ${row('bug', 'bug', t('mn.bug'), t('accBugS'))}
+        ${ui.isOwner ? row('admin', 'castle', t('admin'), t('adminOpen')) : ''}</div>
+      <p class="mut sm acv">${t('version')}</p></section>`;
+  }
+  const backBar = title => `<div class="vback"><button class="vbk" data-act="nav" data-v="menu">${ico('back')}<span>${t('menuT')}</span></button><h2>${esc(title)}</h2></div>`;
+  function subTitle() {
+    if (ui.view === 'profile') return t(ui.ptab === 'm' ? 'mn.mail' : ui.ptab === 'r' ? 'mn.rank' : 'mn.profile');
+    if (ui.view === 'clan') return t(ui.ctab === 'c' ? 'mn.chat' : ui.ctab === 'd' ? 'mn.dip' : ui.ctab === 'f' ? 'mn.castle' : 'mn.clan');
+    return t('mn.' + ui.view);
   }
 
   // ---------- views
@@ -7402,7 +7788,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     document.title = t('gameName');
     if (!S) return; // not signed in yet (login screen)
     renderTop();
-    document.querySelectorAll('#nav button').forEach(el => el.classList.toggle('on', el.dataset.v === ui.view));
+    document.querySelectorAll('#nav button').forEach(el => el.classList.toggle('on', el.dataset.v === ui.view || (el.dataset.v === 'menu' && SUBV.includes(ui.view))));
     document.querySelectorAll('#nav [data-l]').forEach(el => { el.textContent = t(el.dataset.l); });
     const v = $('#view');
     if (ui.view === 'map') {
@@ -7411,7 +7797,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       if (ui.unmountMap) { ui.unmountMap(); ui.unmountMap = null; }
       v.classList.remove('mapmode');
       if (ui.unmountVillage) { ui.unmountVillage(); ui.unmountVillage = null; }
-      v.innerHTML = ui.view === 'home' ? vHome() : ui.view === 'quests' ? vQuests() : ui.view === 'market' ? vMarket() : ui.view === 'clan' ? vClan() : ui.view === 'profile' ? vProfile() : vReports();
+      v.innerHTML = ui.view === 'home' ? vHome() : ui.view === 'menu' ? vMenu() : ui.view === 'account' ? vAccount() : ui.view === 'quests' ? vQuests() : (SUBV.includes(ui.view) ? backBar(subTitle()) : '') + (ui.view === 'market' ? vMarket() : ui.view === 'clan' ? vClan() : ui.view === 'profile' ? vProfile() : vReports());
+      if (ui.view === 'menu') mountMenu();
       if (ui.view === 'home') { const ph = $('#scnph'); if (ph && ui.scnEl) ph.replaceWith(ui.scnEl); else ui.scnEl = $('#vview .scn'); }
       { const rc = $('.rkc'), on = rc && rc.querySelector('.on'); if (on) rc.scrollLeft = Math.max(0, on.offsetLeft - (rc.clientWidth - on.offsetWidth) / 2); }
       if (ui.view === 'clan' && ui.ctab === 'c') { const cl = $('#chatlog'); if (cl) cl.scrollTop = cl.scrollHeight; if (K && K.chat.length) S.chatSeen = K.chat[K.chat.length - 1].t; }
@@ -8305,7 +8692,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         if (st) {
           for (const sel of st.s) { const e = document.querySelector(sel); if (e && visibleEl(e)) { el = e; break; } }
           if (!el && st.fort && ui.view === 'map' && ui.gfort && !ui.gcentered) { const fb = G.base(S, ui.gfort); if (fb) { ui.gcentered = true; centerOn(fb.xy, Math.max(ui.mz.s, 1.6)); } }
-          if (!el && !st.wait && ui.view !== st.v && !ui.sheet) el = $(`#nav [data-v=${st.v}]`);
+          if (!el && !st.wait && ui.view !== st.v && !ui.sheet) el = $(`#nav [data-v=${st.v}]`) || (ui.view === 'menu' ? $(`#view .mt[data-k=${st.v}]`) : $('#nav [data-v=menu]'));
           ui.gwait = !!st.wait;
         }
       }
@@ -8357,6 +8744,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   }
   // update notes: every new version shows its notes once; Settings keeps the last 5
   const CHANGELOG = [
+    { id: 36, d: '2026-12-23', tr: ['Yeni düzen: alt sekmeler artık Menü, Köy, Harita, Görevler ve Hesap.', 'Menü\'de oyunun bütün ekranları kendi çizdiğimiz tarih temalı simgelerle iki sayfada durur; "Düzenle" ile simgelerin yerini değiştirebilirsin. Menüden açılan ekranlarda soldaki "Menü" düğmesi geri götürür.', 'Yeni "Asker topla" ekranı: bütün eğitim binaları tek ekranda. Yeni "İçtima meydanı": köydeki birlikler ve seferler.', 'Mücevher, Premium, hesap, ayarlar, güncellemeler ve yardım artık Hesap sekmesinde; üstteki ayarlar düğmesi kalktı.'],
+      en: ['New layout: the bottom tabs are now Menu, Village, Map, Quests and Account.', 'The Menu holds every screen of the game on two pages, with our own history-themed icons; "Edit" lets you move the icons around. On screens opened from the menu, the "Menu" button on the left takes you back.', 'New "Recruit" screen: all training buildings on one screen. New "Rally point": the troops in the village and their marches.', 'Gems, Premium, your account, settings, updates and help are now in the Account tab; the settings button at the top is gone.'] },
     { id: 35, d: '2026-12-23', tr: ['Gece bonusu: oyuncu köylerine 00:00–08:00 arasında (Türkiye saati) varan saldırılarda savunma 2 kat sayılır. Saldırı ekranı, simülatör ve raporlar bunu gösterir.', 'Gelen saldırılara etiket koyabilirsin (Vali, Sahte, Temizlik... ya da kendi notun) ve tek dokunuşla klana bildirebilirsin.', 'Raporları "Klana paylaş" ile klan sohbetine atabilirsin; arkadaşların dokunup raporun tamamını görür.', 'Haritada köylere renkli işaret ve not koyabilir, harita filtresiyle neyin görüneceğini seçebilirsin.', 'Toplu işlemler (Ana Han → Genel bakış): bütün köylerinde tek ekrandan asker bas, köylerin arasında katır ve deveyle kaynak gönder.'],
       en: ['Night bonus: attacks that reach a player\'s village between 00:00 and 08:00 (Turkey time) meet double defence. The attack screen, the simulator and reports show it.', 'You can tag incoming attacks (Governor, Fake, Clearing... or your own note) and tell your clan with one tap.', 'Share reports in clan chat with "Share with my clan"; your clan mates tap them to see the whole report.', 'Put coloured marks and notes on villages on the map, and choose what the map shows with the map filter.', 'Mass actions (Main Hall → Overview): train troops in all your villages from one screen, and send resources between your villages with mules and camels.'] },
     { id: 34, d: '2026-12-23', tr: ['Oyuncuların çevrimiçi olup olmadığı artık hiçbir yerde görünmüyor (sıralama, profil, klan, köy kartı); böylece kimse çevrimdışı olduğun anı kollayamaz.'],
@@ -8681,7 +9070,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (ui.sheet.type === 'admin' && K && K.watchReports) K.watchReports();
     updPreview(); updCountdowns();
   }
-  const LIVE = { b: 1, ai: 1, cv: 1, city: 1, bases: 1, cvlist: 1, player: 1, online: 1, overview: 1, res: 1, prem: 1, incoming: 1, incd: 1 };
+  const LIVE = { rally: 1, b: 1, ai: 1, cv: 1, city: 1, bases: 1, cvlist: 1, player: 1, online: 1, overview: 1, res: 1, prem: 1, incoming: 1, incd: 1 };
 
   function effect(k, l) {
     switch (k) {
@@ -8723,6 +9112,18 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       <button class="btn wide" data-act="player" data-u="${esc(uid)}">${ico('scroll')}${t('playerProfile')}</button>
       ${markHTML(tb)}`;
   }
+  // the troops standing in a village for others, and mine standing elsewhere (rally point)
+  const rallyHTML = b => {
+    const sin = b.sup || [], sout = G.supAway(S, b.id), pout = (S.psup || []).filter(g => g.home === b.id);
+    if (!sin.length && !sout.length && !pout.length) return '';
+    const chips = units => `<div class="ovu sup">${D.UORDER.filter(u => units[u] >= 1).map(u => `<span class="supu" data-tip="${esc(un(u))}" title="${esc(un(u))}">${pu(u, 'sm')}<b>${fmt(units[u])}</b></span>`).join('')}</div>`;
+    const nm = id => { const x = G.base(S, id); return x ? baseName(x) : '?'; };
+    return `<h4>${t('rallyT')}</h4><div class="rally">
+      ${sin.map((g, i) => `<div class="supg"><div class="grow"><small>${esc(g.uid ? t('supInP', { n: g.n || '?' }) : t('supIn', { n: nm(g.from) }))}</small>${chips(g.units)}</div><button class="btn sm" data-act="supback" data-b="${esc(b.id)}" data-i="${i}">${ico('back')}${t('supBack')}</button></div>`).join('')}
+      ${sout.map(g => `<div class="supg out"><div class="grow"><small>${esc(t('supOut', { n: nm(g.at) }))}</small>${chips(g.units)}</div><button class="btn sm" data-act="supback" data-b="${esc(g.at)}" data-i="${g.i}">${ico('back')}${t('supCall')}</button></div>`).join('')}
+      ${pout.map(g => `<div class="supg out"><div class="grow"><small>${esc(t('supOutP', { n: g.name || t('pBase', { n: g.pn || '?' }), p: g.pn || '?' }))}</small>${chips(g.units)}</div><button class="btn sm" data-act="suprecall" data-sid="${esc(g.sid)}">${ico('back')}${t('supCall')}</button></div>`).join('')}
+      <p class="mut sm">${t('supHint')}</p></div>`;
+  };
   const TRAIN_B = ['stable', 'barracks', 'lumber', 'spies', 'divan', 'market'];
   const SH = {
     b(p) {
@@ -9121,17 +9522,6 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
           <button class="ovt" data-act="b" data-k="treasury">${bdg('treasury', 'infra', 'xs')}<span class="grow"><b>${t('depotT')}${tl ? ' · ' + esc(t('lvl', { n: tl })) : ''}</b><small>${dep.some(x => x >= 1) || dgT ? `${[0, 1, 2].filter(i => dep[i] >= 1).map(i => `${ico('r' + i)}${fmtc(dep[i])}`).join(' ')}${dgT ? ` · ${fmtc(dgT)} ${esc(t('ovGoods'))}` : ''}` : tl ? `${t('depotEmpty')} · ${fmtc(G.depCap(b))} ${t('depotCapS')}` : t('depotNone')}</small></span></button>`;
       };
       // Tribal Wars rally point: support standing here, and my troops standing in my other villages
-      const rallyHTML = b => {
-        const sin = b.sup || [], sout = G.supAway(S, b.id), pout = (S.psup || []).filter(g => g.home === b.id);
-        if (!sin.length && !sout.length && !pout.length) return '';
-        const chips = units => `<div class="ovu sup">${D.UORDER.filter(u => units[u] >= 1).map(u => `<span class="supu" data-tip="${esc(un(u))}" title="${esc(un(u))}">${pu(u, 'sm')}<b>${fmt(units[u])}</b></span>`).join('')}</div>`;
-        const nm = id => { const x = G.base(S, id); return x ? baseName(x) : '?'; };
-        return `<h4>${t('rallyT')}</h4><div class="rally">
-          ${sin.map((g, i) => `<div class="supg"><div class="grow"><small>${esc(g.uid ? t('supInP', { n: g.n || '?' }) : t('supIn', { n: nm(g.from) }))}</small>${chips(g.units)}</div><button class="btn sm" data-act="supback" data-b="${esc(b.id)}" data-i="${i}">${ico('back')}${t('supBack')}</button></div>`).join('')}
-          ${sout.map(g => `<div class="supg out"><div class="grow"><small>${esc(t('supOut', { n: nm(g.at) }))}</small>${chips(g.units)}</div><button class="btn sm" data-act="supback" data-b="${esc(g.at)}" data-i="${g.i}">${ico('back')}${t('supCall')}</button></div>`).join('')}
-          ${pout.map(g => `<div class="supg out"><div class="grow"><small>${esc(t('supOutP', { n: g.name || t('pBase', { n: g.pn || '?' }), p: g.pn || '?' }))}</small>${chips(g.units)}</div><button class="btn sm" data-act="suprecall" data-sid="${esc(g.sid)}">${ico('back')}${t('supCall')}</button></div>`).join('')}
-          <p class="mut sm">${t('supHint')}</p></div>`;
-      };
       const block = b => {
         const p = G.prod(b), home = D.UORDER.filter(u => b.units[u] >= 1);
         const rq = Object.keys(b.rq).flatMap(k => b.rq[k].map(it => ({ it, end: it.start + it.per * it.n })));
@@ -9255,6 +9645,30 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         <div class="rules"><div>${ico('bolt')}<span><b>${t('speedHalf')}</b>${t('ruleHalf')}</span></div><div>${ico('up')}<span><b>${t('finishNow')}</b>${t('ruleFinish')}</span></div><div>${ico('clock')}<span><b>${t('free')}</b>${t('ruleFree')}</span></div></div>
         <h4>${t('gemsWhere')}</h4><p class="mut">${t('gemsEarn')}</p>
         <button class="btn pri wide" data-act="shop">${ico('mkt')}${t('shop')}</button><button class="btn wide" data-act="close">${t('continue')}</button>`;
+    },
+    recruit() {
+      const b = cur(), bases = G.myBases(S), ord = ['barracks', 'stable', 'lumber', 'spies', 'market', 'divan'];
+      const ks = ord.filter(k => (b.b[k] || 0) > 0 || k === 'lumber'), no = ord.filter(k => !ks.includes(k));
+      const pick = bases.length > 1 ? `<div class="ovpick">${bases.map(x => `<button class="${x.id === b.id ? 'on' : ''}" data-act="ovpick" data-id="${esc(x.id)}">${esc(baseName(x))}</button>`).join('')}</div>` : '';
+      return `<div class="sh-h">${KM.svg('recruit', 'shi')}<div><h2>${t('mn.recruit')}</h2><small>${esc(baseName(b))} · ${t('recS')}</small></div></div>${pick}
+        <div class="bsrec">${ks.map(k => recruitGroup(b, k)).join('')}</div>
+        ${no.length ? `<p class="mut sm">${ico('lock')} ${esc(t('recNo', { b: no.map(bn).join(', ') }))}</p>` : ''}
+        ${bases.length > 1 ? `<button class="btn wide" data-act="mass">${ico('list')}${t('massOpen')}</button>` : ''}`;
+    },
+    rally() {
+      const b = cur(), T = now(), bases = G.myBases(S), away = G.awayUnits(S, b.id), home = {};
+      for (const u of D.UORDER) if (b.units[u] >= 1) home[u] = Math.floor(b.units[u]);
+      const mv = S.moves.filter(m => (m.kind === 'raid' ? m.tgt.id === b.id : m.home === b.id)).sort((x, y) => (x.phase === 'back' ? x.t2 : x.t1) - (y.phase === 'back' ? y.t2 : y.t1));
+      const inc = pIncoming().filter(x => x.t1 > T && (x.tb != null ? x.tb === b.id : (S.moves.find(y => y.id === x.tc) || {}).home === b.id));
+      const pick = bases.length > 1 ? `<div class="ovpick">${bases.map(x => `<button class="${x.id === b.id ? 'on' : ''}" data-act="ovpick" data-id="${esc(x.id)}">${esc(baseName(x))}</button>`).join('')}</div>` : '';
+      return `<div class="sh-h">${KM.svg('rally', 'shi')}<div><h2>${t('mn.rally')}</h2><small>${esc(baseName(b))} · ${t('rallyS')}</small></div></div>${pick}
+        <h4>${t('ovUnits')}</h4>${Object.keys(home).length ? unitList(home) : `<p class="mut sm">${t('none')}</p>`}
+        ${Object.keys(away).length ? `<h4>${t('ovAway')}</h4>${unitList(away)}` : ''}
+        ${rallyHTML(b)}
+        <h4>${t('ovMoves')}</h4><div class="list">${inc.map(incRow).join('')}${mv.map(moveRow).join('') || (inc.length ? '' : `<p class="mut">${t('noMoves')}</p>`)}</div>
+        <div class="acts"><button class="btn pri" data-act="nav" data-v="map">${ico('map')}${t('rallyMap')}</button><button class="btn" data-act="sim">${ico('atk')}${t('mn.sim')}</button></div>
+        ${bases.length > 1 ? `<button class="btn wide" data-act="mass">${ico('list')}${t('massOpen')}</button>` : ''}
+        <p class="mut sm">${t('rallyHint')}</p>`;
     },
     srep(p) {
       const m = K && K.chat.find(x => x.id === p.id);
@@ -9546,6 +9960,17 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'nav':
         closeSheet(); ui.view = d.v; render(); window.scrollTo(0, 0); break;
       case 'ptab': ui.ptab = d.t; render(); break;
+      case 'mgo': if (ui.mEdit) break; menuGo(d.k); break;
+      case 'medit': ui.mEdit = !ui.mEdit; ui.mSel = null; render(); break;
+      case 'msel': {
+        if (!ui.mSel) { ui.mSel = d.k; render(); break; }
+        if (ui.mSel !== d.k) { const o = menuOrder(), i = o.indexOf(ui.mSel), j = o.indexOf(d.k); if (i >= 0 && j >= 0) { o[i] = d.k; o[j] = ui.mSel; S.menuOrder = o; save(); } }
+        ui.mSel = null; render(); break;
+      }
+      case 'mreset': delete S.menuOrder; ui.mSel = null; save(); render(); toast(t('mResetDone'), 'ok'); break;
+      case 'mpage': { const el = $('#mpages'); if (el) el.scrollTo({ left: (+d.i || 0) * el.clientWidth, behavior: 'smooth' }); break; }
+      case 'recruit': openSheet('recruit'); break;
+      case 'rally': openSheet('rally'); break;
       case 'rcat': ui.rcat = d.c; render(); break;
       case 'rtab': ui.rtab = d.t; render(); break;
       case 'warask': {
@@ -10027,7 +10452,14 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (!askedName && K.ready() && !S.pname && !ui.sheet) { askedName = true; ui.form.p_name = ''; openSheet('pname'); }
   }
 
+  // the drawn icons: shared colours once, then each tab button gets its picture
+  function mountIcons() {
+    if (!KM || document.getElementById('maDefs')) return;
+    const w = document.createElement('div'); w.id = 'maDefs'; w.innerHTML = KM.DEFS; document.body.insertBefore(w, document.body.firstChild);
+    document.querySelectorAll('#nav .ni[data-ic]').forEach(el => { el.innerHTML = KM.svg(el.dataset.ic, 'nvi'); });
+  }
   function start(data) {
+    mountIcons();
     if (window.KFB_PENDING) { document.addEventListener('kfb-ready', () => start(data), { once: true }); return; }
     data = data || {};
     let st = data.S || null;
