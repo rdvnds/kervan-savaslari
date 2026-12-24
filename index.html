@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261224-192024">
+<meta name="kv-build" content="20261225-000339">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1366,6 +1366,18 @@ html.vlock body{position:fixed;left:0;right:0;top:0;width:100%}
 .sxi small{display:block;font-size:12.5px;color:var(--mut)}
 .tlps{max-height:300px;overflow:auto}
 .tlps .curq{background:var(--cheapbg)}
+/* a small window on top of an open sheet (the sancak card over the Heybe) */
+#sub{position:absolute;inset:0;z-index:5}
+#sub[hidden]{display:none}
+#sub .subscrim{position:absolute;inset:0;background:rgba(30,15,4,.5);opacity:0;transition:opacity .18s}
+#sub .subpanel{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:540px;margin:0 auto;max-height:82vh;overflow:auto;overscroll-behavior:contain;padding:10px 16px 16px;border-radius:18px;background:var(--parch),linear-gradient(#f7ebcf,#ead6ab);background-color:var(--card);border:2px solid var(--gold);box-shadow:0 10px 34px rgba(0,0,0,.55);transform:translateY(24px);opacity:0;transition:transform .2s ease-out,opacity .18s}
+#sub.open .subscrim{opacity:1}#sub.open .subpanel{transform:none;opacity:1}
+#subBody{position:relative}
+#subBody h4{margin:12px 0 4px;font-size:15px}
+.btn.locked{filter:grayscale(.55) brightness(.92);opacity:.7}
+.sclock{display:block;color:#7a5520;font-weight:700}
+.scpopw{display:block;color:#a5211a;font-weight:700}
+.sclock svg,.scpopw svg{width:14px;height:14px;vertical-align:-2px}
 
 </style>
 </head>
@@ -1390,7 +1402,7 @@ html.vlock body{position:fixed;left:0;right:0;top:0;width:100%}
     <button data-act="nav" data-v="quests"><span class="ni" data-ic="nquest"></span><span data-l="nav.quests">Görevler</span><i class="nb" id="nb-q" hidden></i></button>
     <button data-act="nav" data-v="account"><span class="ni" data-ic="nacc"></span><span data-l="nav.account">Hesap</span></button>
   </nav>
-  <div id="sheet" hidden><div class="scrim" data-act="close"></div><div class="panel" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheetBody"></div></div></div>
+  <div id="sheet" hidden><div class="scrim" data-act="close"></div><div class="panel" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheetBody"></div></div><div id="sub" hidden><div class="subscrim" data-act="subclose"></div><div class="subpanel" role="dialog" aria-modal="true"><div id="subBody"></div></div></div></div>
   <div id="toast" role="status" aria-live="polite"></div>
 </div>
 
@@ -2592,9 +2604,16 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (now - (b.sc.t || 0) < G.SC_LOCK) return { ok: false, err: 'scLock', t: (b.sc.t || 0) + G.SC_LOCK };
     const old = b.sc;
     // a population sancak cannot come down while the village would then be over its population
-    if (old.k === 'pop') { delete b.sc; const over = G.popUsed(s, b) > G.popCap(b); b.sc = old; if (over) return { ok: false, err: 'scPop' }; }
+    if (old.k === 'pop') { const need = G.scPopNeed(s, b); if (need) return { ok: false, err: 'scPop', used: need.used, cap: need.cap }; }
     delete b.sc; G.scAdd(s, G.scKey(old.k, old.l), 1);
     return { ok: true };
+  };
+  // a population sancak that cannot come down: the village would be over its population without it
+  G.scPopNeed = (s, b) => {
+    if (!b || !b.sc || b.sc.k !== 'pop') return null;
+    const old = b.sc; delete b.sc; const cap = G.popCap(b); b.sc = old;
+    const used = G.popUsed(s, b);
+    return used > cap ? { used, cap } : null;
   };
   G.scMerge = (s, key, now) => {
     if (now != null) G.advance(s, now);
@@ -3965,13 +3984,13 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     'dir.n': 'Kuzey', 'dir.ne': 'Kuzeydoğu', 'dir.e': 'Doğu', 'dir.se': 'Güneydoğu', 'dir.s': 'Güney', 'dir.sw': 'Güneybatı', 'dir.w': 'Batı', 'dir.nw': 'Kuzeybatı', 'dir.rnd': 'Rastgele',
     'dirS.n': 'K', 'dirS.ne': 'KD', 'dirS.e': 'D', 'dirS.se': 'GD', 'dirS.s': 'G', 'dirS.sw': 'GB', 'dirS.w': 'B', 'dirS.nw': 'KB',
     rsT: 'Yeniden başla', rsS: 'Dünyada sıfırdan, seçtiğin yönden', rsWarnT: 'Mücevherlerin dışında her şey sıfırlanacak.', rsWarn: 'Köylerin, binaların, askerlerin, kaynakların ve malların, Heybendeki eşyalar ve sancaklar, raporların, görevlerin, başarımların ve klan üyeliğin gider. Adın aynı kalır. Satın aldığın mücevherler kalır; yeni oyuncu gibi başlangıç mücevherlerini, 1 ışınlanmayı ve yeni oyuncu korumasını da alırsın.', rsDir: 'Nereden başlamak istersin?', rsGo: 'Her şeyi sıfırla ve başla', rsSure: 'Son kez soruyorum: emin misin? Bu geri alınamaz.', rsYes: 'Evet, sıfırla',
-    scOne: 'Sancak', scVils: 'Köylerindeki sancaklar', scNoneV: 'Sancak takılı değil', scPut: 'Bu köye tak', scTake: 'Çıkar', scLockT: '{t} sonra çıkarılabilir', scInv: 'Sancakların',
+    scOne: 'Sancak', scVils: 'Köylerindeki sancaklar', scNoneV: 'Sancak takılı değil', scPut: 'Bu köye tak', scTake: 'Çıkar', scLockT: '{t} sonra çıkarılabilir ya da değiştirilebilir', scInv: 'Sancakların',
     scInvNone: 'Henüz sancağın yok. Savaşlarda, Vali yetiştirince, başarımlarla ya da mağazadaki sandıklardan kazanırsın.', scLv: 'Seviye {n}', scSpecial: 'Özel sancak', scMerge: 'Birleştir: 3 tane → seviye {n}', scMergeNeed: 'Birleştirmek için {n} tane daha gerekir.',
     scRule: 'Her köye bir sancak takılır. Takılan sancak 24 saat sonra çıkarılabilir ya da yerine başkası takılabilir. Aynı türden ve seviyeden 3 sancak birleşip bir üst seviye olur (en fazla 9). Özel sancaklar birleşmez.',
     scPutTo: 'Hangi köye?', scSwap: 'Bu köyde şu an {n} var; yerine takarsan o Heybene döner.', scPutDone: 'Sancak {n} köyüne takıldı.', scTakeDone: 'Sancak Heybene kondu.', scMergeDone: 'Birleşti: {n}',
     scFound: 'Savaş meydanında bir sancak buldun!', 'scWhy.gov': 'Yeni bir Vali yetiştirdin; Divan sana bir sancak verdi.', 'scWhy.ach': 'Başarımların için sancak kazandın:', 'rp.scGov': 'Vali sancağı kazandın', 'rp.scAch': 'Başarım sancağı kazandın',
     chestA: 'Sıradan sancak sandığı', chestAD: 'Rastgele bir sancak · seviye 1-2 · altın şu anki köyünden ödenir', chestG: 'Değerli sancak sandığı', chestGD: 'Rastgele bir sancak · seviye 3-5', chestGot: 'Sandıktan çıktı: {n}',
-    'err.scNone': 'Bu sancak Heybende yok.', 'err.scLock': 'Takılan sancak 24 saat dolmadan çıkarılamaz ({t} kaldı).', 'err.scPop': 'Bu nüfus sancağı çıkarılırsa köy nüfus sınırını aşar; önce asker sayısını azalt.', 'err.scMerge': 'Birleştirmek için aynı türden ve seviyeden 3 sancak gerekir.', 'err.chestGold': 'Bu köyde {n} altın yok.',
+    'err.scNone': 'Bu sancak Heybende yok.', 'err.scLock': 'Takılan sancak 24 saat dolmadan çıkarılamaz ve değiştirilemez ({t} kaldı).', 'err.scPop': 'Köyünün nüfusu yetersiz olduğu için sancak çıkarılamaz: sancaksız nüfus sınırı {cap}, köyde {used} nüfus var. Önce askerlerini azalt ya da Koğuş\'u yükselt.', scPopW: 'Nüfus yetersiz: sancaksız sınır {cap}, köyde {used} nüfus var. Bu sancak şimdilik çıkarılamaz.', scLockSwap: 'Bu köydeki sancak 24 saat dolmadan değiştirilemez ({t} kaldı).', 'err.scMerge': 'Birleştirmek için aynı türden ve seviyeden 3 sancak gerekir.', 'err.chestGold': 'Bu köyde {n} altın yok.',
     'scn.prod': 'Bereket Sancağı', 'scn.train': 'Talim Sancağı', 'scn.att': 'Hücum Sancağı', 'scn.def': 'Müdafaa Sancağı', 'scn.pop': 'Yurt Sancağı', 'scn.carry': 'Ganimet Sancağı', 'scn.cvspd': 'Yol Sancağı', 'scn.gov': 'Divan Sancağı', 'scn.axraid': 'Akıncı Sancağı',
     'scs.prod': 'Üretim +%{p}', 'scs.train': 'Eğitim +%{p}', 'scs.att': 'Saldırı +%{p}', 'scs.def': 'Savunma +%{p}', 'scs.pop': 'Nüfus +%{p}', 'scs.carry': 'Ganimet +%{p}', 'scs.cvspd': 'Kervan +%{p}', 'scs.gov': 'Vali −%{p}', 'scs.axraid': 'Baltacı, Akıncı +%{p}',
     'sce.prod': 'Erzak, malzeme ve altın üretimi +%{p}', 'sce.train': 'Asker eğitim hızı +%{p}', 'sce.att': 'Bu köyden çıkan saldırıların gücü +%{p}', 'sce.def': 'Bu köyün savunma gücü +%{p}', 'sce.pop': 'Nüfus sınırı +%{p}', 'sce.carry': 'Yağmada taşınan ganimet +%{p}', 'sce.cvspd': 'Ticaret kervanlarının hızı +%{p}', 'sce.gov': 'Vali maliyeti −%{p}', 'sce.axraid': 'Baltacı ve Akıncı saldırı gücü +%{p}',
@@ -4127,13 +4146,13 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     'dir.n': 'North', 'dir.ne': 'North-east', 'dir.e': 'East', 'dir.se': 'South-east', 'dir.s': 'South', 'dir.sw': 'South-west', 'dir.w': 'West', 'dir.nw': 'North-west', 'dir.rnd': 'Random',
     'dirS.n': 'N', 'dirS.ne': 'NE', 'dirS.e': 'E', 'dirS.se': 'SE', 'dirS.s': 'S', 'dirS.sw': 'SW', 'dirS.w': 'W', 'dirS.nw': 'NW',
     rsT: 'Start again', rsS: 'From scratch in the world, from the side you pick', rsWarnT: 'Everything except your gems will be reset.', rsWarn: 'Your villages, buildings, troops, resources and goods, the items and banners in your Saddlebag, your reports, quests, achievements and your clan membership go. Your name stays. Gems you paid for stay; like a new player you also get the starting gems, 1 teleport and new-player protection.', rsDir: 'Where do you want to start?', rsGo: 'Reset everything and start', rsSure: 'Last time: are you sure? This cannot be undone.', rsYes: 'Yes, reset',
-    scOne: 'Banner', scVils: 'Banners in your villages', scNoneV: 'No banner up', scPut: 'Put up in this village', scTake: 'Take down', scLockT: 'can come down in {t}', scInv: 'Your banners',
+    scOne: 'Banner', scVils: 'Banners in your villages', scNoneV: 'No banner up', scPut: 'Put up in this village', scTake: 'Take down', scLockT: 'can come down or be swapped in {t}', scInv: 'Your banners',
     scInvNone: 'No banners yet. You win them in battles, by training Governors, with achievements or from the chests in the shop.', scLv: 'Level {n}', scSpecial: 'Special banner', scMerge: 'Combine: 3 → level {n}', scMergeNeed: '{n} more needed to combine.',
     scRule: 'Each village flies one banner. A banner put up can come down, or be swapped, after 24 hours. Three banners of the same kind and level combine into one of the next level (up to 9). Special banners do not combine.',
     scPutTo: 'Which village?', scSwap: 'This village flies {n} now; it goes back to your Saddlebag if you swap.', scPutDone: 'The banner is up in {n}.', scTakeDone: 'The banner went into your Saddlebag.', scMergeDone: 'Combined: {n}',
     scFound: 'You found a banner on the battlefield!', 'scWhy.gov': 'You trained a new Governor; the Divan gave you a banner.', 'scWhy.ach': 'Banners won for your achievements:', 'rp.scGov': 'Governor banner won', 'rp.scAch': 'Achievement banner won',
     chestA: 'Plain banner chest', chestAD: 'A random banner · level 1-2 · gold is paid from the current village', chestG: 'Fine banner chest', chestGD: 'A random banner · level 3-5', chestGot: 'From the chest: {n}',
-    'err.scNone': 'That banner is not in your Saddlebag.', 'err.scLock': 'A banner put up cannot come down before 24 hours ({t} left).', 'err.scPop': 'Taking down this population banner would put the village over its population; train fewer troops first.', 'err.scMerge': 'Combining needs 3 banners of the same kind and level.', 'err.chestGold': 'This village does not have {n} gold.',
+    'err.scNone': 'That banner is not in your Saddlebag.', 'err.scLock': 'A banner put up cannot come down or be swapped before 24 hours ({t} left).', 'err.scPop': 'Your village does not have enough population room, so the banner cannot come down: the limit without it is {cap} and the village has {used}. Cut your troops or upgrade the Lodgings first.', scPopW: 'Not enough population room: the limit without it is {cap}, the village has {used}. This banner cannot come down for now.', scLockSwap: 'The banner in this village cannot be swapped before 24 hours ({t} left).', 'err.scMerge': 'Combining needs 3 banners of the same kind and level.', 'err.chestGold': 'This village does not have {n} gold.',
     'scn.prod': 'Banner of Plenty', 'scn.train': 'Banner of Drill', 'scn.att': 'Banner of Assault', 'scn.def': 'Banner of Defence', 'scn.pop': 'Banner of Hearth', 'scn.carry': 'Banner of Plunder', 'scn.cvspd': 'Banner of the Road', 'scn.gov': 'Banner of the Divan', 'scn.axraid': 'Raider Banner',
     'scs.prod': 'Production +{p}%', 'scs.train': 'Training +{p}%', 'scs.att': 'Attack +{p}%', 'scs.def': 'Defence +{p}%', 'scs.pop': 'Population +{p}%', 'scs.carry': 'Loot +{p}%', 'scs.cvspd': 'Caravans +{p}%', 'scs.gov': 'Governor −{p}%', 'scs.axraid': 'Axe, Raider +{p}%',
     'sce.prod': 'Provisions, materials and gold +{p}%', 'sce.train': 'Training speed +{p}%', 'sce.att': 'Attacks from this village +{p}% strength', 'sce.def': 'Defence of this village +{p}%', 'sce.pop': 'Population limit +{p}%', 'sce.carry': 'Loot carried +{p}%', 'sce.cvspd': 'Trade caravan speed +{p}%', 'sce.gov': 'Governor price −{p}%', 'sce.axraid': 'Axemen and Raiders attack +{p}%',
@@ -4414,7 +4433,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     { ic: 'bag', t: 'Heybe, sancaklar ve ışınlanma', s: 'Köyüne güç katan sancaklar, köyünü taşımak, yeniden başlamak', b: [
       '**Heybe** (Menü → Heybe) senin eşya torbandır: ışınlanmalar ve sancaklar burada durur.',
       '## Sancaklar',
-      'Sancak, köyüne takılan ve ona kalıcı bir güç veren bayraktır. **Her köye bir sancak** takılır. Takılan sancak **24 saat** sonra çıkarılabilir ya da yerine başkası takılabilir; çıkan sancak Heybene döner.',
+      'Sancak, köyüne takılan ve ona kalıcı bir güç veren bayraktır. **Her köye bir sancak** takılır. Takılan sancak **24 saat** boyunca çıkarılamaz ve değiştirilemez; sonra çıkarılabilir ya da yerine başkası takılabilir, çıkan sancak Heybene döner. **Yurt (nüfus) sancağı**, çıkarılınca köyün nüfusu sancaksız sınırı aşacaksa çıkarılamaz; önce askerlerini azaltman ya da Koğuş\'u yükseltmen gerekir.',
       ['**Bereket**: erzak, malzeme ve altın üretimi', '**Talim**: asker eğitim hızı', '**Hücum**: bu köyden çıkan saldırıların gücü', '**Müdafaa**: bu köyün savunma gücü',
         '**Yurt**: nüfus sınırı', '**Ganimet**: yağmada taşınan ganimet', '**Yol**: ticaret kervanlarının hızı', '**Divan**: Vali maliyeti (azaltır)'],
       'Sancakların **9 seviyesi** var. Ekonomi sancakları seviyeye göre %2, %4, %6, %8, %10, %12, %14, %17 ve %20; Hücum ve Müdafaa %1\'den %10\'a kadar güç verir. Aynı türden ve seviyeden **3 sancak birleşip** bir üst seviye olur.',
@@ -4632,7 +4651,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     { ic: 'bag', t: 'Saddlebag, banners and teleport', s: 'Banners that strengthen your village, moving your village, starting again', b: [
       'The **Saddlebag** (Menu → Saddlebag) is your bag of items: teleports and banners live here.',
       '## Banners',
-      'A banner is put up in a village and gives it a lasting bonus. **Each village flies one banner.** A banner put up can come down, or be swapped, after **24 hours**; one taken down goes back to your Saddlebag.',
+      'A banner is put up in a village and gives it a lasting bonus. **Each village flies one banner.** A banner put up cannot come down or be swapped for **24 hours**; after that it can, and one taken down goes back to your Saddlebag. A **Hearth (population) banner** cannot come down while the village would then be over its population limit; cut your troops or upgrade the Lodgings first.',
       ['**Plenty**: provisions, materials and gold production', '**Drill**: training speed', '**Assault**: strength of attacks from this village', '**Defence**: defence of this village',
         '**Hearth**: population limit', '**Plunder**: loot carried', '**Road**: trade caravan speed', '**Divan**: Governor price (lower)'],
       'Banners have **9 levels**. Economy banners give 2%, 4%, 6%, 8%, 10%, 12%, 14%, 17% and 20% by level; Assault and Defence give 1% up to 10%. **Three banners** of the same kind and level combine into one of the next level.',
@@ -5795,9 +5814,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     const lists = { marches: 'marches', mail: 'mail', chat: 'chat', reports: 'reports' };
     K.init = async function () {
       K.st = 'wait'; emit('state');
-      clockSync();
+      // the game server's clock is the one that counts: it comes with every welcome (also after a reconnect)
+      Object.defineProperty(K, 'off', { get: () => NET.off || 0, set: () => {}, configurable: true });
       const w = await NET.ready();
-      K.uid = w.uid; K.off = w.off || 0; K.synced = true;
+      K.uid = w.uid; K.synced = true;
       K.user = { id: async () => w.uid, isOwner: async () => !!w.owner, can: async () => true };
       NET.onFeed = (f, docs) => {
         if (feedTo[f]) { K[feedTo[f]] = docs; K.loaded[f === 'clanreq' ? 'reqs' : f === 'claninv' ? 'invs' : f] = true; if (f === 'clans' || f === 'members' || f === 'castle') applyPerks(); emit(f === 'clanreq' ? 'reqs' : f === 'claninv' ? 'invs' : f); }
@@ -9715,6 +9735,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   const CHANGELOG_ALL = [
     { id: 99, d: '2026-12-24', srv: true, tr: ['Oyun artık kendi sunucusunda çalışıyor: bina, asker, kervan, saldırı ve ticaret gibi her işi sunucu hesaplıyor. Kimse kendi telefonunda oynayarak hile yapamaz. Dünya bu güncellemeyle sıfırdan başladı.', 'Giriş artık Google ya da Facebook ile. Misafir girişi kaldırıldı.', 'Aynı internet bağlantısından giren hesaplar birbirine saldıramaz, destek ya da takas gönderemez.', 'Hesap → Ayarlar\'da "Hesabımı sil" düğmesi var.'],
       en: ['The game now runs on its own server: every building, unit, caravan, attack and trade is worked out there. Nobody can cheat by playing on their own phone. The world started again from scratch with this update.', 'Sign in with Google or Facebook. Guest play was removed.', 'Accounts that use the same internet connection cannot attack, support or trade with each other.', 'Account → Settings now has a "Delete my account" button.'] },
+    { id: 47, d: '2026-12-25', tr: ['Heybede bir sancağa dokununca kartı artık Heybenin üstünde açılıyor; kapatınca Heybe kaldığın yerde duruyor.', 'Takılan sancak 24 saat dolmadan çıkarılamaz ve değiştirilemez; kalan süre sancağın altında yazıyor.', 'Yurt (nüfus) sancağı, çıkarılınca köyün nüfusu sınırı aşacaksa çıkarılamaz; oyun nedenini ve rakamları gösteriyor.'],
+      en: ['Tapping a banner in the Saddlebag now opens its card on top of the Saddlebag; closing it leaves the Saddlebag where you were.', 'A banner put up cannot come down or be swapped before 24 hours; the time left shows under it.', 'A Hearth (population) banner cannot come down while the village would then be over its population limit; the game shows why, with the numbers.'] },
     { id: 46, d: '2026-12-24', tr: ['Menüye Heybe geldi: eşyaların ve sancakların burada.', 'Sancaklar: köyüne takılan, üretim, saldırı, savunma gibi kalıcı güç veren bayraklar; 8 tür, 9 seviye. 3 aynı sancak birleşip bir üst seviye olur. Savaşlarda, Vali yetiştirince, başarımlarla ve Mağazadaki sandıklardan kazanılır.', 'Yeni başarım: Akıncı Beyi. Oyunculara 100 saldırı yapana özel Akıncı Sancağı (Baltacı ve Akıncı saldırı +%15).', 'Işınlanma: köyünü bir yöne, bir arkadaşının yanına ya da klanının yakınına taşı. Herkese 1 tane bedava; sonrası 300 mücevher.', 'Yeniden başla artık başlama yönünü sorar. Mücevherlerin dışında her şey sıfırlanır; adın aynı kalır.'],
       en: ['The Saddlebag is in the menu: your items and banners live there.', 'Banners: put up in a village for a lasting bonus such as production, attack or defence; 8 kinds, 9 levels. Three of the same combine into the next level. Won in battle, by training Governors, with achievements and from chests in the shop.', 'New achievement: Raider Lord. 100 attacks on players win the special Raider Banner (Axemen and Raiders +15% attack).', 'Teleport: move your village in a direction, next to a friend or near your clan. Everyone gets 1 free; more cost 300 gems.', 'Start again now asks where to start. Everything except your gems is reset; your name stays.'] },
     { id: 45, d: '2026-12-24', tr: ['Yeni oyuncu korumasındayken bir oyuncu köyüne saldırmadan ya da casus göndermeden önce oyun soruyor: "Emin misin? Koruma kalkanın kalkacak." Evet dersen saldırı ya da casus gider ve koruman biter.', 'Haydut köylerine ve kervanlara (oyuncu kervanları dahil) saldırmak artık korumanı bitirmiyor.'],
@@ -10057,8 +10079,11 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     const h = document.documentElement; if (!h.classList.contains('sheet-lock')) return;
     h.classList.remove('sheet-lock'); document.body.style.top = ''; const tp = $('#top'); if (tp) tp.style.transform = ''; window.scrollTo(0, ui.lockY || 0);
   }
-  function openSheet(type, p) { ui.protAsk = false; ui.protOk = false; ui.sheet = Object.assign({ type }, p || {}); renderSheet(); const sh = $('#sheet'); sh.hidden = false; lockPage(); dmBottom(); requestAnimationFrame(() => { sh.classList.add('open'); dmBottom(); }); setTimeout(dmBottom, 260); }
-  function closeSheet() { if (window.KBATTLE) window.KBATTLE.stop(); const sh = $('#sheet'); const was = ui.sheet; sh.classList.remove('open'); ui.sheet = null; unlockPage(); if (was && was.type === 'report' && ui.view === 'reports') render(); setTimeout(() => { if (!ui.sheet) sh.hidden = true; }, 200); }
+  function openSub(type, p) { ui.sub = Object.assign({ type }, p || {}); renderSub(); const el = $('#sub'); el.hidden = false; requestAnimationFrame(() => el.classList.add('open')); }
+  function renderSub() { if (!ui.sub) return; const f = SH[ui.sub.type]; $('#subBody').innerHTML = `<button class="ib close" data-act="subclose" aria-label="${esc(t('close'))}">${ico('x')}</button>` + (f ? f(ui.sub) : ''); }
+  function closeSub() { ui.sub = null; const el = $('#sub'); if (el) { el.classList.remove('open'); el.hidden = true; } }
+  function openSheet(type, p) { closeSub(); ui.protAsk = false; ui.protOk = false; ui.sheet = Object.assign({ type }, p || {}); renderSheet(); const sh = $('#sheet'); sh.hidden = false; lockPage(); dmBottom(); requestAnimationFrame(() => { sh.classList.add('open'); dmBottom(); }); setTimeout(dmBottom, 260); }
+  function closeSheet() { closeSub(); if (window.KBATTLE) window.KBATTLE.stop(); const sh = $('#sheet'); const was = ui.sheet; sh.classList.remove('open'); ui.sheet = null; unlockPage(); if (was && was.type === 'report' && ui.view === 'reports') render(); setTimeout(() => { if (!ui.sheet) sh.hidden = true; }, 200); }
   function renderSheet() {
     if (!ui.sheet) return;
     const f = SH[ui.sheet.type];
@@ -10162,7 +10187,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     heybe() {
       const inv = G.inv(S), bases = G.myBases(S), keys = scKeys(), T = now();
       const vrow = b => { const c = b.sc, key = scKeyOf(c), lock = c ? (c.t || 0) + G.SC_LOCK - T : 0;
-        return `<div class="scv">${c ? scImg(key, 'sci sm') : `<span class="scv0">${ico('flag')}</span>`}<span class="grow"><b>${esc(baseName(b))}</b><small>${c ? `${esc(scName(key))} · ${esc(scLvTxt(key))} · ${esc(scEff(key))}` : t('scNoneV')}</small>${c && lock > 0 ? `<small class="mut">${t('scLockT', { t: dur(lock) })}</small>` : ''}</span>${c ? `<button class="btn sm" data-act="sctake" data-id="${esc(b.id)}" ${lock > 0 ? 'aria-disabled="true"' : ''}>${t('scTake')}</button>` : ''}</div>`; };
+        const pn = c ? G.scPopNeed(S, b) : null;
+        return `<div class="scv">${c ? scImg(key, 'sci sm') : `<span class="scv0">${ico('flag')}</span>`}<span class="grow"><b>${esc(baseName(b))}</b><small>${c ? `${esc(scName(key))} · ${esc(scLvTxt(key))} · ${esc(scEff(key))}` : t('scNoneV')}</small>${c && lock > 0 ? `<small class="sclock">${ico('clock')} ${t('scLockT', { t: dur(lock) })}</small>` : ''}${pn ? `<small class="scpopw">${ico('warn')} ${t('scPopW', { used: fmt(pn.used), cap: fmt(pn.cap) })}</small>` : ''}</span>${c ? `<button class="btn sm${lock > 0 || pn ? ' locked' : ''}" data-act="sctake" data-id="${esc(b.id)}">${lock > 0 || pn ? ico('lock') : ''}${t('scTake')}</button>` : ''}</div>`; };
       return `<div class="heyh">${KM.svg('heybe', 'heyi')}<div><h2>${t('mn.heybe')}</h2><small>${t('heybeS')}</small></div></div>
         <h4>${t('heyItems')}</h4>
         <div class="heyslot"><span class="tlic">${ico('globe')}</span><span class="grow"><b>${t('teleT')} <em class="cnt">× ${inv.tele || 0}</em></b><small>${t('teleD')}</small></span></div>
@@ -10175,17 +10201,18 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     },
     scard(p) {
       const key = p.k, n = (S.inv && S.inv.sc && S.inv.sc[key]) || 0, sp = G.scParse(key), bases = G.myBases(S), T = now();
-      if (!n) return `<p class="mut">${t('err.scNone')}</p><button class="btn wide" data-act="heybe">${t('back')}</button>`;
+      if (!n) return `<p class="mut">${t('err.scNone')}</p><button class="btn wide" data-act="subclose">${t('back')}</button>`;
       const canMerge = G.SC.includes(sp.k) && sp.l < G.SC_MAX && n >= 3;
       const to = G.base(S, ui.form.sc_to) && G.base(S, ui.form.sc_to).owner === 'me' ? ui.form.sc_to : cur().id; ui.form.sc_to = to;
-      const tb = G.base(S, to), lockLeft = tb && tb.sc ? (tb.sc.t || 0) + G.SC_LOCK - T : 0;
+      const tb = G.base(S, to), lockLeft = tb && tb.sc ? (tb.sc.t || 0) + G.SC_LOCK - T : 0, pn = tb ? G.scPopNeed(S, tb) : null;
       return `<div class="sccardh">${scImg(key, 'sci lg')}<div><h2>${esc(scName(key))}</h2><small>${esc(scLvTxt(key))} · × ${n}</small><p class="sceff">${esc(scEff(key))}</p></div></div>
         <h4>${t('scPutTo')}</h4>
         ${bases.length > 1 ? `<select id="sc_to" data-f="sc_to">${bases.map(b => `<option value="${esc(b.id)}" ${b.id === to ? 'selected' : ''}>${esc(baseName(b))}${b.sc ? ' · ' + esc(scName(scKeyOf(b.sc))) : ''}</option>`).join('')}</select>` : `<p class="sm"><b>${esc(baseName(tb))}</b></p>`}
-        ${tb && tb.sc ? `<p class="mut sm">${t('scSwap', { n: scName(scKeyOf(tb.sc)) + ' · ' + scLvTxt(scKeyOf(tb.sc)) })}${lockLeft > 0 ? ' ' + t('scLockT', { t: dur(lockLeft) }) : ''}</p>` : ''}
-        <button class="btn pri wide" data-act="scput" data-k="${esc(key)}" ${lockLeft > 0 ? 'aria-disabled="true"' : ''}>${ico('flag')}${t('scPut')}</button>
+        ${tb && tb.sc ? `<p class="mut sm">${t('scSwap', { n: scName(scKeyOf(tb.sc)) + ' · ' + scLvTxt(scKeyOf(tb.sc)) })}</p>` : ''}
+        ${lockLeft > 0 ? `<p class="sclock sm">${ico('clock')} ${t('scLockSwap', { t: dur(lockLeft) })}</p>` : ''}${!(lockLeft > 0) && pn ? `<p class="scpopw sm">${ico('warn')} ${t('scPopW', { used: fmt(pn.used), cap: fmt(pn.cap) })}</p>` : ''}
+        <button class="btn pri wide${lockLeft > 0 || pn ? ' locked' : ''}" data-act="scput" data-k="${esc(key)}">${lockLeft > 0 || pn ? ico('lock') : ico('flag')}${t('scPut')}</button>
         ${G.SC.includes(sp.k) && sp.l < G.SC_MAX ? `<button class="btn wide" data-act="scmerge" data-k="${esc(key)}" ${canMerge ? '' : 'aria-disabled="true"'}>${ico('up')}${t('scMerge', { n: sp.l + 1 })}</button>${canMerge ? '' : `<p class="mut sm">${t('scMergeNeed', { n: 3 - n })}</p>`}` : ''}
-        <button class="btn wide" data-act="heybe">${ico('back')}${t('back')}</button>`;
+        <button class="btn wide" data-act="subclose">${ico('back')}${t('back')}</button>`;
     },
     tele() {
       const m = ui.teleM || 'dir', inv = G.inv(S), T = now(), mine = G.myBases(S);
@@ -11434,23 +11461,23 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'simmode': ui.form.sim_mode = d.m; renderSheet(); break;
       case 'shop': openSheet('shop'); break;
       case 'heybe': openSheet('heybe'); break;
-      case 'scard': openSheet('scard', { k: d.k }); break;
+      case 'scard': openSub('scard', { k: d.k }); break;
       case 'scput': {
         const to = ui.form.sc_to && G.base(S, ui.form.sc_to) ? ui.form.sc_to : cur().id;
         const r = G.scPut(S, to, d.k, T);
-        if (!r.ok) { toast(t('err.' + r.err, { t: r.t ? dur(r.t - T) : '' }), 'bad'); break; }
-        save(); toast(t('scPutDone', { n: baseName(G.base(S, to)) }), 'ok'); openSheet('heybe'); requestRender(); break;
+        if (!r.ok) { toast(t('err.' + r.err, { t: r.t ? dur(r.t - T) : '', used: fmt(r.used || 0), cap: fmt(r.cap || 0) }), 'bad'); break; }
+        save(); toast(t('scPutDone', { n: baseName(G.base(S, to)) }), 'ok'); closeSub(); renderSheet(); requestRender(); break;
       }
       case 'sctake': {
         const r = G.scTake(S, d.id, T);
-        if (!r.ok) { toast(t('err.' + r.err, { t: r.t ? dur(r.t - T) : '' }), 'bad'); break; }
+        if (!r.ok) { toast(t('err.' + r.err, { t: r.t ? dur(r.t - T) : '', used: fmt(r.used || 0), cap: fmt(r.cap || 0) }), 'bad'); break; }
         save(); toast(t('scTakeDone'), 'ok'); renderSheet(); requestRender(); break;
       }
       case 'scmerge': {
         const r = G.scMerge(S, d.k, T);
         if (!r.ok) { toast(t('err.' + r.err), 'bad'); break; }
         save(); toast(t('scMergeDone', { n: scName(r.key) + ' · ' + scLvTxt(r.key) }), 'ok');
-        if (S.inv.sc[d.k] > 0) renderSheet(); else openSheet('scard', { k: r.key }); break;
+        renderSheet(); if (S.inv.sc[d.k] > 0) renderSub(); else openSub('scard', { k: r.key }); break;
       }
       case 'buytele': {
         const r = G.buyTele(S, T);
@@ -11634,6 +11661,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'alert': if (pIncoming().some(x => x.t1 > now())) openSheet('incoming'); else { closeSheet(); ui.view = 'home'; render(); window.scrollTo(0, 0); } break;
       case 'incd': openSheet('incd', { id: d.id }); break;
       case 'close': closeSheet(); break;
+      case 'subclose': closeSub(); break;
     }
   }
 
@@ -11804,7 +11832,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (e.key === 'Escape' && ui.sheet) closeSheet();
   });
   document.addEventListener('input', e => { const f = e.target.dataset && e.target.dataset.f; if (f === 'tl_q') { const q = e.target.value.toLocaleLowerCase('tr'); document.querySelectorAll('.tlps [data-u]').forEach(el => { el.hidden = !!q && !String(el.dataset.n || '').includes(q); }); } if (f) { ui.form[f] = e.target.value; if (ui.sheet) updPreview(); if (f.startsWith('r_')) { const el = document.getElementById('uc-' + f.slice(2)); if (el) el.innerHTML = ucHTML(cur(), f.slice(2)); } } });
-  document.addEventListener('change', e => { const f = e.target.dataset && e.target.dataset.f; if (f === 't_dest') { ui.form.t_dest = e.target.value; renderSheet(); } if (f === 'ms_to') { ui.form.ms_to = e.target.value; renderSheet(); } if (f === 'sc_to') { ui.form.sc_to = e.target.value; renderSheet(); } });
+  document.addEventListener('change', e => { const f = e.target.dataset && e.target.dataset.f; if (f === 't_dest') { ui.form.t_dest = e.target.value; renderSheet(); } if (f === 'ms_to') { ui.form.ms_to = e.target.value; renderSheet(); } if (f === 'sc_to') { ui.form.sc_to = e.target.value; if (ui.sub) renderSub(); else renderSheet(); } });
   document.addEventListener('focusout', () => { setTimeout(() => { if (ui.pending) { const a = document.activeElement; if (!(a && a.closest && a.closest('#view') && /INPUT|SELECT|TEXTAREA/.test(a.tagName))) render(); } }, 50); });
 
   const h = window.claude && window.claude.hot;

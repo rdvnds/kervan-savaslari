@@ -1,5 +1,5 @@
-// Kervan Savaşları game server, built 20261224-192024 from i18n.js, data.js, engine.js, social.js, online.js and server/srv.js
-globalThis.KV_BUILD = "20261224-192024";
+// Kervan Savaşları game server, built 20261225-000339 from i18n.js, data.js, engine.js, social.js, online.js and server/srv.js
+globalThis.KV_BUILD = "20261225-000339";
 /* Kervan Savaşları — translations. Add fr, de, es, ru, nl, pt as new objects with the same keys and set on:true in LANGS. */
 (function (root) {
   const LANGS = [
@@ -1190,9 +1190,16 @@ globalThis.KV_BUILD = "20261224-192024";
     if (now - (b.sc.t || 0) < G.SC_LOCK) return { ok: false, err: 'scLock', t: (b.sc.t || 0) + G.SC_LOCK };
     const old = b.sc;
     // a population sancak cannot come down while the village would then be over its population
-    if (old.k === 'pop') { delete b.sc; const over = G.popUsed(s, b) > G.popCap(b); b.sc = old; if (over) return { ok: false, err: 'scPop' }; }
+    if (old.k === 'pop') { const need = G.scPopNeed(s, b); if (need) return { ok: false, err: 'scPop', used: need.used, cap: need.cap }; }
     delete b.sc; G.scAdd(s, G.scKey(old.k, old.l), 1);
     return { ok: true };
+  };
+  // a population sancak that cannot come down: the village would be over its population without it
+  G.scPopNeed = (s, b) => {
+    if (!b || !b.sc || b.sc.k !== 'pop') return null;
+    const old = b.sc; delete b.sc; const cap = G.popCap(b); b.sc = old;
+    const used = G.popUsed(s, b);
+    return used > cap ? { used, cap } : null;
   };
   G.scMerge = (s, key, now) => {
     if (now != null) G.advance(s, now);
@@ -2561,13 +2568,13 @@ globalThis.KV_BUILD = "20261224-192024";
     'dir.n': 'Kuzey', 'dir.ne': 'Kuzeydoğu', 'dir.e': 'Doğu', 'dir.se': 'Güneydoğu', 'dir.s': 'Güney', 'dir.sw': 'Güneybatı', 'dir.w': 'Batı', 'dir.nw': 'Kuzeybatı', 'dir.rnd': 'Rastgele',
     'dirS.n': 'K', 'dirS.ne': 'KD', 'dirS.e': 'D', 'dirS.se': 'GD', 'dirS.s': 'G', 'dirS.sw': 'GB', 'dirS.w': 'B', 'dirS.nw': 'KB',
     rsT: 'Yeniden başla', rsS: 'Dünyada sıfırdan, seçtiğin yönden', rsWarnT: 'Mücevherlerin dışında her şey sıfırlanacak.', rsWarn: 'Köylerin, binaların, askerlerin, kaynakların ve malların, Heybendeki eşyalar ve sancaklar, raporların, görevlerin, başarımların ve klan üyeliğin gider. Adın aynı kalır. Satın aldığın mücevherler kalır; yeni oyuncu gibi başlangıç mücevherlerini, 1 ışınlanmayı ve yeni oyuncu korumasını da alırsın.', rsDir: 'Nereden başlamak istersin?', rsGo: 'Her şeyi sıfırla ve başla', rsSure: 'Son kez soruyorum: emin misin? Bu geri alınamaz.', rsYes: 'Evet, sıfırla',
-    scOne: 'Sancak', scVils: 'Köylerindeki sancaklar', scNoneV: 'Sancak takılı değil', scPut: 'Bu köye tak', scTake: 'Çıkar', scLockT: '{t} sonra çıkarılabilir', scInv: 'Sancakların',
+    scOne: 'Sancak', scVils: 'Köylerindeki sancaklar', scNoneV: 'Sancak takılı değil', scPut: 'Bu köye tak', scTake: 'Çıkar', scLockT: '{t} sonra çıkarılabilir ya da değiştirilebilir', scInv: 'Sancakların',
     scInvNone: 'Henüz sancağın yok. Savaşlarda, Vali yetiştirince, başarımlarla ya da mağazadaki sandıklardan kazanırsın.', scLv: 'Seviye {n}', scSpecial: 'Özel sancak', scMerge: 'Birleştir: 3 tane → seviye {n}', scMergeNeed: 'Birleştirmek için {n} tane daha gerekir.',
     scRule: 'Her köye bir sancak takılır. Takılan sancak 24 saat sonra çıkarılabilir ya da yerine başkası takılabilir. Aynı türden ve seviyeden 3 sancak birleşip bir üst seviye olur (en fazla 9). Özel sancaklar birleşmez.',
     scPutTo: 'Hangi köye?', scSwap: 'Bu köyde şu an {n} var; yerine takarsan o Heybene döner.', scPutDone: 'Sancak {n} köyüne takıldı.', scTakeDone: 'Sancak Heybene kondu.', scMergeDone: 'Birleşti: {n}',
     scFound: 'Savaş meydanında bir sancak buldun!', 'scWhy.gov': 'Yeni bir Vali yetiştirdin; Divan sana bir sancak verdi.', 'scWhy.ach': 'Başarımların için sancak kazandın:', 'rp.scGov': 'Vali sancağı kazandın', 'rp.scAch': 'Başarım sancağı kazandın',
     chestA: 'Sıradan sancak sandığı', chestAD: 'Rastgele bir sancak · seviye 1-2 · altın şu anki köyünden ödenir', chestG: 'Değerli sancak sandığı', chestGD: 'Rastgele bir sancak · seviye 3-5', chestGot: 'Sandıktan çıktı: {n}',
-    'err.scNone': 'Bu sancak Heybende yok.', 'err.scLock': 'Takılan sancak 24 saat dolmadan çıkarılamaz ({t} kaldı).', 'err.scPop': 'Bu nüfus sancağı çıkarılırsa köy nüfus sınırını aşar; önce asker sayısını azalt.', 'err.scMerge': 'Birleştirmek için aynı türden ve seviyeden 3 sancak gerekir.', 'err.chestGold': 'Bu köyde {n} altın yok.',
+    'err.scNone': 'Bu sancak Heybende yok.', 'err.scLock': 'Takılan sancak 24 saat dolmadan çıkarılamaz ve değiştirilemez ({t} kaldı).', 'err.scPop': 'Köyünün nüfusu yetersiz olduğu için sancak çıkarılamaz: sancaksız nüfus sınırı {cap}, köyde {used} nüfus var. Önce askerlerini azalt ya da Koğuş\'u yükselt.', scPopW: 'Nüfus yetersiz: sancaksız sınır {cap}, köyde {used} nüfus var. Bu sancak şimdilik çıkarılamaz.', scLockSwap: 'Bu köydeki sancak 24 saat dolmadan değiştirilemez ({t} kaldı).', 'err.scMerge': 'Birleştirmek için aynı türden ve seviyeden 3 sancak gerekir.', 'err.chestGold': 'Bu köyde {n} altın yok.',
     'scn.prod': 'Bereket Sancağı', 'scn.train': 'Talim Sancağı', 'scn.att': 'Hücum Sancağı', 'scn.def': 'Müdafaa Sancağı', 'scn.pop': 'Yurt Sancağı', 'scn.carry': 'Ganimet Sancağı', 'scn.cvspd': 'Yol Sancağı', 'scn.gov': 'Divan Sancağı', 'scn.axraid': 'Akıncı Sancağı',
     'scs.prod': 'Üretim +%{p}', 'scs.train': 'Eğitim +%{p}', 'scs.att': 'Saldırı +%{p}', 'scs.def': 'Savunma +%{p}', 'scs.pop': 'Nüfus +%{p}', 'scs.carry': 'Ganimet +%{p}', 'scs.cvspd': 'Kervan +%{p}', 'scs.gov': 'Vali −%{p}', 'scs.axraid': 'Baltacı, Akıncı +%{p}',
     'sce.prod': 'Erzak, malzeme ve altın üretimi +%{p}', 'sce.train': 'Asker eğitim hızı +%{p}', 'sce.att': 'Bu köyden çıkan saldırıların gücü +%{p}', 'sce.def': 'Bu köyün savunma gücü +%{p}', 'sce.pop': 'Nüfus sınırı +%{p}', 'sce.carry': 'Yağmada taşınan ganimet +%{p}', 'sce.cvspd': 'Ticaret kervanlarının hızı +%{p}', 'sce.gov': 'Vali maliyeti −%{p}', 'sce.axraid': 'Baltacı ve Akıncı saldırı gücü +%{p}',
@@ -2723,13 +2730,13 @@ globalThis.KV_BUILD = "20261224-192024";
     'dir.n': 'North', 'dir.ne': 'North-east', 'dir.e': 'East', 'dir.se': 'South-east', 'dir.s': 'South', 'dir.sw': 'South-west', 'dir.w': 'West', 'dir.nw': 'North-west', 'dir.rnd': 'Random',
     'dirS.n': 'N', 'dirS.ne': 'NE', 'dirS.e': 'E', 'dirS.se': 'SE', 'dirS.s': 'S', 'dirS.sw': 'SW', 'dirS.w': 'W', 'dirS.nw': 'NW',
     rsT: 'Start again', rsS: 'From scratch in the world, from the side you pick', rsWarnT: 'Everything except your gems will be reset.', rsWarn: 'Your villages, buildings, troops, resources and goods, the items and banners in your Saddlebag, your reports, quests, achievements and your clan membership go. Your name stays. Gems you paid for stay; like a new player you also get the starting gems, 1 teleport and new-player protection.', rsDir: 'Where do you want to start?', rsGo: 'Reset everything and start', rsSure: 'Last time: are you sure? This cannot be undone.', rsYes: 'Yes, reset',
-    scOne: 'Banner', scVils: 'Banners in your villages', scNoneV: 'No banner up', scPut: 'Put up in this village', scTake: 'Take down', scLockT: 'can come down in {t}', scInv: 'Your banners',
+    scOne: 'Banner', scVils: 'Banners in your villages', scNoneV: 'No banner up', scPut: 'Put up in this village', scTake: 'Take down', scLockT: 'can come down or be swapped in {t}', scInv: 'Your banners',
     scInvNone: 'No banners yet. You win them in battles, by training Governors, with achievements or from the chests in the shop.', scLv: 'Level {n}', scSpecial: 'Special banner', scMerge: 'Combine: 3 → level {n}', scMergeNeed: '{n} more needed to combine.',
     scRule: 'Each village flies one banner. A banner put up can come down, or be swapped, after 24 hours. Three banners of the same kind and level combine into one of the next level (up to 9). Special banners do not combine.',
     scPutTo: 'Which village?', scSwap: 'This village flies {n} now; it goes back to your Saddlebag if you swap.', scPutDone: 'The banner is up in {n}.', scTakeDone: 'The banner went into your Saddlebag.', scMergeDone: 'Combined: {n}',
     scFound: 'You found a banner on the battlefield!', 'scWhy.gov': 'You trained a new Governor; the Divan gave you a banner.', 'scWhy.ach': 'Banners won for your achievements:', 'rp.scGov': 'Governor banner won', 'rp.scAch': 'Achievement banner won',
     chestA: 'Plain banner chest', chestAD: 'A random banner · level 1-2 · gold is paid from the current village', chestG: 'Fine banner chest', chestGD: 'A random banner · level 3-5', chestGot: 'From the chest: {n}',
-    'err.scNone': 'That banner is not in your Saddlebag.', 'err.scLock': 'A banner put up cannot come down before 24 hours ({t} left).', 'err.scPop': 'Taking down this population banner would put the village over its population; train fewer troops first.', 'err.scMerge': 'Combining needs 3 banners of the same kind and level.', 'err.chestGold': 'This village does not have {n} gold.',
+    'err.scNone': 'That banner is not in your Saddlebag.', 'err.scLock': 'A banner put up cannot come down or be swapped before 24 hours ({t} left).', 'err.scPop': 'Your village does not have enough population room, so the banner cannot come down: the limit without it is {cap} and the village has {used}. Cut your troops or upgrade the Lodgings first.', scPopW: 'Not enough population room: the limit without it is {cap}, the village has {used}. This banner cannot come down for now.', scLockSwap: 'The banner in this village cannot be swapped before 24 hours ({t} left).', 'err.scMerge': 'Combining needs 3 banners of the same kind and level.', 'err.chestGold': 'This village does not have {n} gold.',
     'scn.prod': 'Banner of Plenty', 'scn.train': 'Banner of Drill', 'scn.att': 'Banner of Assault', 'scn.def': 'Banner of Defence', 'scn.pop': 'Banner of Hearth', 'scn.carry': 'Banner of Plunder', 'scn.cvspd': 'Banner of the Road', 'scn.gov': 'Banner of the Divan', 'scn.axraid': 'Raider Banner',
     'scs.prod': 'Production +{p}%', 'scs.train': 'Training +{p}%', 'scs.att': 'Attack +{p}%', 'scs.def': 'Defence +{p}%', 'scs.pop': 'Population +{p}%', 'scs.carry': 'Loot +{p}%', 'scs.cvspd': 'Caravans +{p}%', 'scs.gov': 'Governor −{p}%', 'scs.axraid': 'Axe, Raider +{p}%',
     'sce.prod': 'Provisions, materials and gold +{p}%', 'sce.train': 'Training speed +{p}%', 'sce.att': 'Attacks from this village +{p}% strength', 'sce.def': 'Defence of this village +{p}%', 'sce.pop': 'Population limit +{p}%', 'sce.carry': 'Loot carried +{p}%', 'sce.cvspd': 'Trade caravan speed +{p}%', 'sce.gov': 'Governor price −{p}%', 'sce.axraid': 'Axemen and Raiders attack +{p}%',
@@ -3848,9 +3855,10 @@ globalThis.KV_BUILD = "20261224-192024";
     const lists = { marches: 'marches', mail: 'mail', chat: 'chat', reports: 'reports' };
     K.init = async function () {
       K.st = 'wait'; emit('state');
-      clockSync();
+      // the game server's clock is the one that counts: it comes with every welcome (also after a reconnect)
+      Object.defineProperty(K, 'off', { get: () => NET.off || 0, set: () => {}, configurable: true });
       const w = await NET.ready();
-      K.uid = w.uid; K.off = w.off || 0; K.synced = true;
+      K.uid = w.uid; K.synced = true;
       K.user = { id: async () => w.uid, isOwner: async () => !!w.owner, can: async () => true };
       NET.onFeed = (f, docs) => {
         if (feedTo[f]) { K[feedTo[f]] = docs; K.loaded[f === 'clanreq' ? 'reqs' : f === 'claninv' ? 'invs' : f] = true; if (f === 'clans' || f === 'members' || f === 'castle') applyPerks(); emit(f === 'clanreq' ? 'reqs' : f === 'claninv' ? 'invs' : f); }
