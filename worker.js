@@ -1,5 +1,5 @@
-// Kervan Savaşları game server, built 20261224-174214 from i18n.js, data.js, engine.js, social.js, online.js and server/srv.js
-globalThis.KV_BUILD = "20261224-174214";
+// Kervan Savaşları game server, built 20261224-192024 from i18n.js, data.js, engine.js, social.js, online.js and server/srv.js
+globalThis.KV_BUILD = "20261224-192024";
 /* Kervan Savaşları — translations. Add fr, de, es, ru, nl, pt as new objects with the same keys and set on:true in LANGS. */
 (function (root) {
   const LANGS = [
@@ -82,7 +82,7 @@ globalThis.KV_BUILD = "20261224-174214";
     lostAll: 'Saldırı başarısız oldu, birliklerin geri dönmedi.', defWinText: '{from} haydutları kervansarayına saldırdı ama geri püskürtüldü.',
     defLoseText: '{from} haydutları kervansarayını bastı.', defTip: 'İpucu: Evde mızraklı ve kılıçlı tut, Suru yükselt.',
     settings: 'Ayarlar', language: 'Dil', soon: 'yakında', soonText: 'Bu dil yakında geliyor.', baseName: 'Kervansaray adı', save: 'Kaydet', saved: 'Kaydedildi',
-    help: 'Yardım', howTo: 'Nasıl oynanır', newGame: 'Yeni oyun', resetGame: 'Oyunu sıfırla', resetSure: 'Emin misin? Tüm ilerleme silinir.', resetYes: 'Evet, sıfırla',
+    help: 'Yardım', howTo: 'Nasıl oynanır', newGame: 'Yeni oyun', resetGame: 'Yeniden başla', resetSure: 'Emin misin? Tüm ilerleme silinir.', resetYes: 'Evet, sıfırla',
     version: 'Sürüm 0.5 (online) · Türkçe ve İngilizce. Fransızca, Almanca, İspanyolca, Rusça, Hollandaca ve Portekizce yakında.',
     myBases: 'Kervansaraylarım', welcome: 'Kervan Savaşları\'na hoş geldin', welcomeSub: 'Ticaret yollarında kervanını büyüt',
     h1t: 'Kervansarayını büyüt', h1: 'Tarlalar, Atölye ve Han Odaları erzak, malzeme ve altın üretir. Yükselttikçe üretim artar.',
@@ -206,7 +206,7 @@ globalThis.KV_BUILD = "20261224-174214";
     lostAll: 'The attack failed and your troops did not return.', defWinText: 'Bandits from {from} attacked your caravanserai and were driven off.',
     defLoseText: 'Bandits from {from} plundered your caravanserai.', defTip: 'Tip: keep spearmen and swordsmen at home and upgrade your Walls.',
     settings: 'Settings', language: 'Language', soon: 'soon', soonText: 'This language is coming soon.', baseName: 'Caravanserai name', save: 'Save', saved: 'Saved',
-    help: 'Help', howTo: 'How to play', newGame: 'New game', resetGame: 'Reset game', resetSure: 'Are you sure? All progress will be erased.', resetYes: 'Yes, reset',
+    help: 'Help', howTo: 'How to play', newGame: 'New game', resetGame: 'Start again', resetSure: 'Are you sure? All progress will be erased.', resetYes: 'Yes, reset',
     version: 'Version 0.5 (online) · Turkish and English. French, German, Spanish, Russian, Dutch and Portuguese coming soon.',
     myBases: 'My caravanserais', welcome: 'Welcome to Caravan Wars', welcomeSub: 'Grow your caravan along the trade roads',
     h1t: 'Grow your caravanserai', h1: 'Fields, Workshop and Guest Rooms produce provisions, materials and gold. Upgrade them to produce more.',
@@ -277,7 +277,7 @@ globalThis.KV_BUILD = "20261224-174214";
     connecting: 'Dünyaya bağlanılıyor…', roTitle: 'Sadece izleyebiliyorsun', roText: 'Oyunu online oynamak için oyunun sahibi seni e-postanla "Düzenleyici" olarak davet etmeli. O zamana kadar tek başına oynarsın.',
     joinTitle: 'Online dünyaya katıl', joinText: 'Arkadaşlarınla aynı haritada oyna: kervanlar, saldırılar, takas ve klanlar.', joinBtn: 'Dünyaya katıl',
     incTitle: '{n} saldırı geliyor!', incTip: 'Kervansarayında asker tut, surunu yükselt ya da kaynaklarını harca ki yağmalanmasın.',
-    protTitle: 'Yeni oyuncu koruması', protText: 'Koruma bitene kadar sana saldırılamaz. Başka bir oyuncuya saldırırsan koruman hemen biter.',
+    protTitle: 'Yeni oyuncu koruması', protText: 'Koruma bitene kadar sana saldırılamaz. Bir oyuncu köyüne saldırırsan ya da casus gönderirsen koruman hemen biter; haydut köylerine ve kervanlara saldırmak korumanı bitirmez.', protAskT: 'Emin misin? Koruma kalkanın kalkacak.', protAskD: 'Bu bir oyuncu köyü. Saldırırsan yeni oyuncu koruman hemen biter (kalan süre: {t}) ve artık sana da saldırılabilir. Haydut köylerine ve kervanlara saldırmak korumanı bitirmez.', protYes: 'Evet, saldır', protNo: 'Hayır', protAskS: 'Bu bir oyuncu köyü. Casus gönderirsen yeni oyuncu koruman hemen biter (kalan süre: {t}) ve artık sana da saldırılabilir. Haydut köylerine ve kervanlara casus göndermek korumanı bitirmez.', protYesS: 'Evet, casus gönder',
     'lg.clan': 'Klan', 'lg.pl': 'Oyuncu',
     pMarket: 'Oyuncu pazarı', pMarketJoin: 'Diğer oyuncularla takas yapmak için dünyaya katıl.', pMarketHint: 'Teklifler diğer oyunculardan. Kabul edince mallar katırla yola çıkar; varış süresi uzaklığa bağlı.',
     yourOffer: 'Senin teklifin', acceptOffer: 'Kabul et', noOffers: 'Şu an teklif yok. İlk teklifi sen ver!', myOffers: 'Tekliflerim', deliveries: 'Yoldaki teslimatlar',
@@ -332,7 +332,7 @@ globalThis.KV_BUILD = "20261224-174214";
     connecting: 'Connecting to the world…', roTitle: 'You can only watch', roText: 'To play online, the game owner must invite you by email as an "Editor". Until then you play on your own.',
     joinTitle: 'Join the online world', joinText: 'Play on the same map as your friends: caravans, attacks, trading and clans.', joinBtn: 'Join the world',
     incTitle: '{n} attack(s) incoming!', incTip: 'Keep soldiers at home, raise your wall or spend your resources so they cannot be plundered.',
-    protTitle: 'New-player protection', protText: 'Nobody can attack you until it ends. If you attack another player, it ends at once.',
+    protTitle: 'New-player protection', protText: 'Nobody can attack you until it ends. If you attack or spy on a player\'s village, it ends at once; attacking bandit villages and caravans does not end it.', protAskT: 'Are you sure? Your shield will drop.', protAskD: 'This is a player\'s village. If you attack, your new-player protection ends at once (time left: {t}) and others can attack you too. Attacking bandit villages and caravans does not end it.', protYes: 'Yes, attack', protNo: 'No', protAskS: 'This is a player\'s village. If you send spies, your new-player protection ends at once (time left: {t}) and others can attack you too. Spying on bandit villages and caravans does not end it.', protYesS: 'Yes, send spies',
     'lg.clan': 'Clan', 'lg.pl': 'Player',
     pMarket: 'Player market', pMarketJoin: 'Join the world to trade with other players.', pMarketHint: 'Offers from other players. Once accepted, the goods travel by mule; the time depends on distance.',
     yourOffer: 'Your offer', acceptOffer: 'Accept', noOffers: 'No offers right now. Post the first one!', myOffers: 'My offers', deliveries: 'Deliveries on the road',
@@ -672,7 +672,8 @@ globalThis.KV_BUILD = "20261224-174214";
     const s = {
       v: 2, seed: opts.seed != null ? opts.seed : (Math.random() * 2147483647) | 0, t: now, start: now,
       bases: [], moves: [], cvs: [], reports: [], press: {}, nextSpawn: now + 60, nextRaid: now + 3600, nid: 1,
-      stats: { trades: 0, spies: 0, baseRaids: 0, cvRaids: 0, hijacks: 0, conquests: 0, profit: 0, gemsSpent: 0 }, quest: 0, qv: 2, cur: 'p0', gems: G.START_GEMS
+      stats: { trades: 0, spies: 0, baseRaids: 0, cvRaids: 0, hijacks: 0, conquests: 0, profit: 0, gemsSpent: 0 }, quest: 0, qv: 2, cur: 'p0', gems: G.START_GEMS,
+      inv: { tele: 1, sc: {} }
     };
     s.bases.push(mkBase('p0', 'me', opts.xy || D.PLAYER, opts.name || '', { main: 1, farm: 1, lumber: 1, inn: 1, store: 1, dorm: 1, market: 1 }, [500, 500, 600], { mule: 5, spear: 5 }));
     D.AIB.forEach((a, i) => s.bases.push(aiBase(i, a[0], a[1], a[2])));
@@ -688,10 +689,10 @@ globalThis.KV_BUILD = "20261224-174214";
 
   // ---------- economy
   const prodLvl = l => (l <= 0 ? 2 : 8 * Math.pow(1.165, l - 1)) / 60;
-  G.prod = b => [prodLvl(b.b.farm), prodLvl(b.b.lumber), prodLvl(b.b.inn)].map(x => x * (b.owner === 'ai' ? 0.6 : b.owner === 'me' ? 1 + G.PERK.prod : 1));
+  G.prod = b => [prodLvl(b.b.farm), prodLvl(b.b.lumber), prodLvl(b.b.inn)].map(x => x * (b.owner === 'ai' ? 0.6 : b.owner === 'me' ? 1 + G.PERK.prod + G.scVal(b, 'prod') : 1));
   G.cap = b => Math.round(1000 * Math.pow(1.23, Math.max(1, b.b.store) - 1));
   // Lodgings: 120 people at level 1, about 50,000 at level 30
-  G.popCap = b => Math.round(120 * Math.pow(1.2313, Math.max(1, b.b.dorm) - 1));
+  G.popCap = b => Math.round(120 * Math.pow(1.2313, Math.max(1, b.b.dorm) - 1) * (1 + G.scVal(b, 'pop')));
   G.goodsTotal = b => Object.values(b.goods).reduce((a, x) => a + x, 0);
   G.bCost = (k, l) => D.B[k].cost.map(c => Math.round(c * Math.pow(D.B[k].f, l - 1)));
   // Tribal Wars-like pace: the first levels stay quick, later ones take hours; each Main Hall level speeds building up by 4%
@@ -700,7 +701,7 @@ globalThis.KV_BUILD = "20261224-174214";
   G.bTime = (k, l, base) => Math.max(3, Math.round(D.B[k].t * G.BUILD_K * Math.pow(1.28, l - 1) * earlyF(l) * Math.pow(0.96, base.b.main) * (base.owner === 'me' ? 1 - G.PERK.build : 1)));
   G.bNext = (base, k) => base.b[k] + base.bq.filter(q => q.k === k).length + 1;
   G.reqOk = (base, req) => Object.keys(req).every(k => base.b[k] >= req[k]);
-  G.uTime = (u, base) => Math.max(2, Math.round(D.U[u].t * Math.pow(0.92, Math.max(0, base.b[D.U[u].bld] - 1)) * (base.owner === 'me' ? 1 - G.PERK.train : 1)));
+  G.uTime = (u, base) => Math.max(2, Math.round(D.U[u].t * Math.pow(0.92, Math.max(0, base.b[D.U[u].bld] - 1)) * (base.owner === 'me' ? (1 - G.PERK.train) / (1 + G.scVal(base, 'train')) : 1)));
   G.tradeSlots = base => Math.max(1, base.b.market);
   G.activeTrades = (s, base) => s.moves.filter(m => m.home === base.id && m.kind === 'trade').length;
   G.cargoCap = units => Object.keys(units).reduce((a, u) => a + (D.U[u].pack ? D.U[u].carry * (units[u] || 0) : 0), 0);
@@ -896,7 +897,7 @@ globalThis.KV_BUILD = "20261224-174214";
   G.spyAwayOk = (n, es) => !(es > 0) || n >= 2 * es;
   // a spy contest at a caravan: true when my spies win (ties go to the caravan)
   G.spyCvWin = (n, es, d) => { const k = G.dng(d); return n * k.att > (es || 0) * k.def; };
-  const kindSpd = k => (k === 'trade' ? G.TRADE_SPD * (1 - G.PERK.cvspd) : k === 'atk' ? G.ATK_SPD : 1);
+  const kindSpd = (k, b) => (k === 'trade' ? G.TRADE_SPD * (1 - G.PERK.cvspd) / (1 + G.scVal(b, 'cvspd')) : k === 'atk' ? G.ATK_SPD : 1);
   G.unitPts = units => Object.keys(units).reduce((a, u) => a + D.U[u].pts * Math.floor(units[u] || 0), 0);
   // points come from buildings only: every building has its own value for every level (cumulative table)
   const BPW = { main: 14, farm: 5, lumber: 5, inn: 5, store: 6, treasury: 8, dorm: 5, market: 12, stable: 12, barracks: 10, wall: 12, spies: 40, divan: 300 };
@@ -1094,6 +1095,7 @@ globalThis.KV_BUILD = "20261224-174214";
     if (!G.BANDIT_RAIDS && s.moves.some(m => m.kind === 'raid')) s.moves = s.moves.filter(m => m.kind !== 'raid');
     if (!G.AMBUSH) for (const m of s.moves) if (m.amb && m.amb.length) m.amb = [];
     if (s.qv !== 2) G.questMigrate(s);
+    G.inv(s);
     if (s.reports && s.reports.length > 15) s.reports.length = 15;
     for (const b of s.bases) if (b.sup && b.sup.length) {
       if (b.owner !== 'me') { b.sup = []; continue; }
@@ -1120,6 +1122,7 @@ globalThis.KV_BUILD = "20261224-174214";
     if (b.owner === 'me') bump(s, 'trained', 1);
     b.units[it.u] = (b.units[it.u] || 0) + 1; it.done++;
     if (it.done >= it.n) q.shift();
+    if (it.u === 'gov' && b.owner === 'me') { const key = G.scRandom(s, ri(s, 1, 3)); G.scAdd(s, key, 1); report(s, { type: 'sc', home: b.id, why: 'gov', sc: key }); }
   }
 
   // ---------- building & recruiting
@@ -1145,6 +1148,85 @@ globalThis.KV_BUILD = "20261224-174214";
     base.bq.push({ k, l: r.lvl, start, end: start + dur, cost: r.cost });
     return { ok: true };
   };
+
+  // ---------- Heybe (the player's bag) and sancaks: village banners like the Tribal Wars flags
+  //   eight kinds in levels 1-9; three of the same kind and level make one of the next level; one sancak per village,
+  //   and a sancak put up stays at least 24 hours. Special sancaks (achievement rewards) have their own effect and do not merge.
+  G.SC = ['prod', 'train', 'att', 'def', 'pop', 'carry', 'cvspd', 'gov'];
+  G.SCWAR = { att: 1, def: 1 };
+  G.SCV = { eco: [0, 0.02, 0.04, 0.06, 0.08, 0.10, 0.12, 0.14, 0.17, 0.20], war: [0, 0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.10] };
+  G.SCX = { axraid: { att: 0.15, units: ['axe', 'raider'] } };
+  G.SC_MAX = 9; G.SC_LOCK = 86400; G.TELE_GEMS = 300;
+  G.CHEST = { gold: { gold: 1000, lv: [[1, 0.75], [2, 0.25]] }, gem: { gems: 150, lv: [[3, 0.6], [4, 0.3], [5, 0.1]] } };
+  G.scKey = (k, l) => k + '.' + l;
+  G.scParse = key => { key = String(key); const i = key.lastIndexOf('.'); return { k: key.slice(0, i), l: +key.slice(i + 1) || 0 }; };
+  G.scOk = key => { const p = G.scParse(key); return G.SCX[p.k] ? p.l === 0 : G.SC.includes(p.k) && p.l >= 1 && p.l <= G.SC_MAX; };
+  // the bonus a sancak gives (0.05 = 5%)
+  G.scPct = (k, l) => (G.SCX[k] ? G.SCX[k].att : G.SCV[G.SCWAR[k] ? 'war' : 'eco'][l] || 0);
+  // the bonus of kind k in village b (0 without a matching sancak)
+  G.scVal = (b, k) => { const c = b && b.sc; return c && c.k === k && !G.SCX[k] ? G.scPct(k, c.l) : 0; };
+  G.scAtk = b => {
+    const c = b && b.sc; if (!c) return null;
+    if (c.k === 'att') return { all: G.scVal(b, 'att') };
+    const x = G.SCX[c.k]; if (x && x.units) { const u = {}; for (const k of x.units) u[k] = x.att; return { all: 0, u }; }
+    return null;
+  };
+  G.inv = s => { if (!s.inv) s.inv = { tele: 1, sc: {} }; if (!s.inv.sc) s.inv.sc = {}; if (!(s.inv.tele >= 0)) s.inv.tele = 0; return s.inv; };
+  G.scAdd = (s, key, n) => { if (!G.scOk(key)) return false; const v = G.inv(s).sc; v[key] = (v[key] || 0) + (n || 1); return true; };
+  G.scRandom = (s, l) => G.scKey(pick(s, G.SC), l);
+  const pickLv = (s, lv) => { const r = rnd(s); let acc = 0; for (const [l, p] of lv) { acc += p; if (r < acc) return l; } return lv[lv.length - 1][0]; };
+  G.scPut = (s, baseId, key, now) => {
+    G.advance(s, now);
+    const b = G.base(s, baseId); if (!b || b.owner !== 'me') return { ok: false, err: 'bad' };
+    const v = G.inv(s).sc; if (!G.scOk(key) || !(v[key] > 0)) return { ok: false, err: 'scNone' };
+    if (b.sc) { const r = G.scTake(s, baseId, now); if (!r.ok) return r; }
+    v[key]--; if (!v[key]) delete v[key];
+    const p = G.scParse(key); b.sc = { k: p.k, l: p.l, t: now };
+    return { ok: true };
+  };
+  G.scTake = (s, baseId, now) => {
+    G.advance(s, now);
+    const b = G.base(s, baseId); if (!b || b.owner !== 'me' || !b.sc) return { ok: false, err: 'bad' };
+    if (now - (b.sc.t || 0) < G.SC_LOCK) return { ok: false, err: 'scLock', t: (b.sc.t || 0) + G.SC_LOCK };
+    const old = b.sc;
+    // a population sancak cannot come down while the village would then be over its population
+    if (old.k === 'pop') { delete b.sc; const over = G.popUsed(s, b) > G.popCap(b); b.sc = old; if (over) return { ok: false, err: 'scPop' }; }
+    delete b.sc; G.scAdd(s, G.scKey(old.k, old.l), 1);
+    return { ok: true };
+  };
+  G.scMerge = (s, key, now) => {
+    if (now != null) G.advance(s, now);
+    const v = G.inv(s).sc, p = G.scParse(key);
+    if (!G.SC.includes(p.k) || !(p.l >= 1 && p.l < G.SC_MAX) || !(v[key] >= 3)) return { ok: false, err: 'scMerge' };
+    v[key] -= 3; if (!v[key]) delete v[key];
+    const nk = G.scKey(p.k, p.l + 1); G.scAdd(s, nk, 1);
+    return { ok: true, key: nk };
+  };
+  // sancak chests from the shop: the plain one for gold, the fine one for gems; the kind is random
+  G.buyChest = (s, kind, baseId, now) => {
+    G.advance(s, now);
+    const c = G.CHEST[kind], b = G.base(s, baseId); if (!c || !b || b.owner !== 'me') return { ok: false, err: 'bad' };
+    if (c.gems) { if ((s.gems || 0) < c.gems) return { ok: false, err: 'gems', cost: c.gems }; s.gems -= c.gems; s.stats.gemsSpent = (s.stats.gemsSpent || 0) + c.gems; }
+    else { if (b.res[2] < c.gold) return { ok: false, err: 'res' }; b.res[2] -= c.gold; }
+    const key = G.scRandom(s, pickLv(s, c.lv)); G.scAdd(s, key, 1);
+    return { ok: true, key };
+  };
+  // a teleport for the Heybe (every player gets one free when they start)
+  G.buyTele = (s, now) => {
+    if (now != null) G.advance(s, now);
+    if ((s.gems || 0) < G.TELE_GEMS) return { ok: false, err: 'gems', cost: G.TELE_GEMS };
+    s.gems -= G.TELE_GEMS; s.stats.gemsSpent = (s.stats.gemsSpent || 0) + G.TELE_GEMS;
+    G.inv(s).tele++;
+    return { ok: true };
+  };
+  // a sancak found after a battle: the more enemy population killed, the likelier (at most 1 in 4)
+  function scDrop(s, killed) {
+    let pop = 0; for (const u in killed || {}) if (D.U[u]) pop += Math.floor(killed[u] || 0) * D.U[u].pop;
+    if (!(pop > 0) || rnd(s) >= Math.min(0.25, pop / 2000)) return null;
+    const key = G.scRandom(s, rnd(s) < 0.15 ? 2 : 1); G.scAdd(s, key, 1); return key;
+  }
+  G.scDrop = scDrop;
+
   // ---------- premium (bought with gems): longer build queue, Tribal Wars style
   G.QBASE = 2; G.QPREM = 10;
   G.PREM_PLANS = [{ d: 7, g: 200 }, { d: 30, g: 600 }];
@@ -1273,15 +1355,16 @@ globalThis.KV_BUILD = "20261224-174214";
     return k;
   };
   // price of the next n units of u (Governors climb one by one)
-  G.costN = (s, u, n) => {
+  G.costN = (s, u, n, base) => {
     const U = D.U[u]; n = Math.max(0, Math.floor(n));
     if (u !== 'gov') return U.cost.map(c => c * n);
     const k = G.govCount(s); let f = 0; for (let i = 0; i < n; i++) f += 1 + G.GOV_STEP * (k + i);
+    f *= 1 - G.scVal(base, 'gov');
     return U.cost.map(c => Math.round(c * f));
   };
   G.maxRecruit = (s, base, u) => {
     const U = D.U[u]; let n = Infinity;
-    if (u === 'gov') { n = 0; while (n < 50 && G.costN(s, u, n + 1).every((c, i) => c <= base.res[i])) n++; }
+    if (u === 'gov') { n = 0; while (n < 50 && G.costN(s, u, n + 1, base).every((c, i) => c <= base.res[i])) n++; }
     else U.cost.forEach((c, i) => { if (c > 0) n = Math.min(n, Math.floor(base.res[i] / c)); });
     n = Math.min(n, Math.floor((G.popCap(base) - G.popUsed(s, base)) / U.pop));
     return Math.max(0, isFinite(n) ? n : 0);
@@ -1296,7 +1379,7 @@ globalThis.KV_BUILD = "20261224-174214";
       const popFree = Math.floor((G.popCap(base) - G.popUsed(s, base)) / U.pop);
       return { ok: false, why: n > popFree ? 'pop' : 'res' };
     }
-    const paid = G.costN(s, u, n);
+    const paid = G.costN(s, u, n, base);
     paid.forEach((c, i) => base.res[i] -= c);
     const q = base.rq[U.bld], last = q[q.length - 1];
     const start = last ? last.start + last.per * last.n : now;
@@ -1382,7 +1465,7 @@ globalThis.KV_BUILD = "20261224-174214";
     if (out.used > out.cap) return Object.assign(out, { err: 'cap' });
     if (gold > base.res[2]) return Object.assign(out, { err: 'gold' });
     if (G.activeTrades(s, base) >= G.tradeSlots(base)) return Object.assign(out, { err: 'slots' });
-    const path = G.pathToCity(base, c), spd = G.speed(units) * G.TRADE_SPD * (1 - G.PERK.cvspd);
+    const path = G.pathToCity(base, c), spd = G.speed(units) * G.TRADE_SPD * (1 - G.PERK.cvspd) / (1 + G.scVal(base, 'cvspd'));
     const danger = G.segsDng(path.segs);
     let est = 0; for (const g in cargo) est += G.sellValue(s, c, g, cargo[g]);
     est *= G.dng(danger).sell;
@@ -1452,6 +1535,8 @@ globalThis.KV_BUILD = "20261224-174214";
     const m = { id: s.nid++, kind: 'spy', home: baseId, tgt, units: { spy: p.n }, pts: [base.xy, p.p], spd: p.spd, legT0: now, t0: now, t1: p.t1, t2: null, phase: 'out', amb: [] };
     s.moves.push(m);
     s.stats.spies++;
+    // spying on another player's village ends the new-player shield too (caravans and bandits do not)
+    if (s.prot && tgt.t === 'base') { const o = G.base(s, tgt.id); if (o && o.uid) s.prot = 0; }
     return { ok: true };
   };
 
@@ -1468,7 +1553,7 @@ globalThis.KV_BUILD = "20261224-174214";
     if (action === 'conquer' && !(units.gov > 0)) return { ok: false, err: 'needGov' };
     if (tgt.t === 'cv' && (units.ram > 0 || units.cat > 0)) return { ok: false, err: 'siegeCv' };
     if (tgt.t === 'cv') { const cc = G.cv(s, tgt.id); if (cc && cc.ccv && action === 'hijack') return { ok: false, err: 'ccvRaid' }; if (cc && cc.ccv && G.hooks.myClan && G.hooks.myClan() === cc.ccvCid) return { ok: false, err: 'ownClanCv' }; }
-    const spd = G.speed(units) * G.ATK_SPD, carry = G.carry(units);
+    const spd = G.speed(units) * G.ATK_SPD, carry = Math.floor(G.carry(units) * (1 + G.PERK.loot + G.scVal(base, 'carry')));
     if (tgt.t === 'cv') {
       const cv = G.cv(s, tgt.id); if (!cv) return { ok: false, err: 'gone' };
       const hx = hitErr(cv); if (hx) return { ok: false, err: hx };
@@ -1494,7 +1579,8 @@ globalThis.KV_BUILD = "20261224-174214";
     if (tgt.t === 'cv') { const cv0 = G.cv(s, tgt.id); if (cv0 && cv0.remote) m.cvrc = cv0.rc || 0; }
     s.moves.push(m);
     march(s, m, tgt.t === 'cv' ? G.cv(s, tgt.id) : G.base(s, tgt.id));
-    if (s.prot && tgt.t !== 'city') { const o = tgt.t === 'cv' ? G.cv(s, tgt.id) : G.base(s, tgt.id); if (o && o.uid) s.prot = 0; }
+    // only an attack on another player's village ends the new-player shield; bandit villages and caravans do not
+    if (tgt.t === 'base') { const o = G.base(s, tgt.id); if (o && o.uid) { s.prot = 0; bump(s, 'pAtks', 1); } }
     return { ok: true };
   };
 
@@ -1541,7 +1627,7 @@ globalThis.KV_BUILD = "20261224-174214";
       s.moves.push(m);
       march(s, m, obj);
     });
-    if (s.prot && tgt.t !== 'city' && obj && obj.uid) s.prot = 0;
+    if (tgt.t === 'base' && obj && obj.uid) { s.prot = 0; bump(s, 'pAtks', P.n); }
     return { ok: true, n: P.n };
   };
 
@@ -1556,7 +1642,7 @@ globalThis.KV_BUILD = "20261224-174214";
     const dd = (warp(m.sl, now) - warp(m.sl, m.legT0)) / m.spd, cur = G.movePos(m, now);
     const passed = [m.pts[0]]; let cum = 0;
     for (let i = 1; i < m.pts.length; i++) { const L = dist(m.pts[i - 1], m.pts[i]); if (cum + L < dd) { passed.push(m.pts[i]); cum += L; } else break; }
-    m.spd = G.speed(m.units) * kindSpd('trade') || m.spd;
+    m.spd = G.speed(m.units) * kindSpd('trade', G.base(s, m.home)) || m.spd;
     m.pts = [cur].concat(passed.reverse());
     m.legT0 = now; m.t2 = now + Math.max(1, dd * m.spd); m.phase = 'back'; m.amb = []; m.recalled = now; delete m.sl;
     led(s, m, { st: 'recalled', tR: now });
@@ -1623,7 +1709,7 @@ globalThis.KV_BUILD = "20261224-174214";
   };
 
   // ---------- combat
-  function combat(s, att, def, wall, baseDef, mor, dm) { return combatCore(att, def, wall, baseDef, x => sround(s, x), mor, dm); }
+  function combat(s, att, def, wall, baseDef, mor, dm, ab, db) { return combatCore(att, def, wall, baseDef, x => sround(s, x), mor, dm, ab, db); }
   // night bonus: an attack that reaches another player's village between 00:00 and 08:00 (Turkey time) meets double defence
   G.NIGHT = { from: 0, to: 8, f: 2, tz: 3 };
   G.isNight = t => { const h = (((+t || 0) / 3600 + G.NIGHT.tz) % 24 + 24) % 24; return h >= G.NIGHT.from && h < G.NIGHT.to; };
@@ -1634,10 +1720,10 @@ globalThis.KV_BUILD = "20261224-174214";
   // morale against one of my targets: only against other players' villages (bandits and caravans fight at 100%)
   G.moraleVs = (s, obj) => (obj && obj.uid && obj.owner === 'pl' ? G.morale(G.points(s), obj.ppts != null ? obj.ppts : obj.pts) : 1);
   // the same battle without randomness, for the simulator
-  G.simulate = (att, def, wall, isCv, mor, dm) => {
+  G.simulate = (att, def, wall, isCv, mor, dm, ab, db) => {
     wall = Math.max(0, Math.floor(wall || 0));
     if (!isCv && att.ram > 0) wall -= G.ramPre(att.ram, wall);
-    const r = combatCore(att, def, wall, isCv ? 0 : 20 * (1 + wall), Math.round, mor, isCv ? 1 : dm);
+    const r = combatCore(att, def, wall, isCv ? 0 : 20 * (1 + wall), Math.round, mor, isCv ? 1 : dm, ab, isCv ? 0 : db);
     r.wallUsed = wall; r.sh = (() => { let A = 0; const ac = { i: 0, c: 0, a: 0 }; for (const u in att) { const n = att[u] || 0, U = D.U[u]; if (!n || !U.att) continue; ac[U.cls] += U.att * n; A += U.att * n; } return A > 0 ? { i: ac.i / A, c: ac.c / A, a: ac.a / A } : null; })();
     if (r.win !== 'att' && r.A > 0) {
       const f = r.D / r.A * 1.01; r.need = {};
@@ -1645,14 +1731,14 @@ globalThis.KV_BUILD = "20261224-174214";
     }
     return r;
   };
-  function combatCore(att, def, wall, baseDef, rr, mor, dm) {
+  function combatCore(att, def, wall, baseDef, rr, mor, dm, ab, db) {
     let A = 0; const ac = { i: 0, c: 0, a: 0 };
-    for (const u in att) { const n = att[u] || 0, U = D.U[u]; if (!n || !U.att) continue; ac[U.cls] += U.att * n; A += U.att * n; }
+    for (const u in att) { const n = att[u] || 0, U = D.U[u]; if (!n || !U.att) continue; const f = ab ? 1 + (ab.all || 0) + ((ab.u && ab.u[u]) || 0) : 1; ac[U.cls] += U.att * n * f; A += U.att * n * f; }
     const sh = A > 0 ? { i: ac.i / A, c: ac.c / A, a: ac.a / A } : { i: 1, c: 0, a: 0 };
     if (mor != null && mor < 1) A *= mor;
     let Dd = 0;
     for (const u in def) { const n = Math.floor(def[u] || 0); if (!n) continue; const d = D.U[u].def; Dd += n * (d[0] * sh.i + d[1] * sh.c + d[2] * sh.a); }
-    Dd = (Dd * (1 + 0.05 * wall) + baseDef) * (dm > 1 ? dm : 1);
+    Dd = (Dd * (1 + 0.05 * wall) + baseDef) * (dm > 1 ? dm : 1) * (1 + (db || 0));
     const r = { A: Math.round(A), D: Math.round(Dd), attLoss: {}, defLoss: {} };
     if (A > Dd) {
       r.win = 'att'; const k = Math.pow(Dd / A, 1.5);
@@ -1691,7 +1777,7 @@ globalThis.KV_BUILD = "20261224-174214";
 
   function goBack(s, m) {
     if (!Object.keys(clean(m.units)).length) { s.moves.splice(s.moves.indexOf(m), 1); return; }
-    m.spd = G.speed(m.units) * kindSpd(m.kind) || m.spd;
+    m.spd = G.speed(m.units) * kindSpd(m.kind, G.base(s, m.home)) || m.spd;
     delete m.sl;
     if (m.kind === 'trade') {
       m.pts = m.path.slice().reverse(); m.legT0 = s.t; m.t2 = s.t + m.L * m.spd;
@@ -1851,9 +1937,10 @@ globalThis.KV_BUILD = "20261224-174214";
     const mine = snap(m.units), theirs = snap(defUnits);
     const wall0 = isCv ? 0 : obj.b.wall, pre = isCv ? 0 : G.ramPre(m.units.ram, wall0), wall = wall0 - pre;
     const mor = isCv ? 1 : G.moraleVs(s, obj), nf = isCv ? 1 : G.nightF(obj, s.t);
-    const r = combat(s, m.units, defUnits, wall, isCv ? 0 : 20 * (1 + wall), mor, nf);
+    const r = combat(s, m.units, defUnits, wall, isCv ? 0 : 20 * (1 + wall), mor, nf, G.scAtk(G.base(s, m.home)), isCv ? 0 : G.scVal(obj, 'def'));
     const rep = { type: 'atk', home: m.home, action: m.action, tgt: m.tgt, name: obj.name, pname, win: r.win === 'att', A: r.A, D: r.D, mine, mineLoss: r.attLoss, theirs, theirLoss: r.defLoss, wall, lootRes: null, lootG: null };
     if (mor < 1) rep.morale = Math.round(mor * 100);
+    { const sk = scDrop(s, r.defLoss); if (sk) rep.sc = sk; }
     if (nf > 1) rep.night = nf;
     if (isCv && r.win === 'att') for (const u in obj.units) if (D.U[u].pack) r.defLoss[u] = 0;
     applyLoss(m.units, r.attLoss);
@@ -1884,7 +1971,7 @@ globalThis.KV_BUILD = "20261224-174214";
           }
         }
         if (!captured) {
-          const lg = lootGoods(obj.cargo, G.carry(m.units) * (1 + G.PERK.loot));
+          const lg = lootGoods(obj.cargo, G.carry(m.units) * (1 + G.PERK.loot + G.scVal(G.base(s, m.home), 'carry')));
           // loot from a clan caravan goes into the raiding clan's pot and is shared equally later
           if (obj.ccv && G.hooks.myClan && G.hooks.myClan()) rep.pot = true; else addGoodsObj(m.loot.goods, lg);
           rep.lootG = lg; if (obj.ccv) rep.ccvTag = obj.ccvTag || '';
@@ -1897,7 +1984,7 @@ globalThis.KV_BUILD = "20261224-174214";
         s.wev.push({ t: s.t, k: captured ? 'capt' : 'raid', x: +cvAt[0].toFixed(1), y: +cvAt[1].toFixed(1), vic: String(cvVic).slice(0, 30), pl: !!obj.remote, city: cvCity });
         if (s.wev.length > 10) s.wev.splice(0, s.wev.length - 10);
       } else {
-        const take = lootRes(obj.res, G.carry(m.units) * (1 + G.PERK.loot), m.lp);
+        const take = lootRes(obj.res, G.carry(m.units) * (1 + G.PERK.loot + G.scVal(G.base(s, m.home), 'carry')), m.lp);
         for (let i = 0; i < 3; i++) { obj.res[i] -= take[i]; m.loot.res[i] += take[i]; }
         rep.lootRes = take;
         bump(s, 'looted', take[0] + take[1] + take[2]);
@@ -2151,14 +2238,14 @@ globalThis.KV_BUILD = "20261224-174214";
     if (!tb || tb.owner !== 'me') return;
     const def = DEFU(G.defUnits(tb));
     const before = snap(def), src = G.base(s, m.home);
-    const r = combat(s, m.units, def, tb.b.wall, 20 * (1 + tb.b.wall));
+    const r = combat(s, m.units, def, tb.b.wall, 20 * (1 + tb.b.wall), null, null, null, G.scVal(tb, 'def'));
     lossSplitHits(s, tb, r.defLoss);
     let take = [0, 0, 0];
     if (r.win === 'att') {
       take = lootRes(tb.res, G.carry(applyLoss(Object.assign({}, m.units), r.attLoss)));
       for (let i = 0; i < 3; i++) tb.res[i] -= take[i];
     }
-    report(s, { type: 'def', home: tb.id, from: src ? src.name : '', win: r.win === 'def', A: r.A, D: r.D, band: m.units, bandLoss: r.attLoss, mine: before, mineLoss: r.defLoss, lootRes: take, wall: tb.b.wall });
+    report(s, { type: 'def', home: tb.id, from: src ? src.name : '', win: r.win === 'def', A: r.A, D: r.D, band: m.units, bandLoss: r.attLoss, mine: before, mineLoss: r.defLoss, lootRes: take, wall: tb.b.wall, sc: scDrop(s, r.attLoss) });
   }
 
   // ---------- quests
@@ -2388,6 +2475,7 @@ globalThis.KV_BUILD = "20261224-174214";
     { k: 'hijacks', ic: 'leader', tiers: [1, 5, 20, 60], v: S => st(S, 'hijacks') },
     { k: 'spies', ic: 'spy', tiers: [5, 25, 100, 300], v: S => st(S, 'spies') },
     { k: 'conquests', ic: 'gov', tiers: [1, 3, 10, 25], v: S => st(S, 'conquests') },
+    { k: 'pAtks', ic: 'atk', tiers: [10, 25, 50, 100], v: S => st(S, 'pAtks') },
     { k: 'looted', ic: 'bag', tiers: [5000, 50000, 250000, 1000000], v: S => st(S, 'looted') },
     { k: 'points', ic: 'pw', tiers: [650, 2200, 5600, 9800], v: (S, G) => G.points(S) },
     { k: 'days', ic: 'clock', tiers: [3, 7, 30, 100], v: S => S.days || 1 }
@@ -2464,6 +2552,25 @@ globalThis.KV_BUILD = "20261224-174214";
     cvyT: 'Klan konvoyu', cvyIntro: 'Klanından biri bir şehre konvoy açar; toplanma süresi boyunca herkes katır, deve, muhafız ve mal ekler. Konvoy tek büyük kervan olarak yola çıkar, muhafızlar hep birlikte savunur. Şehirde herkes kendi malını kendi fiyatıyla satar, altın ve hayvanlar sahiplerine döner.', cvyGather: 'Toplanma süresi', cvyStart: 'Konvoy başlat',
     cvyBy: 'Açan', cvyLeaves: 'Yola çıkış', cvyLoad: 'Yük / taşıma', cvyMembers: 'Katılanlar', cvyNobody: 'Henüz kimse katılmadı.', cvyJoin: 'Konvoya katıl', cvyAddMore: 'Daha fazla ekle', cvyJoinBtn: 'Ekle', cvyRule: 'Eklediğin hayvan, asker ve mallar hemen köyünden çıkar. Konvoya saldırı olursa kayıplar herkese oranla dağılır. Yükü taşıyacak kadar katır ya da deve gerekir.', cvyRoad: 'Konvoy yolda. Vardığında herkes kendi payını satar ve geri alır.',
     mybCur: 'seçili', mybEnter: 'Köye gir', mybSel: 'Bu köyü seç', mybSelDone: 'Seçili köy: {n}', mybInc: '{n} saldırı geliyor', mybAway: '{n} asker şu an dışarıda.', mybHint: 'Destek ve kaynak başka köylerinden buraya gönderilir. Kervan seferi ve içtima meydanı bu köyden açılır.', mybOne: 'Kervan seferi ve içtima meydanı bu köyden açılır. İkinci bir köyün olunca buraya destek ve kaynak da gönderebilirsin.',
+    'mn.heybe': 'Heybe', heybeS: 'Eşyaların ve sancakların', heyItems: 'Eşyalar', heybeShop: 'Mağazadan sandık ya da ışınlanma al', shopHeybe: 'Heybe için',
+    teleT: 'Işınlanma', teleD: 'Köyünü yeni bir yere taşır. Sadece tek köyün varken, dışarıda askerin ya da kervanın yokken ve sana saldırı gelmiyorken kullanılır.', teleShopD: 'Heybene 1 ışınlanma konur.', teleHave: 'Heybende {n} ışınlanma var', teleUse: 'Işınlan', teleBuy: '{n} mücevherle al', teleBought: 'Heybene bir ışınlanma kondu.',
+    'teleMode.dir': 'Yön seç', 'teleMode.near': 'Arkadaşının yanına', 'teleMode.clan': 'Klanının yakınına',
+    teleDirH: 'Köyün dünyanın o tarafında, yeni oyuncuların geldiği kenarda boş bir yere taşınır.', teleNearH: 'Köyün seçtiğin oyuncunun köyünün 3-7 kare yakınına taşınır.', teleClanH: 'Köyün klan arkadaşlarının köylerinin ortasına yakın boş bir yere taşınır.', teleClanN: '{n} klan arkadaşı',
+    teleSearch: 'Oyuncu ara', teleSure: 'Emin misin? Köyün taşınacak; bu geri alınamaz. Heybenden 1 ışınlanma gider.', teleYes: 'Evet, ışınlan', teleDone: 'Köyün taşındı: {x}|{y}', teleRep: 'Köyün {a} konumundan {b} konumuna taşındı.', 'rp.tele': 'Köyün ışınlandı',
+    'err.teleNone': 'Heybende ışınlanma yok.', 'err.teleOne': 'Işınlanma sadece tek köyün varken kullanılabilir.', 'err.teleMoves': 'Dışarıda askerin, destek birliğin ya da kervanın varken ışınlanamazsın.', 'err.teleInc': 'Sana saldırı gelirken ışınlanamazsın.', 'err.teleClan': 'Klanında başka oyuncu yok.', 'err.teleSpot': 'Orada boş yer bulunamadı; başka bir seçenek dene.',
+    'dir.n': 'Kuzey', 'dir.ne': 'Kuzeydoğu', 'dir.e': 'Doğu', 'dir.se': 'Güneydoğu', 'dir.s': 'Güney', 'dir.sw': 'Güneybatı', 'dir.w': 'Batı', 'dir.nw': 'Kuzeybatı', 'dir.rnd': 'Rastgele',
+    'dirS.n': 'K', 'dirS.ne': 'KD', 'dirS.e': 'D', 'dirS.se': 'GD', 'dirS.s': 'G', 'dirS.sw': 'GB', 'dirS.w': 'B', 'dirS.nw': 'KB',
+    rsT: 'Yeniden başla', rsS: 'Dünyada sıfırdan, seçtiğin yönden', rsWarnT: 'Mücevherlerin dışında her şey sıfırlanacak.', rsWarn: 'Köylerin, binaların, askerlerin, kaynakların ve malların, Heybendeki eşyalar ve sancaklar, raporların, görevlerin, başarımların ve klan üyeliğin gider. Adın aynı kalır. Satın aldığın mücevherler kalır; yeni oyuncu gibi başlangıç mücevherlerini, 1 ışınlanmayı ve yeni oyuncu korumasını da alırsın.', rsDir: 'Nereden başlamak istersin?', rsGo: 'Her şeyi sıfırla ve başla', rsSure: 'Son kez soruyorum: emin misin? Bu geri alınamaz.', rsYes: 'Evet, sıfırla',
+    scOne: 'Sancak', scVils: 'Köylerindeki sancaklar', scNoneV: 'Sancak takılı değil', scPut: 'Bu köye tak', scTake: 'Çıkar', scLockT: '{t} sonra çıkarılabilir', scInv: 'Sancakların',
+    scInvNone: 'Henüz sancağın yok. Savaşlarda, Vali yetiştirince, başarımlarla ya da mağazadaki sandıklardan kazanırsın.', scLv: 'Seviye {n}', scSpecial: 'Özel sancak', scMerge: 'Birleştir: 3 tane → seviye {n}', scMergeNeed: 'Birleştirmek için {n} tane daha gerekir.',
+    scRule: 'Her köye bir sancak takılır. Takılan sancak 24 saat sonra çıkarılabilir ya da yerine başkası takılabilir. Aynı türden ve seviyeden 3 sancak birleşip bir üst seviye olur (en fazla 9). Özel sancaklar birleşmez.',
+    scPutTo: 'Hangi köye?', scSwap: 'Bu köyde şu an {n} var; yerine takarsan o Heybene döner.', scPutDone: 'Sancak {n} köyüne takıldı.', scTakeDone: 'Sancak Heybene kondu.', scMergeDone: 'Birleşti: {n}',
+    scFound: 'Savaş meydanında bir sancak buldun!', 'scWhy.gov': 'Yeni bir Vali yetiştirdin; Divan sana bir sancak verdi.', 'scWhy.ach': 'Başarımların için sancak kazandın:', 'rp.scGov': 'Vali sancağı kazandın', 'rp.scAch': 'Başarım sancağı kazandın',
+    chestA: 'Sıradan sancak sandığı', chestAD: 'Rastgele bir sancak · seviye 1-2 · altın şu anki köyünden ödenir', chestG: 'Değerli sancak sandığı', chestGD: 'Rastgele bir sancak · seviye 3-5', chestGot: 'Sandıktan çıktı: {n}',
+    'err.scNone': 'Bu sancak Heybende yok.', 'err.scLock': 'Takılan sancak 24 saat dolmadan çıkarılamaz ({t} kaldı).', 'err.scPop': 'Bu nüfus sancağı çıkarılırsa köy nüfus sınırını aşar; önce asker sayısını azalt.', 'err.scMerge': 'Birleştirmek için aynı türden ve seviyeden 3 sancak gerekir.', 'err.chestGold': 'Bu köyde {n} altın yok.',
+    'scn.prod': 'Bereket Sancağı', 'scn.train': 'Talim Sancağı', 'scn.att': 'Hücum Sancağı', 'scn.def': 'Müdafaa Sancağı', 'scn.pop': 'Yurt Sancağı', 'scn.carry': 'Ganimet Sancağı', 'scn.cvspd': 'Yol Sancağı', 'scn.gov': 'Divan Sancağı', 'scn.axraid': 'Akıncı Sancağı',
+    'scs.prod': 'Üretim +%{p}', 'scs.train': 'Eğitim +%{p}', 'scs.att': 'Saldırı +%{p}', 'scs.def': 'Savunma +%{p}', 'scs.pop': 'Nüfus +%{p}', 'scs.carry': 'Ganimet +%{p}', 'scs.cvspd': 'Kervan +%{p}', 'scs.gov': 'Vali −%{p}', 'scs.axraid': 'Baltacı, Akıncı +%{p}',
+    'sce.prod': 'Erzak, malzeme ve altın üretimi +%{p}', 'sce.train': 'Asker eğitim hızı +%{p}', 'sce.att': 'Bu köyden çıkan saldırıların gücü +%{p}', 'sce.def': 'Bu köyün savunma gücü +%{p}', 'sce.pop': 'Nüfus sınırı +%{p}', 'sce.carry': 'Yağmada taşınan ganimet +%{p}', 'sce.cvspd': 'Ticaret kervanlarının hızı +%{p}', 'sce.gov': 'Vali maliyeti −%{p}', 'sce.axraid': 'Baltacı ve Akıncı saldırı gücü +%{p}',
     cvyStarted: 'Konvoy açıldı. Klan arkadaşların katılabilir.', cvyJoined: 'Kervana eklendi.', 'err.ccvBusy': 'Klanının zaten açık bir konvoyu var.', 'err.ccvClosed': 'Konvoy yola çıktı; artık katılamazsın.', 'err.ccvPop': 'Konvoya bu kadar asker sığmıyor.', 'err.ccvCarry': 'Bu yükü taşıyacak kadar katır ya da deve yok.', 'err.ccvCargo': 'Konvoy dolu.', 'err.noclan': 'Önce bir klana katıl.',
     'rp.cvyDone': 'Klan konvoyu {c} şehrine vardı', 'rp.cvyCancel': 'Klan konvoyu yola çıkmadı', 'rp.cvyShare': '[{tag}] konvoyundan yağma payı', cvyDoneText: 'Konvoy {c} şehrine vardı. Malından sağ kalanlar senin fiyatınla satıldı.', cvyCancelText: 'Konvoyda yeterli katır ya da deve olmadığı için yola çıkmadı; eklediklerin geri geldi.', cvyBack: 'Geri dönenler', cvyShareText: 'Klanın [{tag}] konvoyunu soydu; yağma {n} kişi arasında eşit paylaşıldı.',
     repTab: 'Raporlar', newsTab: 'Dünya', wNewsT: 'Dünya haberleri', newsHint: 'Son 24 saatte soyulan kervanlar. Haberin üstüne basınca haritada yerini gösterir; soyulan yer 2 saat boyunca haritada işaretli kalır.', newsNone: 'Son 24 saatte soyulan kervan yok.',
@@ -2535,7 +2642,7 @@ globalThis.KV_BUILD = "20261224-174214";
     'ach.profit': 'Altın Kese', 'achd.profit': 'Ticaretten {n} altın kazan', 'acht.profit': 'Ticaretten {n} altın kazandı',
     'ach.builds': 'Usta Mimar', 'achd.builds': '{n} inşaat tamamla', 'acht.builds': '{n} inşaat tamamladı',
     'ach.trained': 'Komutan', 'achd.trained': '{n} birlik eğit', 'acht.trained': '{n} birlik eğitti',
-    'ach.baseRaids': 'Yağmacı', 'achd.baseRaids': '{n} kervansaray yağmala', 'acht.baseRaids': '{n} kervansaray yağmaladı',
+    'ach.baseRaids': 'Yağmacı', 'achd.baseRaids': '{n} kervansaray yağmala', 'acht.baseRaids': '{n} kervansaray yağmaladı', 'ach.pAtks': 'Akıncı Beyi', 'achd.pAtks': 'Oyunculara {n} saldırı yap', 'acht.pAtks': 'Oyunculara {n} saldırı yaptı',
     'ach.cvRaids': 'Kervan Avcısı', 'achd.cvRaids': '{n} kervana saldır', 'acht.cvRaids': '{n} kervana saldırdı',
     'ach.hijacks': 'Yol Kesen', 'achd.hijacks': '{n} kervan kaçır', 'acht.hijacks': '{n} kervan kaçırdı',
     'ach.spies': 'Gölge', 'achd.spies': '{n} kez casus gönder', 'acht.spies': '{n} kez casus gönderdi',
@@ -2607,6 +2714,25 @@ globalThis.KV_BUILD = "20261224-174214";
     cvyT: 'Clan convoy', cvyIntro: 'Someone in your clan opens a convoy to a city; while it gathers everyone adds mules, camels, guards and goods. It travels as one big caravan and the guards defend it together. At the city everyone sells their own goods at their own prices, and the gold and animals go back to their owners.', cvyGather: 'Gathering time', cvyStart: 'Open a convoy',
     cvyBy: 'Opened by', cvyLeaves: 'Leaves in', cvyLoad: 'Load / capacity', cvyMembers: 'Members', cvyNobody: 'Nobody has joined yet.', cvyJoin: 'Join the convoy', cvyAddMore: 'Add more', cvyJoinBtn: 'Add', cvyRule: 'What you add leaves your village at once. If the convoy is attacked, losses are shared in proportion. It needs enough mules or camels to carry the load.', cvyRoad: 'The convoy is on the road. When it arrives everyone sells and gets back their share.',
     mybCur: 'current', mybEnter: 'Enter village', mybSel: 'Select this village', mybSelDone: 'Current village: {n}', mybInc: '{n} attacks incoming', mybAway: '{n} troops are out right now.', mybHint: 'Support and resources are sent here from your other villages. A caravan and the rally point open from this village.', mybOne: 'A caravan and the rally point open from this village. Once you have a second village you can also send support and resources here.',
+    'mn.heybe': 'Saddlebag', heybeS: 'Your items and banners', heyItems: 'Items', heybeShop: 'Buy chests or teleports in the shop', shopHeybe: 'For your Saddlebag',
+    teleT: 'Teleport', teleD: 'Moves your village to a new place. Only while you have one village, nothing of yours is out and no attack is coming.', teleShopD: 'Puts 1 teleport in your Saddlebag.', teleHave: '{n} teleports in your Saddlebag', teleUse: 'Teleport', teleBuy: 'Buy for {n} gems', teleBought: 'A teleport went into your Saddlebag.',
+    'teleMode.dir': 'Pick a direction', 'teleMode.near': 'Next to a friend', 'teleMode.clan': 'Near your clan',
+    teleDirH: 'Your village moves to a free spot on that side of the world, at the edge where new players arrive.', teleNearH: 'Your village moves 3-7 fields from the player you pick.', teleClanH: 'Your village moves to a free spot near the middle of your clanmates\' villages.', teleClanN: '{n} clanmates',
+    teleSearch: 'Search players', teleSure: 'Are you sure? Your village will move and this cannot be undone. 1 teleport leaves your Saddlebag.', teleYes: 'Yes, teleport', teleDone: 'Your village moved: {x}|{y}', teleRep: 'Your village moved from {a} to {b}.', 'rp.tele': 'Your village teleported',
+    'err.teleNone': 'No teleport in your Saddlebag.', 'err.teleOne': 'You can only teleport while you have one village.', 'err.teleMoves': 'You cannot teleport while troops, support or caravans of yours are out.', 'err.teleInc': 'You cannot teleport while an attack is coming.', 'err.teleClan': 'There is nobody else in your clan.', 'err.teleSpot': 'No free spot there; try another choice.',
+    'dir.n': 'North', 'dir.ne': 'North-east', 'dir.e': 'East', 'dir.se': 'South-east', 'dir.s': 'South', 'dir.sw': 'South-west', 'dir.w': 'West', 'dir.nw': 'North-west', 'dir.rnd': 'Random',
+    'dirS.n': 'N', 'dirS.ne': 'NE', 'dirS.e': 'E', 'dirS.se': 'SE', 'dirS.s': 'S', 'dirS.sw': 'SW', 'dirS.w': 'W', 'dirS.nw': 'NW',
+    rsT: 'Start again', rsS: 'From scratch in the world, from the side you pick', rsWarnT: 'Everything except your gems will be reset.', rsWarn: 'Your villages, buildings, troops, resources and goods, the items and banners in your Saddlebag, your reports, quests, achievements and your clan membership go. Your name stays. Gems you paid for stay; like a new player you also get the starting gems, 1 teleport and new-player protection.', rsDir: 'Where do you want to start?', rsGo: 'Reset everything and start', rsSure: 'Last time: are you sure? This cannot be undone.', rsYes: 'Yes, reset',
+    scOne: 'Banner', scVils: 'Banners in your villages', scNoneV: 'No banner up', scPut: 'Put up in this village', scTake: 'Take down', scLockT: 'can come down in {t}', scInv: 'Your banners',
+    scInvNone: 'No banners yet. You win them in battles, by training Governors, with achievements or from the chests in the shop.', scLv: 'Level {n}', scSpecial: 'Special banner', scMerge: 'Combine: 3 → level {n}', scMergeNeed: '{n} more needed to combine.',
+    scRule: 'Each village flies one banner. A banner put up can come down, or be swapped, after 24 hours. Three banners of the same kind and level combine into one of the next level (up to 9). Special banners do not combine.',
+    scPutTo: 'Which village?', scSwap: 'This village flies {n} now; it goes back to your Saddlebag if you swap.', scPutDone: 'The banner is up in {n}.', scTakeDone: 'The banner went into your Saddlebag.', scMergeDone: 'Combined: {n}',
+    scFound: 'You found a banner on the battlefield!', 'scWhy.gov': 'You trained a new Governor; the Divan gave you a banner.', 'scWhy.ach': 'Banners won for your achievements:', 'rp.scGov': 'Governor banner won', 'rp.scAch': 'Achievement banner won',
+    chestA: 'Plain banner chest', chestAD: 'A random banner · level 1-2 · gold is paid from the current village', chestG: 'Fine banner chest', chestGD: 'A random banner · level 3-5', chestGot: 'From the chest: {n}',
+    'err.scNone': 'That banner is not in your Saddlebag.', 'err.scLock': 'A banner put up cannot come down before 24 hours ({t} left).', 'err.scPop': 'Taking down this population banner would put the village over its population; train fewer troops first.', 'err.scMerge': 'Combining needs 3 banners of the same kind and level.', 'err.chestGold': 'This village does not have {n} gold.',
+    'scn.prod': 'Banner of Plenty', 'scn.train': 'Banner of Drill', 'scn.att': 'Banner of Assault', 'scn.def': 'Banner of Defence', 'scn.pop': 'Banner of Hearth', 'scn.carry': 'Banner of Plunder', 'scn.cvspd': 'Banner of the Road', 'scn.gov': 'Banner of the Divan', 'scn.axraid': 'Raider Banner',
+    'scs.prod': 'Production +{p}%', 'scs.train': 'Training +{p}%', 'scs.att': 'Attack +{p}%', 'scs.def': 'Defence +{p}%', 'scs.pop': 'Population +{p}%', 'scs.carry': 'Loot +{p}%', 'scs.cvspd': 'Caravans +{p}%', 'scs.gov': 'Governor −{p}%', 'scs.axraid': 'Axe, Raider +{p}%',
+    'sce.prod': 'Provisions, materials and gold +{p}%', 'sce.train': 'Training speed +{p}%', 'sce.att': 'Attacks from this village +{p}% strength', 'sce.def': 'Defence of this village +{p}%', 'sce.pop': 'Population limit +{p}%', 'sce.carry': 'Loot carried +{p}%', 'sce.cvspd': 'Trade caravan speed +{p}%', 'sce.gov': 'Governor price −{p}%', 'sce.axraid': 'Axemen and Raiders attack +{p}%',
     cvyStarted: 'Convoy opened. Your clanmates can join.', cvyJoined: 'Added to the caravan.', 'err.ccvBusy': 'Your clan already has an open convoy.', 'err.ccvClosed': 'The convoy has left; you can no longer join.', 'err.ccvPop': 'That many troops do not fit in the convoy.', 'err.ccvCarry': 'Not enough mules or camels to carry this load.', 'err.ccvCargo': 'The convoy is full.', 'err.noclan': 'Join a clan first.',
     'rp.cvyDone': 'The clan convoy reached {c}', 'rp.cvyCancel': 'The clan convoy did not leave', 'rp.cvyShare': 'Your share of the loot from the [{tag}] convoy', cvyDoneText: 'The convoy reached {c}. Your goods that survived were sold at your prices.', cvyCancelText: 'The convoy did not leave because it had too few mules or camels; what you added came back.', cvyBack: 'Came back', cvyShareText: 'Your clan robbed the [{tag}] convoy; the loot was shared equally among {n}.',
     repTab: 'Reports', newsTab: 'World', wNewsT: 'World news', newsHint: 'Caravans robbed in the last 24 hours. Tap one to see where on the map; the spot stays marked on the map for 2 hours.', newsNone: 'No caravan was robbed in the last 24 hours.',
@@ -2678,7 +2804,7 @@ globalThis.KV_BUILD = "20261224-174214";
     'ach.profit': 'Golden Purse', 'achd.profit': 'Earn {n} gold from trade', 'acht.profit': 'Earned {n} gold from trade',
     'ach.builds': 'Master Builder', 'achd.builds': 'Complete {n} constructions', 'acht.builds': 'Completed {n} constructions',
     'ach.trained': 'Commander', 'achd.trained': 'Train {n} units', 'acht.trained': 'Trained {n} units',
-    'ach.baseRaids': 'Raider', 'achd.baseRaids': 'Plunder {n} caravanserais', 'acht.baseRaids': 'Plundered {n} caravanserais',
+    'ach.baseRaids': 'Raider', 'achd.baseRaids': 'Plunder {n} caravanserais', 'acht.baseRaids': 'Plundered {n} caravanserais', 'ach.pAtks': 'Raider Lord', 'achd.pAtks': 'Attack players {n} times', 'acht.pAtks': 'Attacked players {n} times',
     'ach.cvRaids': 'Caravan Hunter', 'achd.cvRaids': 'Attack {n} caravans', 'acht.cvRaids': 'Attacked {n} caravans',
     'ach.hijacks': 'Highwayman', 'achd.hijacks': 'Hijack {n} caravans', 'acht.hijacks': 'Hijacked {n} caravans',
     'ach.spies': 'Shadow', 'achd.spies': 'Send spies {n} times', 'acht.spies': 'Sent spies {n} times',
@@ -2822,6 +2948,111 @@ globalThis.KV_BUILD = "20261224-174214";
     return prefer || D.PLAYER.slice();
   };
 
+
+  // ---------- where a village may stand: on land, away from bandit forts and cities, not on top of another village
+  function spotEnv(S) {
+    const taken = [];
+    for (const uid in K.P) if (uid !== K.uid) for (const b of (K.P[uid].bases || [])) { const x = +b.x, y = +b.y; if (isFinite(x) && isFinite(y)) taken.push([x, y]); }
+    const forts = (S ? S.bases.filter(b => b.owner === 'ai').map(b => b.xy) : D.AIB.map(a => [a[0], a[1]]));
+    const cities = D.CORDER.map(c => D.CITIES[c].p);
+    const ok = p => p[0] > 6 && p[0] < D.W - 6 && p[1] > 6 && p[1] < D.H - 6 && K.isLand(p) && forts.every(q => G.dist(p, q) >= 7) && cities.every(q => G.dist(p, q) >= 5) && K.isLand([p[0] + 2, p[1]]) && K.isLand([p[0] - 2, p[1]]) && K.isLand([p[0], p[1] + 2]) && K.isLand([p[0], p[1] - 2]);
+    return { taken, ok };
+  }
+  // the eight directions (north is up on the map)
+  K.DIRS = { n: [0, -1], ne: [1, -1], e: [1, 0], se: [1, 1], s: [0, 1], sw: [-1, 1], w: [-1, 0], nw: [-1, -1] };
+  // a free spot in one direction of the settled world, out at its edge where new players come in (Tribal Wars "start direction")
+  K.spotDir = (S, dir, rnd) => {
+    rnd = rnd || Math.random;
+    const v = K.DIRS[dir]; if (!v) return K.findSpot(S, null, rnd);
+    const { taken, ok } = spotEnv(S), pts = taken.length ? taken : [D.PLAYER];
+    const cx = pts.reduce((a, q) => a + q[0], 0) / pts.length, cy = pts.reduce((a, q) => a + q[1], 0) / pts.length;
+    const R = taken.length ? Math.max(10, ...taken.map(q => G.dist(q, [cx, cy]))) : 10, ang = Math.atan2(v[1], v[0]);
+    for (const spread of [0.39, 0.6, 0.9]) {
+      let best = null;
+      for (let i = 0; i < 1500; i++) {
+        const a = ang + (rnd() * 2 - 1) * spread, r = Math.max(5, R * (0.55 + rnd() * 0.75));
+        const p = [Math.round(cx + Math.cos(a) * r), Math.round(cy + Math.sin(a) * r)];
+        if (!ok(p) || !taken.every(q => G.dist(p, q) >= 4)) continue;
+        const sc = Math.abs(r - R) + Math.abs(a - ang) * 4 + rnd() * 3;
+        if (!best || sc < best.sc) best = { p, sc };
+      }
+      if (best) return best.p;
+    }
+    return K.findSpot(S, null, rnd);
+  };
+  // a free spot near a point (next to a friend, or by the clan)
+  K.spotNear = (S, c, rmin, rmax, rnd) => {
+    rnd = rnd || Math.random;
+    const { taken, ok } = spotEnv(S);
+    for (let tries = 0; tries < 4; tries++, rmax += 5) {
+      let best = null;
+      for (let i = 0; i < 800; i++) {
+        const a = rnd() * Math.PI * 2, r = rmin + rnd() * (rmax - rmin), p = [Math.round(c[0] + Math.cos(a) * r), Math.round(c[1] + Math.sin(a) * r)];
+        if (!ok(p) || !taken.every(q => G.dist(p, q) >= 3)) continue;
+        const sc = G.dist(p, c) + rnd();
+        if (!best || sc < best.sc) best = { p, sc };
+      }
+      if (best) return best.p;
+    }
+    return null;
+  };
+  // teleport (from the Heybe): only with one village, nothing of mine on the road and no attack coming
+  K.teleport = async (S, mode, arg) => {
+    const T = tsNow(); G.advance(S, T);
+    const inv = G.inv(S), mine = G.myBases(S);
+    if (!(inv.tele > 0)) return { ok: false, err: 'teleNone' };
+    if (mine.length !== 1) return { ok: false, err: 'teleOne' };
+    if (S.moves.length || mine[0].sup && mine[0].sup.some(g => !g.uid)) return { ok: false, err: 'teleMoves' };
+    if ((K.marches || []).some(x => x.kind === 'atk' && num(x.t1, 0) > T)) return { ok: false, err: 'teleInc' };
+    let p = null;
+    if (mode === 'dir') { if (!K.DIRS[arg]) return { ok: false, err: 'bad' }; p = K.spotDir(S, arg); }
+    else if (mode === 'near') {
+      const P = K.P[arg]; if (!P || arg === K.uid || !Array.isArray(P.bases) || !P.bases.length) return { ok: false, err: 'noPlayer' };
+      const pb = P.bases.slice().sort((a, b) => num(b.pts, 0) - num(a.pts, 0))[0]; p = K.spotNear(S, [num(pb.x, 0), num(pb.y, 0)], 3, 7);
+    } else if (mode === 'clan') {
+      const cid = K.myClan(); if (!cid) return { ok: false, err: 'noclan' };
+      const pts = []; for (const u of K.members(cid)) if (u !== K.uid && K.P[u]) for (const b of K.P[u].bases || []) pts.push([num(b.x, 0), num(b.y, 0)]);
+      if (!pts.length) return { ok: false, err: 'teleClan' };
+      const c = [pts.reduce((a, q) => a + q[0], 0) / pts.length, pts.reduce((a, q) => a + q[1], 0) / pts.length];
+      p = K.spotNear(S, c, 2, 9);
+    } else return { ok: false, err: 'bad' };
+    if (!p) return { ok: false, err: 'teleSpot' };
+    const b = mine[0], from = b.xy.slice();
+    b.xy = p.slice(); inv.tele--;
+    G.report(S, { type: 'tele', home: b.id, from, to: p.slice(), mode });
+    await K.publish(S, true);
+    return { ok: true, xy: p.slice() };
+  };
+  // start again (Tribal Wars "restart"): a brand-new village in the chosen direction; only the name, the settings
+  // and the gems that were paid for stay
+  K.restartState = (S, dir, T) => {
+    const N = G.newGame(T, {});
+    for (const k of ['pname', 'nameCh', 'chatSeen', 'clSeen', 'newsSeen', 'rulesOk', 'menuOrder', 'av', 'bio', 'mapF', 'mread', 'rread', 'rdel']) if (S[k] !== undefined) N[k] = clone0(S[k]);
+    const paid = Math.max(0, Math.min(Math.floor(S.gems || 0), Math.floor(S.gemsPaid || 0)));
+    N.gems = G.START_GEMS + paid; N.gemsPaid = paid;
+    const b = G.myBases(N)[0];
+    if (b) b.xy = (K.DIRS[dir] ? K.spotDir(N, dir) : K.findSpot(N, b.xy)).slice();
+    if (N.pname) N.prot = T + PROT;
+    return N;
+  };
+  const clone0 = x => (x && typeof x === 'object' ? JSON.parse(JSON.stringify(x)) : x);
+  // achievements bring sancaks: every tier reached gives one of that level; the last tier of "attacks on players"
+  // gives the special Akıncı sancak. Earlier tiers count too, so nobody misses out.
+  K.achRewards = S => {
+    if (!root.KSOC || !S || !S.pname) return 0;
+    const got = S.achGot || (S.achGot = {}), list = [];
+    for (const a of root.KSOC.achState(S, G)) {
+      const have = Math.floor(got[a.k] || 0);
+      for (let t = have + 1; t <= a.tier; t++) {
+        const key = a.k === 'pAtks' && t === 4 ? 'axraid.0' : G.scKey(G.SC[Math.floor(Math.random() * G.SC.length)], t);
+        G.scAdd(S, key, 1); list.push({ k: a.k, t, sc: key });
+      }
+      if (a.tier > have) got[a.k] = a.tier;
+    }
+    if (list.length) G.report(S, { type: 'sc', why: 'ach', home: S.cur, list: list.slice(0, 40), sc: list[0].sc });
+    return list.length;
+  };
+
   // ---------- relations
   K.clanOf = uid => { const m = K.M[uid]; return m && m.cid && K.C[m.cid] ? m.cid : null; };
   K.myClan = () => K.clanOf(K.uid);
@@ -2941,7 +3172,7 @@ globalThis.KV_BUILD = "20261224-174214";
       v: 1, n: S.pname, pts: G.points(S), adm: !!S.admin, rt: S.t, seen: tsNow(), prot: S.prot || 0, ah: (S.ah || []).slice(-40),
       news: S.news && S.news.id ? { id: num(S.news.id, 0), t: num(S.news.t, 0), title: str(S.news.title, 80), text: String(S.news.text || '').replace(/[\u0000-\u0009\u000b-\u001f]/g, '').slice(0, 2400) } : null,
       av: str(S.av || '', 20), bio: root.KSOC ? root.KSOC.clean(str(S.bio || '', 160)) : str(S.bio || '', 160), ach: root.KSOC ? root.KSOC.achPub(S, G) : {}, days: S.days || 1,
-      bases: G.myBases(S).map(b => ({ id: b.id, n: str(b.name, 24), x: r2(b.xy)[0], y: r2(b.xy)[1], b: Object.assign({}, b.b), u: snapU(G.defUnits(b)), a: snapU(G.awayUnits(S, b.id)), r: b.res.map(Math.floor), loy: Math.round(b.loy * 100) / 100, pts: G.basePts(b) })),
+      bases: G.myBases(S).map(b => ({ id: b.id, n: str(b.name, 24), x: r2(b.xy)[0], y: r2(b.xy)[1], b: Object.assign({}, b.b), u: snapU(G.defUnits(b)), a: snapU(G.awayUnits(S, b.id)), r: b.res.map(Math.floor), loy: Math.round(b.loy * 100) / 100, pts: G.basePts(b), sc: b.sc ? { k: str(b.sc.k, 12), l: Math.floor(num(b.sc.l, 0)) } : null })),
       cvs: S.moves.filter(m => m.kind === 'trade' && m.phase !== 'done').map(cvPub),
       rs: rankStats(S),
       ev: (S.wev || []).filter(e => tsNow() - num(e.t, 0) < 86400).slice(-10).map(e => ({ t: num(e.t, 0), k: e.k === 'capt' ? 'capt' : 'raid', x: num(e.x, 0), y: num(e.y, 0), vic: str(e.vic, 30), pl: !!e.pl, city: D.CITIES[e.city] ? e.city : null }))
@@ -2955,10 +3186,11 @@ globalThis.KV_BUILD = "20261224-174214";
     for (const x of S.cvs) if (x.remote) c[x.id] = { loy: x.loy, rev: x.rev, sl: x.sl || null, t0: x.t0, t1: x.t1 };
     return Object.keys(b).length || Object.keys(c).length ? { b, c } : null;
   };
-  const sigOf = d => JSON.stringify([d.n, d.pts, d.adm, d.prot, d.ah, d.news ? d.news.id : 0, d.av, d.bio, d.ach, d.days, d.bases.map(b => [b.id, b.n, b.x, b.y, b.b, b.u, b.a]), d.cvs.map(c => [c.id, c.t0, c.t1, c.u, c.c, c.rc]), d.rs, d.ev.length, d.ev.length ? d.ev[d.ev.length - 1].t : 0]);
+  const sigOf = d => JSON.stringify([d.n, d.pts, d.adm, d.prot, d.ah, d.news ? d.news.id : 0, d.av, d.bio, d.ach, d.days, d.bases.map(b => [b.id, b.n, b.x, b.y, b.b, b.u, b.a, b.sc]), d.cvs.map(c => [c.id, c.t0, c.t1, c.u, c.c, c.rc]), d.rs, d.ev.length, d.ev.length ? d.ev[d.ev.length - 1].t : 0]);
   let lastSig = '', lastPub = 0, pubBusy = false;
   K.publish = async (S, force) => {
     if (K.st !== 'on' || !S || !S.pname || pubBusy) return;
+    if (!K.net) K.achRewards(S);
     const d = buildPub(S), sig = sigOf(d), T = Date.now();
     if (!force) {
       if (sig === lastSig && T - lastPub < 150000) return;
@@ -3057,7 +3289,7 @@ globalThis.KV_BUILD = "20261224-174214";
         if (!isFinite(xy[0]) || !isFinite(xy[1]) || mineIds.has(id)) continue;
         if (mine.some(b => G.dist(b.xy, xy) < 1)) continue;
         const b = G.mkBase(id, 'pl', xy, str(pb.n, 24), cleanB(pb.b), [0, 0, 0], cleanU(pb.u));
-        b.uid = uid; b.bid = str(pb.id, 40); b.pname = pname; b.lastBase = p.bases.length <= 1; b.pts = num(pb.pts, 0); b.ppts = num(p.pts, 0); b.away = cleanU(pb.a);
+        b.uid = uid; b.bid = str(pb.id, 40); b.pname = pname; if (pb.sc && G.scOk(G.scKey(str(pb.sc.k, 12), num(pb.sc.l, 0)))) b.sc = { k: str(pb.sc.k, 12), l: num(pb.sc.l, 0) }; b.lastBase = p.bases.length <= 1; b.pts = num(pb.pts, 0); b.ppts = num(p.pts, 0); b.away = cleanU(pb.a);
         const prod = G.prod(b), cap = G.cap(b), r = Array.isArray(pb.r) ? pb.r : [];
         b.res = [0, 1, 2].map(i => Math.min(cap, Math.max(0, num(r[i], 0)) + prod[i] * dt));
         b.loy = Math.min(100, Math.max(0, num(pb.loy, 100)) + dt / 360);
@@ -3599,7 +3831,7 @@ globalThis.KV_BUILD = "20261224-174214";
   const NET = root.KNET;
   if (NET) {
     K.net = true;
-    K.CMDS = ['join', 'sendDM', 'sendCircular', 'delMsg', 'delChat', 'setBlocked', 'report', 'mute', 'unmute', 'delReport', 'createClan', 'joinClan', 'cancelReq', 'accept', 'reject', 'invite', 'cancelInvite', 'acceptInvite', 'declineInvite', 'kick', 'leave', 'setClan', 'setDip', 'declareWar', 'say', 'castleFound', 'castleUp', 'perkUp', 'convoyStart', 'ccvStart', 'ccvJoin', 'postOffer', 'cancelOffer', 'acceptOffer'];
+    K.CMDS = ['join', 'sendDM', 'sendCircular', 'delMsg', 'delChat', 'setBlocked', 'report', 'mute', 'unmute', 'delReport', 'createClan', 'joinClan', 'cancelReq', 'accept', 'reject', 'invite', 'cancelInvite', 'acceptInvite', 'declineInvite', 'kick', 'leave', 'setClan', 'setDip', 'declareWar', 'say', 'castleFound', 'castleUp', 'perkUp', 'convoyStart', 'ccvStart', 'ccvJoin', 'postOffer', 'cancelOffer', 'acceptOffer', 'teleport'];
     const enc = x => (x && typeof x === 'object' && x.v === 2 && Array.isArray(x.bases) ? '$S'
       : x && typeof x === 'object' && Array.isArray(x.xy) && Array.isArray(x.res) && x.id != null && x.owner ? { $b: x.id } : x);
     for (const name of K.CMDS) K[name] = (...args) => NET.rpc('K.' + name, args.map(enc));
@@ -3690,11 +3922,12 @@ const GCMD = {
   recallSup: ['word', 'now'],
   sendShip: ['bid', 'bid', 'res', 'now'],
   claimQuest: ['bid'],
-  claimSide: ['any', 'bid']
+  claimSide: ['any', 'bid'],
+  scPut: ['bid', 'word', 'now'], scTake: ['bid', 'now'], scMerge: ['word', 'now'], buyChest: ['word', 'bid', 'now'], buyTele: ['now']
 };
 // online actions (clans, mail, market...): the same code the phone used to run, now run here for the player
 const KCMD = {
-  join: ['$S', 'name'], sendDM: ['$S', 'uid', 'text'], sendCircular: ['$S', 'text'], delMsg: ['id'], delChat: ['uid'], setBlocked: ['uid', 'bool'],
+  join: ['$S', 'name'], teleport: ['$S', 'word', 'word?'], sendDM: ['$S', 'uid', 'text'], sendCircular: ['$S', 'text'], delMsg: ['id'], delChat: ['uid'], setBlocked: ['uid', 'bool'],
   report: ['$S', 'uid', 'text', 'text', 'text'], mute: ['uid', 'int'], unmute: ['uid'], delReport: ['id'],
   createClan: ['text', 'text'], joinClan: ['id'], cancelReq: [], accept: ['uid'], reject: ['uid'], invite: ['uid'], cancelInvite: ['uid'],
   acceptInvite: ['id'], declineInvite: ['id'], kick: ['uid'], leave: [], setClan: ['obj'], setDip: ['id', 'word?'], declareWar: ['$S', 'id'],
@@ -3930,6 +4163,7 @@ class World {
     const bl = this.store.get('blocks/' + uid); K.blocks = bl && Array.isArray(bl.u) ? bl.u.map(String) : [];
     const cid = this.clanOf(uid), ch = cid ? this.store.col('clanchat/' + cid + '/m') : {};
     K.chat = Object.keys(ch).map(id => Object.assign({ id }, ch[id])).sort((a, b) => num(a.t, 0) - num(b.t, 0)).slice(-60);
+    const mc = this.store.col('marches'); K.marches = Object.keys(mc).filter(id => mc[id] && mc[id].to === uid).map(id => Object.assign({ id }, mc[id]));
     G.hooks.hold = null;
     K.applyPerks();   // clan castle bonuses are the acting player's own
     return fn();
@@ -3974,6 +4208,7 @@ class World {
   refreshPub(uid, S, quiet) {
     S = S || this.ps[uid];
     if (!S || !S.pname) { if (this.pubs[uid]) { delete this.pubs[uid]; delete this.pubOut[uid]; if (!quiet) this.sendAll({ t: 'f', f: 'players', id: uid, v: null }); } return; }
+    K.achRewards(S);   // achievement tiers reached bring sancaks
     const p = this.pubFor(uid, S);
     this.pubs[uid] = p;
     const o = this.outPub(p), js = JSON.stringify(o);
@@ -4267,7 +4502,7 @@ class World {
         res = await this.asUser(uid, () => K[name](...xs));
         await null; await null;
       } else if (fn === 'P.set') res = this.prefs(uid, S, args[0]);
-      else if (fn === 'S.reset') res = this.reset(uid, S, T);
+      else if (fn === 'S.reset') res = await this.reset(uid, S, T, args[0]);
       else if (fn === 'S.delete') res = await this.deleteAccount(uid);
       else if (fn === 'A.self') res = this.adminSelf(uid, S, args[0], T);
       else if (fn === 'A.grant') res = this.adminGrant(uid, S, args[0], args[1], args[2], args[3]);
@@ -4305,15 +4540,10 @@ class World {
     }
     return { ok: true };
   }
-  reset(uid, S, T) {
-    const keep = { pname: S.pname, chatSeen: S.chatSeen, nameCh: S.nameCh, days: S.days, dayK: S.dayK };
+  async reset(uid, S, T, dir) {
     for (const m of S.moves) if (m.pvp) this.store.del('marches/' + uid + '~' + m.id);
-    this.asUser(uid, () => {
-      const N = G.newGame(T, {});
-      Object.assign(N, keep); N.gems = G.START_GEMS;
-      if (keep.pname) { const b = G.myBases(N)[0]; if (b) b.xy = K.findSpot(N, b.xy).slice(); N.prot = T + K.PROT; }
-      this.ps[uid] = N;
-    });
+    if (this.clanOf(uid)) { await this.asUser(uid, () => K.leave()); await null; }
+    this.asUser(uid, () => { this.ps[uid] = K.restartState(S, typeof dir === 'string' ? dir : '', T); });
     return { ok: true };
   }
   async deleteAccount(uid) {
