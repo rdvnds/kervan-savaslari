@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261224-002333">
+<meta name="kv-build" content="20261224-005702">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1229,6 +1229,29 @@ input,select{background:#fbf3df;border:1px solid #a88a56;color:var(--ink);border
 .renrow{align-items:flex-start}
 .renrow input{width:100%;box-sizing:border-box;height:42px;min-height:0;max-height:42px;flex:0 0 auto;padding:6px 10px;font-size:16px}
 .renrow .acts{display:flex;gap:8px;justify-content:flex-end}
+/* an open window keeps the scrolling to itself */
+html.sheet-lock,html.sheet-lock body{overflow:hidden}
+html.sheet-lock body{position:fixed;left:0;right:0;width:100%}
+#sheet .panel{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#sheet .panel *{overscroll-behavior:contain}
+#sheet .scrim{touch-action:none}
+/* the menu screen is fixed to the screen size: no up/down movement, only sideways page swipes */
+html.vlock,html.vlock body{overflow:hidden;overscroll-behavior:none}
+html.vlock body{position:fixed;left:0;right:0;top:0;width:100%}
+#view.menumode{box-sizing:border-box;overflow:hidden;padding-top:8px;padding-bottom:6px;touch-action:pan-x}
+#view.menumode .menuv{height:100%;display:flex;flex-direction:column;padding:0}
+#view.menumode .mhead{margin-bottom:4px;flex:none}
+#view.menumode .mhint{flex:none;margin-bottom:4px;font-size:13px}
+#view.menumode .mpages{flex:1;min-height:0;touch-action:pan-x}
+#view.menumode .mpage{min-height:0;height:100%;grid-template-rows:repeat(4,1fr);gap:2px 4px;align-items:center}
+#view.menumode .mt{padding:2px 2px 0;gap:2px;justify-content:center;height:100%;box-sizing:border-box}
+#view.menumode .mt .mi{width:var(--ti,70px);height:var(--ti,70px)}
+#view.menumode .mt span{min-height:2.3em;font-size:13.5px}
+#view.menumode .mnb{top:2px;right:calc(50% - var(--ti,70px) / 2 - 10px)}
+#view.menumode .mdots{flex:none;margin:4px 0 2px}
+#view.menumode .btn.wide{flex:none;margin:4px 0 0}
+/* full-body unit figures: no frame, a little taller look */
+.pt-u.fig{overflow:visible}
 
 </style>
 </head>
@@ -3659,7 +3682,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     // new layout: tabs, menu and account
     'nav.menu': 'Menü', 'nav.home': 'Köy', 'nav.account': 'Hesap', menuT: 'Menü', mEdit: 'Düzenle', mEditDone: 'Bitti', mEditHint: 'Yerlerini değiştirmek istediğin iki simgeye sırayla dokun. Bitince "Bitti"ye bas.', mReset: 'İlk sıraya dön', mResetDone: 'Menü ilk sırasına döndü',
     'mn.main': 'Ana Han', 'mn.recruit': 'Asker topla', 'mn.rally': 'İçtima meydanı', 'mn.mail': 'Mesajlar', 'mn.reports': 'Raporlar', 'mn.clan': 'Klan', 'mn.chat': 'Klan sohbeti', 'mn.inc': 'Gelen saldırılar', 'mn.rank': 'Sıralama', 'mn.profile': 'Profil', 'mn.overview': 'Genel bakış', 'mn.market': 'Pazar',
-    'mn.trade': 'Kervan seferi', 'mn.ledger': 'Kervan defteri', 'mn.gemx': 'Sarraf', 'mn.mass': 'Toplu işlemler', 'mn.sim': 'Simülatör', 'mn.marks': 'Harita işaretleri', 'mn.castle': 'Klan kalesi', 'mn.dip': 'Diplomasi', 'mn.book': 'Kitapçık', 'mn.bug': 'Hata bildir', 'mn.settings': 'Ayarlar', 'mn.world': 'Dünya haberleri', renB: '{n} adını değiştir', renHint: 'Köyün adını değiştirmek için yanındaki kaleme dokun. Ad en fazla 24 harf olur ve haritada herkese görünür.', uHomeT: 'Bu köyde',
+    'mn.trade': 'Kervan seferi', 'mn.ledger': 'Kervan defteri', 'mn.gemx': 'Sarraf', 'mn.mass': 'Toplu işlemler', 'mn.sim': 'Simülatör', 'mn.marks': 'Harita işaretleri', 'mn.castle': 'Klan kalesi', 'mn.dip': 'Diplomasi', 'mn.book': 'Kitapçık', 'mn.bug': 'Hata bildir', 'mn.settings': 'Ayarlar', 'mn.world': 'Dünya haberleri', supOwnT: 'Köylerime destek gönder', supFrom: 'Hangi köyden gitsin?', supFromOne: 'Gönderen köy: {n}', renB: '{n} adını değiştir', renHint: 'Köyün adını değiştirmek için yanındaki kaleme dokun. Ad en fazla 24 harf olur ve haritada herkese görünür.', uHomeT: 'Bu köyde',
     recS: 'bütün eğitim binaları', recNo: 'Henüz kurulmadı: {b}', rallyS: 'askerler ve seferler', rallyMap: 'Haritadan hedef seç', rallyHint: 'Saldırı ve destek göndermek için haritada bir köye ya da kervana dokun.',
     accNoName: 'İsimsiz oyuncu', accRank: '{n}. sırada', accVils: '{n} köy', accGemsH: 'Mücevher ve Premium', accGemsL: 'Mücevherler', accBal: 'Bakiye: {n}', accShopS: 'Mücevher paketleri', accPasif: 'Pasif', accGemxS: 'Hammaddeyi mücevhere çevir',
     accAccH: 'Hesap', accLogin: 'Hesap ve giriş', accClock: 'saat ve bağlantı', accSetH: 'Ayarlar', accSetS: 'Dil, rehber, duyuru, yeni oyun', accUpdS: 'Son 5 güncelleme', accHelpH: 'Yardım', accBugS: 'Yöneticiye yaz',
@@ -3800,7 +3823,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   Object.assign(L.en, {
     'nav.menu': 'Menu', 'nav.home': 'Village', 'nav.account': 'Account', menuT: 'Menu', mEdit: 'Edit', mEditDone: 'Done', mEditHint: 'Tap two icons one after the other to swap them. Tap "Done" when you are finished.', mReset: 'Back to the first order', mResetDone: 'The menu is back in its first order',
     'mn.main': 'Main Hall', 'mn.recruit': 'Recruit', 'mn.rally': 'Rally point', 'mn.mail': 'Messages', 'mn.reports': 'Reports', 'mn.clan': 'Clan', 'mn.chat': 'Clan chat', 'mn.inc': 'Incoming', 'mn.rank': 'Rankings', 'mn.profile': 'Profile', 'mn.overview': 'Overview', 'mn.market': 'Market',
-    'mn.trade': 'New caravan', 'mn.ledger': 'Caravan ledger', 'mn.gemx': 'Money Changer', 'mn.mass': 'Mass actions', 'mn.sim': 'Simulator', 'mn.marks': 'Map marks', 'mn.castle': 'Clan castle', 'mn.dip': 'Diplomacy', 'mn.book': 'Guidebook', 'mn.bug': 'Report a bug', 'mn.settings': 'Settings', 'mn.world': 'World news', renB: 'Rename {n}', renHint: 'Tap the pencil next to a village to rename it. Names are up to 24 letters and everyone sees them on the map.', uHomeT: 'In this village',
+    'mn.trade': 'New caravan', 'mn.ledger': 'Caravan ledger', 'mn.gemx': 'Money Changer', 'mn.mass': 'Mass actions', 'mn.sim': 'Simulator', 'mn.marks': 'Map marks', 'mn.castle': 'Clan castle', 'mn.dip': 'Diplomacy', 'mn.book': 'Guidebook', 'mn.bug': 'Report a bug', 'mn.settings': 'Settings', 'mn.world': 'World news', supOwnT: 'Send support to my villages', supFrom: 'Which village sends it?', supFromOne: 'Sent from: {n}', renB: 'Rename {n}', renHint: 'Tap the pencil next to a village to rename it. Names are up to 24 letters and everyone sees them on the map.', uHomeT: 'In this village',
     recS: 'all training buildings', recNo: 'Not built yet: {b}', rallyS: 'troops and marches', rallyMap: 'Pick a target on the map', rallyHint: 'To send an attack or support, tap a village or a caravan on the map.',
     accNoName: 'Unnamed player', accRank: 'rank {n}', accVils: '{n} villages', accGemsH: 'Gems and Premium', accGemsL: 'Gems', accBal: 'Balance: {n}', accShopS: 'Gem packs', accPasif: 'Inactive', accGemxS: 'Turn resources into gems',
     accAccH: 'Account', accLogin: 'Account and sign-in', accClock: 'clock and connection', accSetH: 'Settings', accSetS: 'Language, guide, announcements, new game', accUpdS: 'The last 5 updates', accHelpH: 'Help', accBugS: 'Write to the admin',
@@ -4089,7 +4112,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Klan arkadaşlarının köyleri haritada mavi görünür.',
         '**Diplomasi** (Menü → Diplomasi): lider diğer klanları **müttefik**, **saldırmazlık** ya da **düşman** olarak işaretler. Haritada müttefikler turkuaz, saldırmazlık mor, düşmanlar pembe-kırmızı görünür. Bu işaretler saldırıyı engellemez; saldırı ekranı uyarır.',
         '**Savaş ilanı**: lider Diplomasi\'de bir klanı seçip **Savaş ilan et**\'e basar (iki kez basarak onaylar). O klanın bütün üyelerine bildiri gider ve iki taraf da haritada birbirini düşman renginde görür. **Savaşı bitir** ile kaldırılır.',
-        '**Destek askeri**: klan arkadaşının köyüne dokunup **Destek gönder** dersen askerlerin orada durur ve saldırı gelirse savunur. Oradan saldıramazlar. İçtima meydanından geri çağırırsın; köy sahibi de geri gönderebilir. Destek yalnızca klan arkadaşlarına gider.',
+        '**Destek askeri**: klan arkadaşının köyüne dokunup **Destek gönder** dersen askerlerin orada durur ve saldırı gelirse savunur. Oradan saldıramazlar. İçtima meydanından geri çağırırsın; köy sahibi de geri gönderebilir. Başka oyunculardan yalnızca klan arkadaşlarına destek gider. **Kendi köylerin arasında** da destek gönderebilirsin: Menü → **İçtima meydanı** → **Köylerime destek gönder**; askerin hangi köyden gideceğini pencerenin üstünden seçersin.',
         '**Sıralamalar** Menü → Sıralama\'da: puan, klanlar, tüccar, yağmacı, kervan avcısı, casus ve fatih.',
         '**Klan konvoyu** (Menü → Pazar): klandan biri bir şehre konvoy açar, toplanma süresinde herkes katır, deve, muhafız ve mal ekler. Konvoy tek büyük kervan olarak gider, muhafızlar birlikte savunur. Şehirde herkes kendi malını kendi fiyatıyla satar; altın ve sağ kalan hayvanlar sahiplerine döner. Başka bir klan konvoyu soyarsa ganimet o klanın saldıranları arasında eşit bölünür.',
         '**Dünya hakimiyeti**: bir klan bütün oyuncu köylerinin **%70**\'ini **14 gün** elinde tutarsa dünyayı kazanır. Durum Menü → Sıralama\'nın üstünde yazar. Yarış dünyada 20 oyuncu köyü olunca başlar.',
@@ -4279,7 +4302,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Clanmates\' villages show in blue on the map.',
         '**Diplomacy** (Menu → Diplomacy): the leader marks other clans as **ally**, **pact** or **enemy**. On the map allies show turquoise, pacts purple and enemies pink-red. The marks do not block attacks; the attack screen warns you.',
         '**Declaring war**: the leader picks a clan in Diplomacy and taps **Declare war** (tap twice to confirm). Every member of that clan is told, and both sides see each other in the enemy colour on the map. **End the war** removes it.',
-        '**Support troops**: tap a clanmate\'s village and choose **Send support**; your troops stand there and defend it if it is attacked. They cannot attack from there. Call them back from the Rally point; the owner can also send them back. Support only goes to clanmates.',
+        '**Support troops**: tap a clanmate\'s village and choose **Send support**; your troops stand there and defend it if it is attacked. They cannot attack from there. Call them back from the Rally point; the owner can also send them back. Support only goes to clanmates. Among other players, support only goes to clan mates. You can also send support **between your own villages**: Menu → **Rally point** → **Send support to my villages**; pick at the top of the window which village the troops come from.',
         '**Rankings** are in Menu → Rankings: points, clans, trader, plunderer, caravan hunter, spy and conqueror.',
         '**Clan convoy** (Menu → Market): someone opens a convoy to a city; while it gathers everyone adds mules, camels, guards and goods. It travels as one big caravan and the guards defend it together. At the city everyone sells their own goods at their own prices; the gold and the animals that survived go back to their owners. If another clan robs the convoy, the loot is shared equally among that clan\'s attackers.',
         '**World domination**: a clan that holds **70%** of all player villages for **14 days** wins the world. The standing shows at the top of Menu → Rankings. The race starts once the world has 20 player villages.',
@@ -6103,23 +6126,31 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   }
 
   // ---------- everything that does not depend on the output resolution
-  function prep(D, G) {
+  // the model is prepared in small steps (yield) so a page can do it in the background without freezing
+  function* prepGen(D, G) {
     const GR = 2, GW = D.W * GR, GH = D.H * GR;
     const r = rng(4242), NT = 256, nz = noiseTex(NT, 77), nz2 = noiseTex(NT, 131), nz3 = noiseTex(NT, 211);
     const LAND = smoothPts(D.LAND, true, 6), SEA = smoothPts(D.INSEA, true, 6), ISL = D.ISLANDS.map(i => smoothPts(i, true, 6));
     const BIOS = D.BIOMES.map(([k, pts]) => [k, smoothPts(pts, true, 4)]);
     const ranges = D.MOUNTAINS.map(m => smoothPts(m, false, 4));
     const bio = new Array(GW * GH), land = new Float32Array(GW * GH), hgt = new Float32Array(GW * GH), col = new Float32Array(GW * GH * 3);
-    for (let cy = 0; cy < GH; cy++) for (let cx = 0; cx < GW; cx++) {
-      const p = [(cx + 0.5) / GR, (cy + 0.5) / GR], i = cy * GW + cx;
-      let L = (pip(p, LAND) && !pip(p, SEA)) || ISL.some(s => pip(p, s)) ? 1 : 0;
+    // speed: a whole row shares one y, so the polygon crossings are found once per row (same result as pip);
+    // biomes and mountain ranges are only tested where their bounding box can reach
+    const bbox = (pts, m) => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const q of pts) { if (q[0] < x0) x0 = q[0]; if (q[0] > x1) x1 = q[0]; if (q[1] < y0) y0 = q[1]; if (q[1] > y1) y1 = q[1]; } return [x0 - m, y0 - m, x1 + m, y1 + m]; };
+    const inB = (q, b) => q[0] >= b[0] && q[0] <= b[2] && q[1] >= b[1] && q[1] <= b[3];
+    const BIOB = BIOS.map(b => bbox(b[1], 0.001)), RB = ranges.map(rg => bbox(rg, 10.001));
+    const xsRow = (poly, py) => { const xs = []; for (let a = 0, b = poly.length - 1; a < poly.length; b = a++) { const A = poly[a], B = poly[b]; if ((A[1] > py) !== (B[1] > py)) xs.push((B[0] - A[0]) * (py - A[1]) / (B[1] - A[1]) + A[0]); } return xs; };
+    const inXs = (xs, px) => { let c = false; for (let k = 0; k < xs.length; k++) if (px < xs[k]) c = !c; return c; };
+    for (let cy = 0; cy < GH; cy++) { if (cy % 4 === 0) yield; const py = (cy + 0.5) / GR, xL = xsRow(LAND, py), xS = xsRow(SEA, py), xI = ISL.map(s => xsRow(s, py)); for (let cx = 0; cx < GW; cx++) {
+      const p = [(cx + 0.5) / GR, py], i = cy * GW + cx;
+      let L = (inXs(xL, p[0]) && !inXs(xS, p[0])) || xI.some(xs => inXs(xs, p[0])) ? 1 : 0;
       for (const [x, y, rx, ry] of D.LAKES) if (((p[0] - x) / rx) ** 2 + ((p[1] - y) / ry) ** 2 < 1) L = 0;
       land[i] = L;
       const nv = nz[((cy * 3) % NT) * NT + ((cx * 3) % NT)], nv2 = nz2[((cy * 2) % NT) * NT + ((cx * 2) % NT)];
       let h = (nv - 0.5) * 0.25;
-      for (const rg of ranges) { let d = 1e9; for (let k = 1; k < rg.length; k++) d = Math.min(d, segDist(p, rg[k - 1], rg[k])); if (d < 10) { const ridge = 1 - Math.abs(nz[((cy * 7) % NT) * NT + ((cx * 7) % NT)] - 0.5) * 2; h += Math.exp(-((d / 3.4) ** 2)) * (0.55 + 0.6 * ridge + 0.4 * (nv2 - 0.5)); } }
+      for (let ri = 0; ri < ranges.length; ri++) { const rg = ranges[ri]; if (!inB(p, RB[ri])) continue; let d = 1e9; for (let k = 1; k < rg.length; k++) d = Math.min(d, segDist(p, rg[k - 1], rg[k])); if (d < 10) { const ridge = 1 - Math.abs(nz[((cy * 7) % NT) * NT + ((cx * 7) % NT)] - 0.5) * 2; h += Math.exp(-((d / 3.4) ** 2)) * (0.55 + 0.6 * ridge + 0.4 * (nv2 - 0.5)); } }
       const pw = [p[0] + (nz[((cy) % NT) * NT + ((cx + 97) % NT)] - 0.5) * 22, p[1] + (nz2[((cy + 41) % NT) * NT + (cx % NT)] - 0.5) * 22];
-      let k = 'temperate'; for (const [bk, pts] of BIOS) if (pip(pw, pts)) k = bk;
+      let k = 'temperate'; for (let bi = 0; bi < BIOS.length; bi++) if (inB(pw, BIOB[bi]) && pip(pw, BIOS[bi][1])) k = BIOS[bi][0];
       bio[i] = k;
       if (k === 'plateau' || k === 'steppe' || k === 'savanna') h += (nv2 - 0.5) * 0.25;
       hgt[i] = h;
@@ -6129,11 +6160,14 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         for (let j = 0; j < 3; j++) c[j] += ([150, 160, 78][j] - c[j]) * tO + ([70, 116, 46][j] - c[j]) * tD;
       }
       col[i * 3] = c[0]; col[i * 3 + 1] = c[1]; col[i * 3 + 2] = c[2];
-    }
+    } }
+    yield;
     const landB = blur(Float32Array.from(land), GW, GH, 1, 3);
+    yield;
     blur(col, GW, GH, 3, 2);
+    yield;
     const cell = new Uint8ClampedArray(GW * GH * 3);
-    for (let cy = 0; cy < GH; cy++) for (let cx = 0; cx < GW; cx++) {
+    for (let cy = 0; cy < GH; cy++) { if (cy % 40 === 0) yield; for (let cx = 0; cx < GW; cx++) {
       const i = cy * GW + cx, a = hgt[Math.max(0, cy - 1) * GW + Math.max(0, cx - 1)], b = hgt[Math.min(GH - 1, cy + 1) * GW + Math.min(GW - 1, cx + 1)];
       const shadeF = Math.max(0.42, Math.min(1.6, 1 + (a - b) * 2.4));
       let c0 = col[i * 3], c1 = col[i * 3 + 1], c2 = col[i * 3 + 2];
@@ -6141,12 +6175,13 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       if (h > 0.3) { const t = Math.min(1, (h - 0.3) * 1.8); c0 += (ROCK[0] - c0) * t; c1 += (ROCK[1] - c1) * t; c2 += (ROCK[2] - c2) * t; }
       if (h > 0.95) { const t = Math.min(1, (h - 0.95) * 2.5); c0 += (SNOW[0] - c0) * t; c1 += (SNOW[1] - c1) * t; c2 += (SNOW[2] - c2) * t; }
       cell[i * 3] = c0 * shadeF; cell[i * 3 + 1] = c1 * shadeF; cell[i * 3 + 2] = c2 * shadeF;
-    }
+    } }
     const gi = (x, y) => Math.min(GH - 1, Math.max(0, Math.floor(y * GR))) * GW + Math.min(GW - 1, Math.max(0, Math.floor(x * GR)));
     const GREEN = { temperate: 1, lush: 1, taiga: 1, tropic: 1 };
     // grass tufts, flowers, water glints: [x, y, kind]  (kind 0 white flower, 1 yellow flower, 2 dark tuft, 3 light tuft, 4 glint)
     const tufts = [];
     for (let i = 0, n = D.W * D.H * 1.6; i < n; i++) {
+      if (i % 20000 === 0) yield;
       const x = r() * D.W, y = r() * D.H, q = gi(x, y), k = r();
       if (!land[q]) { if (k < 0.05 && landB[q] < 0.2) tufts.push(x, y, 4); continue; }
       if (!GREEN[bio[q]] || hgt[q] > 0.3 || landB[q] < 0.9) continue;
@@ -6157,6 +6192,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     const CH = 12, CW = Math.ceil(D.W / CH), fine = [], rf = rng(9191);
     for (let i = 0; i < CW * Math.ceil(D.H / CH); i++) fine.push([]);
     for (let i = 0, n = D.W * D.H * 6; i < n; i++) {
+      if (i % 30000 === 0) yield;
       const x = rf() * D.W, y = rf() * D.H, q = gi(x, y), k = rf();
       if (!land[q] || landB[q] < 0.9 || hgt[q] > 0.45) continue;
       const b = bio[q], ch = fine[Math.floor(y / CH) * CW + Math.floor(x / CH)];
@@ -6178,6 +6214,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         fieldsL.push([fx, fy, rot, w, h, ci]);
       }
     }
+    yield;
     const roads = G.ROADPTS.map(rd => smoothPts(rd.pts, false, 6));
     const bridges = [];
     for (const rp of roads) for (let i = 1; i < rp.length; i++) for (const rv of rivers) for (let k = 1; k < rv.length; k++) { const x = segX(rp[i - 1], rp[i], rv[k - 1], rv[k]); if (x) bridges.push(x); }
@@ -6185,7 +6222,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     for (const rd of G.ROADPTS) for (let i = 1; i < rd.pts.length; i++) segs.push([rd.pts[i - 1], rd.pts[i]]);
     const trees = [];
     const tries = Math.round(D.W * D.H * 3.8);
+    yield;
     for (let i = 0; i < tries; i++) {
+      if (i % 3000 === 0) yield;
       const p = [r() * D.W, r() * D.H];
       const gx = Math.min(GW - 1, Math.floor(p[0] * GR)), gy = Math.min(GH - 1, Math.floor(p[1] * GR)), q = gy * GW + gx;
       if (!land[q] || hgt[q] > 0.5) continue;
@@ -6205,6 +6244,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       if (segs.some(([a, b]) => segDist(p, a, b) < 0.9)) continue;
       trees.push([p[1], p[0], kind]);
     }
+    yield;
     for (const rg of ranges) {
       let acc = 0;
       for (let k = 1; k < rg.length; k++) {
@@ -6387,13 +6427,18 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     return cv;
   }
 
+  function prep(D, G) { const it = prepGen(D, G); let r; while (!(r = it.next()).done); return r.value; }
   function paint(M, x0, y0, fw, fh, S) { const it = paintGen(M, x0, y0, fw, fh, S); let r; while (!(r = it.next()).done); return r.value; }
   let MODEL = null;
   function build(D, G) { MODEL = prep(D, G); root.KMAP.M = MODEL; return paint(MODEL, 0, 0, D.W, D.H, R); }
+  // the same in small steps: next() until done; the result is the finished terrain canvas
+  function* buildGen(D, G) { MODEL = yield* prepGen(D, G); root.KMAP.M = MODEL; return yield* paintGen(MODEL, 0, 0, D.W, D.H, R); }
+  // only the model (for close-up tiles), when the terrain picture itself came from the phone's storage
+  function* modelGen(D, G) { MODEL = yield* prepGen(D, G); root.KMAP.M = MODEL; return MODEL; }
   function tile(x0, y0, fw, fh, S) { return MODEL ? paint(MODEL, x0, y0, fw, fh, S) : null; }
   // the same, in small steps: call next() until done (lets the page stay smooth while a tile is painted)
   function tileGen(x0, y0, fw, fh, S) { return MODEL ? paintGen(MODEL, x0, y0, fw, fh, S) : null; }
-  root.KMAP = { build, tile, tileGen, R, M: null, ageTone };
+  root.KMAP = { build, buildGen, modelGen, tile, tileGen, R, M: null, ageTone };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
@@ -7408,6 +7453,122 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
 
 </script>
 <script>
+/* Kervan Savaşları — unit pictures: full-body figures, shaded, no frame (our own drawings) */
+(function (root) {
+  const O = 'stroke="#2b190c" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"';
+  const o = 'stroke="#2b190c" stroke-width=".9" stroke-linejoin="round" stroke-linecap="round"';
+  const ground = (rx) => `<ellipse cx="32" cy="60.5" rx="${rx || 15}" ry="2.4" fill="#000" opacity=".22"/>`;
+  // a standing person: legs, tunic, belt, head; colours by gradient id
+  const legs = (c) => `<path d="M26.5 58.5l1-14h9l1 14h-4l-1-10-1 10z" fill="url(#${c})" ${O}/><path d="M25.8 58.5h4.6M33.6 58.5h4.6" stroke="#2b190c" stroke-width="2.2" stroke-linecap="round"/>`;
+  const torso = (c, belt) => `<path d="M24.5 45l2-16c1-3 3.6-4.2 5.5-4.2s4.5 1.2 5.5 4.2l2 16z" fill="url(#${c})" ${O}/>${belt === false ? '' : `<path d="M25.6 37.5h12.8" stroke="url(#${belt || 'maLeather'})" stroke-width="2.2"/>`}`;
+  const head = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#fgSkin)" ${o}/><path d="M${cx + r * 0.18} ${cy - r * 0.05}h${(r * 0.5).toFixed(2)}" stroke="#2b190c" stroke-width=".9" stroke-linecap="round"/>`;
+  const arm = (x1, y1, x2, y2, c) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#2b190c" stroke-width="4.4" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="url(#${c})" stroke-width="2.8" stroke-linecap="round"/><circle cx="${x2}" cy="${y2}" r="1.6" fill="url(#fgSkin)" ${o}/>`;
+  // a horse seen from the side, facing right (body colour, darker legs behind, mane and tail)
+  const horse = (c, dark) => `
+    <path d="M41 40l-.6 18.5h-2.2l-.2-17zM19.5 41l-1.4 17.5h-2.2l.8-17.5z" fill="${dark}" ${o}/>
+    <path d="M14.5 31.5c-4 2.6-5.4 8.6-4.2 14.6 1.6-4 3-8.6 5.6-12z" fill="${dark}" ${o}/>
+    <path d="M14.5 31c3.5-2.6 9.5-2.6 15.5-2.4 5 .2 9-.6 12-2.8 2-3.6 4-8.4 6-12.6l.2-3.4 2 2.6 1-2.4 1.2 3.2c2.2 2 4.6 5.6 6.6 10 1 1.6.5 3-1 3.4-1.6.4-3.2 0-4.4-1-1.4-1.2-2.8-1.6-3.6-.8-.8 2.2-1.6 5.8-2.2 9-.4 2-1.2 3.6-2.2 4.6l.4 9.6.4 8.6h-2.6l-.6-8.4-1-9.8c-4 1.4-12 1.4-17.6.4l-.4 8.8 1.2 9h-2.6l-1.8-9c-3.4-3.4-5.6-7.6-6-12.2-.2-1.4 0-3 .4-4.4z" fill="url(#${c})" ${O}/>
+    <path d="M42 25.8c2-3.6 4-8.2 5.8-12.4" stroke="${dark}" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <circle cx="52.6" cy="17.6" r="1" fill="#120a04"/><path d="M56.6 24.2c.6.2 1 .6 1.2 1.2" stroke="#120a04" stroke-width=".8" fill="none"/>`;
+  const F = {
+    spear: `${ground()}
+      <path d="M45 60V5" stroke="#5a3214" stroke-width="2.6" stroke-linecap="round"/><path d="M45 1l2.6 6h-5.2z" fill="url(#maIron)" ${o}/><path d="M42.6 8.6h4.8" stroke="#c0392b" stroke-width="1.8"/>
+      ${legs('maLeather')}${torso('maRed', 'maGold')}${arm(37.5, 30, 44.2, 30.5, 'maRed')}
+      ${head(32, 18.5, 5)}<path d="M26.6 17.6c0-6 2.4-9.4 5.4-10 3 .6 5.4 4 5.4 10-2.2-1-8.6-1-10.8 0z" fill="url(#maIron)" ${O}/><path d="M32 7.6V4.4" stroke="#6b7580" stroke-width="1.4"/><path d="M27.6 21.6c1.2 3 7.6 3 8.8 0" stroke="#5a3214" stroke-width="2" fill="none"/>
+      <circle cx="22" cy="36" r="8.6" fill="url(#maBlue)" ${O}/><circle cx="22" cy="36" r="8.6" fill="none" stroke="url(#maGold)" stroke-width="1.6"/><circle cx="22" cy="36" r="2.4" fill="url(#maIron)" ${o}/>`,
+    sword: `${ground()}
+      ${legs('maDark')}${torso('fgMail', false)}<path d="M26.6 31h10.8l1.8 14H24.8z" fill="url(#maRed)" ${o}/><path d="M25.8 37.5h12.4" stroke="url(#maGold)" stroke-width="2"/>
+      ${arm(37.6, 30, 44, 22, 'fgMail')}<path d="M44 22c3-5 5-10 5-16 1.6 4 1.4 10-1.8 15.4z" fill="url(#maIron)" ${o}/><path d="M41.4 22.6l5.4 1.4" stroke="url(#maGold)" stroke-width="2.2" stroke-linecap="round"/>
+      ${head(32, 18.5, 5)}<path d="M26.4 18c-.4-6.4 2.4-10 5.6-10.4 3.2.4 6 4 5.6 10.4-2.4-1.4-8.8-1.4-11.2 0z" fill="url(#maIron)" ${O}/><path d="M26.8 15.6c3.4-1.6 7.2-1.6 10.4 0" stroke="url(#maCloth)" stroke-width="2.2" fill="none"/>
+      <path d="M32 7.6c1-3 3.6-4.4 6-4" stroke="#c0392b" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M22 28h6v8c0 4-1.4 7-3 9-1.6-2-3-5-3-9z" fill="url(#maRed)" ${O}/><path d="M25 29v14" stroke="url(#maGold)" stroke-width="1.2"/>`,
+    axe: `${ground()}
+      ${legs('maLeather')}${torso('fgFurC', 'maDark')}<path d="M27 26.6l5 6 5-6" fill="none" stroke="#5a3214" stroke-width="1.2"/>
+      <path d="M14 46L40 9" stroke="#5a3214" stroke-width="2.8" stroke-linecap="round"/><path d="M36 6c6-3 12 0 13 6-4-1.4-7-.6-9 2z" fill="url(#maIron)" ${O}/><path d="M36 6c-2 4-1 7 1 9" fill="url(#maIron)" ${o}/>
+      ${arm(26.5, 30, 24, 36.5, 'fgFurC')}${arm(37.5, 30, 33, 23.5, 'fgFurC')}
+      ${head(32, 18.5, 5)}<path d="M27.2 20.4c.4 5.4 2.4 8 4.8 8s4.4-2.6 4.8-8c-1.4 1.4-3 2-4.8 2s-3.4-.6-4.8-2z" fill="#6b3a1e" ${o}/>
+      <path d="M26.4 17c-.4-5 2.4-8.4 5.6-8.4s6 3.4 5.6 8.4c-2-1.2-3.6-1.6-5.6-1.6s-3.6.4-5.6 1.6z" fill="url(#fgFur)" ${O}/>`,
+    archer: `${ground()}
+      ${legs('maLeather')}${torso('maGreen')}<path d="M26.2 26.4l12 18" stroke="#5a3214" stroke-width="2"/>
+      <path d="M41 26l4-14M44 27l3-14M46.6 28l2.4-13" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/><path d="M39.6 28.6l3-9 4.6 1.6-3 9z" fill="url(#maLeather)" ${o}/>
+      ${head(32, 18.5, 5)}<path d="M26 20.6c-1-7 2-11 6-11s7 4 6 11c-1-4-3-6.2-6-6.2s-5 2.2-6 6.2z" fill="url(#fgHood)" ${O}/>
+      <path d="M14 10c-8 12-8 30 0 42" stroke="#5a3214" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M14 10l14 21-14 21" stroke="#f3ead8" stroke-width=".8" fill="none"/>
+      <path d="M12 31h20" stroke="#5a3214" stroke-width="1.4"/>${arm(26.5, 30.5, 15.5, 31, 'maGreen')}${arm(37.5, 30.5, 29, 31, 'maGreen')}`,
+    raider: `${ground(25)}${horse('maLeather', '#4a2a12')}
+      <path d="M28 33l-3 10" stroke="#2b190c" stroke-width="4.4" stroke-linecap="round"/><path d="M28 33l-3 10" stroke="url(#maBlue)" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M22 29h12l-2 5H23z" fill="url(#maRed)" ${o}/><path d="M24.6 30l1.6-11c.8-2 2.6-3 4.4-3s3.6 1 4.4 3l1 11z" fill="url(#maBlue)" ${O}/>
+      ${head(30.6, 11.6, 4.4)}<path d="M25.8 11c0-4.6 2.2-7 4.8-7s4.8 2.4 4.8 7c-3-1-6.6-1-9.6 0z" fill="url(#fgFur)" ${O}/><path d="M33.4 4.6c2-3 5-3 6-1-2 0-4 1-5 2z" fill="url(#maRed)" ${o}/>
+      <path d="M5 28L58 2" stroke="#5a3214" stroke-width="2" stroke-linecap="round"/><path d="M58 2l-5.6 1.6 2.8 2.8z" fill="url(#maIron)" ${o}/>${arm(34, 20, 39, 25, 'maBlue')}
+      <path d="M47.6 22.4l-9 4.6" stroke="#8a1d16" stroke-width="1.2"/>`,
+    harcher: `${ground(25)}${horse('fgGrey', '#6b6560')}
+      <path d="M28 33l-3 10" stroke="#2b190c" stroke-width="4.4" stroke-linecap="round"/><path d="M28 33l-3 10" stroke="url(#maGreen)" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M22 29h12l-2 5H23z" fill="url(#maGold)" ${o}/><path d="M24.6 30l1.6-11c.8-2 2.6-3 4.4-3s3.6 1 4.4 3l1 11z" fill="url(#maGreen)" ${O}/>
+      ${head(30.6, 11.6, 4.4)}<path d="M25.6 11.4c-.2-4.8 2.2-7.4 5-7.4s5.2 2.6 5 7.4c-3-1.2-7-1.2-10 0z" fill="url(#maTeal)" ${O}/><path d="M26 10.4h9.2" stroke="url(#fgFur)" stroke-width="1.8"/>
+      <path d="M44 3c7 8 7 22 0 30" stroke="#5a3214" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M44 3l-9 15 9 15" stroke="#f3ead8" stroke-width=".7" fill="none"/>
+      ${arm(34, 20, 44.6, 18, 'maGreen')}<path d="M20 20l-4 9" stroke="url(#maLeather)" stroke-width="3.4" stroke-linecap="round"/><path d="M18 18l1.6-4M20.4 19l1.6-4" stroke="#c0392b" stroke-width="1.3"/>`,
+    ram: `${ground(26)}
+      <path d="M6 44h40" stroke="#4a2a12" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M8 44l8-22h22l8 22z" fill="url(#fgHide)" ${O}/><path d="M12 33h30M10 39h34" stroke="#7a5230" stroke-width="1" opacity=".7"/><path d="M16 22l-2 22M38 22l2 22M27 22v22" stroke="#5a3214" stroke-width="1.6"/>
+      <path d="M2 34h46" stroke="#3b2210" stroke-width="6.4" stroke-linecap="round"/><path d="M2 34h46" stroke="url(#maWoodH)" stroke-width="4.6" stroke-linecap="round"/>
+      <path d="M47 29.6h6.4c4 0 6.4 2 6.4 4.4s-2.4 4.4-6.4 4.4H47z" fill="url(#maIron)" ${O}/><path d="M53 31c1.4.6 2.4 1.6 2.6 3" stroke="#fff" stroke-opacity=".6" stroke-width="1" fill="none"/>
+      ${[12, 24, 36].map(x => `<circle cx="${x}" cy="50" r="6" fill="url(#maWood)" ${O}/><circle cx="${x}" cy="50" r="1.8" fill="url(#maIron)" ${o}/><path d="M${x - 4.4} 50h8.8M${x} 45.6v8.8" stroke="#5a3214" stroke-width="1"/>`).join('')}`,
+    cat: `${ground(24)}
+      <path d="M8 48h44" stroke="#3b2210" stroke-width="5" stroke-linecap="round"/><path d="M8 48h44" stroke="url(#maWoodH)" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M20 48l10-24 10 24" fill="none" stroke="#3b2210" stroke-width="4.2" stroke-linejoin="round"/><path d="M20 48l10-24 10 24" fill="none" stroke="url(#maWood)" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M12 42L52 10" stroke="#3b2210" stroke-width="4.4" stroke-linecap="round"/><path d="M12 42L52 10" stroke="url(#maWoodH)" stroke-width="2.8" stroke-linecap="round"/>
+      <rect x="6" y="38" width="11" height="10" rx="1.4" fill="url(#fgStone)" ${O}/><path d="M6 43h11M11.5 38v10" stroke="#5a5048" stroke-width=".8"/>
+      <path d="M52 10l4 9" stroke="#5a3214" stroke-width="1.2"/><path d="M53 19c2-1 5-1 6 1-1 2-4 3-6 2z" fill="url(#maLeather)" ${o}/><circle cx="57" cy="17.4" r="3.4" fill="url(#fgStone)" ${o}/>
+      <circle cx="30" cy="24" r="2" fill="url(#maIron)" ${o}/>
+      ${[16, 44].map(x => `<circle cx="${x}" cy="52" r="6" fill="url(#maWood)" ${O}/><circle cx="${x}" cy="52" r="1.8" fill="url(#maIron)" ${o}/><path d="M${x - 4.4} 52h8.8M${x} 47.6v8.8" stroke="#5a3214" stroke-width="1"/>`).join('')}`,
+    spy: `${ground(13)}
+      <path d="M20 59c0-14 3-26 6-32 2-3 4-4 6-4s4 1 6 4c3 6 6 18 6 32z" fill="url(#fgCloak)" ${O}/>
+      <path d="M32 23v36" stroke="#1b1230" stroke-width="1" opacity=".6"/><path d="M24 42c4 2 12 2 16 0" stroke="#1b1230" stroke-width="1" fill="none" opacity=".5"/>
+      <path d="M23.4 24c-1-9 3.6-15 8.6-15s9.6 6 8.6 15c-1.6 2-4.6 3-8.6 3s-7-1-8.6-3z" fill="url(#fgCloak)" ${O}/>
+      <path d="M26.6 22.6c0-5 2.4-8.4 5.4-8.4s5.4 3.4 5.4 8.4c-1.6 1.2-3.4 1.6-5.4 1.6s-3.8-.4-5.4-1.6z" fill="#120c1e"/>
+      <path d="M29 19.6h2M33.4 19.6h2" stroke="#e8e0ff" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M38 40l8-7" stroke="#2b190c" stroke-width="4" stroke-linecap="round"/><path d="M38 40l8-7" stroke="url(#fgCloak)" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M46 33l7-6" stroke="url(#maIron)" stroke-width="2.2" stroke-linecap="round"/><path d="M44.6 31.4l2.8 3.2" stroke="url(#maGold)" stroke-width="2" stroke-linecap="round"/>`,
+    leader: `${ground()}
+      <path d="M45 60V8" stroke="#5a3214" stroke-width="2.4" stroke-linecap="round"/><path d="M46 8h9l-2.6 3.4 2.6 3.4h-9z" fill="url(#maRed)" ${o}/><circle cx="45" cy="7" r="1.6" fill="url(#maGold)" ${o}/>
+      <path d="M22.5 59l3-28c1-4 4-6 6.5-6s5.5 2 6.5 6l3 28z" fill="url(#maTeal)" ${O}/><path d="M32 27v32" stroke="url(#maGold)" stroke-width="1.6"/><path d="M25.4 38.4h13.2" stroke="url(#maRed)" stroke-width="2.4"/>
+      <path d="M36 40h5v6c0 2-1.2 3-2.5 3S36 48 36 46z" fill="url(#maLeather)" ${o}/>
+      ${arm(38, 30, 44.2, 33, 'maTeal')}${head(32, 18.5, 5)}<path d="M28 21c0 4.6 2 7.4 4 7.4s4-2.8 4-7.4c-1 1-2.4 1.4-4 1.4s-3-.4-4-1.4z" fill="#3b2412" ${o}/>
+      <path d="M25.6 17.6c-1.4-7 2.4-11 6.4-11s7.8 4 6.4 11c-2-1.4-4.4-2-6.4-2s-4.4.6-6.4 2z" fill="url(#maGreen)" ${O}/><path d="M26.4 14.6c3.8 1.6 7.4 1.6 11.2 0" stroke="#e8f5d8" stroke-width="1" fill="none" opacity=".7"/>`,
+    gov: `${ground(16)}
+      <path d="M20 59l3-28c1-4 5-6 9-6s8 2 9 6l3 28z" fill="url(#maRed)" ${O}/><path d="M32 27v32" stroke="url(#maGold)" stroke-width="2"/><path d="M24 34c5 3 11 3 16 0" stroke="url(#maGold)" stroke-width="1.6" fill="none"/>
+      <path d="M22.6 32c3-4 6-6 9.4-6s6.4 2 9.4 6" stroke="url(#fgFur)" stroke-width="3" fill="none"/>
+      ${head(32, 18.5, 5)}<path d="M28 21.4c0 5 2 8 4 8s4-3 4-8c-1 1-2.5 1.6-4 1.6s-3-.6-4-1.6z" fill="#f2efe6" ${o}/>
+      <path d="M25 17.4c-1.5-9 2.5-14 7-14s8.5 5 7 14c-2-1.4-4.6-2-7-2s-5 .6-7 2z" fill="url(#maCloth)" ${O}/><path d="M26 13.4c4 1.6 8 1.6 12 0M26.6 9.6c3.6 1.4 7.2 1.4 10.8 0" stroke="#c9b48e" stroke-width=".8" fill="none"/>
+      <path d="M32 9l1.8 3.4-1.8 3.4-1.8-3.4z" fill="url(#maPurple)" ${o}/><path d="M34 6c2-4 6-5 7-3-3 1-4 2-5 4z" fill="url(#maTeal)" ${o}/>
+      <rect x="40" y="36" width="10" height="5" rx="2.5" fill="url(#maParch)" ${o}/><path d="M38.6 32l2.6 5" stroke="#2b190c" stroke-width="4" stroke-linecap="round"/><path d="M38.6 32l2.6 5" stroke="url(#maRed)" stroke-width="2.6" stroke-linecap="round"/><circle cx="41.4" cy="37.6" r="1.6" fill="url(#fgSkin)" ${o}/>`,
+    mule: `${ground(25)}
+      <path d="M41 40l-.6 18.5h-2.2l-.2-17zM19.5 41l-1.4 17.5h-2.2l.8-17.5z" fill="#4f4640" ${o}/>
+      <path d="M14.6 31.6c-2.4 3-3 8-2.4 13l1.4-1.2c.2-3.4.8-7 2.4-10z" fill="#4f4640" ${o}/><path d="M12.4 44c-.8 1.6-.8 3.4 0 4.6 1.2-1 1.6-2.8 1.2-4.6z" fill="#2b2420"/>
+      <path d="M14.5 31c3.5-2.6 9.5-2.6 15.5-2.4 5 .2 9-.6 12-2.8 2-3.6 4-8.4 6-12.6l-1.2-8 3.6 7 .8-7.6 2 8.4c2.2 2 4.6 5.6 6.6 10 1 1.6.5 3-1 3.4-1.6.4-3.2 0-4.4-1-1.4-1.2-2.8-1.6-3.6-.8-.8 2.2-1.6 5.8-2.2 9-.4 2-1.2 3.6-2.2 4.6l.4 9.6.4 8.6h-2.6l-.6-8.4-1-9.8c-4 1.4-12 1.4-17.6.4l-.4 8.8 1.2 9h-2.6l-1.8-9c-3.4-3.4-5.6-7.6-6-12.2-.2-1.4 0-3 .4-4.4z" fill="url(#fgMule)" ${O}/>
+      <path d="M43 25c2-3.4 3.6-7 5-10.4" stroke="#3a322c" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <circle cx="52.6" cy="17.6" r="1" fill="#120a04"/><path d="M57 21.4c1 1.4 1.2 3 .8 4.6" stroke="#e8e0d6" stroke-width="1" fill="none" opacity=".7"/>
+      <path d="M20 22h20l2 12H18z" fill="url(#maRed)" ${O}/><path d="M18.6 28h22.8" stroke="url(#maGold)" stroke-width="1.6"/>
+      <rect x="16" y="28" width="9" height="12" rx="2" fill="url(#maSand)" ${O}/><rect x="36" y="28" width="9" height="12" rx="2" fill="url(#maSand)" ${O}/><path d="M20.5 28v12M40.5 28v12" stroke="#a37a44" stroke-width="1"/>`,
+    camel: `${ground(25)}
+      <path d="M41.4 38.6l-.4 20h-2.2l-.4-19zM20.6 39.4l-1.6 19.2h-2.2l1.2-19.2z" fill="#9a6a2a" ${o}/>
+      <path d="M13.6 32c-2.4 2-3 5-2.6 8.4 1.4-1.6 2.4-4 3.6-6z" fill="#8a5a20" ${o}/>
+      <path d="M13.6 32c.4-6 4-11.6 10.4-13.4 5.6-1.6 10.4 1 12.6 6.4 1.4 3 4 3.4 6.4 1.6 2-3 3-7.6 3.6-11.6.4-2.6 2.6-4.6 5.4-4.4 2.4.2 4.6 1.6 6 3.6.6 1-.2 2-1.4 2.2-1.6.2-3 .2-4.4.6-1 2.4-1.4 6.6-1.8 10-.4 3.6-1.6 6.8-3.8 9l.2 9.6.4 10.6h-2.6l-.8-10.4-.8-8.6c-5 1.6-11.6 1.6-17.2.6l-.8 8.2.8 10.2h-2.6l-1.6-10.2c-3.4-2.8-5.4-6.4-5.6-10.4z" fill="url(#maSand)" ${O}/>
+      <circle cx="51.2" cy="10.6" r=".9" fill="#120a04"/><path d="M49 8.6l.6-2.2 1.4 1.6" fill="#c99b4c" ${o}/>
+      <path d="M17.4 26h18l1.8 9H15.6z" fill="url(#maRed)" ${O}/><path d="M16 30h21" stroke="url(#maGold)" stroke-width="1.6"/>
+      <rect x="13" y="29" width="8" height="11" rx="2" fill="url(#maTeal)" ${O}/><rect x="32" y="29" width="8" height="11" rx="2" fill="url(#maPurple)" ${O}/>`
+  };
+  const G = (id, a, b, x2, y2) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2 == null ? 0 : x2}" y2="${y2 == null ? 1 : y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+  const DEFS = `<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs>
+    <linearGradient id="fgSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6cfa8"/><stop offset="1" stop-color="#c98b62"/></linearGradient>
+    ${G('fgHood', '#6fb35f', '#255c25', 1, 1)}${G('fgFur', '#8a6a4a', '#4a3220')}${G('fgFurC', '#b07a48', '#6a4220')}${G('fgMail', '#d4dbe1', '#6b7782')}
+    ${G('fgGrey', '#ece8e2', '#9a938a', 1, 1)}${G('fgHide', '#c49a6a', '#7a5432')}${G('fgStone', '#bdb6aa', '#6e675c')}${G('fgCloak', '#5a4a80', '#221a38')}${G('fgMule', '#a3958a', '#5e544c', 1, 1)}
+  </defs></svg>`;
+  const svg = (u, cls) => `<svg class="pt-u fig${cls ? ' ' + cls : ''}" viewBox="0 0 64 64" aria-hidden="true"><g filter="url(#maSh)">${F[u] || ''}</g></svg>`;
+  root.KFIG = { F, DEFS, svg };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
 /* Kervan Savaşları — mobile UI */
 (function () {
   'use strict';
@@ -7579,7 +7740,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     return `<span class="cost">${cost.map((c, i) => `<span class="${base && base.res[i] < c * mul ? 'lack' : ''}">${ico('r' + i, 'rc' + i)}${fmtc(c * mul)}</span>`).join('')}</span>`;
   }
   const bdg = (n, c, extra) => `<span class="bdg c-${c}${extra ? ' ' + extra : ''}">${ico(n)}</span>`;
-  const pu = (u, cls) => window.KART.portrait(u, cls);
+  // unit pictures: full-body figures (unitfig.js); the old round portraits only if that file is missing
+  const pu = (u, cls) => (window.KFIG ? window.KFIG.svg(u, cls) : window.KART.portrait(u, cls));
   const gemHTML = n => `<span class="gemv">${ico('gem', 'gemi')}${fmt(n)}</span>`;
   const reqText = req => Object.keys(req).map(k => `${bn(k)} ${req[k]}`).join(', ');
   const dangerTag = d => `<span class="dg d${d}">${t('danger' + d)}</span>`;
@@ -7731,7 +7893,16 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       <div class="mdots">${pages.map((_, i) => `<button class="${i === pg ? 'on' : ''}" data-act="mpage" data-i="${i}" aria-label="${i + 1}"></button>`).join('')}</div>
       ${ed ? `<button class="btn wide" data-act="mreset">${ico('back')}${t('mReset')}</button>` : ''}</section>`;
   }
+  // the menu fits the screen between the header and the tab bar: it never moves up or down, pages swipe sideways
+  function sizeMenu() {
+    const v = $('#view'), el = $('#mpages'); if (!v || !el) return;
+    window.scrollTo(0, 0);
+    v.style.height = Math.max(300, window.innerHeight - $('#top').offsetHeight - $('#nav').offsetHeight) + 'px';
+    const ph = el.clientHeight, rows = 4, ti = Math.max(40, Math.min(76, Math.floor(ph / rows - 40)));
+    el.style.setProperty('--ti', ti + 'px');
+  }
   function mountMenu() {
+    sizeMenu();
     const el = $('#mpages'); if (!el) return;
     const pg = ui.mPage || 0; el.scrollLeft = pg * el.clientWidth;
     el.onscroll = () => {
@@ -7814,10 +7985,13 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     document.querySelectorAll('#nav [data-l]').forEach(el => { el.textContent = t(el.dataset.l); });
     const v = $('#view');
     if (ui.view === 'map') {
+      v.classList.remove('menumode'); document.documentElement.classList.remove('vlock'); v.style.height = '';
       if (!$('#mapview')) { v.innerHTML = vMap(); v.classList.add('mapmode'); mountMap(); } else { mapStatic(); labelsLayer(); }
     } else {
       if (ui.unmountMap) { ui.unmountMap(); ui.unmountMap = null; }
       v.classList.remove('mapmode');
+      v.classList.toggle('menumode', ui.view === 'menu'); document.documentElement.classList.toggle('vlock', ui.view === 'menu');
+      if (ui.view !== 'menu') v.style.height = '';
       if (ui.unmountVillage) { ui.unmountVillage(); ui.unmountVillage = null; }
       v.innerHTML = ui.view === 'home' ? vHome() : ui.view === 'menu' ? vMenu() : ui.view === 'account' ? vAccount() : ui.view === 'quests' ? vQuests() : (SUBV.includes(ui.view) ? backBar(subTitle()) : '') + (ui.view === 'market' ? vMarket() : ui.view === 'clan' ? vClan() : ui.view === 'profile' ? vProfile() : vReports());
       if (ui.view === 'menu') mountMenu();
@@ -8034,14 +8208,72 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   const vhash = s => { let h = 0; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) | 0; return Math.abs(h); };
   const artImg = A => `<image href="${A.url}" x="${A.x.toFixed(3)}" y="${A.y.toFixed(3)}" width="${A.w.toFixed(3)}" height="${A.h.toFixed(3)}" preserveAspectRatio="none"/>`;
   const vilArt = b => { const ai = relOf(b) === 'ai'; return window.KVIL.get(ptier(ptsOf(b)), ai, vhash(b.id) % 2); };
-  let TERR = null, TERR_BUSY = false;
+  let TERR = null;
   function ensureTerrain() {
-    const put = () => { const host = $('#mapcanvas'); if (!host || !TERR) return; TERR.id = 'terr'; TERR.style.width = (D.W * K0) + 'px'; TERR.style.height = (D.H * K0) + 'px'; if (TERR.parentNode !== host) host.insertBefore(TERR, host.firstChild); const ld = $('#mapload'); if (ld) ld.remove(); hiNeed(); };
+    const put = () => { const host = $('#mapcanvas'); if (!host || !TERR) return; TERR.id = 'terr'; TERR.style.width = (D.W * K0) + 'px'; TERR.style.height = (D.H * K0) + 'px'; if (TERR.parentNode !== host) host.insertBefore(TERR, host.firstChild); const ld = $('#mapload'); if (ld) ld.remove(); if (window.KMAP.M) hiNeed(); };
     if (TERR) return put();
-    if (TERR_BUSY) return;
-    TERR_BUSY = true;
-    setTimeout(() => { try { TERR = window.KMAP.build(D, G); } catch (e) { console.error(e); TERR = null; } TERR_BUSY = false; put(); }, 30);
+    warmKick(); // still being painted in the background: it speeds up while the map is open
   }
+  // ---------- map warm-up: from the moment the game opens, the terrain and the village pictures are painted in
+  // small steps in the background, so the map is ready when it is tapped; both are also kept on the phone
+  // (IndexedDB) so the next visit opens the map at once. A new game version paints them again once.
+  const WARM = { gen: null, mgen: null, arts: null, done: false, run: false, loaded: false };
+  const wid = () => BUILD_ID || 'dev'; // cached pictures belong to one game version
+  function idbOpen() {
+    return new Promise(res => { try { const rq = indexedDB.open('kervan-cache', 1); rq.onupgradeneeded = () => rq.result.createObjectStore('kv'); rq.onsuccess = () => res(rq.result); rq.onerror = () => res(null); } catch (e) { res(null); } });
+  }
+  async function idbGet(k) { const db = await idbOpen(); if (!db) return null; return new Promise(res => { try { const rq = db.transaction('kv', 'readonly').objectStore('kv').get(k); rq.onsuccess = () => res(rq.result || null); rq.onerror = () => res(null); } catch (e) { res(null); } }); }
+  async function idbPut(k, v) { const db = await idbOpen(); if (!db) return; try { db.transaction('kv', 'readwrite').objectStore('kv').put(v, k); } catch (e) { /* storage full or blocked: not needed */ } }
+  function terrStore(cv) { try { cv.toBlob(b => { if (b) idbPut('terr', { id: wid(), blob: b }); }, 'image/jpeg', 0.9); } catch (e) { /* ignore */ } }
+  function artStore() {
+    const o = {}; for (const k in window.KVIL.cache) { const a = window.KVIL.cache[k]; if (a && a.url) o[k] = { key: a.key, url: a.url, x: a.x, y: a.y, w: a.w, h: a.h, flag: a.flag, r: a.r }; }
+    idbPut('art', { id: wid(), a: o });
+  }
+  async function warmLoad() {
+    const [tv, av] = await Promise.all([idbGet('terr'), idbGet('art')]);
+    if (av && av.id === wid() && av.a) for (const k in av.a) if (!window.KVIL.cache[k]) window.KVIL.cache[k] = Object.assign({ canvas: null }, av.a[k]);
+    if (!TERR && tv && tv.id === wid() && tv.blob) {
+      try {
+        const bmp = await createImageBitmap(tv.blob), cv = document.createElement('canvas');
+        cv.width = bmp.width; cv.height = bmp.height; cv.getContext('2d').drawImage(bmp, 0, 0); if (bmp.close) bmp.close();
+        if (!TERR) { TERR = cv; WARM.gen = null; ensureTerrain(); }
+      } catch (e) { /* paint it instead */ }
+    }
+    WARM.loaded = true;
+  }
+  // pictures the map needs right now first (cities and the villages on it); the other sizes after the terrain
+  function warmArts(rest) {
+    const need = new Set(S ? S.bases.map(b => `${ptier(ptsOf(b))}_${relOf(b) === 'ai' ? 1 : 0}_${vhash(b.id) % 2}`) : []), jobs = [];
+    if (!rest) for (const c of D.CORDER) jobs.push(() => window.KVIL.city(D.REGIONS[D.CITIES[c].r].c));
+    for (let tier = 0; tier < 6; tier++) for (const ai of [0, 1]) for (const v of [0, 1]) if (need.has(`${tier}_${ai}_${v}`) !== !!rest) jobs.push(() => window.KVIL.get(tier, !!ai, v));
+    return jobs;
+  }
+  function warmStep() {
+    if (WARM.done) { WARM.run = false; return; }
+    const onMap = ui.view === 'map', budget = onMap ? 60 : 16, t0 = performance.now();
+    try {
+      if (!WARM.arts) WARM.arts = warmArts(false);
+      if (WARM.arts.length) {
+        while (WARM.arts.length && performance.now() - t0 < budget) WARM.arts.shift()();
+        if (!WARM.arts.length) artStore();
+      } else if (!TERR) {
+        if (!WARM.gen) WARM.gen = window.KMAP.buildGen(D, G);
+        let r; do { r = WARM.gen.next(); } while (!r.done && performance.now() - t0 < budget);
+        if (r.done) { TERR = r.value; WARM.gen = null; terrStore(TERR); ensureTerrain(); }
+      } else if (!window.KMAP.M) {
+        if (!WARM.mgen) WARM.mgen = window.KMAP.modelGen(D, G);
+        let r; do { r = WARM.mgen.next(); } while (!r.done && performance.now() - t0 < budget);
+        if (r.done) { WARM.mgen = null; if (ui.view === 'map') hiNeed(); }
+      } else {
+        if (!WARM.rest) WARM.rest = warmArts(true);
+        while (WARM.rest.length && performance.now() - t0 < budget) WARM.rest.shift()();
+        if (!WARM.rest.length) { WARM.done = true; WARM.run = false; artStore(); return; }
+      }
+    } catch (e) { console.error(e); WARM.done = true; WARM.run = false; return; }
+    setTimeout(warmStep, onMap ? 0 : 16);
+  }
+  function warmKick() { if (WARM.run || WARM.done) return; WARM.run = true; setTimeout(warmStep, 0); }
+  async function warmStart() { await warmLoad(); warmKick(); }
   // close-up terrain: the visible part is painted again in tiles at the screen's own resolution
   const HT = 12, HI = { tiles: new Map(), queue: [], busy: false, t: 0, S: 0 }; window.KHI = HI;
   function hiLayer() {
@@ -8766,6 +8998,14 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   }
   // update notes: every new version shows its notes once; Settings keeps the last 5
   const CHANGELOG = [
+    { id: 42, d: '2026-12-24', tr: ['Birim resimleri yenilendi: bütün birimler artık tam boy, gölgeli figürler (atlılar atlarıyla, koçbaşı ve mancınık kendi resimleriyle). Oyunda birim resmi olan her yerde yeni hali görünür.'],
+      en: ['New unit pictures: every unit is now a full-body shaded figure (riders with their horses, rams and catapults with their own pictures). The new pictures show everywhere in the game.'] },
+    { id: 41, d: '2026-12-24', tr: ['Kendi köylerin arasında destek: Menü → İçtima meydanı → "Köylerime destek gönder". Destek penceresinin üstünden askerin hangi köyden gideceğini seçebilirsin.'],
+      en: ['Support between your own villages: Menu → Rally point → "Send support to my villages". At the top of the support window you choose which village the troops come from.'] },
+    { id: 40, d: '2026-12-24', tr: ['Menü ekranı artık telefonun ekranına tam oturuyor; yukarı aşağı kaymıyor, sayfalar sadece yana kayıyor.', 'Harita çok daha hızlı açılıyor: oyun açılır açılmaz harita arka planda hazırlanıyor ve telefonda saklanıyor. Sonraki girişlerde harita anında açılıyor (oyun güncellenince ilk açılışta bir kez yeniden hazırlanır).'],
+      en: ['The menu screen now fits the phone screen exactly; it does not move up and down, pages only swipe sideways.', 'The map opens much faster: it is prepared in the background as soon as the game opens, and kept on the phone. Later visits open the map at once (after a game update it is prepared again once).'] },
+    { id: 39, d: '2026-12-24', tr: ['Bir pencere açıkken içinde kaydırınca arkadaki sayfa artık kaymıyor; pencere kapanınca sayfa kaldığın yerde duruyor.'],
+      en: ['While a window is open, scrolling inside it no longer moves the page behind it; when the window closes, the page is where you left it.'] },
     { id: 38, d: '2026-12-24', tr: ['Köy adı artık sol üstteki köy adına dokununca açılan listeden, adın yanındaki kalemle değiştiriliyor (Ayarlar\'dan kaldırıldı). Tek köyü olanlar da bu listeyi açabiliyor.'],
       en: ['Rename a village with the pencil next to its name in the list that opens from the village name at the top left (no longer in Settings). Players with one village can open this list too.'] },
     { id: 37, d: '2026-12-23', tr: ['Profil, Sıralama ve Mesajlar artık ayrı ekranlar; birine girince diğerlerinin sekmeleri çıkmıyor.', 'Dünya haberleri menüde ayrı bir simge oldu (Raporların içinden çıktı).', 'Asker topla ekranında ve eğitim binalarında her birimin resminin altında o köyde kaç tane olduğu yazıyor.'],
@@ -9080,8 +9320,18 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // ---------- sheets
   // the message log can only be scrolled once the sheet is on screen
   const dmBottom = () => { const l = $('#dmlog'); if (l) l.scrollTop = l.scrollHeight; };
-  function openSheet(type, p) { ui.sheet = Object.assign({ type }, p || {}); renderSheet(); const sh = $('#sheet'); sh.hidden = false; dmBottom(); requestAnimationFrame(() => { sh.classList.add('open'); dmBottom(); }); setTimeout(dmBottom, 260); }
-  function closeSheet() { if (window.KBATTLE) window.KBATTLE.stop(); const sh = $('#sheet'); const was = ui.sheet; sh.classList.remove('open'); ui.sheet = null; if (was && was.type === 'report' && ui.view === 'reports') render(); setTimeout(() => { if (!ui.sheet) sh.hidden = true; }, 200); }
+  // while a window is open the page behind it must not scroll (iPhone Safari scrolls the page through the window otherwise)
+  function lockPage() {
+    const h = document.documentElement; if (h.classList.contains('sheet-lock')) return;
+    ui.lockY = window.scrollY || 0; document.body.style.top = -ui.lockY + 'px'; h.classList.add('sheet-lock');
+    const tp = $('#top'); if (tp && ui.lockY) tp.style.transform = `translateY(${ui.lockY}px)`; // the header stays where it was
+  }
+  function unlockPage() {
+    const h = document.documentElement; if (!h.classList.contains('sheet-lock')) return;
+    h.classList.remove('sheet-lock'); document.body.style.top = ''; const tp = $('#top'); if (tp) tp.style.transform = ''; window.scrollTo(0, ui.lockY || 0);
+  }
+  function openSheet(type, p) { ui.sheet = Object.assign({ type }, p || {}); renderSheet(); const sh = $('#sheet'); sh.hidden = false; lockPage(); dmBottom(); requestAnimationFrame(() => { sh.classList.add('open'); dmBottom(); }); setTimeout(dmBottom, 260); }
+  function closeSheet() { if (window.KBATTLE) window.KBATTLE.stop(); const sh = $('#sheet'); const was = ui.sheet; sh.classList.remove('open'); ui.sheet = null; unlockPage(); if (was && was.type === 'report' && ui.view === 'reports') render(); setTimeout(() => { if (!ui.sheet) sh.hidden = true; }, 200); }
   function renderSheet() {
     if (!ui.sheet) return;
     const f = SH[ui.sheet.type];
@@ -9235,7 +9485,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       }
       if (p.mode === 'sup') {
         const av = D.UORDER.filter(u => !D.U[u].pack && (b.units[u] || 0) >= 1);
+        const srcs = G.myBases(S).filter(x => x.id !== p.id);
         return `<div class="sh-h">${ico('def', 'big')}<div><h2>${t('supSendT')}</h2><small>${esc(tname)}</small></div></div>
+          ${srcs.length > 1 || (srcs.length && b.id === p.id) ? `<label class="fl">${t('supFrom')}</label><div class="ovpick">${srcs.map(x => `<button class="${x.id === b.id ? 'on' : ''}" data-act="supfrom" data-id="${esc(x.id)}">${esc(baseName(x))}</button>`).join('')}</div>` : `<p class="sm">${t('supFromOne', { n: baseName(b) })}</p>`}
           <p class="mut sm">${t('supSendHint')}</p>
           ${av.length ? av.map(u => `<div class="ua"><label for="s_u_${u}">${pu(u, 'sm')}${esc(un(u))} <small>(${fmt(b.units[u])})</small></label><input type="number" inputmode="numeric" min="0" id="s_u_${u}" data-f="s_u_${u}" value="${esc(ui.form['s_u_' + u] || '')}" placeholder="0"><button class="btn sm" data-act="all" data-k="s_u_${u}" data-n="${Math.floor(b.units[u])}">${t('all')}</button></div>`).join('') : `<p class="mut">${t('noTroops')}</p>`}
           <div id="pv" class="pv"></div><button class="btn pri wide" data-act="send" id="sendBtn">${ico('def')}${t('supSendBtn')}</button>`;
@@ -9689,6 +9941,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         <h4>${t('ovUnits')}</h4>${Object.keys(home).length ? unitList(home) : `<p class="mut sm">${t('none')}</p>`}
         ${Object.keys(away).length ? `<h4>${t('ovAway')}</h4>${unitList(away)}` : ''}
         ${rallyHTML(b)}
+        ${bases.length > 1 ? `<h4>${ico('def')}${t('supOwnT')}</h4><div class="list">${bases.filter(x => x.id !== b.id).map(x => `<div class="li"><span class="grow"><b>${esc(baseName(x))}</b><small>${Math.round(x.xy[0])}|${Math.round(x.xy[1])} · ${t('incFields', { n: G.dist(b.xy, x.xy).toFixed(1) })}</small></span><button class="btn sm" data-act="supsend" data-id="${esc(x.id)}">${ico('def')}${t('supSendT')}</button></div>`).join('')}</div>` : ''}
         <h4>${t('ovMoves')}</h4><div class="list">${inc.map(incRow).join('')}${mv.map(moveRow).join('') || (inc.length ? '' : `<p class="mut">${t('noMoves')}</p>`)}</div>
         <div class="acts"><button class="btn pri" data-act="nav" data-v="map">${ico('map')}${t('rallyMap')}</button><button class="btn" data-act="sim">${ico('atk')}${t('mn.sim')}</button></div>
         ${bases.length > 1 ? `<button class="btn wide" data-act="mass">${ico('list')}${t('massOpen')}</button>` : ''}
@@ -10075,7 +10328,13 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         if (!room) toast(t('bFillFull'), 'bad');
         updPreview(); break;
       }
-      case 'supsend': for (const k in ui.form) if (k.startsWith('s_')) delete ui.form[k]; clearWaves(); openSheet('send', { mode: 'sup', tt: 'base', id: d.id }); break;
+      case 'supsend': {
+        for (const k in ui.form) if (k.startsWith('s_')) delete ui.form[k]; clearWaves();
+        // support to one of my own villages cannot come from that same village: start from another one
+        const tb = G.base(S, d.id); if (tb && tb.owner === 'me' && S.cur === d.id) { const o = G.myBases(S).find(x => x.id !== d.id); if (o) S.cur = o.id; }
+        openSheet('send', { mode: 'sup', tt: 'base', id: d.id }); break;
+      }
+      case 'supfrom': if (G.base(S, d.id) && G.base(S, d.id).owner === 'me' && ui.sheet && d.id !== ui.sheet.id) { S.cur = d.id; for (const k in ui.form) if (k.startsWith('s_u_')) delete ui.form[k]; save(); renderTop(); renderSheet(); } break;
       case 'suprecall': {
         const r = G.recallSup(S, d.sid, now());
         if (r.ok) { toast(t('supSent', { n: G.base(S, r.to) ? baseName(G.base(S, r.to)) : '' }), 'ok'); save(); render(); renderSheet(); if (K) K.flush(S); }
@@ -10491,7 +10750,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // the drawn icons: shared colours once, then each tab button gets its picture
   function mountIcons() {
     if (!KM || document.getElementById('maDefs')) return;
-    const w = document.createElement('div'); w.id = 'maDefs'; w.innerHTML = KM.DEFS; document.body.insertBefore(w, document.body.firstChild);
+    const w = document.createElement('div'); w.id = 'maDefs'; w.innerHTML = KM.DEFS + (window.KFIG ? window.KFIG.DEFS : ''); document.body.insertBefore(w, document.body.firstChild);
     document.querySelectorAll('#nav .ni[data-ic]').forEach(el => { el.innerHTML = KM.svg(el.dataset.ic, 'nvi'); });
   }
   function start(data) {
@@ -10562,6 +10821,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     dayTick();
     if (fresh) openSheet('help');
     else if (away) openSheet('away', away);
+    setTimeout(warmStart, 700);
     setInterval(tick, 1000);
     setTimeout(() => checkUpdate(true), 45000); setInterval(() => checkUpdate(true), 240000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(false); });
@@ -10570,7 +10830,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (h && h.snapshot) h.snapshot(() => ({ S, ui: { view: ui.view, lang: ui.lang } }));
     document.addEventListener('visibilitychange', () => { if (document.hidden) save(); else tick(); });
     window.addEventListener('pagehide', save);
-    window.addEventListener('resize', () => { if (ui.view === 'map') { sizeMap(); applyZ(); } });
+    window.addEventListener('resize', () => { if (ui.view === 'map') { sizeMap(); applyZ(); } if (ui.view === 'menu') { sizeMenu(); const el = $('#mpages'); if (el) el.scrollLeft = (ui.mPage || 0) * el.clientWidth; } });
   }
 
   // small name bubble for icon-only things (like a mouse-over hint on a computer)
