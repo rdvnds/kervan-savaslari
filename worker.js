@@ -1,0 +1,4339 @@
+// Kervan Savaşları game server, built 20261224-124754 from i18n.js, data.js, engine.js, social.js, online.js and server/srv.js
+globalThis.KV_BUILD = "20261224-124754";
+/* Kervan Savaşları — translations. Add fr, de, es, ru, nl, pt as new objects with the same keys and set on:true in LANGS. */
+(function (root) {
+  const LANGS = [
+    { c: 'tr', n: 'Türkçe', on: true },
+    { c: 'en', n: 'English', on: true },
+    { c: 'fr', n: 'Français' },
+    { c: 'de', n: 'Deutsch' },
+    { c: 'es', n: 'Español' },
+    { c: 'ru', n: 'Русский' },
+    { c: 'nl', n: 'Nederlands' },
+    { c: 'pt', n: 'Português' }
+  ];
+
+  const tr = {
+    gems: 'Mücevher', balance: 'Bakiye', speedHalf: '%50 hızlandır', finishNow: 'Hemen bitir', free: 'Ücretsiz',
+    sped: 'İnşaat süresi yarıya indi', finished: 'İnşaat tamamlandı',
+    'err.gems': 'Yeterli mücevher yok.', 'err.notYet': 'Hemen bitirmek için kalan süre 10 dakikanın altında olmalı.',
+    gemsIntro: 'Mücevher, kaynaklardan ayrı oyun içi paradır. İnşaatları hızlandırmak için kullanılır.',
+    ruleHalf: 'Kalan süreyi yarıya indirir. Ücret kalan süreye göre değişir: 2 saatlik bir inşaat 50 mücevher.',
+    ruleFinish: 'Kalan süre 10 dakikanın altındaysa, mücevherle binayı anında tamamlar.',
+    ruleFree: 'Kalan süre 3 dakikanın altındaysa "Hemen bitir" ücretsizdir.',
+    gemsWhere: 'Nereden kazanılır?', gemsEarn: 'Oyuna 150 mücevherle başlarsın. Oyun mağazaya çıktığında mücevher satın alınabilecek.',
+    gameName: 'Kervan Savaşları', mapLoading: 'Harita hazırlanıyor…', sideQuests: 'Yan görevler', mainQuests: 'Ana görevler', vhint: 'Kaydır · iki parmakla yakınlaştır',
+    'sq.builds': '{n} inşaat tamamla', 'sq.trained': '{n} birlik eğit', 'sq.trades': '{n} ticaret seferi yap', 'sq.profit': 'Ticaretten {n} altın kazan',
+    'sq.baseRaids': '{n} haydut kervansarayı yağmala', 'sq.spies': '{n} kez casus gönder', 'sq.cvRaids': '{n} rakip kervana saldır', 'sq.looted': 'Yağmadan {n} kaynak topla',
+    names: 'Adlar', realHistory: 'Gerçek tarihte', 'lg.me': 'Sen', 'lg.ai': 'Haydut', 'lg.city': 'Şehir', 'lg.cv': 'Kervan',
+    'sea.north': 'Kuzey Denizi', 'sea.mid': 'Orta Deniz', 'sea.south': 'Güney Denizi',
+    deals: 'Fırsatlar', dealsHint: 'Şu an en kârlı al-sat yolları. Fiyatlar zamanla değişir.', buyAt: 'Al', sellAt: 'Sat', perUnit: '/adet',
+    'g.amber': 'Kehribar', 'g.glass': 'Cam', 'g.fur': 'Kürk',
+    'nav.home': 'Han', 'nav.map': 'Harita', 'nav.army': 'Kervan', 'nav.market': 'Pazar', 'nav.reports': 'Rapor',
+    r0: 'Erzak', r1: 'Malzeme', r2: 'Altın', pop: 'Nüfus', myBase: 'Kervansarayım', points: 'puan',
+    raidIncoming: 'Haydutlar {base} üzerine geliyor!',
+    quest: 'Görev', 'q.all': 'Tüm görevler tamam. Bravo!', reward: 'Ödül', claim: 'Al', claimed: 'Ödül alındı',
+    sceneLabel: 'Kervansarayın: binalara dokun', cancel: 'İptal', buildQueue: 'İnşaat sırası', queueEmpty: 'Şu an inşaat yok. Bir bina seç ve yükselt.',
+    production: 'Üretim', perHour: '/saat', capacity: 'Ambar kapasitesi', tradeSlots: 'Ticaret yeri', maxLevel: 'Azami seviye',
+    build: 'İnşa et', lvl: 'Seviye {n}', notBuilt: 'İnşa edilmedi', buildings: 'Binalar', foot: 'Kervan Savaşları · ilk sürüm',
+    'map.home': 'Kervansarayım', 'map.cvs': 'Yoldaki kervanlar', 'map.cvsHint': 'Haritada yürüyen develer kervanlardır. Ne taşıdıklarını görmek için casus gönder.',
+    rumor: 'Söylenti: bir kervan', caravan: 'Kervan',
+    'st.att': 'Saldırı', 'st.def': 'Savunma (piyade/süvari/okçu)', 'st.carry': 'Taşıma', 'st.spd': 'Yavaşlık (sn/alan)',
+    'mv.incoming': 'Baskın geliyor: {from}', 'mv.back': 'Dönüyor', 'mv.trade': 'Ticaret', 'mv.spy': 'Casuslar', 'mv.raid': 'Yağma', 'mv.hijack': 'Kaçırma', 'mv.conquer': 'Fetih',
+    nextUnit: 'Sıradaki:', max: 'En çok', train: 'Eğit', atHome: 'Kervansaraydaki birlikler',
+    armyHint: 'Katır ve develer yük taşır; muhafızlar kervanı ve kervansarayı korur; akıncılar yağmalar.',
+    movements: 'Hareketler', noMoves: 'Yolda kimse yok.',
+    city: 'Şehir', cheapHere: 'burada ucuz', dearHere: 'burada pahalı', trade: 'Ticaret',
+    tradeIntro: 'Kervanını bir şehre gönder: yanındaki malları satar, aldığın altınla o şehrin ucuz malını alıp döner.',
+    newTrade: 'Kervan gönder', inventory: 'Ambardaki mallar', bestSell: 'En iyi satış', noGoods: 'Henüz mal yok. İlk seferde bir şehirden ucuz mal al.',
+    onRoad: 'Yoldaki ticaret kervanların', prices: 'Şehir fiyatları',
+    'rp.trade': 'Ticaret: {city}', 'rp.ambushWin': 'Pusu püskürtüldü', 'rp.ambushLose': 'Kervanın yağmalandı',
+    'rp.gone': 'Hedef bulunamadı', 'rp.spyOk': 'Casus raporu: {n}', 'rp.spyFail': 'Casuslar yakalandı: {n}',
+    'rp.conquered': '{n} fethedildi!', 'rp.captured': 'Kervan ele geçirildi: {n}', 'rp.raid': 'Yağma: {n}', 'rp.hijack': 'Kaçırma: {n}', 'rp.conquer': 'Fetih: {n}',
+    'rp.defWin': 'Baskın püskürtüldü', 'rp.defLose': 'Kervansarayın yağmalandı', victory: 'Zafer', defeat: 'Yenilgi',
+    reports: 'Raporlar', quests: 'Görevler', readAll: 'Hepsini okundu say', noReports: 'Henüz rapor yok.', close: 'Kapat',
+    'ef.main': 'İnşaat süresi −%{p}', 'ef.prod': '{r}: {n}/saat', 'ef.store': 'Her kaynaktan {n}', 'ef.dorm': 'Nüfus sınırı {n}',
+    'ef.market': '{n} kervan aynı anda yolda', 'ef.wall': 'Savunma +%{p}, temel savunma {n}', 'ef.train': 'Eğitim süresi −%{p}', 'ef.none': 'Henüz etkisi yok',
+    requires: 'Gerekli', costFor: '{n}. seviye maliyeti', duration: 'Süre', upgradeTo: '{n}. seviyeye yükselt', goTrain: 'Birlik eğit',
+    now: 'Şimdi', next: 'Sonraki', building: 'İnşa ediliyor',
+    cityMarket: 'Şehir pazarı', route: 'Yol', muleTime: 'Katırla {t}', sellsCheap: 'ucuza satar', buysDear: 'pahalıya alır', sendHere: 'Buraya kervan gönder',
+    banditInn: 'Haydut kervansarayı', aiIntro: 'Haydutların ele geçirdiği bir kervansaray. Yağmalayıp kaynaklarını alabilir ya da bir Vali ile fethedebilirsin.',
+    distance: 'Uzaklık', raiderTime: 'akıncıyla {t}', spearTime: 'mızraklıyla {t}', intel: 'İstihbarat', intelFrom: '{a} alınan bilgi', resources: 'Kaynaklar',
+    loyalty: 'Sadakat', noIntel: 'Bilgi yok. Askerlerini ve kaynaklarını görmek için casus gönder.',
+    'act.spy': 'Casus gönder', 'act.raid': 'Yağmala', 'act.conquer': 'Fethet', 'act.hijack': 'Kaçır',
+    needSpies: 'Casus göndermek için Casus Loncası kurup casus eğitmelisin.', needGov: 'Fetih için Divanhane\'de Vali eğitmelisin.',
+    cvGone: 'Bu kervan artık yolda değil.', arrives: 'Şehre varış', size: 'Büyüklük', cargo: 'Yük', guards: 'Muhafızlar ve hayvanlar',
+    rumorText: 'Bu kervanın kimin olduğunu ve nereye gittiğini görüyorsun ama ne taşıdığını ve kaç muhafızı olduğunu bilmiyorsun. Casus gönderirsen içini görürsün ve kervan ürküp yavaşlar. İstersen casussuz da yağmalayabilir ya da kaçırabilirsin.',
+    hijackHint: 'Yağma yükün bir kısmını alır. Kaçırmada her Kervanbaşı sadakati düşürür; sıfırlanınca hayvanlar ve tüm yük senin olur.',
+    spyIntro: 'Casuslar hedefe ulaşıp bilgi toplar. Ne kadar çok casus, o kadar yüksek başarı şansı. Yakalanırlarsa geri dönmezler.',
+    all: 'Tümü', sendSpies: 'Casusları gönder', 'actHint.raid': 'Kazanırsan taşıyabildiğin kadarını alırsın.',
+    'actHint.hijack': 'Kazanırsan her Kervanbaşı sadakati 25–40 düşürür. Sadakat sıfırlanırsa kervan senin olur; bir Kervanbaşı ona liderlik etmek için kalır.',
+    'actHint.conquer': 'Kazanırsan sadakat 20–35 düşer. Bir saldırıda kaç Vali olursa olsun yalnız biri sayılır; Valileri ayrı dalgalarla gönder (4 dalga çoğu zaman yeter, 5 dalga kesin fetih). Sıfırlanınca kervansaray senin olur; bir Vali orada kalır.',
+    noSoldiers: 'Evde savaşçı yok. Kışlada ya da Ahırda birlik eğit.', sendArmy: 'Orduyu gönder',
+    tradeSub: 'Sat, al, kârla dön', destination: 'Hedef şehir', animalsGuards: 'Hayvanlar ve muhafızlar', noAnimals: 'Evde hayvan ya da muhafız yok.',
+    toSell: 'Satılacak mallar', noGoodsSell: 'Satacak malın yok; bu sefer sadece alım yapabilirsin.', goldToBuy: 'Alım için altın', buyThere: 'Orada ne alınsın?',
+    buyNothing: 'Hiçbir şey', cheapTag: 'ucuz', sendCaravan: 'Kervanı yola çıkar',
+    sold: 'Satılanlar', bought: 'Alınanlar', goldBack: 'Eve dönen (harcanmayan) altın',
+    ambushWinText: 'Haydutlar kervanına saldırdı ama muhafızların onları püskürttü.', ambushLoseText: 'Haydutlar kervanını bastı. Muhafızların düştü, yükünün bir kısmı gitti.',
+    powers: 'Güçler', bandits: 'Haydutlar', yourCaravan: 'Kervanın', lost: 'Kayıp', goneText: 'Birliklerin vardığında hedef artık orada değildi ve geri döndüler.',
+    spyFailText: '{n} casusun yakalandı. Daha çok casusla tekrar dene.', spyCvText: '{a} → {b} yolundaki kervan bulundu. Şehre varana kadar haritada görünecek.',
+    toTarget: 'Hedefe git', defenders: 'Savunanlar', conqText: '{n} artık senin! Üstteki addan kervansaraylar arasında geçiş yapabilirsin.',
+    captText: 'Kervan artık senin! Hayvanlar ve yük eve dönüyor.', yourArmy: 'Ordun', loot: 'Ganimet', capturedAnimals: 'Ele geçen hayvanlar',
+    lostAll: 'Saldırı başarısız oldu, birliklerin geri dönmedi.', defWinText: '{from} haydutları kervansarayına saldırdı ama geri püskürtüldü.',
+    defLoseText: '{from} haydutları kervansarayını bastı.', defTip: 'İpucu: Evde mızraklı ve kılıçlı tut, Suru yükselt.',
+    settings: 'Ayarlar', language: 'Dil', soon: 'yakında', soonText: 'Bu dil yakında geliyor.', baseName: 'Kervansaray adı', save: 'Kaydet', saved: 'Kaydedildi',
+    help: 'Yardım', howTo: 'Nasıl oynanır', newGame: 'Yeni oyun', resetGame: 'Oyunu sıfırla', resetSure: 'Emin misin? Tüm ilerleme silinir.', resetYes: 'Evet, sıfırla',
+    version: 'Sürüm 0.5 (online) · Türkçe ve İngilizce. Fransızca, Almanca, İspanyolca, Rusça, Hollandaca ve Portekizce yakında.',
+    myBases: 'Kervansaraylarım', welcome: 'Kervan Savaşları\'na hoş geldin', welcomeSub: 'Ticaret yollarında kervanını büyüt',
+    h1t: 'Kervansarayını büyüt', h1: 'Tarlalar, Atölye ve Han Odaları erzak, malzeme ve altın üretir. Yükselttikçe üretim artar.',
+    h2t: 'Ucuza al, pahalıya sat', h2: 'Menü → Pazar\'dan kervan gönder. Her şehir bazı malları ucuza satar, bazılarını pahalıya alır.',
+    h3t: 'Kervanını koru', h3: 'Diğer oyuncular kervanını casuslayıp yağmalayabilir. Kervanının yanına muhafız kat.',
+    h4t: 'Kervan avı', h4: 'Haritada yürüyen develer rakip kervanlardır. Doğrudan yağmalayabilir ya da Kervanbaşı ile kaçırabilirsin; önce casus gönderirsen muhafızları görür, kervanı yavaşlatırsın.',
+    h5t: 'Fethet', h5: 'Divanhane\'de Vali yetiştir ve haydut kervansaraylarını fethet. Baskınlara karşı evde Sur ve muhafız tut.',
+    proto: 'Bu dünya bizim: şehirler hayali ama her biri gerçek tarihteki bir yerden esinlendi. Haritada arkadaşların ve haydut kervansarayları var. İlerlemen hesabına kaydedilir.', start: 'Başla',
+    awayTitle: 'Sen yokken', awayFor: '{t} boyunca kervansarayın çalıştı', awayFull: 'Ambarın dolu ({c}). Ambar dolunca üretim durur; ambarı yükselt ya da kaynakları harca.', awayFullN: '{n} köyünde ambar dolu. Ambar dolunca üretim durur.', awayStoreUp: 'Ambarı yükselt', awayBuilt: 'Biten inşaat', awayTrained: 'Eğitilen', gained: 'Üretilen', newReports: 'Yeni rapor', continue: 'Devam',
+    arrival: 'Varış', spyOdds: 'Hedefte casus varsa yakalanma şansı artar.', load: 'Yük', estSale: 'Tahmini satış', estBuy: 'Tahmini alım',
+    travel: 'Yol (tek yön)', roundTrip: 'gidiş-dönüş', road: 'Yol durumu', dangerHint: 'Bu yolda pusu riski var. Yanına mızraklı ve kılıçlı katmak iyi olur.',
+    danger0: 'Güvenli yol', danger1: 'Az tehlikeli', danger2: 'Tehlikeli', danger3: 'Çok tehlikeli',
+    queued: '{b} sıraya alındı', training: '{n} {u} eğitiliyor', sent: 'Yola çıktılar', caravanLeft: 'Kervan {c} yolunda',
+    none: 'Yok',
+    'ago.now': 'az önce', 'ago.m': '{n} dk önce', 'ago.h': '{n} sa önce', 'ago.d': '{n} gün önce',
+    'err.max': 'Azami seviyede.', 'err.req': 'Önce gereken binaları kur.', 'err.queue': 'İnşaat sırası dolu. Premium ile sıra 10\'a çıkar.', 'err.res': 'Yeterli kaynak yok.', 'err.pop': 'Nüfus dolu. Daha fazla birlik için Koğuş\'u yükselt.',
+    'err.num': 'Bir sayı gir.', 'err.noUnits': 'Birlik seçmedin.', 'err.units': 'Evde o kadar birlik yok.', 'err.noPack': 'Yük taşımak için katır ya da deve lazım.',
+    'err.goods': 'Ambarda o kadar mal yok.', 'err.cap': 'Hayvanların bu kadar yükü taşıyamaz.', 'err.gold': 'O kadar altının yok.',
+    'err.slots': 'Tüm ticaret yerleri dolu. Pazarı yükselt.', 'err.gone': 'Hedef artık orada değil.', 'err.late': 'Bu kervana yetişemezsin; şehre senden önce varır.',
+    'err.intel': 'Saldırmadan önce casus gönderip kervanı bulmalısın.', 'err.noAtt': 'Saldırı gücü olan birlik seç.',
+    'err.needLeader': 'Kaçırmak için en az 1 Kervanbaşı gerekli.', 'err.needGov': 'Fetih için en az 1 Vali gerekli.', 'err.x': 'Olmadı.',
+    'b.main': 'Ana Han', 'b.farm': 'Tarlalar', 'b.lumber': 'Atölye', 'b.inn': 'Han Odaları', 'b.store': 'Ambar', 'b.treasury': 'Hazine', 'b.dorm': 'Koğuş',
+    'b.market': 'Pazar', 'b.stable': 'Ahır', 'b.barracks': 'Kışla', 'b.wall': 'Sur', 'b.spies': 'Casus Loncası', 'b.divan': 'Divanhane',
+    'bs.main': 'Han', 'bs.farm': 'Tarla', 'bs.lumber': 'Atölye', 'bs.inn': 'Odalar', 'bs.store': 'Ambar', 'bs.treasury': 'Hazine', 'bs.dorm': 'Koğuş',
+    'bs.market': 'Pazar', 'bs.stable': 'Ahır', 'bs.barracks': 'Kışla', 'bs.wall': 'Sur', 'bs.spies': 'Casuslar', 'bs.divan': 'Divan',
+    'bd.main': 'Kervansarayın kalbi. Seviyesi arttıkça inşaatlar hızlanır ve yeni binalar açılır.',
+    'bd.farm': 'Kervanlarını ve askerlerini besleyen erzakı üretir.',
+    'bd.lumber': 'Kereste, demir ve deriyi işleyip malzeme üretir.',
+    'bd.inn': 'Yolcular burada konaklar ve altın bırakır. Kervansarayların asıl geliri buydu.',
+    'bd.store': 'Kaynakların ve ticaret mallarının ne kadar birikebileceğini belirler. Dolunca üretim durur; kervandan ve yağmadan gelenler Hazine binasında bekler ve yer açılınca ambara geçer.',
+    'bd.treasury': 'Ambar doluyken kervandan, yağmadan, ödüllerden ve iadelerden gelenleri saklar; hiçbiri çöpe gitmez. Ambarda yer açıldıkça kendiliğinden ambara geçer. Hazine yağmalanamaz; seviyesi arttıkça daha çok alır.',
+    'ef.treasury': 'Her kaynaktan {n} saklar',
+    'bd.dorm': 'Askerlerin ve katırcıların kaldığı yer. Nüfus sınırını belirler.',
+    'bd.market': 'Her seviye, aynı anda yolda olabilecek bir ticaret kervanı daha demek.',
+    'bd.stable': 'Katır ve deve yetiştirir. Akıncılar için de gereklidir.',
+    'bd.barracks': 'Muhafızları, akıncıları ve kervanbaşılarını eğitir.',
+    'bd.wall': 'Kervansarayın savunmasını güçlendirir; haydut baskınlarına karşı ilk kalkan.',
+    'bd.spies': 'Rakip kervanların rotasını ve yükünü öğrenecek casusları yetiştirir.',
+    'bd.divan': 'Kervansaray fethedebilen valileri atar.',
+    'u.mule': 'Katır', 'u.camel': 'Deve', 'u.spear': 'Mızraklı', 'u.sword': 'Kılıçlı', 'u.axe': 'Baltacı', 'u.archer': 'Okçu',
+    'u.raider': 'Akıncı', 'u.harcher': 'Atlı Okçu', 'u.spy': 'Casus', 'u.leader': 'Kervanbaşı', 'u.gov': 'Vali',
+    'ud.mule': '50 yük taşır, hızlıdır.', 'ud.camel': '150 yük taşır; yavaş ama güçlü.', 'ud.spear': 'Süvarilere karşı güçlü savunma.',
+    'ud.sword': 'Piyade ve okçulara karşı sağlam savunma.', 'ud.axe': 'Ucuz ve sert piyade saldırısı.', 'ud.archer': 'Piyadeye karşı iyi savunma.',
+    'ud.raider': 'Hızlı süvari; yağmanın ustası, çok yük taşır.', 'ud.harcher': 'Hızlı okçu saldırısı; süvari savunmasını aşar.',
+    'ud.spy': 'Hedefin askerlerini, yükünü ve rotasını öğrenir.', 'ud.leader': 'Kazanılan saldırıda kervanın sadakatini düşürür.',
+    'ud.gov': 'Kazanılan saldırıda kervansarayın sadakatini düşürür.',
+    'g.silk': 'İpek', 'g.spice': 'Baharat', 'g.carpet': 'Halı', 'g.oil': 'Zeytinyağı', 'g.salt': 'Tuz',
+    'q.farm2': 'Tarlaları 2. seviyeye yükselt', 'q.lumber2': 'Atölyeyi 2. seviyeye yükselt', 'q.inn2': 'Han Odalarını 2. seviyeye yükselt',
+    'q.trade1': 'İlk ticaret kervanını gönder (Pazar)', 'q.store3': 'Ambarı 3. seviyeye yükselt', 'q.trade2': 'İlk ticaretini tamamla (kervanın şehre varsın)', 'q.stable1': 'Ahır inşa et', 'q.mule10': '10 katıra ulaş', 'q.barracks1': 'Kışla inşa et',
+    'q.spear15': '15 mızraklıya ulaş', 'q.raid1': 'Bir haydut kervansarayını yağmala', 'q.spies1': 'Casus Loncası inşa et', 'q.spy1': 'Casus gönder',
+    'q.cvraid1': 'Bir rakip kervanı yağmala', 'q.store6': 'Ambarı 6. seviyeye yükselt', 'q.leader1': 'Bir Kervanbaşı eğit', 'q.hijack1': 'Bir kervanı kaçır',
+    'q.divan1': 'Divanhane inşa et', 'q.conquer1': 'Bir kervansarayı fethet'
+  };
+
+  const en = {
+    gems: 'Gems', balance: 'Balance', speedHalf: 'Speed up 50%', finishNow: 'Finish now', free: 'Free',
+    sped: 'Build time halved', finished: 'Construction complete',
+    'err.gems': 'Not enough gems.', 'err.notYet': 'You can finish instantly once less than 10 minutes are left.',
+    gemsIntro: 'Gems are an in-game currency, separate from resources. You use them to speed up construction.',
+    ruleHalf: 'Halves the time left. The price depends on the time left: a 2-hour build costs 50 gems.',
+    ruleFinish: 'With less than 10 minutes left, completes the building at once for gems.',
+    ruleFree: 'With less than 3 minutes left, "Finish now" is free.',
+    gemsWhere: 'Where do gems come from?', gemsEarn: 'You start with 150 gems. Once the game is in the app stores, gems can be bought.',
+    gameName: 'Caravan Wars', mapLoading: 'Preparing the map…', sideQuests: 'Side quests', mainQuests: 'Main quests', vhint: 'Drag to move · pinch to zoom',
+    'sq.builds': 'Complete {n} constructions', 'sq.trained': 'Train {n} units', 'sq.trades': 'Make {n} trade runs', 'sq.profit': 'Earn {n} gold from trade',
+    'sq.baseRaids': 'Plunder {n} bandit caravanserais', 'sq.spies': 'Send spies {n} times', 'sq.cvRaids': 'Attack {n} rival caravans', 'sq.looted': 'Loot {n} resources',
+    names: 'Names', realHistory: 'In real history', 'lg.me': 'You', 'lg.ai': 'Bandits', 'lg.city': 'City', 'lg.cv': 'Caravan',
+    'sea.north': 'Northern Sea', 'sea.mid': 'Middle Sea', 'sea.south': 'Southern Sea',
+    deals: 'Best deals', dealsHint: 'The most profitable buy-and-sell runs right now. Prices change over time.', buyAt: 'Buy', sellAt: 'Sell', perUnit: '/unit',
+    'g.amber': 'Amber', 'g.glass': 'Glass', 'g.fur': 'Fur',
+    'nav.home': 'Inn', 'nav.map': 'Map', 'nav.army': 'Caravan', 'nav.market': 'Market', 'nav.reports': 'Reports',
+    r0: 'Provisions', r1: 'Materials', r2: 'Gold', pop: 'Population', myBase: 'My Caravanserai', points: 'points',
+    raidIncoming: 'Bandits are riding on {base}!',
+    quest: 'Quest', 'q.all': 'All quests done. Well played!', reward: 'Reward', claim: 'Claim', claimed: 'Reward claimed',
+    sceneLabel: 'Your caravanserai: tap a building', cancel: 'Cancel', buildQueue: 'Build queue', queueEmpty: 'Nothing is being built. Pick a building and upgrade it.',
+    production: 'Production', perHour: '/hour', capacity: 'Storage', tradeSlots: 'Trade slots', maxLevel: 'Max level',
+    build: 'Build', lvl: 'Level {n}', notBuilt: 'Not built', buildings: 'Buildings', foot: 'Caravan Wars · first version',
+    'map.home': 'My caravanserai', 'map.cvs': 'Caravans on the road', 'map.cvsHint': 'The walking camels on the map are caravans. Send spies to see what they carry.',
+    rumor: 'Rumour: a caravan', caravan: 'Caravan',
+    'st.att': 'Attack', 'st.def': 'Defence (infantry/cavalry/archer)', 'st.carry': 'Carry', 'st.spd': 'Slowness (s/field)',
+    'mv.incoming': 'Raid incoming: {from}', 'mv.back': 'Returning', 'mv.trade': 'Trade', 'mv.spy': 'Spies', 'mv.raid': 'Plunder', 'mv.hijack': 'Hijack', 'mv.conquer': 'Conquest',
+    nextUnit: 'Next:', max: 'Max', train: 'Train', atHome: 'Units at the caravanserai',
+    armyHint: 'Mules and camels carry goods; guards protect your caravan and caravanserai; raiders plunder.',
+    movements: 'Movements', noMoves: 'Nobody is on the road.',
+    city: 'City', cheapHere: 'cheap here', dearHere: 'dear here', trade: 'Trade',
+    tradeIntro: 'Send your caravan to a city: it sells the goods it carries, buys that city\'s cheap goods with the gold and comes back.',
+    newTrade: 'Send caravan', inventory: 'Goods in storage', bestSell: 'Best price', noGoods: 'No goods yet. On your first trip, buy something cheap in a city.',
+    onRoad: 'Your trade caravans on the road', prices: 'City prices',
+    'rp.trade': 'Trade: {city}', 'rp.ambushWin': 'Ambush beaten off', 'rp.ambushLose': 'Your caravan was robbed',
+    'rp.gone': 'Target not found', 'rp.spyOk': 'Spy report: {n}', 'rp.spyFail': 'Spies caught: {n}',
+    'rp.conquered': '{n} conquered!', 'rp.captured': 'Caravan captured: {n}', 'rp.raid': 'Plunder: {n}', 'rp.hijack': 'Hijack: {n}', 'rp.conquer': 'Conquest: {n}',
+    'rp.defWin': 'Raid beaten off', 'rp.defLose': 'Your caravanserai was plundered', victory: 'Victory', defeat: 'Defeat',
+    reports: 'Reports', quests: 'Quests', readAll: 'Mark all read', noReports: 'No reports yet.', close: 'Close',
+    'ef.main': 'Build time −{p}%', 'ef.prod': '{r}: {n}/hour', 'ef.store': '{n} of each resource', 'ef.dorm': 'Population limit {n}',
+    'ef.market': '{n} caravans on the road at once', 'ef.wall': 'Defence +{p}%, base defence {n}', 'ef.train': 'Training time −{p}%', 'ef.none': 'No effect yet',
+    requires: 'Requires', costFor: 'Cost for level {n}', duration: 'Time', upgradeTo: 'Upgrade to level {n}', goTrain: 'Train units',
+    now: 'Now', next: 'Next', building: 'Building',
+    cityMarket: 'City market', route: 'Road', muleTime: '{t} by mule', sellsCheap: 'sells cheap', buysDear: 'pays well', sendHere: 'Send a caravan here',
+    banditInn: 'Bandit caravanserai', aiIntro: 'A caravanserai held by bandits. Plunder it for resources, or take it over with a Governor.',
+    distance: 'Distance', raiderTime: '{t} with raiders', spearTime: '{t} with spearmen', intel: 'Intelligence', intelFrom: 'From {a}', resources: 'Resources',
+    loyalty: 'Loyalty', noIntel: 'No information. Send spies to see its troops and resources.',
+    'act.spy': 'Send spies', 'act.raid': 'Plunder', 'act.conquer': 'Conquer', 'act.hijack': 'Hijack',
+    needSpies: 'To send spies, build the Spy Guild and train spies.', needGov: 'To conquer, train a Governor in the Council Hall.',
+    cvGone: 'This caravan is no longer on the road.', arrives: 'Reaches the city in', size: 'Size', cargo: 'Cargo', guards: 'Guards and animals',
+    rumorText: 'You can see whose caravan this is and where it is heading, but not what it carries or how many guards it has. Spies show what is inside and spook it so it slows down. You can also plunder or hijack it without spying.',
+    hijackHint: 'Plunder takes part of the cargo. When hijacking, each Caravan Master lowers loyalty; at zero, the animals and all the cargo are yours.',
+    spyIntro: 'Spies reach the target and gather information. More spies mean better odds. Caught spies don\'t come back.',
+    all: 'All', sendSpies: 'Send the spies', 'actHint.raid': 'If you win, you take as much as you can carry.',
+    'actHint.hijack': 'If you win, each Caravan Master lowers loyalty by 25–40. At zero the caravan is yours; one Caravan Master stays to lead it.',
+    'actHint.conquer': 'If you win, loyalty drops by 20–35. However many Governors ride in one attack, only one counts; send them in separate waves (4 waves usually do it, 5 always conquer). At zero the caravanserai is yours; one Governor stays there.',
+    noSoldiers: 'No fighters at home. Train some in the Barracks or the Stable.', sendArmy: 'Send the army',
+    tradeSub: 'Sell, buy, come back richer', destination: 'Destination', animalsGuards: 'Animals and guards', noAnimals: 'No animals or guards at home.',
+    toSell: 'Goods to sell', noGoodsSell: 'Nothing to sell yet; this trip can only buy.', goldToBuy: 'Gold for buying', buyThere: 'What to buy there?',
+    buyNothing: 'Nothing', cheapTag: 'cheap', sendCaravan: 'Send the caravan',
+    sold: 'Sold', bought: 'Bought', goldBack: 'Unspent gold coming home',
+    ambushWinText: 'Bandits attacked your caravan, but your guards drove them off.', ambushLoseText: 'Bandits overran your caravan. Your guards fell and part of the cargo is gone.',
+    powers: 'Strength', bandits: 'Bandits', yourCaravan: 'Your caravan', lost: 'Lost', goneText: 'When your troops arrived the target was gone, so they turned back.',
+    spyFailText: '{n} of your spies were caught. Try again with more spies.', spyCvText: 'Found the caravan on the {a} → {b} road. It stays visible on the map until it reaches the city.',
+    toTarget: 'Go to target', defenders: 'Defenders', conqText: '{n} is yours! Switch between caravanserais from the name at the top.',
+    captText: 'The caravan is yours! Its animals and cargo are heading home.', yourArmy: 'Your army', loot: 'Loot', capturedAnimals: 'Captured animals',
+    lostAll: 'The attack failed and your troops did not return.', defWinText: 'Bandits from {from} attacked your caravanserai and were driven off.',
+    defLoseText: 'Bandits from {from} plundered your caravanserai.', defTip: 'Tip: keep spearmen and swordsmen at home and upgrade your Walls.',
+    settings: 'Settings', language: 'Language', soon: 'soon', soonText: 'This language is coming soon.', baseName: 'Caravanserai name', save: 'Save', saved: 'Saved',
+    help: 'Help', howTo: 'How to play', newGame: 'New game', resetGame: 'Reset game', resetSure: 'Are you sure? All progress will be erased.', resetYes: 'Yes, reset',
+    version: 'Version 0.5 (online) · Turkish and English. French, German, Spanish, Russian, Dutch and Portuguese coming soon.',
+    myBases: 'My caravanserais', welcome: 'Welcome to Caravan Wars', welcomeSub: 'Grow your caravan along the trade roads',
+    h1t: 'Grow your caravanserai', h1: 'Fields, Workshop and Guest Rooms produce provisions, materials and gold. Upgrade them to produce more.',
+    h2t: 'Buy low, sell high', h2: 'Send caravans from Menu → Market. Each city sells some goods cheaply and pays well for others.',
+    h3t: 'Guard your caravan', h3: 'Other players can spy on your caravan and raid it. Send guards along with your caravan.',
+    h4t: 'Caravan hunting', h4: 'The walking camels on the map are rival caravans. Plunder them or hijack them with a Caravan Master; spy first to see the guards and slow the caravan down.',
+    h5t: 'Conquer', h5: 'Raise Governors in the Council Hall and take over bandit caravanserais. Keep walls and guards at home against raids.',
+    proto: 'This world is our own: the cities are invented, but each is inspired by a real place in history. Your friends and bandit strongholds share the map. Your progress is saved to your account.', start: 'Start',
+    awayTitle: 'While you were away', awayFor: 'Your caravanserai kept working for {t}', awayFull: 'Your storehouse is full ({c}). Production stops when it is full; upgrade it or spend resources.', awayFullN: 'The storehouse is full in {n} of your villages. Production stops when it is full.', awayStoreUp: 'Upgrade storehouse', awayBuilt: 'Finished building', awayTrained: 'Trained', gained: 'Produced', newReports: 'New reports', continue: 'Continue',
+    arrival: 'Arrival', spyOdds: 'Spies at the target raise the risk of being caught.', load: 'Load', estSale: 'Estimated sale', estBuy: 'Estimated purchase',
+    travel: 'Travel (one way)', roundTrip: 'round trip', road: 'Road', dangerHint: 'There is a risk of ambush on this road. Taking spearmen and swordsmen along is wise.',
+    danger0: 'Safe road', danger1: 'Low risk', danger2: 'Dangerous', danger3: 'Very dangerous',
+    queued: '{b} added to the queue', training: 'Training {n} {u}', sent: 'They\'re on their way', caravanLeft: 'Caravan on its way to {c}',
+    none: 'None',
+    'ago.now': 'just now', 'ago.m': '{n} min ago', 'ago.h': '{n} h ago', 'ago.d': '{n} d ago',
+    'err.max': 'Already at max level.', 'err.req': 'Build the required buildings first.', 'err.queue': 'The build queue is full. Premium raises it to 10.', 'err.res': 'Not enough resources.', 'err.pop': 'Population is full. Upgrade the Lodgings to train more.',
+    'err.num': 'Enter a number.', 'err.noUnits': 'No units selected.', 'err.units': 'You don\'t have that many units at home.', 'err.noPack': 'You need mules or camels to carry goods.',
+    'err.goods': 'Not that many goods in storage.', 'err.cap': 'Your animals can\'t carry that much.', 'err.gold': 'You don\'t have that much gold.',
+    'err.slots': 'All trade slots are in use. Upgrade the Market.', 'err.gone': 'The target is gone.', 'err.late': 'You can\'t catch this caravan; it reaches the city first.',
+    'err.intel': 'Send spies to find this caravan before you attack.', 'err.noAtt': 'Choose units with attack power.',
+    'err.needLeader': 'Hijacking needs at least 1 Caravan Master.', 'err.needGov': 'Conquest needs at least 1 Governor.', 'err.x': 'That didn\'t work.',
+    'b.main': 'Main Hall', 'b.farm': 'Fields', 'b.lumber': 'Workshop', 'b.inn': 'Guest Rooms', 'b.store': 'Storehouse', 'b.treasury': 'Treasury', 'b.dorm': 'Lodgings',
+    'b.market': 'Market', 'b.stable': 'Stable', 'b.barracks': 'Barracks', 'b.wall': 'Walls', 'b.spies': 'Spy Guild', 'b.divan': 'Council Hall',
+    'bs.main': 'Hall', 'bs.farm': 'Fields', 'bs.lumber': 'Workshop', 'bs.inn': 'Rooms', 'bs.store': 'Store', 'bs.treasury': 'Treasury', 'bs.dorm': 'Lodging',
+    'bs.market': 'Market', 'bs.stable': 'Stable', 'bs.barracks': 'Barracks', 'bs.wall': 'Walls', 'bs.spies': 'Spies', 'bs.divan': 'Council',
+    'bd.main': 'The heart of your caravanserai. Higher levels build faster and unlock new buildings.',
+    'bd.farm': 'Produces the provisions that feed your caravans and soldiers.',
+    'bd.lumber': 'Works timber, iron and leather into building materials.',
+    'bd.inn': 'Travellers stay the night and pay in gold, the original income of every caravanserai.',
+    'bd.store': 'Sets how many resources and trade goods you can keep. When full, production stops; what caravans and loot bring waits in the Treasury building and moves in as room appears.',
+    'bd.treasury': 'Keeps what caravans, loot, rewards and refunds bring while the storehouse is full, so nothing is thrown away. It moves into the storehouse by itself as room appears. The Treasury cannot be looted and holds more at higher levels.',
+    'ef.treasury': 'Keeps {n} of each resource',
+    'bd.dorm': 'Where soldiers and drivers sleep. Sets your population limit.',
+    'bd.market': 'Each level lets one more trade caravan be on the road at once.',
+    'bd.stable': 'Breeds mules and camels. Raiders need it too.',
+    'bd.barracks': 'Trains guards, raiders and caravan masters.',
+    'bd.wall': 'Strengthens your caravanserai\'s defence: the first shield against bandit raids.',
+    'bd.spies': 'Trains spies who find out where rival caravans go and what they carry.',
+    'bd.divan': 'Appoints governors who can take over caravanserais.',
+    'u.mule': 'Mule', 'u.camel': 'Camel', 'u.spear': 'Spearman', 'u.sword': 'Swordsman', 'u.axe': 'Axeman', 'u.archer': 'Archer',
+    'u.raider': 'Raider', 'u.harcher': 'Horse Archer', 'u.spy': 'Spy', 'u.leader': 'Caravan Master', 'u.gov': 'Governor',
+    'ud.mule': 'Carries 50, quick.', 'ud.camel': 'Carries 150; slow but strong.', 'ud.spear': 'Strong defence against cavalry.',
+    'ud.sword': 'Solid defence against infantry and archers.', 'ud.axe': 'Cheap, hard-hitting infantry attack.', 'ud.archer': 'Good defence against infantry.',
+    'ud.raider': 'Fast cavalry; master of plunder, carries a lot.', 'ud.harcher': 'Fast archer attack; gets past cavalry defence.',
+    'ud.spy': 'Learns a target\'s troops, cargo and route.', 'ud.leader': 'Lowers a caravan\'s loyalty after a won battle.',
+    'ud.gov': 'Lowers a caravanserai\'s loyalty after a won battle.',
+    'g.silk': 'Silk', 'g.spice': 'Spices', 'g.carpet': 'Carpets', 'g.oil': 'Olive oil', 'g.salt': 'Salt',
+    'q.farm2': 'Upgrade the Fields to level 2', 'q.lumber2': 'Upgrade the Workshop to level 2', 'q.inn2': 'Upgrade the Guest Rooms to level 2',
+    'q.trade1': 'Send your first trade caravan (Market)', 'q.store3': 'Upgrade the Storehouse to level 3', 'q.trade2': 'Complete your first trade (your caravan reaches the city)', 'q.stable1': 'Build a Stable', 'q.mule10': 'Own 10 mules', 'q.barracks1': 'Build the Barracks',
+    'q.spear15': 'Own 15 spearmen', 'q.raid1': 'Plunder a bandit caravanserai', 'q.spies1': 'Build the Spy Guild', 'q.spy1': 'Send spies',
+    'q.cvraid1': 'Plunder a rival caravan', 'q.store6': 'Upgrade the Storehouse to level 6', 'q.leader1': 'Train a Caravan Master', 'q.hijack1': 'Hijack a caravan',
+    'q.divan1': 'Build the Council Hall', 'q.conquer1': 'Conquer a caravanserai'
+  };
+
+  Object.assign(tr, {
+    'nav.clan': 'Klan', account: 'Hesap', accGuest: 'Misafir hesap', accGoogle: 'Google hesabı', accGuestNote: 'Misafir ilerlemen sadece bu tarayıcıda. Google hesabına bağlarsan her cihazdan devam edersin.', accLink: 'Google hesabına bağla', accId: 'Oyuncu kimliğin', accCopy: 'Kimliği kopyala', accOut: 'Çıkış yap', accLinked: 'Google hesabına bağlandı!', accInUse: 'Bu Google hesabı başka bir oyuncuya bağlı.', accCopied: 'Kopyalandı.', adminMe: 'Kendi kervansarayım', aProtO: 'Korumasını kaldır', aProtOD: 'Yeni oyuncu korumasını bitirir; ona saldırılabilir.', adminOthers: 'Diğer oyuncular', adminOthersD: 'Test için arkadaşlarının kervansaraylarını güçlendir. Onlar oyunu açınca uygulanır.', adminAll: 'Tüm oyuncular', playersN: 'oyuncu', noPlayers: 'Henüz başka oyuncu yok.', back: 'Geri',
+    grantHow: 'Seçtiğin şey bu oyuncunun şu anki kervansarayına uygulanır; oyunu açık değilse açtığında uygulanır. Adının yanında "test" etiketi çıkar.', grantSent: '{n} için gönderildi.',
+    'rp.grant': 'Yönetici hediyesi · {from}', 'grantText.max': '{from} kervansarayındaki tüm binaları en üst seviyeye çıkardı.', 'grantText.res': '{from} ambarlarını doldurdu.', 'grantText.gems': '{from} sana {n} mücevher gönderdi.',
+    'grantText.army': '{from} kervansarayına bir ordu gönderdi.', 'grantText.queue': '{from} inşaat ve asker sıralarını anında bitirdi.', 'grantText.prot': '{from} yeni oyuncu korumanı kaldırdı.', grantNote: 'Bu bir test hediyesi; sıralamada adının yanında "test" etiketi görünür.', shop: 'Mağaza', shopSoon: 'Satın alma, oyun App Store ve Google Play\'e çıkınca açılacak. Şimdilik vitrin; fiyatlar örnek.', starter: 'Başlangıç paketi', starterD: '500 mücevher + her kaynaktan 5.000 + 10 deve · tek seferlik',
+    gemPacks: 'Mücevher paketleri', firstBuy: 'İlk alışverişte paketteki mücevher iki katı.', guild: 'Üyelik', guildT: 'Tüccar Loncası', guild1: 'Aynı anda 3 bina inşa et (+1 sıra)', guild2: '+1 ticaret yeri', guild3: 'Her gün 20 mücevher', guild4: 'Adının yanında altın sancak', month: 'ay',
+    looks: 'Görünümler', 'look.l1': 'Lâl kırmızısı kervan', 'look.l2': 'Firuze sancak', 'look.l3': 'Altın işlemeli bayrak', 'look.l4': 'Mermer kervansaray', shopFair: 'Mağaza asker ya da kaynak satmaz: savaşları parası olan değil, iyi oynayan kazanır.', pricesEx: 'Fiyatlar örnektir; mağazaya çıkarken birlikte belirleriz.',
+    admin: 'Yönetici paneli', adminOpen: 'Yönetici panelini aç', adminSub: 'Sadece oyunun sahibi görür', adminWarn: 'Bunları kullanınca sıralamada adının yanında "test" etiketi çıkar; arkadaşların bilsin diye.',
+    aMax: 'Binaları fulle', aMaxD: 'Bu kervansaraydaki tüm binalar en üst seviyeye çıkar.', aRes: 'Ambarları doldur', aResD: 'Erzak, malzeme, altın ve mallar ambar kapasitesine kadar dolar.', aGems: '+1.000 mücevher', aGemsD: 'Hızlandırmaları denemek için.',
+    aArmy: 'Ordu ekle', aArmyD: 'Her birimden asker, casus, Kervanbaşı, Vali, katır ve deve gelir.', aQueue: 'Sırayı bitir', aQueueD: 'İnşaat ve asker sıraları anında tamamlanır.', aProt: 'Korumamı kaldır', aProtD: 'Yeni oyuncu korumanı bitirir; sana saldırılabilir.',
+    aDone: 'Tamam!', testTag: 'test', bSkip: 'Atla', bReplay: 'Tekrar izle', bVictory: 'ZAFER!', bDefeat: 'YENİLGİ', bAttWon: '{n} kazandı', bDefWon: '{n} dayandı', bAria: 'Savaş sahnesi', sim: 'Savaş simülatörü', simSub: 'İki orduyu gir, sonucu gör', simNoIntel: 'Bu hedefin casus raporu yok: savunmayı tahmin edip kendin gir ya da önce casus gönder.', simOpen: 'Simülatör', simCard: 'Saldırmadan önce kimin kazanacağını, kayıpları ve ganimeti gör.', simBase: 'Kervansaraya', simCv: 'Kervana', simHome: 'Evdeki askerlerim', simIntel: 'Casus raporundan', simClear: 'Temizle', simGo: 'Bu orduyla saldır', simNote: 'Simülatör ortalamayı gösterir; gerçek savaşta kayıplar ±1 asker oynayabilir. Savunanların bilgisi casus raporu kadar günceldir.', simEmpty: 'Saldıran tarafa asker gir.', simWin: 'Saldıran kazanır', simLose: 'Savunan kazanır', simCarry: 'Taşınabilecek ganimet', simNeed: 'Kazanmak için en az', simWhich: 'Savunanlar {k} saldırısına karşı savunma değerleriyle sayıldı.', 'cls.i': 'piyade', 'cls.c': 'atlı', 'cls.a': 'okçu', you: 'Sen', attPow: 'Saldırı', defPow: 'Savunma', whyAtt: 'Saldırı gücü ({a}) savunmadan ({d}) büyüktü, saldıran kazandı. Savunanların hepsi düştü; saldıranlar güçler birbirine ne kadar yakınsa o kadar kayıp verdi ve taşıyabildikleri kadar ganimet aldı.', whyDef: 'Savunma gücü ({d}) saldırıdan ({a}) büyüktü, savunan kazandı. Saldıran birliklerin hepsi düştü; savunanlar güçler birbirine ne kadar yakınsa o kadar kayıp verdi. Ganimet yok.', wallNote: 'Sur seviyesi {n}: savunmaya %{p} ekledi.', renameP: 'Adını değiştir', today: 'Bugün', yesterday: 'Dün', pBase: '{n} kervansarayı', playerTag: 'oyuncu', arrAt: 'varış {t}', cvTo: '{c} kervanın',
+    pIncoming: '{from} saldırıyor → {base}', pCvIncoming: '{from} kervanına saldırıyor → {base}', 'mv.pinc': '{from} saldırıyor',
+    connecting: 'Dünyaya bağlanılıyor…', roTitle: 'Sadece izleyebiliyorsun', roText: 'Oyunu online oynamak için oyunun sahibi seni e-postanla "Düzenleyici" olarak davet etmeli. O zamana kadar tek başına oynarsın.',
+    joinTitle: 'Online dünyaya katıl', joinText: 'Arkadaşlarınla aynı haritada oyna: kervanlar, saldırılar, takas ve klanlar.', joinBtn: 'Dünyaya katıl',
+    incTitle: '{n} saldırı geliyor!', incTip: 'Kervansarayında asker tut, surunu yükselt ya da kaynaklarını harca ki yağmalanmasın.',
+    protTitle: 'Yeni oyuncu koruması', protText: 'Koruma bitene kadar sana saldırılamaz. Başka bir oyuncuya saldırırsan koruman hemen biter.',
+    'lg.clan': 'Klan', 'lg.pl': 'Oyuncu',
+    pMarket: 'Oyuncu pazarı', pMarketJoin: 'Diğer oyuncularla takas yapmak için dünyaya katıl.', pMarketHint: 'Teklifler diğer oyunculardan. Kabul edince mallar katırla yola çıkar; varış süresi uzaklığa bağlı.',
+    yourOffer: 'Senin teklifin', acceptOffer: 'Kabul et', noOffers: 'Şu an teklif yok. İlk teklifi sen ver!', myOffers: 'Tekliflerim', deliveries: 'Yoldaki teslimatlar',
+    newOffer: 'Yeni teklif', iGive: 'Veriyorum', iWant: 'İstiyorum', postOffer: 'Teklif ver', offerLock: 'Verdiğin mal teklif süresince ayrılır; iptal edersen geri gelir. En fazla 5 teklif.',
+    offerPosted: 'Teklif pazara kondu.', offerCancelled: 'Teklif iptal edildi, mal geri geldi.', offerDone: 'Anlaşma tamam! Mallar {t} gibi gelir.',
+    offTitle: 'Online kapalı', offText: 'Online özellikler (klan, sohbet, oyuncu saldırıları, takas) Claude içinde, oturum açmış olarak açınca çalışır. Şu an tek başına oynuyorsun.',
+    clan: 'Klan', chat: 'Sohbet', ranking: 'Sıralama', topPlayers: 'Oyuncular', topClans: 'Klanlar', basesN: 'kervansaray', membersN: 'üye', noClans: 'Henüz klan yok.',
+    chatEmpty: 'Henüz mesaj yok. İlk selamı sen ver!', chatNoClan: 'Klan sohbeti için önce bir klana katıl ya da klan kur.', chatPh: 'Mesaj yaz…', send: 'Gönder',
+    reqWaiting: '{c} klanına başvurdun, lider onayı bekleniyor.', cancelReq: 'Başvuruyu geri çek',
+    noClanTitle: 'Bir klana katıl', noClanText: 'Klan üyeleri birbirine saldıramaz, haritada mavi görünür ve kendi sohbetleri olur. Açık klana hemen girersin; kapalı klana başvurursun.',
+    clans: 'Klanlar', openClan: 'açık', closedClan: 'başvuruyla', join: 'Katıl', apply: 'Başvur', createClan: 'Klan kur', clanName: 'Klan adı (3-24 harf)', clanTag: 'Kısaltma (2-5 harf)',
+    clanRules: 'Klan üyeleri birbirine saldıramaz ve haritada mavi görünür.', requests: 'Başvurular', reject: 'Reddet', accept: 'Kabul et', members: 'Üyeler',
+    onlineNow: 'çevrimiçi', lastSeen: 'son: {t}', kick: 'Çıkar', clanSettings: 'Klan ayarları', clanDesc: 'Klan açıklaması', makeClosed: 'Başvuruyla yap', makeOpen: 'Herkese aç',
+    leaveSure: 'Klandan ayrılmak istediğine emin misin?', leaveClan: 'Klandan ayrıl', clanMade: 'Klan kuruldu!', clanJoined: 'Klana katıldın!', reqSent: 'Başvuru gönderildi.',
+    accepted: 'Üye kabul edildi.', clanLeft: 'Klandan ayrıldın.', noClan: 'klansız',
+    'rp.pLost': '{from} kervansarayını fethetti!', 'rp.pdefWin': '{from} saldırısını püskürttün', 'rp.pdefLose': '{from} seni yağmaladı',
+    'rp.pcvCapt': '{from} kervanını kaçırdı!', 'rp.pcvWin': '{from} kervanına saldırdı, kervan dayandı', 'rp.pcvLose': '{from} kervanını yağmaladı', 'rp.pspy': '{from} casusları yakalandı ({n})', 'rp.pay': 'Takas teslimatı geldi · {from}',
+    pdefGone: '{from} saldırdı ama o kervansaray artık senin değildi.', pLostText: '{from} kervansarayını fethetti. Oradaki her şey artık onun.',
+    pdefWinText: 'Askerlerin {from} oyuncusunun saldırısını püskürttü.', pdefLoseText: '{from} savunmanı aştı ve ambarlarını yağmaladı.', attackers: 'Saldıranlar',
+    pcvGone: '{from} kervanına saldırdı ama kervan çoktan dönmüştü.', pcvCaptText: '{from} kervanını kaçırdı: yük hayvanları ve tüm yük onun oldu.',
+    pcvWinText: 'Muhafızların {from} saldırısını püskürttü. Kervan yoluna devam ediyor.', pcvLoseText: '{from} muhafızlarını yendi ve yükün bir kısmını aldı.',
+    pspyText: '{from} oyuncusunun {n} casusunu yakaladık. Seni gözetliyor olabilir!', payText: '{from} ile yaptığın takasın malları geldi.', received: 'Gelen',
+    spyPCvText: '{n} kervanının içini gördük.', pCvText: 'Bu, {n} oyuncusunun kervanı. Yağmalarsan yük senin olur; kaçırırsan bütün kervan.',
+    clanMate: 'Klan arkadaşın. Ona saldıramazsın.', protLeft: 'Yeni oyuncu korumasında: {t}', coords: 'Koordinat', noIntelP: 'Bilgi yok. İçeride ne olduğunu görmek için casus gönder.',
+    lastBaseHint: 'Oyuncunun tek kervansarayı fethedilemez; ama yağmalanabilir.', playerProfile: 'Oyuncu profili',
+    pnameT: 'Oyuncu adı', pnameS: 'Diğer oyuncular seni bu adla görür', pnameL: 'Oyuncu adın', pnameRule: '3-16 harf; harf, rakam, boşluk, nokta, tire.',
+    protInfo: 'Yeni gelenlere 3 gün koruma verilir: bu sürede kimse sana saldıramaz. Sen bir oyuncuya saldırırsan koruman biter.', trTime: 'Türkiye saati',
+    clockText: 'Oyun gerçek zamanlıdır: inşaatlar, birlikler ve kervanlar gerçek saatle ilerler. Tüm oyuncular aynı saati görür; varış saatleri bu saate göre yazılır.',
+    onlineStatus: 'Bağlantı', 'st.on': 'Online: diğer oyuncularla aynı dünyadasın.', 'st.wait': 'Bağlanıyor…', 'st.ro': 'Sadece izleme: oyunun sahibi seni Düzenleyici olarak davet etmeli.', 'st.none': 'Çevrimdışı: tek başına oynuyorsun.', 'st.off': 'Çevrimdışı',
+    onlineNowN: 'Şu an çevrimiçi ({n})', inviteTitle: 'Arkadaş davet et',
+    inviteText: 'Oyunun sahibi Claude\'da oyunu açıp Paylaş menüsünden arkadaşının e-postasını "Düzenleyici" olarak ekler. Arkadaşın linke tıklayıp Claude hesabıyla girer, adını seçer ve haritada yerini alır.',
+    joined: 'Hoş geldin {n}! Dünyadaki yerin hazır.', cloudLoaded: 'Buluttaki daha yeni kaydın yüklendi.',
+    'err.prot': 'Bu oyuncu yeni oyuncu korumasında.', 'err.clan': 'Klan arkadaşına saldıramazsın.', 'err.self': 'Bu senin.', 'err.lastBase': 'Bir oyuncunun tek kervansarayı fethedilemez.',
+    'err.pname': 'Ad 3-16 harf olmalı (harf, rakam, boşluk, . _ -).', 'err.ptaken': 'Bu ad alınmış.', 'err.offline': 'Online değilsin.', 'err.cname': 'Klan adı 3-24 harf olmalı.',
+    'err.ctag': 'Kısaltma 2-5 harf ya da rakam olmalı.', 'err.ctaken': 'Bu kısaltma alınmış.', 'err.inclan': 'Zaten bir klandasın.', 'err.net': 'Bağlantı hatası, tekrar dene.',
+    'err.offer': 'Teklifi kontrol et: iki farklı mal ve miktar seç.', 'err.offers': 'En fazla 5 teklifin olabilir.', 'err.reqPending': 'Zaten bekleyen bir başvurun var.'
+  });
+
+  Object.assign(en, {
+    'nav.clan': 'Clan', account: 'Account', accGuest: 'Guest account', accGoogle: 'Google account', accGuestNote: 'As a guest your progress lives only in this browser. Link Google to continue on any device.', accLink: 'Link Google account', accId: 'Your player ID', accCopy: 'Copy ID', accOut: 'Sign out', accLinked: 'Linked to Google!', accInUse: 'That Google account belongs to another player.', accCopied: 'Copied.', adminMe: 'My caravanserai', aProtO: 'Remove their protection', aProtOD: 'Ends their new-player protection; they can be attacked.', adminOthers: 'Other players', adminOthersD: "Boost your friends' caravanserais for testing. It applies when they open the game.", adminAll: 'All players', playersN: 'players', noPlayers: 'No other players yet.', back: 'Back',
+    grantHow: "What you pick applies to this player's current caravanserai; if they are not playing, it applies when they open the game. A \"test\" tag shows next to their name.", grantSent: 'Sent to {n}.',
+    'rp.grant': 'Admin gift · {from}', 'grantText.max': '{from} raised every building in your caravanserai to its top level.', 'grantText.res': '{from} filled your stores.', 'grantText.gems': '{from} sent you {n} gems.',
+    'grantText.army': '{from} sent an army to your caravanserai.', 'grantText.queue': '{from} finished your building and training queues.', 'grantText.prot': '{from} removed your new-player protection.', grantNote: 'This is a test gift; a "test" tag shows next to your name in the ranking.', shop: 'Shop', shopSoon: 'Purchases open once the game is on the App Store and Google Play. For now this is a preview; prices are examples.', starter: 'Starter pack', starterD: '500 gems + 5,000 of each resource + 10 camels · one time only',
+    gemPacks: 'Gem packs', firstBuy: 'Your first purchase gives double gems.', guild: 'Membership', guildT: "Merchants' Guild", guild1: 'Build 3 buildings at once (+1 queue)', guild2: '+1 trade slot', guild3: '20 gems every day', guild4: 'Gold banner next to your name', month: 'month',
+    looks: 'Looks', 'look.l1': 'Ruby-red caravan', 'look.l2': 'Turquoise banner', 'look.l3': 'Gold-embroidered flag', 'look.l4': 'Marble caravanserai', shopFair: 'The shop sells no troops or resources: battles are won by good play, not money.', pricesEx: 'Prices are examples; we will set them together before launch.',
+    admin: 'Admin panel', adminOpen: 'Open admin panel', adminSub: 'Only the game owner sees this', adminWarn: 'Using these puts a "test" tag next to your name in the ranking, so your friends know.',
+    aMax: 'Max all buildings', aMaxD: 'Every building in this caravanserai goes to its top level.', aRes: 'Fill the stores', aResD: 'Provisions, materials, gold and goods fill up to capacity.', aGems: '+1,000 gems', aGemsD: 'To try speed-ups.',
+    aArmy: 'Add an army', aArmyD: 'Troops of every kind, spies, a Caravan Master, a Governor, mules and camels.', aQueue: 'Finish queues', aQueueD: 'Building and training queues complete at once.', aProt: 'Remove my protection', aProtD: 'Ends your new-player protection; you can be attacked.',
+    aDone: 'Done!', testTag: 'test', bSkip: 'Skip', bReplay: 'Replay', bVictory: 'VICTORY!', bDefeat: 'DEFEAT', bAttWon: '{n} won', bDefWon: '{n} held', bAria: 'Battle scene', sim: 'Battle simulator', simSub: 'Enter both armies, see the result', simNoIntel: 'No spy report for this target: guess the defence yourself or send spies first.', simOpen: 'Simulator', simCard: 'See who wins, the losses and the loot before you attack.', simBase: 'Caravanserai', simCv: 'Caravan', simHome: 'My troops at home', simIntel: 'From spy report', simClear: 'Clear', simGo: 'Attack with this army', simNote: 'The simulator shows the average; in a real battle losses can differ by ±1 unit. Defender data is only as fresh as your spy report.', simEmpty: 'Enter troops for the attacker.', simWin: 'Attacker wins', simLose: 'Defender wins', simCarry: 'Loot it can carry', simNeed: 'To win you need at least', simWhich: 'Defenders counted with their defence against {k} attacks.', 'cls.i': 'infantry', 'cls.c': 'cavalry', 'cls.a': 'archer', you: 'You', attPow: 'Attack', defPow: 'Defence', whyAtt: 'Attack power ({a}) beat defence ({d}), so the attacker won. All defenders fell; the attackers lost more the closer the two powers were, and carried off as much loot as they could.', whyDef: 'Defence power ({d}) beat attack ({a}), so the defender won. All attacking units fell; the defenders lost more the closer the two powers were. No loot.', wallNote: 'Wall level {n}: added {p}% to the defence.', renameP: 'Change name', today: 'Today', yesterday: 'Yesterday', pBase: "{n}'s caravanserai", playerTag: 'player', arrAt: 'arrives {t}', cvTo: 'your caravan to {c}',
+    pIncoming: '{from} is attacking → {base}', pCvIncoming: '{from} is attacking your caravan → {base}', 'mv.pinc': '{from} is attacking',
+    connecting: 'Connecting to the world…', roTitle: 'You can only watch', roText: 'To play online, the game owner must invite you by email as an "Editor". Until then you play on your own.',
+    joinTitle: 'Join the online world', joinText: 'Play on the same map as your friends: caravans, attacks, trading and clans.', joinBtn: 'Join the world',
+    incTitle: '{n} attack(s) incoming!', incTip: 'Keep soldiers at home, raise your wall or spend your resources so they cannot be plundered.',
+    protTitle: 'New-player protection', protText: 'Nobody can attack you until it ends. If you attack another player, it ends at once.',
+    'lg.clan': 'Clan', 'lg.pl': 'Player',
+    pMarket: 'Player market', pMarketJoin: 'Join the world to trade with other players.', pMarketHint: 'Offers from other players. Once accepted, the goods travel by mule; the time depends on distance.',
+    yourOffer: 'Your offer', acceptOffer: 'Accept', noOffers: 'No offers right now. Post the first one!', myOffers: 'My offers', deliveries: 'Deliveries on the road',
+    newOffer: 'New offer', iGive: 'I give', iWant: 'I want', postOffer: 'Post offer', offerLock: 'What you offer is set aside while the offer is up; cancel to get it back. Up to 5 offers.',
+    offerPosted: 'Offer posted.', offerCancelled: 'Offer cancelled, goods returned.', offerDone: 'Deal done! Goods arrive around {t}.',
+    offTitle: 'Online is off', offText: 'Online features (clans, chat, player attacks, trading) work when the game is opened in Claude while signed in. For now you play on your own.',
+    clan: 'Clan', chat: 'Chat', ranking: 'Ranking', topPlayers: 'Players', topClans: 'Clans', basesN: 'caravanserais', membersN: 'members', noClans: 'No clans yet.',
+    chatEmpty: 'No messages yet. Say hello first!', chatNoClan: 'Join or found a clan to use clan chat.', chatPh: 'Write a message…', send: 'Send',
+    reqWaiting: 'You applied to {c}; waiting for the leader.', cancelReq: 'Withdraw application',
+    noClanTitle: 'Join a clan', noClanText: 'Clan members cannot attack each other, show in blue on the map and share a chat. Open clans let you in at once; closed ones need an application.',
+    clans: 'Clans', openClan: 'open', closedClan: 'by application', join: 'Join', apply: 'Apply', createClan: 'Found a clan', clanName: 'Clan name (3-24 letters)', clanTag: 'Tag (2-5 letters)',
+    clanRules: 'Clan members cannot attack each other and show in blue on the map.', requests: 'Applications', reject: 'Reject', accept: 'Accept', members: 'Members',
+    onlineNow: 'online', lastSeen: 'last: {t}', kick: 'Remove', clanSettings: 'Clan settings', clanDesc: 'Clan description', makeClosed: 'Require applications', makeOpen: 'Open to all',
+    leaveSure: 'Are you sure you want to leave the clan?', leaveClan: 'Leave clan', clanMade: 'Clan founded!', clanJoined: 'You joined the clan!', reqSent: 'Application sent.',
+    accepted: 'Member accepted.', clanLeft: 'You left the clan.', noClan: 'no clan',
+    'rp.pLost': '{from} conquered your caravanserai!', 'rp.pdefWin': 'You repelled {from}', 'rp.pdefLose': '{from} plundered you',
+    'rp.pcvCapt': '{from} hijacked your caravan!', 'rp.pcvWin': '{from} attacked your caravan; it held', 'rp.pcvLose': '{from} plundered your caravan', 'rp.pspy': 'Caught spies of {from} ({n})', 'rp.pay': 'Trade delivery arrived · {from}',
+    pdefGone: '{from} attacked, but that caravanserai was no longer yours.', pLostText: '{from} conquered your caravanserai. Everything there is now theirs.',
+    pdefWinText: 'Your soldiers repelled the attack of {from}.', pdefLoseText: '{from} broke your defence and plundered your stores.', attackers: 'Attackers',
+    pcvGone: '{from} attacked your caravan, but it had already returned.', pcvCaptText: '{from} hijacked your caravan: the animals and all the cargo are theirs now.',
+    pcvWinText: 'Your guards repelled {from}. The caravan goes on.', pcvLoseText: '{from} beat your guards and took part of the cargo.',
+    pspyText: 'We caught {n} spies of {from}. They may be watching you!', payText: 'The goods from your trade with {from} have arrived.', received: 'Received',
+    spyPCvText: 'We saw inside the caravan of {n}.', pCvText: 'This caravan belongs to player {n}. Plunder it for the cargo, or hijack the whole caravan.',
+    clanMate: 'Your clan mate. You cannot attack them.', protLeft: 'New-player protection: {t}', coords: 'Coordinates', noIntelP: 'No intel. Send spies to see inside.',
+    lastBaseHint: "A player's only caravanserai cannot be conquered, but it can be plundered.", playerProfile: 'Player profile',
+    pnameT: 'Player name', pnameS: 'Other players see you by this name', pnameL: 'Your player name', pnameRule: '3-16 characters: letters, digits, space, dot, dash.',
+    protInfo: 'Newcomers get 3 days of protection: nobody can attack you during that time. Attacking a player ends it.', trTime: 'Turkey time',
+    clockText: 'The game runs in real time: buildings, units and caravans move with the real clock. All players see the same time, and arrival times are written in it.',
+    onlineStatus: 'Connection', 'st.on': 'Online: you share the world with other players.', 'st.wait': 'Connecting…', 'st.ro': 'Watch only: the game owner must invite you as an Editor.', 'st.none': 'Offline: playing on your own.', 'st.off': 'Offline',
+    onlineNowN: 'Online now ({n})', inviteTitle: 'Invite friends',
+    inviteText: 'The game owner opens the game in Claude and, from the Share menu, adds a friend\'s email as an "Editor". The friend opens the link with their Claude account, picks a name and takes a spot on the map.',
+    joined: 'Welcome {n}! Your spot in the world is ready.', cloudLoaded: 'Loaded your newer save from the cloud.',
+    'err.prot': 'This player is under new-player protection.', 'err.clan': 'You cannot attack a clan mate.', 'err.self': 'That is yours.', 'err.lastBase': "A player's only caravanserai cannot be conquered.",
+    'err.pname': 'Name must be 3-16 characters (letters, digits, space, . _ -).', 'err.ptaken': 'That name is taken.', 'err.offline': 'You are not online.', 'err.cname': 'Clan name must be 3-24 characters.',
+    'err.ctag': 'Tag must be 2-5 letters or digits.', 'err.ctaken': 'That tag is taken.', 'err.inclan': 'You are already in a clan.', 'err.net': 'Connection problem, try again.',
+    'err.offer': 'Check the offer: choose two different goods and amounts.', 'err.offers': 'You can have at most 5 offers.', 'err.reqPending': 'You already have a pending application.'
+  });
+
+  root.KL = { LANGS, tr, en };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* Kervan Savaşları — game data: our own world (map coordinates are in "fields") */
+(function (root) {
+  const W = 260, H = 170;
+
+  // Resources: 0 = provisions (erzak), 1 = materials (malzeme), 2 = gold (altın)
+  const B = {
+    main:     { max: 20, cost: [90, 80, 70],       f: 1.26,  t: 30,  req: {}, cat: 'infra' },
+    farm:     { max: 30, cost: [45, 60, 30],       f: 1.26,  t: 18,  req: {}, cat: 'eco' },
+    lumber:   { max: 30, cost: [60, 45, 35],       f: 1.26,  t: 18,  req: {}, cat: 'eco' },
+    inn:      { max: 30, cost: [70, 70, 30],       f: 1.26,  t: 22,  req: {}, cat: 'eco' },
+    store:    { max: 30, cost: [60, 50, 40],       f: 1.265, t: 20,  req: {}, cat: 'infra' },
+    treasury: { max: 20, cost: [140, 120, 160],    f: 1.26,  t: 40,  req: { main: 3, store: 3 }, cat: 'infra' },
+    dorm:     { max: 30, cost: [50, 60, 40],       f: 1.28,  t: 22,  req: {}, cat: 'infra' },
+    market:   { max: 20, cost: [100, 100, 100],    f: 1.27,  t: 40,  req: {}, cat: 'trade' },
+    stable:   { max: 20, cost: [150, 120, 80],     f: 1.26,  t: 45,  req: { main: 2 }, cat: 'mil' },
+    barracks: { max: 25, cost: [200, 170, 90],     f: 1.26,  t: 60,  req: { main: 3 }, cat: 'mil' },
+    wall:     { max: 20, cost: [60, 120, 30],      f: 1.26,  t: 50,  req: { barracks: 1 }, cat: 'mil' },
+    spies:    { max: 10, cost: [220, 180, 240],    f: 1.3,   t: 80,  req: { main: 4 }, cat: 'intel' },
+    divan:    { max: 3,  cost: [15000, 25000, 10000], f: 2,  t: 7200, req: { main: 20, lumber: 20, market: 10 }, cat: 'intel' }
+  };
+  const BORDER = ['main', 'farm', 'lumber', 'inn', 'store', 'treasury', 'dorm', 'market', 'stable', 'barracks', 'wall', 'spies', 'divan'];
+
+  // att: attack, cls: i infantry / c cavalry / a archer, def: [vs inf, vs cav, vs archer]
+  // carry: load, spd: seconds per field (lower = faster), t: training seconds
+  const U = {
+    mule:    { bld: 'stable',   req: { stable: 1 },               cost: [40, 30, 20],       pop: 1,  att: 0,   cls: null, def: [5, 5, 5],       carry: 50,  spd: 12, t: 20,  pts: 1,  pack: true },
+    camel:   { bld: 'stable',   req: { stable: 3 },               cost: [100, 60, 60],      pop: 2,  att: 0,   cls: null, def: [10, 10, 10],    carry: 150, spd: 15, t: 45,  pts: 3,  pack: true },
+    spear:   { bld: 'barracks', req: { barracks: 1 },             cost: [50, 30, 15],       pop: 1,  att: 10,  cls: 'i',  def: [15, 45, 20],    carry: 25,  spd: 18, t: 25,  pts: 1 },
+    sword:   { bld: 'barracks', req: { barracks: 2 },             cost: [30, 40, 70],       pop: 1,  att: 25,  cls: 'i',  def: [50, 15, 40],    carry: 15,  spd: 22, t: 35,  pts: 1 },
+    axe:     { bld: 'barracks', req: { barracks: 2 },             cost: [60, 30, 40],       pop: 1,  att: 40,  cls: 'i',  def: [10, 5, 10],     carry: 10,  spd: 18, t: 30,  pts: 1 },
+    archer:  { bld: 'barracks', req: { barracks: 3 },             cost: [80, 40, 50],       pop: 1,  att: 15,  cls: 'a',  def: [50, 40, 5],     carry: 10,  spd: 18, t: 35,  pts: 1 },
+    raider:  { bld: 'stable', req: { barracks: 4, stable: 2 },  cost: [120, 90, 200],     pop: 3,  att: 120, cls: 'c',  def: [30, 40, 30],    carry: 80,  spd: 10, t: 70,  pts: 4 },
+    harcher: { bld: 'stable', req: { barracks: 6, stable: 5 },  cost: [200, 120, 160],    pop: 4,  att: 110, cls: 'a',  def: [40, 30, 50],    carry: 50,  spd: 10, t: 90,  pts: 5 },
+    ram:     { bld: 'lumber',   req: { lumber: 5, barracks: 3 },  cost: [300, 200, 200],    pop: 5,  att: 2,   cls: 'i',  def: [20, 50, 20],    carry: 0,   spd: 30, t: 120, pts: 5,  siege: true },
+    cat:     { bld: 'lumber',   req: { lumber: 10, barracks: 5 }, cost: [320, 400, 100],    pop: 8,  att: 100, cls: 'i',  def: [100, 50, 100],  carry: 0,   spd: 30, t: 180, pts: 8,  siege: true },
+    spy:     { bld: 'spies',    req: { spies: 1 },                cost: [50, 50, 40],       pop: 2,  att: 0,   cls: null, def: [2, 1, 2],       carry: 0,   spd: 9,  t: 30,  pts: 2 },
+    leader:  { bld: 'market', req: { barracks: 10, market: 10 },  cost: [8000, 10000, 12000], pop: 40, att: 30,  cls: 'i',  def: [100, 50, 100],  carry: 0,   spd: 20, t: 3600, pts: 20 },
+    gov:     { bld: 'divan',    req: { divan: 1 },                cost: [40000, 50000, 50000], pop: 100, att: 30,  cls: 'i',  def: [100, 50, 100],  carry: 0,   spd: 35, t: 10800, pts: 50 }
+  };
+  const UORDER = ['mule', 'camel', 'spear', 'sword', 'axe', 'archer', 'raider', 'harcher', 'ram', 'cat', 'spy', 'leader', 'gov'];
+  const SIEGE = ['ram', 'cat'];
+  const MIL = ['spear', 'sword', 'axe', 'archer', 'raider', 'harcher'];
+
+  // Base price per unit in gold
+  const GOODS = { silk: 6, spice: 5, carpet: 4.5, amber: 4, glass: 3.5, fur: 3, oil: 2, salt: 1.5 };
+  const GORDER = ['silk', 'spice', 'carpet', 'amber', 'glass', 'fur', 'oil', 'salt'];
+
+  const REGIONS = {
+    north:    { n: { tr: 'Buzul Kıyısı', en: 'Frost Coast' },     c: '#3f7fd6', l: [56, 40] },
+    woods:    { n: { tr: 'Kuzey Ormanları', en: 'Northern Woods' }, c: '#23804a', l: [92, 54] },
+    steppe:   { n: { tr: 'Bozkır', en: 'The Steppe' },             c: '#a3870f', l: [210, 40] },
+    silk:     { n: { tr: 'İpek Diyarı', en: 'Silk Realm' },        c: '#c8312a', l: [226, 72] },
+    middle:   { n: { tr: 'Orta Diyar', en: 'Middle Lands' },       c: '#0e9c8b', l: [176, 104] },
+    marble:   { n: { tr: 'Mermer Kıyı', en: 'Marble Coast' },      c: '#7b4fc4', l: [56, 74] },
+    sands:    { n: { tr: 'Altın Kumlar', en: 'Golden Sands' },     c: '#d17a00', l: [108, 152] },
+    saltroad: { n: { tr: 'Tuz Yolu', en: 'Salt Road' },            c: '#9a4a1c', l: [52, 158] },
+    spice:    { n: { tr: 'Baharat Kıyısı', en: 'Spice Coast' },    c: '#e0461d', l: [232, 136] }
+  };
+
+  // exp: sells cheap here · imp: pays well here · mx: special multipliers
+  // ins: the real place that inspired the city · h: a real-history note about it
+  const CITIES = {
+    raven: { p: [38, 31], r: 'north', n: { tr: 'Kuzgun Limanı', en: 'Raven Harbour' }, exp: ['fur', 'amber'], imp: ['silk', 'spice'],
+      ins: { tr: 'Birka (İsveç)', en: 'Birka (Sweden)' },
+      h: { tr: 'Birka, 8. ve 10. yüzyıllar arasında Viking ticaretinin en önemli merkezlerinden biriydi. Bugün UNESCO Dünya Mirası listesinde.',
+           en: 'Birka was one of the main centres of Viking trade between the 8th and 10th centuries. It is now a UNESCO World Heritage Site.' } },
+    amber: { p: [86, 30], r: 'north', n: { tr: 'Kehribar Koyu', en: 'Amber Bay' }, exp: ['amber'], imp: ['oil', 'glass'],
+      ins: { tr: 'Baltık kıyıları', en: 'The Baltic coast' },
+      h: { tr: 'Baltık kehribarı Roma döneminde Kehribar Yolu üzerinden ta Akdeniz\'e kadar taşınırdı.',
+           en: 'In Roman times, Baltic amber was carried all the way to the Mediterranean along the Amber Road.' } },
+    fur: { p: [128, 43], r: 'woods', n: { tr: 'Kürk Panayırı', en: 'Fur Fair' }, exp: ['fur'], imp: ['spice', 'salt'],
+      ins: { tr: 'Novgorod', en: 'Novgorod' },
+      h: { tr: 'Novgorod, Hansa Birliği\'nin en doğudaki ticaret ofisine ev sahipliği yaptı ve kürk ticaretiyle zenginleşti.',
+           en: 'Novgorod hosted the Hanseatic League\'s easternmost trading post and grew rich on the fur trade.' } },
+    wind: { p: [176, 46], r: 'steppe', n: { tr: 'Rüzgâr Otağı', en: 'Wind Camp' }, exp: ['fur'], imp: ['glass', 'carpet'],
+      ins: { tr: 'Karakurum', en: 'Karakorum' },
+      h: { tr: 'Karakurum, 13. yüzyılda Moğol İmparatorluğu\'nun başkentiydi; surları 1235\'te Ögeday Han döneminde yapıldı.',
+           en: 'Karakorum was the capital of the Mongol Empire in the 13th century; its walls were built in 1235 under Ögedei Khan.' } },
+    jade: { p: [208, 70], r: 'silk', n: { tr: 'Yeşim Kapı', en: 'Jade Gate' }, exp: ['silk'], imp: ['carpet', 'salt'],
+      ins: { tr: 'Yumen Geçidi (Çin)', en: 'Yumen Pass (China)' },
+      h: { tr: 'Çin\'in batı sınırındaki Yumen Geçidi\'nin adı "Yeşim Kapısı" demektir; Hotan\'dan gelen yeşim buradan geçerdi.',
+           en: 'The Yumen Pass on China\'s western frontier means "Jade Gate": jade from Khotan passed through it.' } },
+    dragon: { p: [237, 96], r: 'silk', n: { tr: 'Ejder Sarayı', en: 'Dragon Court' }, exp: ['silk'], imp: ['amber', 'fur'],
+      ins: { tr: 'Çangan (bugünkü Şian)', en: 'Chang\'an (today\'s Xi\'an)' },
+      h: { tr: 'Çangan, Tang hanedanı döneminde İpek Yolu\'nun doğu ucuydu ve dünyanın en kalabalık şehirlerinden biriydi.',
+           en: 'Under the Tang dynasty, Chang\'an was the eastern end of the Silk Road and one of the largest cities in the world.' } },
+    turq: { p: [172, 84], r: 'middle', n: { tr: 'Turkuaz Kubbe', en: 'Turquoise Dome' }, exp: ['carpet'], imp: ['amber', 'oil'],
+      ins: { tr: 'Semerkant', en: 'Samarkand' },
+      h: { tr: 'Semerkant İpek Yolu\'nun kavşağıydı. Timur 1370\'te burayı başkenti yaptı ve mavi kubbelerle süsledi.',
+           en: 'Samarkand sat at the crossroads of the Silk Road. Timur made it his capital in 1370 and filled it with blue domes.' } },
+    cross: { p: [122, 86], r: 'middle', n: { tr: 'Kervan Kavşağı', en: 'Caravan Cross' }, exp: ['salt'], imp: ['silk', 'glass'],
+      ins: { tr: 'Sultanhanı (Aksaray)', en: 'Sultanhanı (Aksaray)' },
+      h: { tr: 'Konya–Aksaray yolundaki Sultanhanı 1229\'da yapıldı ve Anadolu\'nun en büyük Selçuklu kervansaraylarından biridir.',
+           en: 'Sultanhanı on the Konya–Aksaray road was built in 1229 and is one of the largest Seljuk caravanserais in Anatolia.' } },
+    blue: { p: [150, 113], r: 'middle', n: { tr: 'Mavi Çarşı', en: 'Blue Bazaar' }, exp: ['carpet'], imp: ['fur', 'glass'],
+      ins: { tr: 'Tebriz', en: 'Tabriz' },
+      h: { tr: 'Tebriz\'in kapalı çarşısı İpek Yolu\'nun en büyük pazarlarından biriydi; 2010\'da UNESCO Dünya Mirası oldu.',
+           en: 'Tabriz\'s covered bazaar was one of the great markets of the Silk Road; it became a UNESCO World Heritage Site in 2010.' } },
+    seven: { p: [102, 78], r: 'marble', n: { tr: 'Yedi Tepe', en: 'Seven Hills' }, exp: ['oil', 'glass'], imp: ['silk', 'spice'],
+      ins: { tr: 'Konstantinopolis (İstanbul)', en: 'Constantinople (Istanbul)' },
+      h: { tr: 'Konstantinopolis\'in de Roma gibi yedi tepe üzerine kurulduğu söylenir. Kapalıçarşı 15. yüzyılda Fatih Sultan Mehmed döneminde kuruldu.',
+           en: 'Like Rome, Constantinople was said to stand on seven hills. Its Grand Bazaar was founded in the 15th century under Mehmed II.' } },
+    glass: { p: [21, 86], r: 'marble', n: { tr: 'Cam Liman', en: 'Glass Harbour' }, exp: ['glass', 'oil'], imp: ['silk', 'carpet'],
+      ins: { tr: 'Venedik', en: 'Venice' },
+      h: { tr: 'Venedik, 1291\'de yangın tehlikesi yüzünden cam ustalarını Murano adasına taşıdı. Murano camı bugün hâlâ ünlü.',
+           en: 'In 1291 Venice moved its glassmakers to the island of Murano because of the fire risk. Murano glass is still famous.' } },
+    incense: { p: [130, 146], r: 'sands', n: { tr: 'Tütsü Vahası', en: 'Incense Oasis' }, exp: ['spice'], imp: ['glass', 'oil'],
+      ins: { tr: 'Petra (Ürdün)', en: 'Petra (Jordan)' },
+      h: { tr: 'Petra, Nebatilerin başkentiydi ve Arabistan\'dan günlük ile mür taşıyan kervanların durağıydı.',
+           en: 'Petra was the Nabataean capital and a stop for caravans carrying frankincense and myrrh from Arabia.' } },
+    river: { p: [82, 124], r: 'sands', n: { tr: 'Nehir Kapısı', en: 'River Gate' }, exp: ['spice'], imp: ['amber', 'fur'],
+      ins: { tr: 'Kahire', en: 'Cairo' },
+      h: { tr: 'Kahire\'nin Han el-Halili çarşısı 1382\'de kuruldu. Hint baharatı Kızıldeniz\'den buraya, oradan Avrupa\'ya taşınırdı.',
+           en: 'Cairo\'s Khan el-Khalili bazaar was founded in 1382. Indian spices came up the Red Sea to Cairo and on to Europe.' } },
+    gold: { p: [30, 157], r: 'saltroad', n: { tr: 'Altın Pazar', en: 'Gold Market' }, exp: [], imp: ['salt', 'glass', 'silk'], mx: { salt: 2.4 },
+      ins: { tr: 'Timbuktu (Mali)', en: 'Timbuktu (Mali)' },
+      h: { tr: 'Timbuktu, Mali İmparatorluğu döneminde Sahra ötesi altın ve tuz ticaretinin merkeziydi. Mansa Musa 1324\'teki hac yolculuğunda Kahire\'de o kadar çok altın harcadı ki altının değeri düştü.',
+           en: 'Under the Mali Empire, Timbuktu was a hub of the trans-Saharan gold and salt trade. On his 1324 pilgrimage, Mansa Musa spent so much gold in Cairo that its value fell.' } },
+    salt: { p: [54, 140], r: 'saltroad', n: { tr: 'Tuz Ocakları', en: 'Salt Pans' }, exp: ['salt'], imp: ['oil', 'carpet'],
+      ins: { tr: 'Taghaza (Sahra)', en: 'Taghaza (Sahara)' },
+      h: { tr: 'Sahra\'daki Taghaza tuz madenlerinde evler bile tuz bloklarından yapılırdı; İbn Battuta 1352\'de burayı böyle anlattı.',
+           en: 'At the Taghaza salt mines in the Sahara even the houses were built of salt blocks, as Ibn Battuta described in 1352.' } },
+    pepper: { p: [203, 140], r: 'spice', n: { tr: 'Biber Limanı', en: 'Pepper Port' }, exp: ['spice'], imp: ['glass', 'salt'],
+      ins: { tr: 'Kalikut (Hindistan)', en: 'Calicut (India)' },
+      h: { tr: 'Kalikut, Malabar kıyısının büyük karabiber limanıydı; Vasco da Gama 1498\'de buraya ulaştı.',
+           en: 'Calicut was the great pepper port of the Malabar Coast; Vasco da Gama reached it in 1498.' } }
+  };
+  const CORDER = ['raven', 'amber', 'fur', 'wind', 'jade', 'dragon', 'turq', 'cross', 'blue', 'seven', 'glass', 'incense', 'river', 'gold', 'salt', 'pepper'];
+
+  // [a, b, danger 0-3, waypoints]
+  const ROADS = [
+    ['raven', 'amber', 1], ['amber', 'fur', 0], ['raven', 'glass', 2, [[30, 60]]],
+    ['fur', 'wind', 2], ['fur', 'cross', 1, [[124, 64]]],
+    ['wind', 'turq', 1], ['wind', 'jade', 2], ['jade', 'dragon', 1], ['jade', 'turq', 2, [[194, 74]]],
+    ['turq', 'cross', 0], ['turq', 'blue', 1], ['cross', 'seven', 0], ['cross', 'blue', 0],
+    ['seven', 'glass', 1, [[62, 80]]],
+    ['blue', 'incense', 2], ['blue', 'pepper', 2, [[186, 122], [197, 128]]], ['dragon', 'pepper', 2, [[226, 114]]],
+    ['incense', 'river', 2], ['river', 'salt', 2], ['salt', 'gold', 3]
+  ];
+
+  // Bandit-held caravanserais [x, y, level]
+  const AIB = [
+    [112, 97, 1], [140, 73, 1], [138, 122, 2], [70, 80, 2], [106, 36, 2], [60, 32, 3], [150, 54, 3], [106, 136, 3],
+    [186, 100, 4], [30, 70, 4], [196, 40, 5], [70, 140, 5], [160, 134, 5], [220, 86, 6], [40, 148, 7], [216, 128, 7]
+  ];
+  const AINAMES = ['Kızılhan', 'Yelhan', 'Taşhan', 'Karahan', 'Boranhan', 'Tozhan', 'Demirhan', 'Kumhan', 'Kurthan', 'Çölhan', 'Serinhan', 'Sislihan', 'Kartalhan', 'Ayazhan', 'Yılanhan', 'Akrephan'];
+
+  const PLAYER = [128, 101];
+
+  // ----- geography (field coordinates) -----
+  const LAND = [[12, 48], [16, 36], [24, 28], [32, 22], [38, 26], [44, 18], [54, 22], [62, 16], [72, 20], [80, 16], [86, 26], [92, 18], [104, 14], [118, 18], [132, 14], [148, 20], [164, 16], [180, 22], [196, 18], [212, 24], [228, 24], [240, 34], [248, 48], [252, 64], [248, 80], [254, 94], [248, 108], [238, 116], [228, 124], [224, 138], [218, 152], [210, 160], [202, 152], [198, 140], [194, 130], [186, 132], [180, 144], [172, 154], [160, 160], [146, 164], [128, 162], [112, 166], [96, 162], [80, 166], [62, 164], [46, 166], [30, 164], [18, 156], [10, 144], [14, 130], [8, 118], [12, 104], [8, 92], [12, 80], [6, 66], [10, 56]];
+  const INSEA = [[2, 99], [16, 97], [20, 92], [27, 89], [38, 90], [50, 86], [64, 88], [78, 84], [92, 86], [100, 82], [105, 86], [99, 92], [104, 99], [99, 108], [88, 114], [74, 118], [60, 116], [46, 120], [34, 114], [24, 106], [16, 104], [2, 105]];
+  const ISLANDS = [[[184, 152], [190, 148], [195, 153], [189, 158]], [[248, 140], [255, 136], [258, 146], [251, 150]], [[62, 6], [72, 4], [76, 9], [66, 11]], [[58, 100], [64, 98], [68, 102], [61, 104]]];
+  // biome polygons (drawn clipped to land); order matters: later ones paint over earlier ones
+  const BIOMES = [
+    ['temperate', [[0, 60], [50, 62], [90, 58], [140, 54], [152, 62], [150, 96], [130, 108], [104, 112], [70, 124], [40, 124], [0, 126]]],
+    ['snow', [[0, 0], [260, 0], [260, 32], [210, 34], [160, 28], [120, 26], [80, 30], [40, 38], [0, 42]]],
+    ['taiga', [[0, 42], [40, 38], [80, 30], [120, 26], [160, 28], [158, 40], [140, 54], [110, 58], [80, 60], [50, 64], [20, 66], [0, 66]]],
+    ['steppe', [[158, 30], [210, 34], [244, 40], [252, 60], [230, 66], [200, 64], [172, 66], [152, 62], [140, 54], [158, 40]]],
+    ['plateau', [[152, 62], [172, 66], [200, 64], [190, 80], [200, 96], [190, 112], [170, 120], [150, 126], [130, 124], [130, 108], [150, 96]]],
+    ['lush', [[200, 64], [230, 66], [252, 60], [260, 80], [260, 116], [236, 118], [220, 110], [200, 96], [190, 80]]],
+    ['desert', [[10, 128], [40, 124], [70, 124], [104, 112], [130, 108], [130, 124], [150, 126], [170, 120], [190, 112], [196, 130], [186, 140], [176, 154], [150, 170], [100, 170], [60, 156], [30, 142], [10, 140]]],
+    ['savanna', [[0, 140], [30, 142], [60, 156], [90, 170], [0, 170]]],
+    ['tropic', [[196, 118], [236, 118], [260, 118], [260, 170], [200, 170], [196, 140]]]
+  ];
+  // [x, y, rx, ry]
+  const LAKES = [[164, 62, 5, 3], [58, 50, 4, 2.5]];
+  const RIVERS = [
+    [[140, 60], [134, 52], [128, 44], [124, 32], [118, 19]],
+    [[92, 164], [88, 150], [84, 136], [82, 124], [80, 117]],
+    [[198, 94], [212, 97], [226, 103], [240, 101], [250, 104]],
+    [[162, 94], [158, 106], [163, 118], [175, 127], [186, 131]],
+    [[148, 98], [150, 110], [158, 120], [170, 126]]
+  ];
+  const MOUNTAINS = [
+    [[22, 44], [27, 52], [29, 60], [26, 68], [29, 76]],
+    [[102, 46], [110, 50], [118, 48]],
+    [[134, 64], [142, 70], [152, 68], [158, 72]],
+    [[190, 52], [194, 62], [192, 72], [197, 82], [195, 94], [199, 104]],
+    [[38, 128], [48, 132], [60, 130], [68, 134]],
+    [[214, 122], [216, 132], [212, 142]]
+  ];
+  const SEALABELS = [['sea.north', 150, 8], ['sea.mid', 66, 103], ['sea.south', 150, 168]];
+
+  root.KD = { W, H, xy: (x, y) => [x, y], B, BORDER, U, UORDER, MIL, SIEGE, GOODS, GORDER, REGIONS, CITIES, CORDER, ROADS, AIB, AINAMES, PLAYER, LAND, INSEA, ISLANDS, BIOMES, LAKES, RIVERS, MOUNTAINS, SEALABELS };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* Kervan Savaşları — game engine (no DOM). Time unit: seconds (Date.now()/1000). */
+(function (root) {
+  const D = root.KD;
+  const G = {};
+
+  // ---------- random (seeded, saved with the game)
+  function rnd(s) {
+    let t = (s.seed = (s.seed + 0x6D2B79F5) | 0);
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  const ri = (s, a, b) => a + Math.floor(rnd(s) * (b - a + 1));
+  const pick = (s, arr) => arr[Math.floor(rnd(s) * arr.length)];
+  const sround = (s, x) => { const f = Math.floor(x); return f + (rnd(s) < x - f ? 1 : 0); };
+  const hash = str => { let h = 7; for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0; return h; };
+
+  // ---------- geometry
+  const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  function pointAt(pts, d) {
+    if (d <= 0) return pts[0].slice();
+    for (let i = 1; i < pts.length; i++) {
+      const l = dist(pts[i - 1], pts[i]);
+      if (d <= l) { const k = l ? d / l : 0; return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * k, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * k]; }
+      d -= l;
+    }
+    return pts[pts.length - 1].slice();
+  }
+  G.dist = dist; G.pointAt = pointAt;
+  // a move aimed at another player's village or caravan, or a clan caravan: the server settles these
+  G.remoteMove = (m, s) => {
+    if (!(m && m.tgt && typeof m.tgt.id === 'string' && (m.tgt.id.startsWith('r~') || m.tgt.id.startsWith('cc~')))) return false;
+    if (s && m.tgt.t !== 'cv') { const b = s.bases.find(x => x.id === m.tgt.id); if (b && b.owner === 'me') return false; } // a village I took from a player keeps its id
+    return true;
+  };
+  G.remoteUid = (m, s) => (G.remoteMove(m, s) && m.tgt.id.startsWith('r~') ? m.tgt.id.split('~')[1] : null);
+  // online hooks (set by the online layer): canHit(uid) -> null | 'prot' | 'clan' | 'self'
+  G.hooks = {};
+  G.PERK = { prod: 0, build: 0, train: 0, cvspd: 0, loot: 0, conq: 0 };
+  const outbox = (s, x) => { (s.outbox || (s.outbox = [])).push(x); };
+  const DEFU = units => { const o = {}; for (const u of [...D.MIL, ...D.SIEGE, 'leader', 'gov']) { const n = Math.floor(units[u] || 0); if (n > 0) o[u] = n; } return o; };
+  G.DEFU = DEFU;
+
+  // ---------- road graph
+  const CXY = {}; for (const c of D.CORDER) CXY[c] = D.CITIES[c].p.slice();
+  G.CXY = CXY;
+  const ADJ = {}; for (const c of D.CORDER) ADJ[c] = [];
+  const ROADPTS = [];
+  for (const [a, b, d, via] of D.ROADS) {
+    const pts = [CXY[a], ...(via || []).map(v => v.slice()), CXY[b]];
+    let len = 0; for (let i = 1; i < pts.length; i++) len += dist(pts[i - 1], pts[i]);
+    ADJ[a].push({ to: b, pts, len, d });
+    ADJ[b].push({ to: a, pts: pts.slice().reverse(), len, d });
+    ROADPTS.push({ a, b, d, pts });
+  }
+  G.ROADPTS = ROADPTS;
+
+  function dijkstra(startEdges, target) {
+    const dm = {}, prev = {}, Q = new Set(D.CORDER);
+    for (const c of D.CORDER) dm[c] = Infinity;
+    for (const e of startEdges) if (e.len < dm[e.to]) { dm[e.to] = e.len; prev[e.to] = { from: null, e }; }
+    while (Q.size) {
+      let u = null, best = Infinity;
+      for (const c of Q) if (dm[c] < best) { best = dm[c]; u = c; }
+      if (u === null) break;
+      Q.delete(u);
+      if (u === target) break;
+      for (const e of ADJ[u]) { const nd = dm[u] + e.len; if (nd < dm[e.to]) { dm[e.to] = nd; prev[e.to] = { from: u, e }; } }
+    }
+    if (dm[target] === Infinity) return null;
+    const edges = []; let c = target;
+    while (c !== null && prev[c]) { edges.unshift(prev[c].e); c = prev[c].from; }
+    const pts = [edges[0].pts[0].slice()], segs = []; let acc = 0;
+    for (const e of edges) {
+      for (let i = 1; i < e.pts.length; i++) pts.push(e.pts[i].slice());
+      if (e.len > 0) segs.push({ a: acc, b: acc + e.len, d: e.d });
+      acc += e.len;
+    }
+    return { pts, segs, L: acc };
+  }
+  function nearestCities(xy, n) {
+    return D.CORDER.map(c => ({ c, l: dist(xy, CXY[c]) })).sort((a, b) => a.l - b.l).slice(0, n);
+  }
+  G.pathToCity = (base, c) => dijkstra(nearestCities(base.xy, 2).map(o => ({ to: o.c, pts: [base.xy, CXY[o.c]], len: o.l, d: 0 })), c);
+  const cityPath = (a, b) => dijkstra([{ to: a, pts: [CXY[a], CXY[a]], len: 0, d: 0 }], b);
+  const revSegs = (segs, L) => segs.map(g => ({ a: L - g.b, b: L - g.a, d: g.d })).reverse();
+
+  // ---------- bases
+  const EMPTYB = () => { const b = {}; for (const k of D.BORDER) b[k] = 0; return b; };
+  const EMPTYRQ = () => ({ stable: [], barracks: [], spies: [], divan: [], lumber: [], market: [] });
+  function mkBase(id, owner, p, name, b, res, units) {
+    return { id, owner, xy: p.slice(), name, b: Object.assign(EMPTYB(), b), res: res.slice(), goods: {}, units: Object.assign({}, units), bq: [], rq: EMPTYRQ(), loy: 100, lvl: 0, gmax: null, intel: null };
+  }
+  function aiBase(i, x, y, L) {
+    const lv = x => Math.min(30, x);
+    const b = { main: Math.min(20, L + 1), farm: lv(2 + L * 2), lumber: lv(2 + L * 2), inn: lv(2 + L * 2), store: lv(3 + L * 2), dorm: lv(2 + L * 2), market: L, stable: L > 1 ? L : 0, barracks: L + 1, wall: Math.floor(L * 1.2), spies: Math.floor(L / 2) };
+    const g = { spear: 8 * L + 4 };
+    if (L >= 2) { g.sword = 5 * L; g.axe = 3 * L; }
+    if (L >= 3) g.archer = 4 * L;
+    if (L >= 4) g.raider = 2 * L;
+    if (L >= 2) g.spy = Math.floor(L / 2);
+    const base = mkBase('a' + i, 'ai', [x, y], D.AINAMES[i % D.AINAMES.length], b, [0, 0, 0], g);
+    base.lvl = L; base.gmax = Object.assign({}, g);
+    const cap = G.cap(base); base.res = [cap * 0.5, cap * 0.5, cap * 0.5];
+    return base;
+  }
+
+  G.newGame = function (now, opts = {}) {
+    const s = {
+      v: 2, seed: opts.seed != null ? opts.seed : (Math.random() * 2147483647) | 0, t: now, start: now,
+      bases: [], moves: [], cvs: [], reports: [], press: {}, nextSpawn: now + 60, nextRaid: now + 3600, nid: 1,
+      stats: { trades: 0, spies: 0, baseRaids: 0, cvRaids: 0, hijacks: 0, conquests: 0, profit: 0, gemsSpent: 0 }, quest: 0, qv: 2, cur: 'p0', gems: G.START_GEMS
+    };
+    s.bases.push(mkBase('p0', 'me', opts.xy || D.PLAYER, opts.name || '', { main: 1, farm: 1, lumber: 1, inn: 1, store: 1, dorm: 1, market: 1 }, [500, 500, 600], { mule: 5, spear: 5 }));
+    D.AIB.forEach((a, i) => s.bases.push(aiBase(i, a[0], a[1], a[2])));
+    for (const c of D.CORDER) { s.press[c] = {}; for (const g of D.GORDER) s.press[c][g] = 0; }
+    for (let i = 0; i < 5; i++) spawnCaravan(s, now, true);
+    return s;
+  };
+
+  G.mkBase = mkBase; G.EMPTYRQ = EMPTYRQ;
+  G.base = (s, id) => s.bases.find(b => b.id === id);
+  G.myBases = s => s.bases.filter(b => b.owner === 'me');
+  G.aiBases = s => s.bases.filter(b => b.owner === 'ai');
+
+  // ---------- economy
+  const prodLvl = l => (l <= 0 ? 2 : 8 * Math.pow(1.165, l - 1)) / 60;
+  G.prod = b => [prodLvl(b.b.farm), prodLvl(b.b.lumber), prodLvl(b.b.inn)].map(x => x * (b.owner === 'ai' ? 0.6 : b.owner === 'me' ? 1 + G.PERK.prod : 1));
+  G.cap = b => Math.round(1000 * Math.pow(1.23, Math.max(1, b.b.store) - 1));
+  // Lodgings: 120 people at level 1, about 50,000 at level 30
+  G.popCap = b => Math.round(120 * Math.pow(1.2313, Math.max(1, b.b.dorm) - 1));
+  G.goodsTotal = b => Object.values(b.goods).reduce((a, x) => a + x, 0);
+  G.bCost = (k, l) => D.B[k].cost.map(c => Math.round(c * Math.pow(D.B[k].f, l - 1)));
+  // Tribal Wars-like pace: the first levels stay quick, later ones take hours; each Main Hall level speeds building up by 4%
+  G.BUILD_K = 11;
+  const earlyF = l => (l <= 1 ? 0.35 : Math.min(1, 0.3 + 0.07 * l));
+  G.bTime = (k, l, base) => Math.max(3, Math.round(D.B[k].t * G.BUILD_K * Math.pow(1.28, l - 1) * earlyF(l) * Math.pow(0.96, base.b.main) * (base.owner === 'me' ? 1 - G.PERK.build : 1)));
+  G.bNext = (base, k) => base.b[k] + base.bq.filter(q => q.k === k).length + 1;
+  G.reqOk = (base, req) => Object.keys(req).every(k => base.b[k] >= req[k]);
+  G.uTime = (u, base) => Math.max(2, Math.round(D.U[u].t * Math.pow(0.92, Math.max(0, base.b[D.U[u].bld] - 1)) * (base.owner === 'me' ? 1 - G.PERK.train : 1)));
+  G.tradeSlots = base => Math.max(1, base.b.market);
+  G.activeTrades = (s, base) => s.moves.filter(m => m.home === base.id && m.kind === 'trade').length;
+  G.cargoCap = units => Object.keys(units).reduce((a, u) => a + (D.U[u].pack ? D.U[u].carry * (units[u] || 0) : 0), 0);
+  G.carry = units => Object.keys(units).reduce((a, u) => a + (D.U[u].pack ? 0 : D.U[u].carry * (units[u] || 0)), 0);
+  G.attack = units => Object.keys(units).reduce((a, u) => a + D.U[u].att * (units[u] || 0), 0);
+  G.speed = units => Object.keys(units).reduce((a, u) => (units[u] > 0 ? Math.max(a, D.U[u].spd) : a), 0);
+  // trade caravans travel faster than their animals' base pace, armies slower (a marching army is heavy)
+  G.TRADE_SPD = 0.6; G.ATK_SPD = 1.5;
+  // road danger 0 safe … 3 very dangerous: how strong spies count on that road, and what the market pays
+  //   def = power of each spy riding with the caravan, att = power of each enemy spy, sell = sale price factor
+  //   open = the caravan is visible to everyone (cargo, guards, destination) without spying
+  G.DNG = [
+    { def: 3, att: 0.5, sell: 0.9 },
+    { def: 2, att: 0.75, sell: 1 },
+    { def: 1, att: 1, sell: 1.25 },
+    { def: 1, att: 1, sell: 1.6, open: true }
+  ];
+  G.dng = d => G.DNG[Math.max(0, Math.min(3, Math.floor(+d || 0)))];
+  G.segsDng = segs => (segs || []).reduce((a, g) => Math.max(a, g.d || 0), 0);
+  const mvDng = m => (m.dng != null ? m.dng : G.segsDng(m.segs));
+  // troops of a village that are away from home (caravans, attacks, spies on the road)
+  // support (Tribal Wars rally point): troops of one of my villages stationed in another of my villages.
+  //   b.sup = [{ from: <home village id>, units }]. They defend the village they stand in, cannot attack from it,
+  //   and can be sent back home. The wave that conquers a village stays there this way.
+  G.supUnits = b => { const o = {}; for (const g of b.sup || []) for (const u in g.units) { const n = Math.floor(g.units[u] || 0); if (n > 0) o[u] = (o[u] || 0) + n; } return o; };
+  G.defUnits = b => { const o = {}; for (const src of [b.units, G.supUnits(b)]) for (const u in src) { const n = Math.floor(src[u] || 0); if (n > 0) o[u] = (o[u] || 0) + n; } return o; };
+  G.supAway = (s, baseId) => { const out = []; for (const b of s.bases) if (b.owner === 'me') (b.sup || []).forEach((g, i) => { if (g.from === baseId) out.push({ at: b.id, i, units: g.units }); }); return out; };
+  // losses of a village's defenders, spread over its own troops and every support group in proportion
+  function lossSplit(b, loss) {
+    const groups = [b.units, ...(b.sup || []).map(g => g.units)];
+    for (const u in loss) {
+      const L = Math.floor(loss[u] || 0); if (L <= 0) continue;
+      const tot = groups.reduce((a, gr) => a + Math.floor(gr[u] || 0), 0); if (tot <= 0) continue;
+      if (L >= tot) { for (const gr of groups) delete gr[u]; continue; }
+      let left = L;
+      for (const gr of groups) { const n = Math.floor(gr[u] || 0), k = Math.min(n, Math.floor(n * L / tot)); gr[u] = n - k; left -= k; }
+      for (const gr of groups) { if (left <= 0) break; const n = Math.floor(gr[u] || 0), k = Math.min(n, left); gr[u] = n - k; left -= k; }
+    }
+    clean(b.units);
+    if (b.sup) { for (const g of b.sup) clean(g.units); b.sup = b.sup.filter(g => Object.keys(g.units).length); }
+  }
+  G._lossSplit = lossSplit;
+  // send a support group home; if its home is no longer mine it joins the village it stands in
+  G.sendSupBack = (s, hostId, i, now) => {
+    G.advance(s, now);
+    const host = G.base(s, hostId);
+    if (!host || host.owner !== 'me' || !host.sup || !host.sup[i]) return { ok: false, err: 'x' };
+    const g = host.sup[i], home = G.base(s, g.from), units = snap(g.units);
+    host.sup.splice(i, 1);
+    if (g.uid) { outbox(s, { type: 'hit', to: g.uid, at: now, k: 'supret', sid: g.sid, units, from: host.id }); return { ok: true, player: true }; }
+    if (!home || home.owner !== 'me') { for (const u in units) host.units[u] = (host.units[u] || 0) + units[u]; return { ok: true, merged: true }; }
+    const spd = G.speed(units) * G.ATK_SPD, t2 = now + Math.max(1, dist(host.xy, home.xy) * spd);
+    s.moves.push({ id: s.nid++, kind: 'atk', action: 'sup', home: home.id, tgt: { t: 'base', id: host.id }, units, pts: [host.xy, home.xy], spd, legT0: now, t0: now, t1: now, t2, phase: 'back', amb: [], loot: { res: [0, 0, 0], goods: {} } });
+    return { ok: true, t2, to: home.id };
+  };
+  // ---------- support (TW): troops sent to stand in one of my other villages or in a clan mate's village
+  //   my troops in a clan mate's village are kept in s.psup = [{ sid, uid, bid, home, units, name, pn, xy }]
+  G.supOk = units => Object.keys(units).every(u => D.U[u] && !D.U[u].pack);
+  G.planSup = (s, baseId, tgt, units, now) => {
+    const base = G.base(s, baseId); if (!base || base.owner !== 'me') return { ok: false, err: 'gone' };
+    const e = checkUnits(base, units); if (e) return { ok: false, err: e === 'none' ? 'noUnits' : 'units' };
+    if (!G.supOk(units)) return { ok: false, err: 'supPack' };
+    const tb = tgt && tgt.t === 'base' ? G.base(s, tgt.id) : null;
+    if (!tb || tb.id === baseId) return { ok: false, err: 'gone' };
+    if (tb.owner !== 'me' && !(tb.owner === 'pl' && tb.uid && G.hooks.canSup && G.hooks.canSup(tb.uid))) return { ok: false, err: 'supClan' };
+    const spd = G.speed(units) * G.ATK_SPD;
+    return { ok: true, t1: now + Math.max(1, dist(base.xy, tb.xy) * spd), spd, units };
+  };
+  G.sendSup = (s, baseId, tgt, units, now) => {
+    G.advance(s, now);
+    const p = G.planSup(s, baseId, tgt, units, now); if (!p.ok) return p;
+    const base = G.base(s, baseId), tb = G.base(s, tgt.id), u = {};
+    for (const k in units) { const n = Math.floor(units[k] || 0); if (n > 0) { u[k] = n; base.units[k] -= n; } }
+    clean(base.units);
+    s.moves.push({ id: s.nid++, kind: 'atk', action: 'sup', home: baseId, tgt: { t: 'base', id: tb.id }, units: u, pts: [base.xy.slice(), tb.xy.slice()], spd: p.spd, legT0: now, t0: now, t1: p.t1, phase: 'out', amb: [], loot: { res: [0, 0, 0], goods: {} } });
+    return { ok: true, t1: p.t1 };
+  };
+  function supArrive(s, m) {
+    const tb = G.base(s, m.tgt.id), units = snap(m.units);
+    if (tb && tb.owner === 'me') {
+      tb.sup = tb.sup || [];
+      const g = tb.sup.find(x => x.from === m.home && !x.uid);
+      if (g) for (const u in units) g.units[u] = (g.units[u] || 0) + units[u]; else tb.sup.push({ from: m.home, units });
+      s.moves.splice(s.moves.indexOf(m), 1);
+      report(s, { type: 'sup', home: m.home, to: tb.id, name: tb.name, units, ok: true });
+      return;
+    }
+    if (tb && tb.owner === 'pl' && tb.uid && (!G.hooks.canSup || G.hooks.canSup(tb.uid))) {
+      const sid = m.home + ':' + m.id + ':' + Math.floor(s.t);
+      outbox(s, { type: 'hit', to: tb.uid, at: s.t, k: 'sup', bid: tb.bid != null ? tb.bid : tb.id, sid, units, from: m.home });
+      (s.psup = s.psup || []).push({ sid, uid: tb.uid, bid: tb.bid != null ? tb.bid : tb.id, home: m.home, units, name: tb.name || '', pn: tb.pname || '', xy: tb.xy.slice(), t: s.t });
+      s.moves.splice(s.moves.indexOf(m), 1);
+      report(s, { type: 'sup', home: m.home, name: tb.name, pname: tb.pname || null, units, ok: true });
+      return;
+    }
+    report(s, { type: 'sup', home: m.home, name: tb ? tb.name : '', units, ok: false });
+    goBack(s, m);
+  }
+  // a march home from where a group stood (my village, or a clan mate's)
+  function supReturn(s, from, homeId, units, now) {
+    let home = G.base(s, homeId);
+    if (!home || home.owner !== 'me') home = G.myBases(s)[0];
+    if (!home || !Object.keys(units).length) return null;
+    const spd = G.speed(units) * G.ATK_SPD, t2 = now + Math.max(1, dist(from, home.xy) * spd);
+    s.moves.push({ id: s.nid++, kind: 'atk', action: 'sup', home: home.id, tgt: { t: 'base', id: home.id }, units, pts: [from.slice(), home.xy.slice()], spd, legT0: now, t0: now, t1: now, t2, phase: 'back', amb: [], loot: { res: [0, 0, 0], goods: {} } });
+    return home.id;
+  }
+  // I call my troops back from a clan mate's village
+  G.recallSup = (s, sid, now) => {
+    G.advance(s, now);
+    const i = (s.psup || []).findIndex(g => g.sid === sid); if (i < 0) return { ok: false, err: 'x' };
+    const g = s.psup[i]; s.psup.splice(i, 1);
+    outbox(s, { type: 'hit', to: g.uid, at: now, k: 'supgone', bid: g.bid, sid: g.sid, from: g.home });
+    const to = supReturn(s, g.xy, g.home, snap(g.units), now);
+    return { ok: true, to };
+  };
+  // ---------- resources from one of my villages to another, carried by mules and camels (they walk back empty)
+  G.SHIP_U = ['mule', 'camel'];
+  G.shipCap = b => G.SHIP_U.reduce((a, u) => a + Math.floor((b && b.units[u]) || 0) * D.U[u].carry, 0);
+  // fewest animals for a load: mules first (they are faster), then camels
+  G.shipAnimals = (b, tot) => {
+    if (!b || !(tot > 0)) return null;
+    const hm = Math.floor(b.units.mule || 0), hc = Math.floor(b.units.camel || 0);
+    if (hm * D.U.mule.carry >= tot) return { mule: Math.ceil(tot / D.U.mule.carry) };
+    const left = tot - hm * D.U.mule.carry, c = Math.ceil(left / D.U.camel.carry);
+    if (c > hc) return null;
+    const o = {}; if (hm > 0) o.mule = hm; o.camel = c;
+    // with camels along the mules no longer set the pace: use as few mules as the load needs
+    const m2 = Math.max(0, Math.ceil((tot - c * D.U.camel.carry) / D.U.mule.carry));
+    if (m2 > 0) o.mule = m2; else delete o.mule;
+    return o;
+  };
+  G.planShip = (s, fromId, toId, res, now) => {
+    const a = G.base(s, fromId), b = G.base(s, toId);
+    if (!a || a.owner !== 'me' || !b || b.owner !== 'me' || a === b) return { ok: false, err: 'shipTo' };
+    res = [0, 1, 2].map(i => Math.max(0, Math.floor(+(res || [])[i] || 0)));
+    const tot = res[0] + res[1] + res[2];
+    if (tot <= 0) return { ok: false, err: 'shipNone' };
+    for (let i = 0; i < 3; i++) if (res[i] > Math.floor(a.res[i])) return { ok: false, err: 'res', tot };
+    const units = G.shipAnimals(a, tot);
+    if (!units) return { ok: false, err: 'shipCap', tot, cap: G.shipCap(a) };
+    const spd = G.speed(units) * G.ATK_SPD;
+    return { ok: true, t1: now + Math.max(1, dist(a.xy, b.xy) * spd), spd, units, res, tot, cap: G.cargoCap(units) };
+  };
+  G.sendShip = (s, fromId, toId, res, now) => {
+    G.advance(s, now);
+    const p = G.planShip(s, fromId, toId, res, now); if (!p.ok) return p;
+    const a = G.base(s, fromId), b = G.base(s, toId);
+    for (let i = 0; i < 3; i++) a.res[i] -= p.res[i];
+    for (const u in p.units) a.units[u] -= p.units[u];
+    clean(a.units);
+    s.moves.push({ id: s.nid++, kind: 'atk', action: 'ship', home: fromId, tgt: { t: 'base', id: toId }, units: p.units, ship: p.res.slice(), pts: [a.xy.slice(), b.xy.slice()], spd: p.spd, legT0: now, t0: now, t1: p.t1, phase: 'out', amb: [], loot: { res: [0, 0, 0], goods: {} } });
+    return { ok: true, t1: p.t1, units: p.units };
+  };
+  function shipArrive(s, m) {
+    const tb = G.base(s, m.tgt.id), load = (m.ship || [0, 0, 0]).map(x => Math.floor(x || 0)), got = [0, 0, 0];
+    m.ship = null;
+    if (tb && tb.owner === 'me') {
+      const cap = G.cap(tb);
+      for (let i = 0; i < 3; i++) { got[i] = Math.max(0, Math.min(load[i], Math.floor(cap - tb.res[i]))); tb.res[i] += got[i]; }
+    }
+    const back = load.map((x, i) => x - got[i]);
+    m.loot = { res: back, goods: {} };
+    report(s, { type: 'ship', home: m.home, to: m.tgt.id, name: tb ? tb.name : '', got, back, ok: !!(tb && tb.owner === 'me') });
+    goBack(s, m);
+  }
+  // defender losses, spread over every group; a clan mate whose troops died here is told how many
+  function lossSplitHits(s, b, loss) {
+    const before = (b.sup || []).filter(g => g.uid).map(g => ({ g, u: snap(g.units) }));
+    lossSplit(b, loss);
+    for (const x of before) {
+      const now = (b.sup || []).includes(x.g) ? x.g.units : {}, lost = {};
+      for (const u in x.u) { const d = Math.floor(x.u[u]) - Math.floor(now[u] || 0); if (d > 0) lost[u] = d; }
+      if (Object.keys(lost).length) outbox(s, { type: 'hit', to: x.g.uid, at: s.t, k: 'suploss', bid: b.id, sid: x.g.sid, loss: lost, from: b.id });
+    }
+  }
+  // a village I lose sends every group standing in it home
+  function supEvict(s, b) {
+    for (const g of b.sup || []) {
+      if (g.uid) outbox(s, { type: 'hit', to: g.uid, at: s.t, k: 'supret', sid: g.sid, units: snap(g.units), from: b.id });
+      else supReturn(s, b.xy, g.from, snap(g.units), s.t);
+    }
+    b.sup = [];
+  }
+  G.awayUnits = (s, baseId) => {
+    const o = {}, add = units => { for (const u in units) { const n = Math.floor(units[u] || 0); if (n > 0) o[u] = (o[u] || 0) + n; } };
+    for (const m of s.moves) if (m.home === baseId && m.kind !== 'raid') add(m.units);
+    for (const g of G.supAway(s, baseId)) add(g.units);
+    for (const g of s.psup || []) if (g.home === baseId) add(g.units);
+    return o;
+  };
+  // seeing a player's troops outside the village takes at least twice as many spies as wait there (or none waiting)
+  G.spyAwayOk = (n, es) => !(es > 0) || n >= 2 * es;
+  // a spy contest at a caravan: true when my spies win (ties go to the caravan)
+  G.spyCvWin = (n, es, d) => { const k = G.dng(d); return n * k.att > (es || 0) * k.def; };
+  const kindSpd = k => (k === 'trade' ? G.TRADE_SPD * (1 - G.PERK.cvspd) : k === 'atk' ? G.ATK_SPD : 1);
+  G.unitPts = units => Object.keys(units).reduce((a, u) => a + D.U[u].pts * Math.floor(units[u] || 0), 0);
+  // points come from buildings only: every building has its own value for every level (cumulative table)
+  const BPW = { main: 14, farm: 5, lumber: 5, inn: 5, store: 6, treasury: 8, dorm: 5, market: 12, stable: 12, barracks: 10, wall: 12, spies: 40, divan: 300 };
+  const BPT = {};
+  for (const k of D.BORDER) { const a = [0]; let c = 0; for (let l = 1; l <= 40; l++) { c += Math.max(1, Math.round((BPW[k] || 5) * Math.pow(1.12, l - 1))); a.push(c); } BPT[k] = a; }
+  G.bPts = (k, l) => (BPT[k] ? BPT[k][Math.max(0, Math.min(40, Math.floor(l || 0)))] : 0);
+  G.basePts = b => D.BORDER.reduce((a, k) => a + G.bPts(k, b.b[k]), 0);
+  G.points = s => G.myBases(s).reduce((a, b) => a + G.basePts(b), 0);
+  G.popUsed = (s, base) => {
+    let p = 0;
+    const add = units => { for (const u in units) p += D.U[u].pop * Math.floor(units[u] || 0); };
+    add(base.units);
+    for (const m of s.moves) if (m.home === base.id && m.kind !== 'raid') add(m.units);
+    for (const g of G.supAway(s, base.id)) add(g.units);
+    for (const g of s.psup || []) if (g.home === base.id) add(g.units);
+    for (const k in base.rq) for (const it of base.rq[k]) p += D.U[it.u].pop * (it.n - it.done);
+    return p;
+  };
+  G.unitCount = (s, u) => {
+    let n = 0;
+    for (const b of G.myBases(s)) n += Math.floor(b.units[u] || 0);
+    for (const m of s.moves) if (m.kind !== 'raid') n += m.units[u] || 0;
+    return n;
+  };
+  // ---------- storage: production stops at the storehouse limit; whatever arrives on top (caravans, loot, rewards,
+  // refunds) waits in the depot and flows into the storehouse by itself as room appears
+  // the Treasury building keeps the overflow; nothing is kept until it is built
+  G.tCap = l => (l > 0 ? Math.round(2000 * Math.pow(1.26, l - 1)) : 0);
+  G.depCap = b => G.tCap((b.b && b.b.treasury) || 0);
+  const depot = b => b.depot || (b.depot = [0, 0, 0]);
+  const dgoods = b => b.dgoods || (b.dgoods = {});
+  G.depotGoods = b => Object.values(b.dgoods || {}).reduce((a, x) => a + x, 0);
+  function addRes(base, arr) {
+    const cap = G.cap(base), dc = G.depCap(base);
+    for (let i = 0; i < 3; i++) {
+      let q = Math.max(0, arr[i] || 0); const a = Math.min(Math.max(0, cap - base.res[i]), q);
+      base.res[i] += a; q -= a;
+      if (q > 0 && base.owner === 'me') { const d = depot(base); d[i] = Math.min(dc, d[i] + q); }
+    }
+  }
+  const addResFree = addRes;
+  function addGoods(base, goods) {
+    let room = Math.max(0, G.cap(base) - G.goodsTotal(base)), droom = Math.max(0, G.depCap(base) - G.depotGoods(base));
+    for (const g of D.GORDER) {
+      let q = Math.floor(goods[g] || 0); if (q <= 0) continue;
+      const a = Math.min(room, q); if (a > 0) { base.goods[g] = (base.goods[g] || 0) + a; room -= a; q -= a; }
+      if (q > 0 && base.owner === 'me' && droom > 0) { const k = Math.min(droom, q), dg = dgoods(base); dg[g] = (dg[g] || 0) + k; droom -= k; }
+    }
+  }
+  const addGoodsFree = addGoods;
+  function flowDepot(b) {
+    const cap = G.cap(b);
+    for (let i = 0; i < 3; i++) {
+      if (b.res[i] > cap + 0.5) { const d = depot(b); d[i] += b.res[i] - cap; b.res[i] = cap; } // older saves kept trade income above the limit
+      else if (b.depot && b.depot[i] > 0 && b.res[i] < cap) { const mv = Math.min(b.depot[i], cap - b.res[i]); b.res[i] += mv; b.depot[i] -= mv; if (b.depot[i] < 1e-6) b.depot[i] = 0; }
+    }
+    let tot = G.goodsTotal(b);
+    if (tot > cap) { const dg = dgoods(b); for (const g of D.GORDER.slice().reverse()) { if (tot <= cap) break; const n = Math.min(b.goods[g] || 0, Math.ceil(tot - cap)); if (n > 0) { b.goods[g] -= n; if (b.goods[g] <= 0) delete b.goods[g]; dg[g] = (dg[g] || 0) + n; tot -= n; } } }
+    else if (b.dgoods) for (const g of D.GORDER) { const n = Math.min(b.dgoods[g] || 0, Math.floor(cap - tot)); if (n > 0) { b.goods[g] = (b.goods[g] || 0) + n; b.dgoods[g] -= n; tot += n; if (b.dgoods[g] <= 0) delete b.dgoods[g]; } }
+  }
+  const clean = units => { for (const u in units) if (!(units[u] > 0)) delete units[u]; return units; };
+
+  // ---------- prices
+  // importers pay more than before so a well-loaded caravan is worth the trip (and worth robbing)
+  G.IMP_MULT = 2.1;
+  const mult = (c, g) => { const C = D.CITIES[c]; return C.mx && C.mx[g] ? (C.mx[g] > 1 ? C.mx[g] * G.IMP_MULT / 1.7 : C.mx[g]) : C.exp.includes(g) ? 0.55 : C.imp.includes(g) ? G.IMP_MULT : 1; };
+  const drift = (c, g, t) => 1 + 0.12 * Math.sin(t / 21600 * 2 * Math.PI + (hash(c + g) % 1000) / 1000 * 2 * Math.PI);
+  const priceAt = (s, c, g, p) => D.GOODS[g] * mult(c, g) * drift(c, g, s.t) * Math.exp(-p / 4000);
+  G.price = (s, c, g) => priceAt(s, c, g, s.press[c][g]);
+  G.sellValue = (s, c, g, q) => priceAt(s, c, g, s.press[c][g] + q / 2) * q;
+  const buyCost = (s, c, g, q) => priceAt(s, c, g, s.press[c][g] - q / 2) * q;
+  G.trend = (c, g) => mult(c, g);
+
+  // ---------- city reputation: trading with a city earns standing, standing gives better prices
+  G.REP_STEPS = [0, 10, 30, 70, 150];
+  G.repLvl = (s, c) => { const r = (s.rep && s.rep[c]) || 0; let l = 0; for (let i = 1; i < G.REP_STEPS.length; i++) if (r >= G.REP_STEPS[i]) l = i; return l; };
+  G.repSell = (s, c) => 1 + 0.03 * G.repLvl(s, c);
+  G.repBuy = (s, c) => 1 - 0.03 * G.repLvl(s, c);
+  const addRep = (s, c, n) => { s.rep = s.rep || {}; s.rep[c] = (s.rep[c] || 0) + n; };
+
+  // ---------- buying provisions / materials in cities (gold per unit, by region)
+  const RMULT = { north: [1.3, 0.6], woods: [1.1, 0.5], steppe: [0.55, 1.2], silk: [0.9, 1], middle: [0.7, 0.8], marble: [1, 0.7], sands: [1.4, 1.3], saltroad: [1.2, 1.1], spice: [0.65, 1.1] };
+  const rpressOf = (s, c) => { s.rpress = s.rpress || {}; return (s.rpress[c] = s.rpress[c] || [0, 0]); };
+  const rprAt = (s, c, i, p) => (RMULT[D.CITIES[c].r] || [1, 1])[i] * drift(c, 'res' + i, s.t) * Math.exp(-p / 4000);
+  G.rprice = (s, c, i) => rprAt(s, c, i, rpressOf(s, c)[i]) * G.repBuy(s, c);
+  const rbuyCost = (s, c, i, q) => rprAt(s, c, i, rpressOf(s, c)[i] - q / 2) * q * G.repBuy(s, c);
+  G.isRes = k => k === 'r0' || k === 'r1';
+  G.buyPrice = (s, c, k) => (G.isRes(k) ? G.rprice(s, c, +k[1]) : G.price(s, c, k) * G.repBuy(s, c));
+
+  // ---------- city orders: a city asks for a good and pays well for it
+  G.ORDER_MAX = 3;
+  function newOrder(s) {
+    const b = G.myBases(s)[0]; if (!b) return null;
+    const taken = new Set((s.orders || []).map(o => o.c));
+    const near = D.CORDER.filter(c => !taken.has(c)).map(c => ({ c, L: G.pathToCity(b, c).L })).sort((x, y) => x.L - y.L).slice(0, 8);
+    if (!near.length) return null;
+    const c = pick(s, near).c, C = D.CITIES[c];
+    const used = new Set((s.orders || []).map(o => o.g));
+    let pool = (C.imp && C.imp.length ? C.imp : D.GORDER.filter(g => !C.exp.includes(g))).filter(g => !used.has(g));
+    if (!pool.length) pool = D.GORDER.filter(g => !C.exp.includes(g) && !used.has(g));
+    if (!pool.length) return null;
+    const g = pick(s, pool);
+    const carry = Math.max(250, G.cargoCap(b.units));
+    const q = Math.max(40, Math.min(400, Math.round(carry * (0.35 + rnd(s) * 0.35) / 10) * 10));
+    const value = q * D.GOODS[g] * 1.7 * 1.5;
+    return { id: s.nid++, c, g, q, gold: Math.round(value * 0.6), res: [Math.round(value * 0.25), Math.round(value * 0.25), 0], rep: 3, exp: s.t + 86400 };
+  }
+  G.orders = s => {
+    s.orders = (s.orders || []).filter(o => o.exp > s.t);
+    if (s.nextOrder == null) s.nextOrder = s.t;
+    while (s.orders.length < G.ORDER_MAX && s.t >= s.nextOrder) { const o = newOrder(s); if (!o) break; s.orders.push(o); s.nextOrder = s.orders.length < G.ORDER_MAX ? s.nextOrder : s.t; if (s.orders.length >= G.ORDER_MAX) break; }
+    return s.orders;
+  };
+  G.orderFor = (s, c) => (s.orders || []).find(o => o.c === c && o.exp > s.t) || null;
+  // ---------- big orders: one city wants a lot of one good within two days; every delivery pays well and finishing pays a big bonus
+  G.BIG_DUR = 48 * 3600; G.BIG_GAP = 8 * 3600;
+  function newBig(s) {
+    const b = G.myBases(s)[0]; if (!b) return null;
+    const near = D.CORDER.map(c => ({ c, L: G.pathToCity(b, c).L })).sort((x, y) => x.L - y.L).slice(2, 10);
+    if (!near.length) return null;
+    const c = pick(s, near).c, C = D.CITIES[c];
+    const pool = D.GORDER.filter(g => !C.exp.includes(g));
+    const g = pick(s, pool.length ? pool : D.GORDER);
+    const carry = Math.max(500, G.cargoCap(b.units));
+    const q = Math.max(300, Math.min(20000, Math.round(carry * (2.5 + rnd(s) * 2) / 50) * 50));
+    const v = q * D.GOODS[g];
+    return { id: s.nid++, c, g, q, got: 0, per: +(D.GOODS[g] * 1.6).toFixed(2), gold: Math.round(v * 1.2), res: [Math.round(v * 0.5), Math.round(v * 0.5), 0], rep: 10, t0: s.t, exp: s.t + G.BIG_DUR };
+  }
+  G.bigOrders = s => {
+    s.big = (s.big || []).filter(o => o.exp > s.t && o.got < o.q);
+    const b = G.myBases(s)[0];
+    if (s.nextBig == null) s.nextBig = s.t + 2 * 3600;
+    if (!s.big.length && b && (b.b.market || 0) >= 3 && s.t >= s.nextBig) { const o = newBig(s); if (o) { s.big.push(o); s.nextBig = o.exp + G.BIG_GAP; } }
+    return s.big;
+  };
+  G.bigFor = (s, c) => (s.big || []).find(o => o.c === c && o.exp > s.t && o.got < o.q) || null;
+  G.orderBonus = (s, c) => 1 + 0.1 * G.repLvl(s, c);
+  G.deals = s => D.GORDER.map(g => {
+    let lo = null, hi = null;
+    for (const c of D.CORDER) { const p = G.price(s, c, g); if (!lo || p < lo.p) lo = { c, p }; if (!hi || p > hi.p) hi = { c, p }; }
+    return { g, buy: lo, sell: hi, gain: hi.p - lo.p };
+  }).sort((a, b) => b.gain - a.gain);
+
+  // ---------- reports
+  function report(s, r) {
+    r.id = s.nid++; r.t = s.t; r.read = false;
+    s.reports.unshift(r);
+    if (s.reports.length > 15) s.reports.length = 15;
+  }
+  G.report = report;
+
+
+  // ---------- time
+  function accrue(s, t) {
+    const dt = t - s.t; if (dt <= 0) return;
+    for (const b of s.bases) {
+      if (b.owner === 'me') flowDepot(b);
+      const p = G.prod(b), cap = G.cap(b);
+      for (let i = 0; i < 3; i++) if (b.res[i] < cap) b.res[i] = Math.min(cap, b.res[i] + p[i] * dt);
+      if (b.owner === 'ai' && b.gmax) {
+        for (const u in b.gmax) { const mx = b.gmax[u], n = b.units[u] || 0; if (n < mx) b.units[u] = Math.min(mx, n + mx / 1800 * dt); }
+      }
+      b.loy = Math.min(100, b.loy + dt / 360);
+    }
+    const k = Math.exp(-dt / 1800);
+    for (const c in s.press) for (const g in s.press[c]) s.press[c][g] *= k;
+    if (s.rpress) for (const c in s.rpress) { s.rpress[c][0] *= k; s.rpress[c][1] *= k; }
+    for (const c of s.cvs) c.loy = Math.min(100, c.loy + dt / 180);
+    s.t = t;
+  }
+
+  function moveNext(m) {
+    const end = m.phase === 'out' ? m.t1 : m.phase === 'back' ? m.t2 : null;
+    if (end == null) return null;
+    let t = end;
+    for (const a of m.amb) if (!a.done && a.t < t) t = a.t;
+    return t;
+  }
+  function nextEv(s) {
+    let best = null;
+    const consider = (t, f) => { if (best === null || t < best.t) best = { t, f }; };
+    for (const b of s.bases) {
+      if (b.bq.length) consider(b.bq[0].end, () => finishBuild(s, b));
+      for (const k in b.rq) { const q = b.rq[k]; if (q.length) { const it = q[0]; consider(it.start + it.per * (it.done + 1), () => finishUnit(s, b, k)); } }
+    }
+    for (const m of s.moves) { if (G.hooks.hold && G.hooks.hold(m, s)) continue; const t = moveNext(m); if (t != null) consider(t, () => moveEvent(s, m)); }
+    for (const c of s.cvs) consider(c.t1, () => cvArrive(s, c));
+    consider(s.nextSpawn, () => spawnTick(s));
+    consider(s.nextRaid, () => raidTick(s));
+    return best;
+  }
+  G.advance = function (s, now) {
+    let n = 0;
+    for (const b of s.bases) { if (b.rq && !b.rq.lumber) b.rq.lumber = []; if (b.rq && !b.rq.market) b.rq.market = []; if (b.b && b.b.treasury == null) b.b.treasury = 0; }
+    if (!G.BANDIT_RAIDS && s.moves.some(m => m.kind === 'raid')) s.moves = s.moves.filter(m => m.kind !== 'raid');
+    if (!G.AMBUSH) for (const m of s.moves) if (m.amb && m.amb.length) m.amb = [];
+    if (s.qv !== 2) G.questMigrate(s);
+    if (s.reports && s.reports.length > 15) s.reports.length = 15;
+    for (const b of s.bases) if (b.sup && b.sup.length) {
+      if (b.owner !== 'me') { b.sup = []; continue; }
+      for (const g of b.sup.slice()) { if (g.uid) continue; const hb = G.base(s, g.from); if (!hb || hb.owner !== 'me' || hb === b) { for (const u in g.units) b.units[u] = (b.units[u] || 0) + Math.floor(g.units[u] || 0); b.sup.splice(b.sup.indexOf(g), 1); } }
+    }
+    for (const c of s.cvs) if (c.dng == null && !c.remote) { const p = c.a && c.b ? cityPath(c.a, c.b) : null; c.dng = p ? G.segsDng(p.segs) : 1; if (G.dng(c.dng).open) c.rev = Math.max(c.rev || 0, c.t1); }
+    for (let guard = 0; guard < 60000; guard++) {
+      const ev = nextEv(s);
+      if (!ev || ev.t > now) break;
+      accrue(s, ev.t); ev.f(); n++;
+    }
+    accrue(s, now);
+    return n;
+  };
+
+  const bump = (s, k, n) => { s.stats[k] = (s.stats[k] || 0) + n; };
+  function finishBuild(s, b) {
+    const q = b.bq.shift();
+    if (b.owner === 'me') bump(s, 'builds', 1);
+    b.b[q.k] = Math.max(b.b[q.k], q.l);
+  }
+  function finishUnit(s, b, k) {
+    const q = b.rq[k], it = q[0];
+    if (b.owner === 'me') bump(s, 'trained', 1);
+    b.units[it.u] = (b.units[it.u] || 0) + 1; it.done++;
+    if (it.done >= it.n) q.shift();
+  }
+
+  // ---------- building & recruiting
+  G.canUpgrade = (s, base, k) => {
+    const B = D.B[k], l = G.bNext(base, k);
+    if (l > B.max) return { ok: false, why: 'max' };
+    if (!G.reqOk(base, B.req)) return { ok: false, why: 'req' };
+    // one building at a time: the next level can be queued only after the running one is done
+    const inQ = base.bq.filter(q => q.k === k);
+    if (inQ.length) return { ok: false, why: 'busy', lvl: l, end: inQ[inQ.length - 1].end };
+    const cost = G.bCost(k, l);
+    if (base.bq.length >= G.qMax(s)) return { ok: false, why: 'queue', cost, lvl: l };
+    if (cost.some((x, i) => base.res[i] < x)) return { ok: false, why: 'res', cost, lvl: l };
+    return { ok: true, cost, lvl: l };
+  };
+  G.upgrade = (s, baseId, k, now) => {
+    G.advance(s, now);
+    const base = G.base(s, baseId), r = G.canUpgrade(s, base, k);
+    if (!r.ok) return r;
+    r.cost.forEach((x, i) => base.res[i] -= x);
+    const start = base.bq.length ? base.bq[base.bq.length - 1].end : now;
+    const dur = G.bTime(k, r.lvl, base);
+    base.bq.push({ k, l: r.lvl, start, end: start + dur, cost: r.cost });
+    return { ok: true };
+  };
+  // ---------- premium (bought with gems): longer build queue, Tribal Wars style
+  G.QBASE = 2; G.QPREM = 10;
+  G.PREM_PLANS = [{ d: 7, g: 200 }, { d: 30, g: 600 }];
+  G.isPrem = s => (s.prem || 0) > s.t;
+  G.qMax = s => (s && G.isPrem(s) ? G.QPREM : G.QBASE);
+  G.buyPrem = (s, days, now) => {
+    if (now != null) G.advance(s, now);
+    const p = G.PREM_PLANS.find(x => x.d === days); if (!p) return { ok: false, err: 'x' };
+    if ((s.gems || 0) < p.g) return { ok: false, err: 'gems', cost: p.g };
+    s.gems -= p.g; s.stats.gemsSpent = (s.stats.gemsSpent || 0) + p.g;
+    s.prem = Math.max(s.prem || 0, s.t) + days * 86400;
+    return { ok: true };
+  };
+  // ---------- Sarraf (gem exchange, Tribal Wars premium exchange style): sell resources for gems, buy resources with gems
+  //   every player has an own pool per resource. Price follows x·y = const (x resources, y gems); selling pushes the price
+  //   of that resource down, buying pushes it up, and the pool drifts back to its rest point (TAU). The rest price is tied
+  //   to the player's own hourly production, so the exchange stays meaningful from the first village to the last.
+  G.EX = { PER_HOUR: 4, Y0: 60, TAU: 12 * 3600, FEE: 0.05, MIN_Y: 0.02 };
+  G.exProd = (s, i) => Math.max(480, G.myBases(s).reduce((a, b) => a + G.prod(b)[i] * 3600, 0));
+  G.exX0 = (s, i) => G.exProd(s, i) / G.EX.PER_HOUR * G.EX.Y0;
+  G.exState = (s, now) => {
+    const e = s.ex || (s.ex = { x: [1, 1, 1], y: [1, 1, 1], t: now });
+    const dt = Math.max(0, now - (e.t || now)), k = Math.exp(-dt / G.EX.TAU);
+    for (let i = 0; i < 3; i++) { e.x[i] = 1 + (e.x[i] - 1) * k; e.y[i] = 1 + (e.y[i] - 1) * k; }
+    e.t = now;
+    return e;
+  };
+  // how many resources a whole number of gems is worth right now; sell = resources you give, buy = resources you get
+  G.exQuote = (s, i, mode, gems, now) => {
+    const e = G.exState(s, now), X0 = G.exX0(s, i), Y0 = G.EX.Y0, F = G.EX.FEE;
+    gems = Math.floor(gems || 0);
+    if (!(gems >= 1)) return { ok: false, err: 'exNum' };
+    const x = e.x[i], y = e.y[i], kk = x * y;
+    if (mode === 'sell') {
+      const dy = gems / (1 - F) / Y0;
+      if (y - dy < G.EX.MIN_Y) return { ok: false, err: 'exDry' };
+      return { ok: true, res: Math.ceil((kk / (y - dy) - x) * X0), gems, dy };
+    }
+    const dy = gems * (1 - F) / Y0;
+    return { ok: true, res: Math.floor((x - kk / (y + dy)) * X0), gems, dy };
+  };
+  // the price of one gem right now (resources given when selling / got when buying)
+  G.exRate = (s, i, now) => { const a = G.exQuote(s, i, 'sell', 1, now), b = G.exQuote(s, i, 'buy', 1, now); return { sell: a.ok ? a.res : null, buy: b.ok ? b.res : 0 }; };
+  // the most gems one trade can be worth: limited by resources at hand (sell) or gems and free storage (buy)
+  G.exMax = (s, baseId, i, mode, now) => {
+    const base = G.base(s, baseId);
+    let lo = 0, hi = mode === 'sell' ? 100000 : Math.floor(s.gems || 0);
+    const fits = g => { const q = G.exQuote(s, i, mode, g, now); if (!q.ok) return false; return mode === 'sell' ? q.res <= Math.floor(base.res[i]) : q.res <= Math.max(0, G.cap(base) - base.res[i]); };
+    while (lo < hi) { const mid = Math.ceil((lo + hi) / 2); if (fits(mid)) lo = mid; else hi = mid - 1; }
+    return lo;
+  };
+  // a resource amount typed by the player as whole gems: selling → most gems that cost at most q; buying → fewest gems that give at least q
+  G.exGemsFor = (s, i, mode, q, now) => {
+    q = Math.floor(q || 0); if (!(q >= 1)) return 0;
+    const res = g => { const r = G.exQuote(s, i, mode, g, now); return r.ok ? r.res : Infinity; };
+    if (mode === 'sell') { let lo = 0, hi = 100000; while (lo < hi) { const mid = Math.ceil((lo + hi) / 2); if (res(mid) <= q) lo = mid; else hi = mid - 1; } return lo; }
+    let lo = 1, hi = 1; while (res(hi) < q && hi < 1e7) hi *= 2;
+    while (lo < hi) { const mid = Math.floor((lo + hi) / 2); if (res(mid) >= q) hi = mid; else lo = mid + 1; }
+    return lo;
+  };
+  G.exTrade = (s, baseId, i, mode, gems, now) => {
+    G.advance(s, now);
+    const base = G.base(s, baseId);
+    if (!base || base.owner !== 'me' || !(i >= 0 && i < 3)) return { ok: false, err: 'x' };
+    const q = G.exQuote(s, i, mode, gems, now);
+    if (!q.ok) return q;
+    const e = s.ex, X0 = G.exX0(s, i), kk = e.x[i] * e.y[i];
+    if (mode === 'sell') {
+      if (q.res > Math.floor(base.res[i])) return { ok: false, err: 'exRes', res: q.res };
+      base.res[i] -= q.res; e.y[i] -= q.dy; e.x[i] = kk / e.y[i];
+      s.gems = (s.gems || 0) + q.gems;
+      s.stats.exSold = (s.stats.exSold || 0) + q.gems;
+    } else {
+      if ((s.gems || 0) < q.gems) return { ok: false, err: 'gems', cost: q.gems };
+      if (q.res > Math.max(0, G.cap(base) - base.res[i])) return { ok: false, err: 'exSpace' };
+      if (q.res < 1) return { ok: false, err: 'exNum' };
+      s.gems -= q.gems; s.stats.gemsSpent = (s.stats.gemsSpent || 0) + q.gems;
+      base.res[i] += q.res; e.y[i] += q.dy; e.x[i] = kk / e.y[i];
+    }
+    return { ok: true, res: q.res, gems: q.gems, mode, i };
+  };
+
+  // ---------- gems: speed up the running construction
+  G.START_GEMS = 150;
+  G.FREE_FINISH = 180;      // under 3 minutes: finish for free
+  G.INSTANT_LIMIT = 600;    // under 10 minutes: finish instantly for gems
+  G.speedInfo = (base, now) => {
+    const q = base.bq[0]; if (!q) return null;
+    const rem = Math.max(0, q.end - now);
+    const free = rem <= G.FREE_FINISH;
+    return {
+      rem, free,
+      half: free ? null : Math.max(5, Math.round(rem / 60 * 0.42)),
+      finish: free ? 0 : rem <= G.INSTANT_LIMIT ? Math.max(2, Math.ceil(rem / 60)) : null
+    };
+  };
+  G.speedBuild = (s, baseId, mode, now) => {
+    G.advance(s, now);
+    const base = G.base(s, baseId), info = G.speedInfo(base, now);
+    if (!info) return { ok: false, err: 'x' };
+    let cost, delta;
+    if (mode === 'half') { if (info.half == null) return { ok: false, err: 'x' }; cost = info.half; delta = info.rem / 2; }
+    else { if (info.finish == null) return { ok: false, err: 'notYet' }; cost = info.finish; delta = info.rem; }
+    if ((s.gems || 0) < cost) return { ok: false, err: 'gems', cost };
+    s.gems -= cost; s.stats.gemsSpent = (s.stats.gemsSpent || 0) + cost;
+    for (let i = 0; i < base.bq.length; i++) { const q = base.bq[i]; if (i > 0) q.start -= delta; q.end -= delta; }
+    G.advance(s, now);
+    return { ok: true, cost };
+  };
+  G.cancelBuild = (s, baseId, now) => {
+    G.advance(s, now);
+    const base = G.base(s, baseId), q = base.bq.pop();
+    if (!q) return { ok: false };
+    const f = now < q.start ? 1 : 0.75;
+    addRes(base, q.cost.map(x => x * f));
+    return { ok: true };
+  };
+  G.uAvail = (base, u) => G.reqOk(base, D.U[u].req);
+  // Governors get dearer the more you have (like the noble coins): every Governor alive, in training,
+  // or already spent on a conquered village adds half the base price to the next one
+  G.GOV_STEP = 0.5;
+  G.govCount = s => {
+    let k = Math.max(0, G.myBases(s).length - 1);
+    for (const b of G.myBases(s)) { k += Math.floor(b.units.gov || 0); for (const q of Object.values(b.rq || {})) for (const it of q) if (it.u === 'gov') k += it.n - it.done; for (const g of b.sup || []) if (!g.uid) k += Math.floor(g.units.gov || 0); }
+    for (const m of s.moves) k += Math.floor((m.units && m.units.gov) || 0);
+    return k;
+  };
+  // price of the next n units of u (Governors climb one by one)
+  G.costN = (s, u, n) => {
+    const U = D.U[u]; n = Math.max(0, Math.floor(n));
+    if (u !== 'gov') return U.cost.map(c => c * n);
+    const k = G.govCount(s); let f = 0; for (let i = 0; i < n; i++) f += 1 + G.GOV_STEP * (k + i);
+    return U.cost.map(c => Math.round(c * f));
+  };
+  G.maxRecruit = (s, base, u) => {
+    const U = D.U[u]; let n = Infinity;
+    if (u === 'gov') { n = 0; while (n < 50 && G.costN(s, u, n + 1).every((c, i) => c <= base.res[i])) n++; }
+    else U.cost.forEach((c, i) => { if (c > 0) n = Math.min(n, Math.floor(base.res[i] / c)); });
+    n = Math.min(n, Math.floor((G.popCap(base) - G.popUsed(s, base)) / U.pop));
+    return Math.max(0, isFinite(n) ? n : 0);
+  };
+  G.recruit = (s, baseId, u, n, now) => {
+    G.advance(s, now);
+    const base = G.base(s, baseId), U = D.U[u];
+    n = Math.floor(n);
+    if (!G.uAvail(base, u)) return { ok: false, why: 'req' };
+    if (!(n >= 1)) return { ok: false, why: 'num' };
+    if (n > G.maxRecruit(s, base, u)) {
+      const popFree = Math.floor((G.popCap(base) - G.popUsed(s, base)) / U.pop);
+      return { ok: false, why: n > popFree ? 'pop' : 'res' };
+    }
+    const paid = G.costN(s, u, n);
+    paid.forEach((c, i) => base.res[i] -= c);
+    const q = base.rq[U.bld], last = q[q.length - 1];
+    const start = last ? last.start + last.per * last.n : now;
+    q.push({ u, n, done: 0, per: G.uTime(u, base), start, paid });
+    return { ok: true };
+  };
+  G.cancelRecruit = (s, baseId, k, now) => {
+    G.advance(s, now);
+    const base = G.base(s, baseId), q = base.rq[k];
+    if (!q || !q.length) return { ok: false };
+    const it = q[q.length - 1];
+    const back = left => (it.paid ? it.paid.map(c => Math.floor(c * left / it.n)) : D.U[it.u].cost.map(c => c * left));
+    if (q.length === 1) { addRes(base, back(it.n - it.done)); q.pop(); }
+    else { addRes(base, back(it.n)); q.pop(); }
+    return { ok: true };
+  };
+
+  // ---------- movements
+  // spooked caravans: sl = [from, until, f] — between from and until the caravan moves f times slower
+  G.SPY_SLOW = 2;
+  const warp = (sl, t) => !sl || t <= sl[0] ? t : t <= sl[1] ? sl[0] + (t - sl[0]) / sl[2] : t - (sl[1] - sl[0]) * (1 - 1 / sl[2]);
+  const unwarp = (sl, p) => { if (!sl || p <= sl[0]) return p; const pe = sl[0] + (sl[1] - sl[0]) / sl[2]; return p <= pe ? sl[0] + (p - sl[0]) * sl[2] : p + (sl[1] - sl[0]) * (1 - 1 / sl[2]); };
+  G.warp = warp; G.unwarp = unwarp;
+  G.slowLost = sl => sl ? (sl[1] - sl[0]) * (1 - 1 / sl[2]) : 0;
+  G.movePos = (m, t) => pointAt(m.pts, (warp(m.sl, t) - warp(m.sl, m.legT0)) / m.spd);
+  G.cvPos = (c, t) => pointAt(c.pts, (warp(c.sl, t) - warp(c.sl, c.t0)) / c.spd);
+  G.cv = (s, id) => s.cvs.find(c => c.id === id);
+  // a caravan on the map gets spooked: the rest of its current leg (to the city, or home) takes f times as long; once per leg
+  G.slowCv = (c, ts, f) => {
+    if (!c || c.sl || c.ccv || !(f > 1)) return false;
+    let end = c.t1;
+    if (c.remote && !c.back) { const city = c.t0 + (c.L / 2) * c.spd; if (city > ts) end = city; }
+    if (!(end > ts)) return false;
+    c.sl = [ts, ts + (end - ts) * f, f];
+    c.t1 += G.slowLost(c.sl);
+    return true;
+  };
+  G.isSlow = (c, t) => !!(c && c.sl && t < c.sl[1]);
+  G.intercept = (from, spd, cv, now) => {
+    for (let t = now + 1; t <= cv.t1; t += 2) {
+      const p = G.cvPos(cv, t);
+      if (dist(from, p) * spd <= t - now) return { t, p };
+    }
+    return null;
+  };
+  // bandit ambushes on the roads are off: in the online game only players threaten caravans
+  G.AMBUSH = false;
+  function rollAmbush(s, segs, spd, t0) {
+    const ev = [];
+    if (!G.AMBUSH) return ev;
+    if (t0 - s.start < 600) return ev;
+    for (const g of segs) {
+      if (g.d <= 0) continue;
+      if (rnd(s) < g.d * 0.11) ev.push({ t: t0 + (g.a + (g.b - g.a) * (0.2 + 0.6 * rnd(s))) * spd, d: g.d, done: false });
+    }
+    return ev;
+  }
+  function checkUnits(base, units) {
+    let any = false;
+    for (const u in units) {
+      const n = units[u]; if (!n) continue;
+      if (!(n > 0) || n !== Math.floor(n) || n > Math.floor(base.units[u] || 0)) return 'units';
+      any = true;
+    }
+    return any ? null : 'none';
+  }
+  const takeUnits = (base, units) => { for (const u in units) base.units[u] = (base.units[u] || 0) - units[u]; };
+  const growth = s => Math.min(3, 1 + (s.t - s.start) / 3600 * 0.15);
+  function bandits(s, A) {
+    const raider = Math.floor(A * 0.45 / 120);
+    return clean({ raider, axe: Math.max(1, Math.round((A - raider * 120) / 40)) });
+  }
+
+  // trade
+  G.planTrade = (s, baseId, c, units, cargo, gold) => {
+    const base = G.base(s, baseId);
+    units = clean(Object.assign({}, units)); cargo = clean(Object.assign({}, cargo)); gold = Math.max(0, Math.floor(gold || 0));
+    const out = { ok: false, cap: G.cargoCap(units), used: Object.values(cargo).reduce((a, x) => a + x, 0) };
+    const e = checkUnits(base, units);
+    if (e) return Object.assign(out, { err: e === 'none' ? 'noUnits' : 'units' });
+    if (!Object.keys(units).some(u => D.U[u].pack)) return Object.assign(out, { err: 'noPack' });
+    for (const g in cargo) if (cargo[g] > (base.goods[g] || 0)) return Object.assign(out, { err: 'goods' });
+    if (out.used > out.cap) return Object.assign(out, { err: 'cap' });
+    if (gold > base.res[2]) return Object.assign(out, { err: 'gold' });
+    if (G.activeTrades(s, base) >= G.tradeSlots(base)) return Object.assign(out, { err: 'slots' });
+    const path = G.pathToCity(base, c), spd = G.speed(units) * G.TRADE_SPD * (1 - G.PERK.cvspd);
+    const danger = G.segsDng(path.segs);
+    let est = 0; for (const g in cargo) est += G.sellValue(s, c, g, cargo[g]);
+    est *= G.dng(danger).sell;
+    return Object.assign(out, { ok: true, path, spd, oneWay: path.L * spd, danger, est, units, cargo, gold });
+  };
+  // a caravan's shopping list: { key: amount } in the order the player filled it (a lone key from older saves = as much as fits)
+  G.buyList = buy => {
+    if (!buy) return [];
+    if (typeof buy === 'string') return [[buy, Infinity]];
+    return Object.keys(buy).map(k => [k, Math.floor(+buy[k] || 0)]).filter(([k, q]) => q > 0 && (G.isRes(k) || D.GOODS[k]));
+  };
+  G.sendTrade = (s, baseId, c, units, cargo, gold, buy, now) => {
+    G.advance(s, now);
+    const p = G.planTrade(s, baseId, c, units, cargo, gold);
+    if (!p.ok) return p;
+    const base = G.base(s, baseId);
+    takeUnits(base, p.units);
+    for (const g in p.cargo) { base.goods[g] -= p.cargo[g]; if (base.goods[g] <= 0) delete base.goods[g]; }
+    base.res[2] -= p.gold;
+    s.moves.push({ id: s.nid++, kind: 'trade', home: baseId, tgt: { t: 'city', id: c }, units: p.units, cargo: p.cargo, gold: p.gold, buy: typeof buy === 'string' ? buy : (G.buyList(buy).length ? Object.fromEntries(G.buyList(buy)) : null),
+      path: p.path.pts, segs: p.path.segs, L: p.path.L, pts: p.path.pts, spd: p.spd, legT0: now, t0: now, t1: now + p.oneWay, t2: null, phase: 'out', amb: rollAmbush(s, p.path.segs, p.spd, now), dng: p.danger });
+    s.stats.trades++;
+    const mv = s.moves[s.moves.length - 1];
+    led(s, mv, { t0: now, home: baseId, city: c, dng: mvDng(mv), out: Object.assign({}, p.cargo), gold0: p.gold, units: snap(p.units), st: 'road' });
+    return { ok: true };
+  };
+  // ---------- caravan ledger: the last 40 trade trips
+  function led(s, m, patch) {
+    if (!m) return null;
+    s.ledger = s.ledger || [];
+    let e = s.ledger.find(x => x.id === m.id && x.t0 === (patch.t0 || m.t0));
+    if (!e) { if (!patch.t0) return null; e = { id: m.id, hits: [] }; s.ledger.unshift(e); if (s.ledger.length > 40) s.ledger.length = 40; }
+    Object.assign(e, patch);
+    return e;
+  }
+  G.ledger = s => s.ledger || [];
+
+  const hitErr = o => (o && o.uid && G.hooks.canHit ? G.hooks.canHit(o.uid) : null);
+  function march(s, m, o) {
+    if (!o || !o.uid) return;
+    m.pvp = o.uid;
+    outbox(s, { type: 'march', mid: m.id, to: o.uid, kind: m.kind, action: m.action || null, tb: o.bid != null ? o.bid : null, tc: o.mid != null ? o.mid : null, from: m.home, t0: m.t0, t1: m.t1 });
+  }
+  // spy
+  G.planSpy = (s, baseId, tgt, n, now) => {
+    const base = G.base(s, baseId);
+    n = Math.floor(n || 0);
+    if (n < 1) return { ok: false, err: 'noUnits' };
+    if (n > Math.floor(base.units.spy || 0)) return { ok: false, err: 'units' };
+    const spd = D.U.spy.spd;
+    if (tgt.t === 'cv') {
+      const cv = G.cv(s, tgt.id); if (!cv) return { ok: false, err: 'gone' };
+      const hx = hitErr(cv); if (hx) return { ok: false, err: hx };
+      const ic = G.intercept(base.xy, spd, cv, now); if (!ic) return { ok: false, err: 'late' };
+      return { ok: true, t1: ic.t, p: ic.p, spd, n };
+    }
+    const tb = G.base(s, tgt.id);
+    if (!tb || tb.owner === 'me') return { ok: false, err: 'gone' };
+    const hx = hitErr(tb); if (hx) return { ok: false, err: hx };
+    return { ok: true, t1: now + dist(base.xy, tb.xy) * spd, p: tb.xy, spd, n };
+  };
+  G.sendSpy = (s, baseId, tgt, n, now) => {
+    G.advance(s, now);
+    const p = G.planSpy(s, baseId, tgt, n, now); if (!p.ok) return p;
+    const base = G.base(s, baseId);
+    takeUnits(base, { spy: p.n });
+    const m = { id: s.nid++, kind: 'spy', home: baseId, tgt, units: { spy: p.n }, pts: [base.xy, p.p], spd: p.spd, legT0: now, t0: now, t1: p.t1, t2: null, phase: 'out', amb: [] };
+    s.moves.push(m);
+    s.stats.spies++;
+    return { ok: true };
+  };
+
+  // attack: raid / hijack / conquer
+  G.planAttack = (s, baseId, tgt, units, action, now) => {
+    const base = G.base(s, baseId);
+    units = clean(Object.assign({}, units));
+    const e = checkUnits(base, units);
+    if (e) return { ok: false, err: e === 'none' ? 'noUnits' : 'units' };
+    if (Object.keys(units).some(u => D.U[u].pack || u === 'spy')) return { ok: false, err: 'units' };
+    const A = G.attack(units);
+    if (A <= 0) return { ok: false, err: 'noAtt' };
+    if (action === 'hijack' && !(units.leader > 0)) return { ok: false, err: 'needLeader' };
+    if (action === 'conquer' && !(units.gov > 0)) return { ok: false, err: 'needGov' };
+    if (tgt.t === 'cv' && (units.ram > 0 || units.cat > 0)) return { ok: false, err: 'siegeCv' };
+    if (tgt.t === 'cv') { const cc = G.cv(s, tgt.id); if (cc && cc.ccv && action === 'hijack') return { ok: false, err: 'ccvRaid' }; if (cc && cc.ccv && G.hooks.myClan && G.hooks.myClan() === cc.ccvCid) return { ok: false, err: 'ownClanCv' }; }
+    const spd = G.speed(units) * G.ATK_SPD, carry = G.carry(units);
+    if (tgt.t === 'cv') {
+      const cv = G.cv(s, tgt.id); if (!cv) return { ok: false, err: 'gone' };
+      const hx = hitErr(cv); if (hx) return { ok: false, err: hx };
+      // caravans can be raided or hijacked without spying first; a spy only shows what is inside and slows it down
+      const ic = G.intercept(base.xy, spd, cv, now); if (!ic) return { ok: false, err: 'late', A, carry, spd };
+      return { ok: true, t1: ic.t, p: ic.p, spd, A, carry, units };
+    }
+    const tb = G.base(s, tgt.id);
+    if (!tb || tb.owner === 'me') return { ok: false, err: 'gone' };
+    const hx = hitErr(tb); if (hx) return { ok: false, err: hx };
+    if (action === 'conquer' && tb.lastBase) return { ok: false, err: 'lastBase' };
+    const t1 = now + dist(base.xy, tb.xy) * spd;
+    return { ok: true, t1, p: tb.xy, spd, A, carry, units, morale: G.moraleVs(s, tb), night: G.nightF(tb, t1) };
+  };
+  G.sendAttack = (s, baseId, tgt, units, action, now, catK, lp) => {
+    G.advance(s, now);
+    const p = G.planAttack(s, baseId, tgt, units, action, now); if (!p.ok) return p;
+    const base = G.base(s, baseId);
+    takeUnits(base, p.units);
+    const m = { id: s.nid++, kind: 'atk', action, home: baseId, tgt, units: p.units, pts: [base.xy, p.p], spd: p.spd, legT0: now, t0: now, t1: p.t1, t2: null, phase: 'out', amb: [], loot: { res: [0, 0, 0], goods: {} } };
+    if (p.units.cat > 0 && tgt.t === 'base') m.catK = G.CAT_TARGETS.includes(catK) ? catK : 'main';
+    if (tgt.t === 'base' && (lp === 0 || lp === 1 || lp === 2)) m.lp = lp;
+    if (tgt.t === 'cv') { const cv0 = G.cv(s, tgt.id); if (cv0 && cv0.remote) m.cvrc = cv0.rc || 0; }
+    s.moves.push(m);
+    march(s, m, tgt.t === 'cv' ? G.cv(s, tgt.id) : G.base(s, tgt.id));
+    if (s.prot && tgt.t !== 'city') { const o = tgt.t === 'cv' ? G.cv(s, tgt.id) : G.base(s, tgt.id); if (o && o.uid) s.prot = 0; }
+    return { ok: true };
+  };
+
+  G.GOV_MIN = 20; G.GOV_MAX = 35;
+  G.govDrop = r => (G.GOV_MIN + r * (G.GOV_MAX - G.GOV_MIN)) * (1 + G.PERK.conq);
+
+  // attack waves: several attacks on one target that march together (at the pace of the slowest wave)
+  // and hit one after another, WAVE_GAP seconds apart (a few milliseconds)
+  G.WAVE_GAP = 0.001;
+  G.planWaves = (s, baseId, tgt, waves, action, now) => {
+    const base = G.base(s, baseId);
+    waves = (waves || []).map(w => clean(Object.assign({}, w))).filter(w => Object.keys(w).length);
+    if (!waves.length) return { ok: false, err: 'noUnits' };
+    const tot = {}; for (const w of waves) for (const u in w) tot[u] = (tot[u] || 0) + w[u];
+    const e = checkUnits(base, tot); if (e) return { ok: false, err: e === 'none' ? 'noUnits' : 'units' };
+    const key = action === 'conquer' ? 'gov' : action === 'hijack' ? 'leader' : null;
+    if (key && !(tot[key] > 0)) return { ok: false, err: key === 'gov' ? 'needGov' : 'needLeader' };
+    const plans = [];
+    for (let i = 0; i < waves.length; i++) {
+      // a wave without a Governor (or caravan leader) is a clearing attack
+      const a = key && !(waves[i][key] > 0) ? 'raid' : action;
+      const p = G.planAttack(s, baseId, tgt, waves[i], a, now);
+      if (!p.ok) return Object.assign({}, p, { wave: i + 1 });
+      plans.push(Object.assign(p, { action: a }));
+    }
+    const spd = Math.max(...plans.map(p => p.spd));
+    let t1, pt;
+    if (tgt.t === 'cv') { const ic = G.intercept(base.xy, spd, G.cv(s, tgt.id), now); if (!ic) return { ok: false, err: 'late' }; t1 = ic.t; pt = ic.p; }
+    else { const tb = G.base(s, tgt.id); t1 = now + dist(base.xy, tb.xy) * spd; pt = tb.xy; }
+    const A = plans.reduce((x, p) => x + p.A, 0), carry = plans.reduce((x, p) => x + p.carry, 0);
+    return { ok: true, n: waves.length, waves: plans, spd, t1, tLast: t1 + (waves.length - 1) * G.WAVE_GAP, p: pt, A, carry, tot };
+  };
+  G.sendWaves = (s, baseId, tgt, waves, action, now, catK, lp) => {
+    G.advance(s, now);
+    const P = G.planWaves(s, baseId, tgt, waves, action, now); if (!P.ok) return P;
+    if (P.n === 1) return G.sendAttack(s, baseId, tgt, P.waves[0].units, P.waves[0].action, now, catK, lp);
+    const base = G.base(s, baseId), obj = tgt.t === 'cv' ? G.cv(s, tgt.id) : G.base(s, tgt.id), grp = s.nid;
+    P.waves.forEach((p, i) => {
+      takeUnits(base, p.units);
+      const m = { id: s.nid++, kind: 'atk', action: p.action, home: baseId, tgt, units: p.units, pts: [base.xy, P.p], spd: P.spd, legT0: now, t0: now, t1: P.t1 + i * G.WAVE_GAP, t2: null, phase: 'out', amb: [], loot: { res: [0, 0, 0], goods: {} }, wv: [i + 1, P.n, grp] };
+      if (p.units.cat > 0 && tgt.t === 'base') m.catK = G.CAT_TARGETS.includes(catK) ? catK : 'main';
+      if (tgt.t === 'base' && (lp === 0 || lp === 1 || lp === 2)) m.lp = lp;
+      if (tgt.t === 'cv' && obj && obj.remote) m.cvrc = obj.rc || 0;
+      s.moves.push(m);
+      march(s, m, obj);
+    });
+    if (s.prot && tgt.t !== 'city' && obj && obj.uid) s.prot = 0;
+    return { ok: true, n: P.n };
+  };
+
+  // cancel: within CANCEL_S seconds of leaving, a caravan or army turns round and walks back the stretch it covered
+  G.CANCEL_S = 120;
+  G.canCancel = (m, now) => !!m && m.phase === 'out' && (m.kind === 'trade' || m.kind === 'atk' || m.kind === 'spy') && now - m.t0 <= G.CANCEL_S && now < m.t1;
+  G.canRecall = (m, now) => !!m && m.kind === 'trade' && m.phase === 'out' && now < m.t1;
+  G.recallTrade = (s, id, now) => {
+    G.advance(s, now);
+    const m = s.moves.find(x => x.id === id);
+    if (!G.canRecall(m, now)) return { ok: false, err: 'noRecall' };
+    const dd = (warp(m.sl, now) - warp(m.sl, m.legT0)) / m.spd, cur = G.movePos(m, now);
+    const passed = [m.pts[0]]; let cum = 0;
+    for (let i = 1; i < m.pts.length; i++) { const L = dist(m.pts[i - 1], m.pts[i]); if (cum + L < dd) { passed.push(m.pts[i]); cum += L; } else break; }
+    m.spd = G.speed(m.units) * kindSpd('trade') || m.spd;
+    m.pts = [cur].concat(passed.reverse());
+    m.legT0 = now; m.t2 = now + Math.max(1, dd * m.spd); m.phase = 'back'; m.amb = []; m.recalled = now; delete m.sl;
+    led(s, m, { st: 'recalled', tR: now });
+    return { ok: true, back: m.t2 - now };
+  };
+  G.cancelMove = (s, id, now) => {
+    G.advance(s, now);
+    const m = s.moves.find(x => x.id === id);
+    if (!G.canCancel(m, now)) return { ok: false, err: 'noCancel' };
+    const dd = (warp(m.sl, now) - warp(m.sl, m.legT0)) / m.spd, el = m.sl ? Math.max(0, dd * m.spd) : Math.max(0, now - m.t0), cur = G.movePos(m, now);
+    const passed = [m.pts[0]]; let cum = 0;
+    for (let i = 1; i < m.pts.length; i++) { const L = dist(m.pts[i - 1], m.pts[i]); if (cum + L < dd) { passed.push(m.pts[i]); cum += L; } else break; }
+    m.pts = [cur].concat(passed.reverse());
+    m.legT0 = now; m.t2 = now + el; m.phase = 'back'; m.amb = []; m.cancelled = true; if (m.kind === 'trade') m.recalled = now; delete m.sl;
+    if (m.kind === 'trade' && s.stats.trades > 0) s.stats.trades--;
+    if (m.kind === 'trade' && s.ledger) s.ledger = s.ledger.filter(x => !(x.id === m.id && x.t0 === m.t0));
+    if (m.kind === 'spy' && s.stats.spies > 0) s.stats.spies--;
+    if (m.action === 'ship' && m.ship) { m.loot = { res: m.ship.map(x => Math.floor(x || 0)), goods: {} }; m.ship = null; }
+    if (m.pvp) { outbox(s, { type: 'unmarch', mid: m.id }); delete m.pvp; }
+    return { ok: true, back: el };
+  };
+
+  // ---------- siege: rams knock the wall down, catapults a chosen building (levels fall one by one, each costs more machines)
+  const SIEGE_MIN = { main: 1, farm: 1, lumber: 1, inn: 1, store: 1, dorm: 1, treasury: 0 };
+  G.SIEGE_MIN = SIEGE_MIN;
+  function knock(n, lvl, per, min) { let d = 0; n = Math.floor(n || 0); while (lvl - d > (min || 0)) { const c = per(lvl - d); if (n < c) break; n -= c; d++; } return d; }
+  const RAM_PER = l => 2 + l, CAT_PER = l => 2 + Math.ceil(l * 0.8);
+  G.ramPre = (rams, wall) => knock(Math.floor((rams || 0) / 2), wall, RAM_PER);
+  G.ramDrop = (rams, wall) => knock(rams, wall, RAM_PER);
+  G.catDrop = (cats, lvl, k) => knock(cats, lvl, CAT_PER, SIEGE_MIN[k] || 0);
+  G.CAT_TARGETS = ['main', 'barracks', 'stable', 'lumber', 'market', 'store', 'treasury', 'farm', 'inn', 'dorm', 'spies', 'divan', 'wall'];
+  // lower a building; queued upgrades of it slide down with it
+  function lowerB(b, k, to) {
+    const from = b.b[k] || 0; if (to >= from) return;
+    b.b[k] = to;
+    if (b.bq) for (const q of b.bq) if (q.k === k) q.l = Math.max(to + 1, q.l - (from - to));
+  }
+
+  // ---------- clan caravans: what a member puts in and what comes back
+  G.ccvTake = (s, baseId, units, goods) => {
+    const b = G.base(s, baseId); if (!b || b.owner !== 'me') return { ok: false, err: 'gone' };
+    units = clean(Object.assign({}, units || {})); goods = Object.assign({}, goods || {});
+    for (const u in units) if (!(D.U[u].pack || D.MIL.includes(u)) || units[u] > Math.floor(b.units[u] || 0)) return { ok: false, err: 'units' };
+    for (const g in goods) { goods[g] = Math.floor(goods[g] || 0); if (goods[g] <= 0) delete goods[g]; else if (!D.GOODS[g] || goods[g] > Math.floor(b.goods[g] || 0)) return { ok: false, err: 'goods' }; }
+    if (!Object.keys(units).length && !Object.keys(goods).length) return { ok: false, err: 'noUnits' };
+    takeUnits(b, units);
+    for (const g in goods) { b.goods[g] -= goods[g]; if (b.goods[g] <= 0) delete b.goods[g]; }
+    return { ok: true, units, goods };
+  };
+  // a member's share of a clan convoy is sold at the city at that member's own prices
+  G.convoySell = (s, c, goods, dng) => {
+    if (!D.CITIES[c]) return { rev: 0, sold: {} };
+    const sb = G.repSell(s, c) * G.dng(dng).sell, sold = {}; let rev = 0;
+    for (const g in goods) { const q = Math.floor(goods[g] || 0); if (q > 0 && D.GOODS[g]) { const v = G.sellValue(s, c, g, q) * sb; s.press[c][g] += q; rev += v; sold[g] = { q, v: Math.round(v) }; } }
+    rev = Math.round(rev);
+    if (rev > 0) { s.stats.profit = (s.stats.profit || 0) + rev; s.stats.tradeDone = (s.stats.tradeDone || 0) + 1; addRep(s, c, 2); }
+    return { rev, sold };
+  };
+  G.ccvGive = (s, units, goods) => {
+    const b = G.base(s, s.cur) && G.base(s, s.cur).owner === 'me' ? G.base(s, s.cur) : G.myBases(s)[0]; if (!b) return null;
+    for (const u in units || {}) { const n = Math.floor(units[u] || 0); if (n > 0 && D.U[u]) b.units[u] = (b.units[u] || 0) + n; }
+    if (goods) addGoodsFree(b, goods);
+    return b;
+  };
+
+  // ---------- combat
+  function combat(s, att, def, wall, baseDef, mor, dm) { return combatCore(att, def, wall, baseDef, x => sround(s, x), mor, dm); }
+  // night bonus: an attack that reaches another player's village between 00:00 and 08:00 (Turkey time) meets double defence
+  G.NIGHT = { from: 0, to: 8, f: 2, tz: 3 };
+  G.isNight = t => { const h = (((+t || 0) / 3600 + G.NIGHT.tz) % 24 + 24) % 24; return h >= G.NIGHT.from && h < G.NIGHT.to; };
+  G.nightF = (obj, t) => (obj && obj.uid && obj.owner === 'pl' && G.isNight(t) ? G.NIGHT.f : 1);
+  // Tribal Wars morale: attack strength × (3 × defender points / attacker points + 0.3), between 30% and 100%
+  G.MORALE = true;
+  G.morale = (ap, dp) => (!G.MORALE ? 1 : Math.max(0.3, Math.min(1, 3 * Math.max(0, dp || 0) / Math.max(1, ap || 1) + 0.3)));
+  // morale against one of my targets: only against other players' villages (bandits and caravans fight at 100%)
+  G.moraleVs = (s, obj) => (obj && obj.uid && obj.owner === 'pl' ? G.morale(G.points(s), obj.ppts != null ? obj.ppts : obj.pts) : 1);
+  // the same battle without randomness, for the simulator
+  G.simulate = (att, def, wall, isCv, mor, dm) => {
+    wall = Math.max(0, Math.floor(wall || 0));
+    if (!isCv && att.ram > 0) wall -= G.ramPre(att.ram, wall);
+    const r = combatCore(att, def, wall, isCv ? 0 : 20 * (1 + wall), Math.round, mor, isCv ? 1 : dm);
+    r.wallUsed = wall; r.sh = (() => { let A = 0; const ac = { i: 0, c: 0, a: 0 }; for (const u in att) { const n = att[u] || 0, U = D.U[u]; if (!n || !U.att) continue; ac[U.cls] += U.att * n; A += U.att * n; } return A > 0 ? { i: ac.i / A, c: ac.c / A, a: ac.a / A } : null; })();
+    if (r.win !== 'att' && r.A > 0) {
+      const f = r.D / r.A * 1.01; r.need = {};
+      for (const u in att) if (att[u] > 0 && D.U[u].att > 0) r.need[u] = Math.ceil(att[u] * f);
+    }
+    return r;
+  };
+  function combatCore(att, def, wall, baseDef, rr, mor, dm) {
+    let A = 0; const ac = { i: 0, c: 0, a: 0 };
+    for (const u in att) { const n = att[u] || 0, U = D.U[u]; if (!n || !U.att) continue; ac[U.cls] += U.att * n; A += U.att * n; }
+    const sh = A > 0 ? { i: ac.i / A, c: ac.c / A, a: ac.a / A } : { i: 1, c: 0, a: 0 };
+    if (mor != null && mor < 1) A *= mor;
+    let Dd = 0;
+    for (const u in def) { const n = Math.floor(def[u] || 0); if (!n) continue; const d = D.U[u].def; Dd += n * (d[0] * sh.i + d[1] * sh.c + d[2] * sh.a); }
+    Dd = (Dd * (1 + 0.05 * wall) + baseDef) * (dm > 1 ? dm : 1);
+    const r = { A: Math.round(A), D: Math.round(Dd), attLoss: {}, defLoss: {} };
+    if (A > Dd) {
+      r.win = 'att'; const k = Math.pow(Dd / A, 1.5);
+      for (const u in att) r.attLoss[u] = Math.min(att[u], rr(att[u] * k));
+      for (const u in def) r.defLoss[u] = Math.floor(def[u] || 0);
+    } else {
+      r.win = 'def'; const k = Dd > 0 ? Math.pow(A / Dd, 1.5) : 0;
+      for (const u in att) r.attLoss[u] = att[u];
+      for (const u in def) { const n = Math.floor(def[u] || 0); r.defLoss[u] = Math.min(n, rr(n * k)); }
+    }
+    return r;
+  }
+  const snap = units => { const o = {}; for (const u in units) { const n = Math.floor(units[u] || 0); if (n > 0) o[u] = n; } return o; };
+  function applyLoss(units, loss) { for (const u in loss) units[u] = Math.max(0, Math.floor(units[u] || 0) - loss[u]); return clean(units); }
+  // loot: the chosen resource first (if any), then the rest in equal shares
+  function lootRes(res, C, pri) {
+    const take = [0, 0, 0], avail = res.map(x => Math.floor(Math.max(0, x)));
+    let left = Math.floor(C);
+    if (pri === 0 || pri === 1 || pri === 2) { const t = Math.min(avail[pri], left); take[pri] = t; left -= t; }
+    for (let it = 0; it < 4 && left > 0; it++) {
+      const open = [0, 1, 2].filter(i => avail[i] - take[i] > 0);
+      if (!open.length) break;
+      const share = Math.max(1, Math.floor(left / open.length));
+      for (const i of open) { const t = Math.min(share, avail[i] - take[i], left); take[i] += t; left -= t; }
+    }
+    return take;
+  }
+  function lootGoods(cargo, C) {
+    const total = Object.values(cargo).reduce((a, x) => a + x, 0), take = {};
+    if (total <= 0 || C <= 0) return take;
+    const f = Math.min(1, C / total);
+    for (const g in cargo) { const q = Math.floor(cargo[g] * f); if (q > 0) { take[g] = q; cargo[g] -= q; if (cargo[g] <= 0) delete cargo[g]; } }
+    return take;
+  }
+  const addGoodsObj = (o, g2) => { for (const g in g2) o[g] = (o[g] || 0) + g2[g]; };
+
+  function goBack(s, m) {
+    if (!Object.keys(clean(m.units)).length) { s.moves.splice(s.moves.indexOf(m), 1); return; }
+    m.spd = G.speed(m.units) * kindSpd(m.kind) || m.spd;
+    delete m.sl;
+    if (m.kind === 'trade') {
+      m.pts = m.path.slice().reverse(); m.legT0 = s.t; m.t2 = s.t + m.L * m.spd;
+      m.amb = rollAmbush(s, revSegs(m.segs, m.L), m.spd, s.t);
+    } else {
+      const a = m.pts[m.pts.length - 1], b = m.pts[0];
+      m.pts = [a, b]; m.legT0 = s.t; m.t2 = s.t + Math.max(1, dist(a, b) * m.spd); m.amb = [];
+    }
+    m.phase = 'back';
+  }
+
+  function moveEvent(s, m) {
+    if (m.phase === 'out') {
+      const a = m.amb.filter(x => !x.done && x.t <= m.t1).sort((x, y) => x.t - y.t)[0];
+      if (a && a.t <= s.t + 1e-6) return ambush(s, m, a);
+      if (m.kind === 'trade') return tradeArrive(s, m);
+      if (m.kind === 'spy') return spyArrive(s, m);
+      if (m.kind === 'atk' && m.action === 'sup') return supArrive(s, m);
+      if (m.kind === 'atk' && m.action === 'ship') return shipArrive(s, m);
+      if (m.kind === 'atk') return atkArrive(s, m);
+      if (m.kind === 'raid') return raidArrive(s, m);
+    } else if (m.phase === 'back') {
+      const a = m.amb.filter(x => !x.done && x.t <= m.t2).sort((x, y) => x.t - y.t)[0];
+      if (a && a.t <= s.t + 1e-6) return ambush(s, m, a);
+      return returnHome(s, m);
+    }
+  }
+  function ambush(s, m, a) {
+    a.done = true;
+    let value = m.gold || 0; for (const g in m.cargo) value += m.cargo[g] * D.GOODS[g];
+    const A = (40 + 70 * a.d + value * 0.02) * (0.6 + 0.8 * rnd(s)) * growth(s);
+    const band = bandits(s, A);
+    const before = snap(m.units), cargoBefore = Object.assign({}, m.cargo);
+    const r = combat(s, band, m.units, 0, 0);
+    let lootG = {}, lootGold = 0;
+    if (r.win === 'att') {
+      for (const u in m.units) if (D.U[u].pack) r.defLoss[u] = sround(s, m.units[u] * 0.3);
+      applyLoss(m.units, r.defLoss);
+      const surv = applyLoss(Object.assign({}, band), r.attLoss);
+      let C = G.carry(surv);
+      lootG = lootGoods(m.cargo, C);
+      C -= Object.values(lootG).reduce((x, y) => x + y, 0);
+      lootGold = Math.min(m.gold || 0, Math.max(0, Math.floor(C)));
+      m.gold = (m.gold || 0) - lootGold;
+    } else {
+      for (const u in m.units) if (D.U[u].pack) r.defLoss[u] = sround(s, (r.defLoss[u] || 0) * 0.5);
+      applyLoss(m.units, r.defLoss);
+    }
+    report(s, { type: 'ambush', home: m.home, win: r.win === 'def', A: r.A, D: r.D, band, bandLoss: r.attLoss, mine: before, mineLoss: r.defLoss, lootG, lootGold, city: m.tgt.id, cargoBefore });
+    if (!Object.keys(clean(m.units)).length) s.moves.splice(s.moves.indexOf(m), 1);
+  }
+
+  function tradeArrive(s, m) {
+    const c = m.tgt.id; let rev = 0; const sold = {};
+    let order = null;
+    const o = G.orderFor(s, c);
+    if (o && (m.cargo[o.g] || 0) >= o.q) {
+      const k = G.orderBonus(s, c);
+      m.cargo[o.g] -= o.q; if (m.cargo[o.g] <= 0) delete m.cargo[o.g];
+      order = { g: o.g, q: o.q, gold: Math.round(o.gold * k), res: o.res.map(x => Math.round(x * k)) };
+      m.rcargo = [(m.rcargo ? m.rcargo[0] : 0) + order.res[0], (m.rcargo ? m.rcargo[1] : 0) + order.res[1], 0];
+      s.orders = s.orders.filter(x => x !== o);
+      s.nextOrder = s.t + 1800;
+      s.stats.orders = (s.stats.orders || 0) + 1;
+      addRep(s, c, o.rep);
+    }
+    let big = null;
+    const bo = G.bigFor(s, c);
+    if (bo && (m.cargo[bo.g] || 0) > 0) {
+      const k = G.orderBonus(s, c), d = Math.min(Math.floor(m.cargo[bo.g]), bo.q - bo.got), pay = Math.round(d * bo.per * k);
+      m.cargo[bo.g] -= d; if (m.cargo[bo.g] <= 0) delete m.cargo[bo.g];
+      bo.got += d;
+      big = { g: bo.g, d, pay, got: bo.got, q: bo.q, done: bo.got >= bo.q };
+      if (big.done) {
+        big.gold = Math.round(bo.gold * k); big.res = bo.res.map(x => Math.round(x * k));
+        m.rcargo = [(m.rcargo ? m.rcargo[0] : 0) + big.res[0], (m.rcargo ? m.rcargo[1] : 0) + big.res[1], 0];
+        s.big = s.big.filter(x => x !== bo); s.nextBig = s.t + G.BIG_GAP;
+        s.stats.bigOrders = (s.stats.bigOrders || 0) + 1;
+        addRep(s, c, bo.rep);
+      }
+    }
+    const dk = G.dng(mvDng(m)).sell, sb = G.repSell(s, c) * dk;
+    for (const g in m.cargo) {
+      const q = Math.floor(m.cargo[g]);
+      if (q > 0) { const v = G.sellValue(s, c, g, q) * sb; s.press[c][g] += q; rev += v; sold[g] = { q, v: Math.round(v) }; }
+    }
+    m.cargo = {};
+    let gold = (m.gold || 0) + rev + (order ? order.gold : 0) + (big ? big.pay + (big.gold || 0) : 0), bought = null, spent = 0;
+    const cap = G.cargoCap(m.units);
+    // what to buy: several goods/resources, each up to the amount asked (older saves: one key = as much as fits)
+    const want = G.buyList(m.buy), got = [];
+    let room = cap;
+    for (const [k, w] of want) {
+      if (room <= 0 || gold <= 0) break;
+      if (G.isRes(k)) {
+        const i = +k[1], pr = G.rprice(s, c, i);
+        let q = Math.min(room, w, Math.floor(gold / pr));
+        while (q > 0 && rbuyCost(s, c, i, q) > gold) q = Math.floor(q * 0.97);
+        if (q > 0) { const cost = rbuyCost(s, c, i, q); rpressOf(s, c)[i] -= q; gold -= cost; spent += cost; room -= q; m.rcargo = m.rcargo || [0, 0, 0]; m.rcargo[i] += q; got.push({ r: i, q, cost: Math.round(cost) }); }
+      } else if (D.GOODS[k]) {
+        const bk = G.repBuy(s, c);
+        let q = Math.min(room, w, Math.floor(gold / (G.price(s, c, k) * bk)));
+        while (q > 0 && buyCost(s, c, k, q) * bk > gold) q = Math.floor(q * 0.97);
+        if (q > 0) { const cost = buyCost(s, c, k, q) * bk; s.press[c][k] -= q; gold -= cost; spent += cost; room -= q; m.cargo[k] = (m.cargo[k] || 0) + q; got.push({ g: k, q, cost: Math.round(cost) }); }
+      }
+    }
+    if (got.length) bought = got;
+    m.gold = Math.floor(gold);
+    s.stats.profit += Math.round(rev); s.stats.tradeDone = (s.stats.tradeDone || 0) + 1;
+    const lv0 = G.repLvl(s, c);
+    addRep(s, c, Math.max(1, Math.min(5, Math.round((rev + spent) / 150))));
+    const lv1 = G.repLvl(s, c);
+    report(s, { type: 'trade', home: m.home, city: c, sold, rev: Math.round(rev), bought, gold: m.gold, units: snap(m.units), order, big, repUp: lv1 > lv0 ? lv1 : 0, dng: mvDng(m) });
+    led(s, m, { st: 'back', tA: s.t, sold, rev: Math.round(rev) + (big ? big.pay + (big.gold || 0) : 0), order: order ? { g: order.g, q: order.q, gold: order.gold } : null, big, bought, spent: Math.round(spent) });
+    goBack(s, m);
+  }
+
+  // village spying: chance that n spies get past es defending spies
+  G.spyOdds = (n, es) => (n > 0 ? n / (n + es * 1.2 + 0.6) : 0);
+  function spyArrive(s, m) {
+    const isCv = m.tgt.t === 'cv';
+    const obj = isCv ? G.cv(s, m.tgt.id) : G.base(s, m.tgt.id);
+    if (!obj || (!isCv && obj.owner === 'me')) { report(s, { type: 'spy', home: m.home, tgt: m.tgt, ok: false, gone: true }); return goBack(s, m); }
+    const n = m.units.spy;
+    const es = isCv ? (obj.spies || 0) : Math.floor(obj.units.spy || 0);
+    // caravans: the road decides how strong each side's spies count, and the stronger side wins
+    const won = isCv ? G.spyCvWin(n, es, obj.dng) : rnd(s) < G.spyOdds(n, es);
+    if (won) {
+      let info;
+      if (isCv) {
+        const slowed = G.slowCv(obj, s.t, G.SPY_SLOW);
+        if (slowed && obj.uid) outbox(s, { type: 'hit', to: obj.uid, at: s.t, k: 'cvslow', mid: obj.mid, f: G.SPY_SLOW, from: m.home });
+        obj.rev = obj.t1;
+        info = { units: snap(obj.units), cargo: Object.assign({}, obj.cargo), loy: Math.floor(obj.loy), a: obj.a, b: obj.b, t1: obj.t1, name: obj.name, slow: G.isSlow(obj, s.t) ? obj.sl[1] : 0, slowNew: slowed, spies: es, dng: obj.dng || 0 };
+      } else {
+        info = { units: snap(obj.units), res: obj.res.map(Math.floor), wall: obj.b.wall, loy: Math.floor(obj.loy), b: Object.assign({}, obj.b), t: s.t };
+        if (obj.uid) { if (G.spyAwayOk(n, es)) info.away = snap(obj.away || {}); else info.awayHid = true; }
+        obj.intel = info;
+      }
+      report(s, { type: 'spy', home: m.home, tgt: m.tgt, ok: true, info, name: obj.name, pname: obj.pname || null });
+      goBack(s, m);
+    } else {
+      report(s, { type: 'spy', home: m.home, tgt: m.tgt, ok: false, lost: n, name: obj.name, pname: obj.pname || null, dng: isCv ? (obj.dng || 0) : null });
+      if (obj.uid) outbox(s, { type: 'hit', to: obj.uid, at: s.t, k: 'spyc', bid: obj.bid != null ? obj.bid : null, mid: obj.mid != null ? obj.mid : null, n, from: m.home });
+      s.moves.splice(s.moves.indexOf(m), 1);
+    }
+  }
+
+  function atkArrive(s, m) {
+    const isCv = m.tgt.t === 'cv';
+    const obj = isCv ? G.cv(s, m.tgt.id) : G.base(s, m.tgt.id);
+    if (m.pvp) { outbox(s, { type: 'unmarch', mid: m.id }); delete m.pvp; }
+    if (!obj || (!isCv && obj.owner === 'me')) { report(s, { type: 'atk', home: m.home, action: m.action, tgt: m.tgt, gone: true }); return goBack(s, m); }
+    if (isCv && obj.remote && m.cvrc != null && (obj.rc || 0) !== m.cvrc) { report(s, { type: 'atk', home: m.home, action: m.action, tgt: m.tgt, gone: true, turned: true, name: obj.name }); return goBack(s, m); }
+    const pvp = !!obj.uid, uid = obj.uid, bid = obj.bid, cmid = obj.mid, pname = obj.pname || null, loy0 = obj.loy;
+    const defUnits = pvp && !isCv ? DEFU(obj.units) : obj.units;
+    const mine = snap(m.units), theirs = snap(defUnits);
+    const wall0 = isCv ? 0 : obj.b.wall, pre = isCv ? 0 : G.ramPre(m.units.ram, wall0), wall = wall0 - pre;
+    const mor = isCv ? 1 : G.moraleVs(s, obj), nf = isCv ? 1 : G.nightF(obj, s.t);
+    const r = combat(s, m.units, defUnits, wall, isCv ? 0 : 20 * (1 + wall), mor, nf);
+    const rep = { type: 'atk', home: m.home, action: m.action, tgt: m.tgt, name: obj.name, pname, win: r.win === 'att', A: r.A, D: r.D, mine, mineLoss: r.attLoss, theirs, theirLoss: r.defLoss, wall, lootRes: null, lootG: null };
+    if (mor < 1) rep.morale = Math.round(mor * 100);
+    if (nf > 1) rep.night = nf;
+    if (isCv && r.win === 'att') for (const u in obj.units) if (D.U[u].pack) r.defLoss[u] = 0;
+    applyLoss(m.units, r.attLoss);
+    applyLoss(obj.units, r.defLoss);
+    if (!isCv) {
+      const wd = r.win === 'att' ? Math.max(pre, G.ramDrop(m.units.ram, wall0)) : pre;
+      if (m.units.ram > 0 || pre > 0 || (mine.ram || 0) > 0) { rep.wallFrom = wall0; rep.wallTo = wall0 - wd; if (wd > 0) lowerB(obj, 'wall', wall0 - wd); }
+      if (r.win === 'att' && m.catK && (mine.cat || 0) > 0) {
+        const k = m.catK, l0 = obj.b[k] || 0, cd = m.units.cat > 0 ? G.catDrop(m.units.cat, l0, k) : 0;
+        rep.catK = k; rep.catFrom = l0; rep.catTo = l0 - cd; if (cd > 0) lowerB(obj, k, l0 - cd);
+      }
+    }
+    if (r.win === 'att') {
+      if (isCv) {
+        let captured = false;
+        const cvAt = G.cvPos(obj, s.t), cvVic = obj.remote ? (obj.name || '') : (obj.name || ''), cvCity = obj.b || obj.a || null;
+        if (m.action === 'hijack' && m.units.leader > 0) {
+          let drop = 0; for (let i = 0; i < m.units.leader; i++) drop += 25 + rnd(s) * 15;
+          obj.loy -= drop; rep.loyFrom = Math.round(obj.loy + drop); rep.loyTo = Math.max(0, Math.round(obj.loy));
+          if (obj.loy <= 0) {
+            captured = true;
+            for (const u in obj.units) if (D.U[u].pack) m.units[u] = (m.units[u] || 0) + Math.floor(obj.units[u]);
+            addGoodsObj(m.loot.goods, obj.cargo); rep.lootG = Object.assign({}, obj.cargo);
+            rep.captured = snap(Object.fromEntries(Object.entries(obj.units).filter(([u]) => D.U[u].pack)));
+            m.units.leader -= 1; clean(m.units);
+            s.cvs.splice(s.cvs.indexOf(obj), 1);
+            s.stats.hijacks++;
+          }
+        }
+        if (!captured) {
+          const lg = lootGoods(obj.cargo, G.carry(m.units) * (1 + G.PERK.loot));
+          // loot from a clan caravan goes into the raiding clan's pot and is shared equally later
+          if (obj.ccv && G.hooks.myClan && G.hooks.myClan()) rep.pot = true; else addGoodsObj(m.loot.goods, lg);
+          rep.lootG = lg; if (obj.ccv) rep.ccvTag = obj.ccvTag || '';
+          bump(s, 'looted', Object.values(lg).reduce((a, x) => a + x, 0));
+        }
+        rep.capturedOk = captured;
+        s.stats.cvRaids++;
+        // world news: who robbed whose caravan, and where (shown on everyone's map for a while)
+        s.wev = (s.wev || []).filter(e => s.t - e.t < 86400);
+        s.wev.push({ t: s.t, k: captured ? 'capt' : 'raid', x: +cvAt[0].toFixed(1), y: +cvAt[1].toFixed(1), vic: String(cvVic).slice(0, 30), pl: !!obj.remote, city: cvCity });
+        if (s.wev.length > 10) s.wev.splice(0, s.wev.length - 10);
+      } else {
+        const take = lootRes(obj.res, G.carry(m.units) * (1 + G.PERK.loot), m.lp);
+        for (let i = 0; i < 3; i++) { obj.res[i] -= take[i]; m.loot.res[i] += take[i]; }
+        rep.lootRes = take;
+        bump(s, 'looted', take[0] + take[1] + take[2]);
+        if (m.action === 'conquer' && m.units.gov > 0) {
+          // Tribal Wars rule: one attack lowers loyalty once (25–35), however many Governors ride in it
+          const drop = G.govDrop(rnd(s));
+          obj.loy -= drop; rep.loyFrom = Math.round(obj.loy + drop); rep.loyTo = Math.max(0, Math.round(obj.loy));
+          if (obj.loy <= 0) {
+            obj.owner = 'me'; obj.loy = 25; obj.units = {}; obj.sup = []; obj.gmax = null; obj.bq = []; obj.rq = EMPTYRQ(); obj.intel = null;
+            if (pvp) { delete obj.uid; delete obj.bid; delete obj.pname; delete obj.lastBase; obj.goods = {}; }
+            m.units.gov -= 1; clean(m.units);
+            rep.conquered = true; s.stats.conquests++;
+            if (Object.keys(m.units).length) rep.stayed = snap(m.units);
+          }
+        }
+        s.stats.baseRaids++;
+      }
+      report(s, rep);
+      if (pvp) pvpHit(s, m, rep, uid, bid, cmid, isCv, loy0);
+      if (obj.ccv) ccvHit(s, rep, obj);
+      if (rep.conquered && rep.stayed) {
+        // Tribal Wars: the troops that took the village stay in it as support from their home village
+        obj.sup = [{ from: m.home, units: snap(m.units) }];
+        addRes(obj, m.loot.res); addGoods(obj, m.loot.goods);
+        s.moves.splice(s.moves.indexOf(m), 1);
+      } else goBack(s, m);
+    } else {
+      if (pvp) pvpHit(s, m, rep, uid, bid, cmid, isCv, loy0);
+      if (obj.ccv) ccvHit(s, rep, obj);
+      // Tribal Wars rule: none of the attackers came back, so nothing is learned about the defence
+      rep.blind = true; rep.theirs = null; rep.theirLoss = null; rep.D = null; rep.wall = 0; delete rep.wallFrom; delete rep.wallTo;
+      report(s, rep);
+      s.moves.splice(s.moves.indexOf(m), 1);
+    }
+  }
+  function ccvHit(s, rep, obj) {
+    outbox(s, { type: 'ccvhit', id: obj.ccv, at: s.t, win: rep.win, A: rep.A, D: rep.D, att: rep.mine, attLoss: rep.mineLoss, defLoss: rep.theirLoss || {}, lootG: rep.lootG || {}, pot: !!rep.pot });
+  }
+  function pvpHit(s, m, rep, uid, bid, cmid, isCv, loy0) {
+    const h = { type: 'hit', to: uid, at: s.t, k: isCv ? 'cv' : 'base', action: m.action, win: rep.win, A: rep.A, D: rep.D, att: rep.mine, attLoss: rep.mineLoss, defLoss: rep.theirLoss, wall: rep.wall, from: m.home };
+    if (rep.night) h.night = rep.night;
+    if (isCv) { h.mid = cmid; h.lootG = rep.lootG || {}; h.captured = !!rep.capturedOk; }
+    else { h.bid = bid; h.lootRes = rep.lootRes || [0, 0, 0]; h.conq = !!rep.conquered; }
+    if (rep.loyFrom != null) h.loyDrop = Math.max(0, (loy0 || 0) - Math.max(0, rep.loyTo));
+    if (!isCv && rep.wallFrom != null && rep.wallTo < rep.wallFrom) h.wallDrop = rep.wallFrom - rep.wallTo;
+    if (!isCv && rep.catK && rep.catTo < rep.catFrom) { h.catK = rep.catK; h.catDrop = rep.catFrom - rep.catTo; }
+    outbox(s, h);
+  }
+
+  // ---------- incoming player actions (applied on the defender's side)
+  G.applyHit = (s, h) => {
+    s.ah = s.ah || [];
+    if (s.ah.includes(h.id)) return false;
+    s.ah.push(h.id); if (s.ah.length > 60) s.ah.splice(0, s.ah.length - 60);
+    const fromN = String(h.fromN || '?').slice(0, 30), fromB = String(h.fromB || '').slice(0, 30);
+    if (h.k === 'base') {
+      const b = G.base(s, h.bid);
+      if (!b || b.owner !== 'me') { report(s, { type: 'pdef', home: h.bid, from: fromN, fromB, gone: true, win: !h.win }); return true; }
+      const all = G.defUnits(b), def = DEFU(all), loss = {};
+      for (const u in h.defLoss || {}) { const n = Math.min(Math.floor(all[u] || 0), Math.floor(h.defLoss[u] || 0)); if (n > 0) loss[u] = n; }
+      lossSplitHits(s, b, loss);
+      const take = [0, 1, 2].map(i => Math.max(0, Math.min(Math.floor(b.res[i]), Math.floor((h.lootRes || [])[i] || 0))));
+      for (let i = 0; i < 3; i++) b.res[i] -= take[i];
+      const sg = {};
+      if (h.wallDrop > 0) { const w0 = b.b.wall || 0; lowerB(b, 'wall', Math.max(0, w0 - Math.min(w0, Math.floor(h.wallDrop)))); sg.wallFrom = w0; sg.wallTo = b.b.wall; }
+      if (h.catK && D.B[h.catK] && h.catDrop > 0) { const k = h.catK, l0 = b.b[k] || 0; lowerB(b, k, Math.max(Math.min(l0, SIEGE_MIN[k] || 0), l0 - Math.floor(h.catDrop))); sg.catK = k; sg.catFrom = l0; sg.catTo = b.b[k]; }
+      let lost = false;
+      if (h.loyDrop > 0) {
+        b.loy = Math.max(0, b.loy - h.loyDrop);
+        if (h.conq && b.loy <= 0 && G.myBases(s).length > 1) {
+          lost = true;
+          supEvict(s, b);
+          s.bases.splice(s.bases.indexOf(b), 1);
+          s.moves = s.moves.filter(x => x.home !== b.id || x.kind === 'raid');
+          if (s.cur === b.id) s.cur = G.myBases(s)[0].id;
+        } else if (h.conq && b.loy <= 0) b.loy = 1;
+      }
+      report(s, { type: 'pdef', home: h.bid, bname: b.name, from: fromN, fromB, action: h.action, win: !h.win, A: h.A, D: h.D, att: h.att, attLoss: h.attLoss, mine: def, mineLoss: loss, lootRes: take, wall: h.wall, loy: Math.floor(b.loy), lost, night: h.night > 1 ? 2 : 0, ...sg });
+      return true;
+    }
+    if (h.k === 'cv') {
+      const m = s.moves.find(x => x.id === h.mid && x.kind === 'trade');
+      if (!m) { report(s, { type: 'pcv', from: fromN, gone: true, win: !h.win }); return true; }
+      const before = snap(m.units), cargoBefore = Object.assign({}, m.cargo), loss = {};
+      for (const u in h.defLoss || {}) { const n = Math.min(Math.floor(m.units[u] || 0), Math.floor(h.defLoss[u] || 0)); if (n > 0) { loss[u] = n; m.units[u] -= n; } }
+      clean(m.units);
+      const lg = {};
+      for (const g in h.lootG || {}) { const q = Math.min(Math.floor(m.cargo[g] || 0), Math.floor(h.lootG[g] || 0)); if (q > 0) { lg[g] = q; m.cargo[g] -= q; if (m.cargo[g] <= 0) delete m.cargo[g]; } }
+      const le = led(s, m, {});
+      if (le) { le.hits = (le.hits || []).concat([{ t: s.t, from: fromN, win: !h.win, lootG: lg, loss, captured: !!h.captured }]).slice(-6); if (h.captured) le.st = 'lost'; else if (!Object.keys(m.units).length) le.st = 'lost'; }
+      if (h.captured) { s.moves.splice(s.moves.indexOf(m), 1); }
+      else if (!Object.keys(m.units).length) s.moves.splice(s.moves.indexOf(m), 1);
+      report(s, { type: 'pcv', home: m.home, city: m.tgt.id, from: fromN, action: h.action, win: !h.win, A: h.A, D: h.D, att: h.att, attLoss: h.attLoss, mine: before, mineLoss: loss, lootG: h.captured ? cargoBefore : lg, captured: !!h.captured });
+      return true;
+    }
+    if (h.k === 'sup') {
+      const b = G.base(s, h.bid), units = {};
+      for (const u in h.units || {}) if (D.U[u] && !D.U[u].pack) { const n = Math.max(0, Math.min(1e6, Math.floor(+h.units[u] || 0))); if (n > 0) units[u] = n; }
+      if (!Object.keys(units).length || !h.fromU || !h.sid) return true;
+      if (!b || b.owner !== 'me') { outbox(s, { type: 'hit', to: h.fromU, at: s.t, k: 'supret', sid: String(h.sid).slice(0, 60), units }); return true; }
+      (b.sup = b.sup || []).push({ from: 'p:' + h.fromU, uid: String(h.fromU), sid: String(h.sid).slice(0, 60), n: fromN, units });
+      report(s, { type: 'supin', home: b.id, bname: b.name, from: fromN, units });
+      return true;
+    }
+    if (h.k === 'supgone') {
+      for (const b of G.myBases(s)) if (b.sup) { const i = b.sup.findIndex(g => g.sid === h.sid && g.uid === h.fromU); if (i >= 0) { const g = b.sup[i]; b.sup.splice(i, 1); report(s, { type: 'supleft', home: b.id, bname: b.name, from: fromN, units: g.units }); } }
+      return true;
+    }
+    if (h.k === 'suploss' || h.k === 'supret') {
+      const i = (s.psup || []).findIndex(g => g.sid === h.sid && g.uid === h.fromU); if (i < 0) return true;
+      const g = s.psup[i];
+      if (h.k === 'suploss') {
+        const loss = {};
+        for (const u in h.loss || {}) { const n = Math.min(Math.floor(g.units[u] || 0), Math.max(0, Math.floor(+h.loss[u] || 0))); if (n > 0) { loss[u] = n; g.units[u] -= n; } }
+        clean(g.units); if (!Object.keys(g.units).length) s.psup.splice(i, 1);
+        report(s, { type: 'suploss', home: g.home, name: g.name, pname: g.pn, loss });
+      } else {
+        const units = {};
+        for (const u in g.units) { const n = Math.min(Math.floor(g.units[u]), Math.max(0, Math.floor(+((h.units || {})[u]) || 0))); if (n > 0) units[u] = n; }
+        s.psup.splice(i, 1);
+        const to = supReturn(s, g.xy, g.home, units, s.t);
+        report(s, { type: 'supret', home: to || g.home, name: g.name, pname: g.pn, units });
+      }
+      return true;
+    }
+    if (h.k === 'war') {
+      report(s, { type: 'war', home: s.cur, from: fromN, cn: String(h.cn || '?').slice(0, 24), tag: String(h.tag || '').slice(0, 6) });
+      return true;
+    }
+    if (h.k === 'grant') {
+      const b = G.base(s, s.cur) && G.base(s, s.cur).owner === 'me' ? G.base(s, s.cur) : G.myBases(s)[0];
+      const n = Math.max(0, Math.min(100000, Math.floor(h.n || 0)));
+      if (h.g === 'max') { for (const k of D.BORDER) b.b[k] = D.B[k].max; b.bq = []; }
+      else if (h.g === 'res') { const cap = G.cap(b); b.res = [cap, cap, cap]; for (const g of D.GORDER) b.goods[g] = Math.floor(cap / D.GORDER.length); }
+      else if (h.g === 'gems') s.gems = (s.gems || 0) + n;
+      else if (h.g === 'army') { const add = { spear: 100, sword: 100, axe: 100, archer: 50, raider: 50, harcher: 20, ram: 20, cat: 10, spy: 20, leader: 2, gov: 1, mule: 50, camel: 30 }; for (const u in add) b.units[u] = (b.units[u] || 0) + add[u]; }
+      else if (h.g === 'queue') { let e = s.t; for (const q of b.bq) { q.end = e; e += 0.01; } for (const k in b.rq) for (const it of b.rq[k]) it.start = s.t - it.per * it.n - 1; }
+      else if (h.g === 'prot') s.prot = 0;
+      else return true;
+      s.admin = true;
+      report(s, { type: 'grant', home: b.id, from: fromN, g: h.g, n });
+      return true;
+    }
+    if (h.k === 'cvslow') {
+      const m = s.moves.find(x => x.id === h.mid && x.kind === 'trade'), f = Math.max(1, Math.min(4, +h.f || G.SPY_SLOW)), ts = Math.max(+h.at || s.t, m ? m.legT0 : 0);
+      if (!m || m.sl || !(f > 1)) return true;
+      const end = m.phase === 'out' ? m.t1 : m.t2;
+      if (!(end > ts)) return true;
+      m.sl = [ts, ts + (end - ts) * f, f];
+      if (m.phase === 'out') m.t1 = m.sl[1]; else m.t2 = m.sl[1];
+      for (const a of m.amb || []) if (!a.done && a.t > ts) a.t = unwarp(m.sl, a.t);
+      report(s, { type: 'pslow', home: m.home, city: m.tgt.id, back: m.phase !== 'out', from: fromN, to: m.sl[1] });
+      return true;
+    }
+    if (h.k === 'spyc') { report(s, { type: 'pspy', from: fromN, n: Math.floor(h.n || 0), home: h.bid || null }); return true; }
+    if (h.k === 'pay') {
+      const b = G.base(s, h.bid) && G.base(s, h.bid).owner === 'me' ? G.base(s, h.bid) : G.myBases(s)[0];
+      const it = h.items || {}, res = [0, 0, 0], goods = {};
+      for (const k in it) { const q = Math.max(0, Math.floor(it[k] || 0)); if (/^r[012]$/.test(k)) res[+k[1]] += q; else if (D.GOODS[k]) goods[k] = q; }
+      addResFree(b, res); addGoodsFree(b, goods);
+      report(s, { type: 'pay', home: b.id, from: fromN, res, goods });
+      // my market offer was taken: note it in my offer history
+      const po = h.oid && (s.mh || []).find(e => e.id === h.oid && e.k === 'post');
+      if (po) { s.mh.unshift({ t: s.t, id: h.oid, k: 'sold', who: fromN, gk: po.gk, gq: po.gq, wk: po.wk, wq: po.wq }); if (s.mh.length > 30) s.mh.length = 30; }
+      return true;
+    }
+    return true;
+  };
+
+  function returnHome(s, m) {
+    const base = G.base(s, m.home);
+    s.moves.splice(s.moves.indexOf(m), 1);
+    if (!base || base.owner !== 'me') return;
+    for (const u in m.units) base.units[u] = (base.units[u] || 0) + m.units[u];
+    if (m.kind === 'trade') { addGoodsFree(base, m.cargo); addResFree(base, [m.rcargo ? m.rcargo[0] : 0, m.rcargo ? m.rcargo[1] : 0, m.gold || 0]); { const le = led(s, m, {}); if (le) Object.assign(le, { st: le.tA ? 'done' : 'recalled', tH: s.t, gold1: Math.floor(m.gold || 0), back: Object.assign({}, m.cargo), res1: m.rcargo ? [Math.floor(m.rcargo[0]), Math.floor(m.rcargo[1])] : null, units1: snap(m.units) }); } }
+    if (m.loot) { addRes(base, m.loot.res); addGoods(base, m.loot.goods); }
+  }
+
+  // ---------- AI caravans
+  const MERCHANTS = ['Ebu Said', 'Marco', 'Yusuf', 'Han Li', 'Rüstem', 'Davud', 'Nikolaos', 'Hasan', 'Giovanni', 'Bahram', 'Selim', 'Tarık', 'Ilyas', 'Musa', 'Kasım', 'Aras'];
+  function spawnCaravan(s, now, initial) {
+    const a = pick(s, D.CORDER); let b, path = null;
+    for (let tries = 0; tries < 25; tries++) {
+      b = pick(s, D.CORDER);
+      path = b !== a ? cityPath(a, b) : null;
+      if (path && path.L >= 25 && path.L <= 180) break;
+      path = null;
+    }
+    if (!path) return;
+    const hours = (now - s.start) / 3600;
+    const tier = Math.min(5, 1 + Math.floor(rnd(s) * Math.min(5, 1.5 + hours * 0.6)));
+    const units = { mule: ri(s, 3, 6) * tier, spear: ri(s, 3, 6) * tier };
+    if (tier >= 2) { units.camel = ri(s, 1, 3) * (tier - 1); units.sword = ri(s, 2, 4) * (tier - 1); }
+    if (tier >= 3) units.archer = ri(s, 2, 5) * (tier - 2);
+    if (tier >= 4) units.raider = ri(s, 1, 3) * (tier - 3);
+    const ex = D.CITIES[a].exp.length ? D.CITIES[a].exp : D.GORDER.filter(x => !D.CITIES[a].imp.includes(x));
+    const g = pick(s, ex);
+    const q = Math.floor(G.cargoCap(units) * (0.6 + 0.4 * rnd(s)));
+    const spd = G.speed(units);
+    const t0 = initial ? now - path.L * spd * rnd(s) * 0.7 : now;
+    const dng = G.segsDng(path.segs), t1 = t0 + path.L * spd;
+    s.cvs.push({ id: s.nid++, a, b, pts: path.pts, L: path.L, spd, t0, t1, units, cargo: { [g]: q }, spies: ri(s, 0, tier > 2 ? 3 : 1), loy: 100, rev: G.dng(dng).open ? t1 : 0, dng, jx: (rnd(s) - 0.5) * 8, jy: (rnd(s) - 0.5) * 8, tier, name: pick(s, MERCHANTS) });
+  }
+  function spawnTick(s) {
+    if (s.cvs.filter(c => !c.remote).length < 7) spawnCaravan(s, s.t, false);
+    s.nextSpawn = s.t + 90 + rnd(s) * 120;
+  }
+  function cvArrive(s, c) {
+    if (c.remote) { s.cvs.splice(s.cvs.indexOf(c), 1); return; }
+    for (const g in c.cargo) s.press[c.b][g] += c.cargo[g] * 0.4;
+    s.cvs.splice(s.cvs.indexOf(c), 1);
+  }
+
+  // ---------- bandit raids on the player (switched off: bandits never attack players; players may still plunder them)
+  G.BANDIT_RAIDS = false;
+  function raidTick(s) {
+    if (!G.BANDIT_RAIDS) { s.nextRaid = s.t + 365 * 86400; return; }
+    if (s.t - s.start < 3600) { s.nextRaid = s.start + 3600; return; }
+    const mine = G.myBases(s), ai = G.aiBases(s);
+    if (!mine.length || !ai.length) { s.nextRaid = s.t + 3600; return; }
+    const tb = pick(s, mine);
+    const src = ai.slice().sort((x, y) => dist(x.xy, tb.xy) - dist(y.xy, tb.xy))[0];
+    const A = (40 + G.points(s) * 0.25) * (0.7 + 0.6 * rnd(s));
+    const units = bandits(s, A);
+    const L = Math.max(1, dist(src.xy, tb.xy));
+    const dur = Math.min(900, Math.max(240, L * G.speed(units)));
+    s.moves.push({ id: s.nid++, kind: 'raid', home: src.id, tgt: { t: 'base', id: tb.id }, units, pts: [src.xy, tb.xy], spd: dur / L, legT0: s.t, t0: s.t, t1: s.t + dur, t2: null, phase: 'out', amb: [] });
+    s.nextRaid = s.t + dur + 1800 + rnd(s) * 2400;
+  }
+  function raidArrive(s, m) {
+    s.moves.splice(s.moves.indexOf(m), 1);
+    const tb = G.base(s, m.tgt.id);
+    if (!tb || tb.owner !== 'me') return;
+    const def = DEFU(G.defUnits(tb));
+    const before = snap(def), src = G.base(s, m.home);
+    const r = combat(s, m.units, def, tb.b.wall, 20 * (1 + tb.b.wall));
+    lossSplitHits(s, tb, r.defLoss);
+    let take = [0, 0, 0];
+    if (r.win === 'att') {
+      take = lootRes(tb.res, G.carry(applyLoss(Object.assign({}, m.units), r.attLoss)));
+      for (let i = 0; i < 3; i++) tb.res[i] -= take[i];
+    }
+    report(s, { type: 'def', home: tb.id, from: src ? src.name : '', win: r.win === 'def', A: r.A, D: r.D, band: m.units, bandLoss: r.attLoss, mine: before, mineLoss: r.defLoss, lootRes: take, wall: tb.b.wall });
+  }
+
+  // ---------- quests
+  const maxB = (s, k) => Math.max(0, ...G.myBases(s).map(b => b.b[k]));
+  const QUESTS = [
+    { k: 'farm2', ok: s => maxB(s, 'farm') >= 2, r: [100, 100, 50] },
+    { k: 'lumber2', ok: s => maxB(s, 'lumber') >= 2, r: [100, 100, 50] },
+    { k: 'inn2', ok: s => maxB(s, 'inn') >= 2, r: [150, 150, 100] },
+    { k: 'store3', ok: s => maxB(s, 'store') >= 3, r: [150, 150, 100] },
+    { k: 'trade1', ok: s => s.stats.trades >= 1, r: [200, 200, 200] },
+    { k: 'trade2', ok: s => (s.stats.tradeDone || 0) >= 1, r: [250, 250, 250] },
+    { k: 'stable1', ok: s => maxB(s, 'stable') >= 1, r: [200, 150, 150] },
+    { k: 'mule10', ok: s => G.unitCount(s, 'mule') >= 10, r: [300, 200, 200] },
+    { k: 'barracks1', ok: s => maxB(s, 'barracks') >= 1, r: [250, 250, 200] },
+    { k: 'spear15', ok: s => G.unitCount(s, 'spear') >= 15, r: [300, 300, 200] },
+    { k: 'raid1', ok: s => s.stats.baseRaids >= 1, r: [400, 400, 400] },
+    { k: 'spies1', ok: s => maxB(s, 'spies') >= 1, r: [400, 400, 400] },
+    { k: 'spy1', ok: s => s.stats.spies >= 1, r: [300, 300, 300] },
+    { k: 'cvraid1', ok: s => s.stats.cvRaids >= 1, r: [500, 500, 500] },
+    { k: 'store6', ok: s => maxB(s, 'store') >= 6, r: [500, 500, 400] },
+    { k: 'leader1', ok: s => G.unitCount(s, 'leader') >= 1 || s.stats.hijacks > 0, r: [800, 800, 800] },
+    { k: 'hijack1', ok: s => s.stats.hijacks >= 1, r: [1000, 1000, 1000] },
+    { k: 'divan1', ok: s => maxB(s, 'divan') >= 1, r: [1500, 1500, 1500] },
+    { k: 'conquer1', ok: s => s.stats.conquests >= 1, r: [3000, 3000, 3000] }
+  ];
+  const QUESTS_V1 = ['farm2', 'lumber2', 'inn2', 'trade1', 'stable1', 'mule10', 'barracks1', 'spear15', 'raid1', 'spies1', 'spy1', 'cvraid1', 'store6', 'leader1', 'hijack1', 'divan1', 'conquer1'];
+  // saves made with the first quest list: keep the quest the player was on (new early quests count as passed)
+  G.questMigrate = s => {
+    if (s.qv === 2) return;
+    const k = QUESTS_V1[s.quest || 0];
+    s.quest = k ? QUESTS.findIndex(q => q.k === k) : QUESTS.length;
+    s.qv = 2;
+  };
+  G.QUESTS = QUESTS;
+  G.quest = s => s.quest < QUESTS.length ? { i: s.quest, k: QUESTS[s.quest].k, done: QUESTS[s.quest].ok(s), r: QUESTS[s.quest].r, g: 0 } : null;
+  // ---------- side quests: three at a time, each new one a little harder
+  const SIDE = [
+    { k: 'builds', need: t => 3 + t * 2 },
+    { k: 'trained', need: t => 10 + t * 10, req: s => maxB(s, 'stable') + maxB(s, 'barracks') > 0 },
+    { k: 'trades', need: t => 1 + t },
+    { k: 'profit', need: t => 600 * (t + 1) },
+    { k: 'baseRaids', need: t => 1 + Math.floor(t / 2), req: s => maxB(s, 'barracks') > 0 },
+    { k: 'spies', need: t => 1 + Math.floor(t / 2), req: s => maxB(s, 'spies') > 0 },
+    { k: 'cvRaids', need: t => 1 + Math.floor(t / 3), req: s => maxB(s, 'spies') > 0 && maxB(s, 'barracks') > 0 },
+    { k: 'looted', need: t => 800 * (t + 1), req: s => maxB(s, 'barracks') > 0 }
+  ];
+  G.SIDE = SIDE;
+  function newSide(s) {
+    s.sideDone = s.sideDone || 0;
+    const active = new Set((s.side || []).map(q => q.k));
+    const pool = SIDE.filter(q => !active.has(q.k) && (!q.req || q.req(s)));
+    if (!pool.length) return null;
+    const tpl = pick(s, pool), tier = Math.floor(s.sideDone / 3);
+    const f = 1 + tier * 0.6;
+    return { id: s.nid++, k: tpl.k, base: s.stats[tpl.k] || 0, need: tpl.need(tier), r: [250, 250, 200].map(x => Math.round(x * f / 10) * 10), g: 0, tier };
+  }
+  G.sideQuests = s => {
+    if (!s.side) s.side = [];
+    while (s.side.length < 3) { const q = newSide(s); if (!q) break; s.side.push(q); }
+    return s.side.map(q => { const have = Math.max(0, (s.stats[q.k] || 0) - q.base); return Object.assign({}, q, { have: Math.min(have, q.need), done: have >= q.need }); });
+  };
+  G.claimSide = (s, id, baseId) => {
+    const q = G.sideQuests(s).find(x => x.id === id);
+    if (!q || !q.done) return { ok: false };
+    addRes(G.base(s, baseId) || G.myBases(s)[0], q.r);
+    s.side = s.side.filter(x => x.id !== id);
+    s.sideDone = (s.sideDone || 0) + 1;
+    G.sideQuests(s);
+    return { ok: true, q };
+  };
+  G.claimQuest = (s, baseId) => {
+    const q = G.quest(s); if (!q || !q.done) return { ok: false };
+    addRes(G.base(s, baseId) || G.myBases(s)[0], q.r);
+    s.quest++;
+    return { ok: true };
+  };
+
+  // expose internals needed by the UI / tests
+  G._combat = combat; G._rnd = rnd;
+  root.KG = G;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* Kervan Savaşları — social pieces: avatars, achievements, chat filter, community rules and their texts */
+(function (root) {
+  'use strict';
+  const L = root.KL;
+
+  // ---------- avatars (all drawn here, 64×64)
+  const S1 = '#e8b48c', S2 = '#c98a5e', S3 = '#8d5a3b', INK = '#2a1d16';
+  const eyes = (y, c) => `<circle cx="28.4" cy="${y}" r="1.15" fill="${c || INK}"/><circle cx="35.6" cy="${y}" r="1.15" fill="${c || INK}"/>`;
+  const bust = (robe, skin) => `<path d="M7 66C8 52 18 46 32 46S56 52 57 66Z" fill="${robe}"/><path d="M27.5 39h9v9h-9z" fill="${skin}"/>`;
+  const head = skin => `<ellipse cx="32" cy="31.5" rx="8.6" ry="10.2" fill="${skin}"/>`;
+  const AV = [
+    { id: 'merchant', bg: ['#2fa39d', '#11504c'], d:
+      bust('#8a2f2a', S2) + `<path d="M25.5 46L32 56.5 38.5 46" fill="none" stroke="#e2b04a" stroke-width="2.6"/>` + head(S2) + eyes(30.6) +
+      `<path d="M23.4 31.5C23.4 41.5 28 46 32 46S40.6 41.5 40.6 31.5C38.6 36.6 35.2 38 32 38S25.4 36.6 23.4 31.5Z" fill="#3b2418"/>` +
+      `<path d="M27.2 36.4C29.4 34.8 31 35.2 32 36 33 35.2 34.6 34.8 36.8 36.4 34.6 37.4 33 37.2 32 36.8 31 37.2 29.4 37.4 27.2 36.4Z" fill="#3b2418"/>` +
+      `<path d="M20.6 29.4C19.2 18.5 25 12 32 12S44.8 18.5 43.4 29.4C40 25.6 24 25.6 20.6 29.4Z" fill="#f4ead6"/><path d="M22.4 24.2C28 21.4 36 21.4 41.6 24.2M23.8 18.8C29 16.6 35 16.6 40.2 18.8" fill="none" stroke="#d3bf95" stroke-width="1.3"/>` +
+      `<circle cx="32" cy="21.8" r="2.5" fill="#2a9df4" stroke="#e2b04a" stroke-width="1.2"/>` },
+    { id: 'warrior', bg: ['#c8473a', '#6b1d16'], d:
+      `<path d="M7 66C8 52 18 46 32 46S56 52 57 66Z" fill="#58616b"/><ellipse cx="14.5" cy="53" rx="8.5" ry="6.2" fill="#7b858f"/><ellipse cx="49.5" cy="53" rx="8.5" ry="6.2" fill="#7b858f"/>` +
+      `<path d="M22 33C22 44 27 48 32 48S42 44 42 33Z" fill="#8f99a3"/><path d="M24 40h16M23.4 43.6h17.2" stroke="#6f7983" stroke-width="1" stroke-dasharray="1.6 1.4"/>` +
+      head(S1) + eyes(31.6) + `<path d="M25.8 37.6C28.4 35.6 31 36 32 37 33 36 35.6 35.6 38.2 37.6 35.6 38.2 33.6 38.4 32 38 30.4 38.4 28.4 38.2 25.8 37.6Z" fill="#4a2c1a"/>` +
+      `<path d="M21.2 30C21.2 20 26 13.5 32 6.5 38 13.5 42.8 20 42.8 30 38.2 27.4 25.8 27.4 21.2 30Z" fill="#b3bcc5"/><path d="M32 6.5V27.6" stroke="#8b95a0" stroke-width="1.2"/>` +
+      `<path d="M20.6 29.4C26 26.8 38 26.8 43.4 29.4V32C38 29.6 26 29.6 20.6 32Z" fill="#7b858f"/><path d="M30.9 30h2.2v7.6h-2.2z" fill="#7b858f"/>` },
+    { id: 'spy', bg: ['#6a4aa3', '#211535'], d:
+      `<path d="M8 66C10 51 17 45 22 41 19.5 30 22 16 32 11.5 42 16 44.5 30 42 41 47 45 54 51 56 66Z" fill="#2d2739"/><path d="M22 41C19.5 30 22 16 32 11.5 42 16 44.5 30 42 41" fill="none" stroke="#4b4163" stroke-width="1.6"/>` +
+      `<ellipse cx="32" cy="31.5" rx="7.8" ry="9.8" fill="#120e18"/><ellipse cx="28.8" cy="30.4" rx="1.8" ry="1.05" fill="#ffcf55"/><ellipse cx="35.2" cy="30.4" rx="1.8" ry="1.05" fill="#ffcf55"/>` +
+      `<path d="M24.2 34.6C28.4 37.6 35.6 37.6 39.8 34.6V40C35.6 43 28.4 43 24.2 40Z" fill="#3e3452"/><path d="M14 66L26 50 30 66Z" fill="#3a3249"/>` },
+    { id: 'lady', bg: ['#cf5f86', '#6e2142'], d:
+      bust('#2f6f8f', S1) +
+      `<path d="M19 66C17.6 52 18.6 40 20.6 30.4 21.8 19.4 26 13 32 13S42.2 19.4 43.4 30.4C45.4 40 46.4 52 45 66Z" fill="#c8463a"/>` +
+      `<ellipse cx="32" cy="31.6" rx="7.4" ry="9" fill="${S1}"/>` + eyes(30.6) + `<path d="M30 36.4Q32 37.8 34 36.4" fill="none" stroke="#a8483e" stroke-width="1.2" stroke-linecap="round"/>` +
+      `<path d="M24.6 24.4C28 21.8 36 21.8 39.4 24.4" fill="none" stroke="#f2c94c" stroke-width="1.2"/>` +
+      [[25.6, 25.4], [28.6, 23.7], [32, 23.2], [35.4, 23.7], [38.4, 25.4]].map(p => `<circle cx="${p[0]}" cy="${p[1] + 1.4}" r="1.1" fill="#f2c94c"/>`).join('') +
+      `<path d="M23 44C27 49 37 49 41 44" fill="none" stroke="#f2c94c" stroke-width="1.3" stroke-dasharray="1.2 1.6"/>` },
+    { id: 'archer', bg: ['#5a9a44', '#22401a'], d:
+      bust('#6b4a2b', S2) + `<path d="M17 50L46 66" stroke="#3b2a1a" stroke-width="3.2"/>` + head(S2) + eyes(31.4) +
+      `<path d="M25 36.4C27 41.6 37 41.6 39 36.4 36 38.4 28 38.4 25 36.4Z" fill="#5a3a20"/>` +
+      `<path d="M20.4 28.6C22 18.6 28 10.6 40 9.4 37.4 13.4 41.2 20.4 43.6 28.6 36.4 25.8 27.4 25.8 20.4 28.6Z" fill="#3f6b2a"/><path d="M20.4 28.6C27.4 25.8 36.4 25.8 43.6 28.6" fill="none" stroke="#2c4d1d" stroke-width="1.6"/>` +
+      `<path d="M39.6 10.2C46.6 5.6 53 9 50.6 16.2 47.4 13 44 12 39.6 10.2Z" fill="#f0e6cc"/><path d="M40 10.4C44 11.4 47.4 12.8 50.4 16" fill="none" stroke="#c9bb98" stroke-width=".8"/>` },
+    { id: 'master', bg: ['#e0ac33', '#7a5208'], d:
+      bust('#2e7d4f', S1) + `<path d="M23 47.4C27 49.6 37 49.6 41 47.4" fill="none" stroke="#e8c15a" stroke-width="2.2"/>` + head(S1) + eyes(31) +
+      `<path d="M23.8 33C24 45 28 52 32 52S40 45 40.2 33C38 37.4 35 38.4 32 38.4S26 37.4 23.8 33Z" fill="#cfc7b8"/><path d="M27.4 36.6C29.6 35 31 35.4 32 36.2 33 35.4 34.4 35 36.6 36.6 34.4 37.6 33 37.4 32 37 31 37.4 29.6 37.6 27.4 36.6Z" fill="#b9b0a0"/>` +
+      `<path d="M18.6 29.4C16.4 17 23.6 9.6 32 9.6S47.6 17 45.4 29.4C41 25 23 25 18.6 29.4Z" fill="#fbf7ee"/><path d="M19.8 24.6C27 20.4 37 20.4 44.2 24.6" fill="none" stroke="#b8322a" stroke-width="3"/>` +
+      `<path d="M34 12C36 6 41 3.6 44 4.6 41.6 7 39.6 9.6 37 14Z" fill="#b8322a"/><circle cx="32" cy="22.6" r="2.8" fill="#c0392b" stroke="#f2c94c" stroke-width="1.3"/>` },
+    { id: 'sage', bg: ['#4a5cc0', '#1a2155'], d:
+      bust('#ece4d3', S1) + head(S1) + eyes(31.6) + `<path d="M26 28.6Q28.4 27.2 30.6 28.6M33.4 28.6Q35.6 27.2 38 28.6" fill="none" stroke="#f4f1ea" stroke-width="1.6" stroke-linecap="round"/>` +
+      `<path d="M23.4 32.6C23 46 27 56 32 58S41 46 40.6 32.6C38.6 37.6 35 39 32 39S25.4 37.6 23.4 32.6Z" fill="#f4f1ea"/><path d="M27.4 36.8C29.6 35.2 31 35.6 32 36.4 33 35.6 34.4 35.2 36.6 36.8 34.4 37.8 33 37.6 32 37.2 31 37.6 29.6 37.8 27.4 36.8Z" fill="#ddd6c8"/>` +
+      `<path d="M23.4 25.6C24 18.6 27.6 16.6 32 16.6S40 18.6 40.6 25.6C36.6 23.4 27.4 23.4 23.4 25.6Z" fill="#7a2f6b"/>` },
+    { id: 'traveller', bg: ['#ec8a3c', '#7a3410'], d:
+      bust('#2a5d8f', S3) + head(S3) + eyes(31.4, '#1a120d') + `<path d="M29.6 37Q32 38.8 34.4 37" fill="none" stroke="#3d2215" stroke-width="1.2" stroke-linecap="round"/>` +
+      `<path d="M20 31C19 20 25 13.4 32 13.4S45 20 44 31L47 50C44 46 42 40 41.6 31.6 39.6 26 24.4 26 22.4 31.6 22 40 20 46 17 50Z" fill="#efe6d2"/><path d="M21 25.6C27 22.6 37 22.6 43 25.6" fill="none" stroke="#3a2a1a" stroke-width="2.6"/>` +
+      `<path d="M22 21C27 18.6 37 18.6 42 21" fill="none" stroke="#c8463a" stroke-width="1" stroke-dasharray="2 1.6"/>` },
+    { id: 'camel', bg: ['#f0b24a', '#9a5a12'], d:
+      `<circle cx="42" cy="25" r="11" fill="#ffe7a3"/><path d="M0 52C14 46 30 50 44 47S58 44 64 46V64H0Z" fill="#b5711d"/>` +
+      `<g transform="translate(4 9) scale(.98)" fill="#2d1a0f" stroke="#2d1a0f" stroke-linecap="round"><path d="M8 27C9 19 15 12 22 12 28 12 31 18 34 20 37 21.5 40 20 42 16 44 11 46 7 50 6.5L55 7.5C57 8 57 10.5 55 10.8L51.5 11.2C49.5 13 47.5 18 46.5 22 45.5 26 43.5 30 39 31 32 32.5 20 32.5 13 31 10 30.5 8 29.5 8 27Z" stroke-width="0"/>` +
+      `<path d="M13.5 29L13 39.5 13.9 49M17.5 29L18 39 17 49M37.5 29L38.4 39.6 37.6 49M41.5 29L41.8 39.6 42.6 49" fill="none" stroke-width="2.3"/><path d="M8.6 24C6.4 26 5.8 29 6.2 32.5" fill="none" stroke-width="1.3"/></g>` },
+    { id: 'falcon', bg: ['#4f86bf', '#1d3a5c'], d:
+      `<path d="M27 27C29 20 35 17 41 17 49 17 54 23 54 31 54 38 50 43 47 48L51 66H25L30 48C27 44 26 38 27 35Z" fill="#efe3c8"/>` +
+      `<path d="M29 23C33 18 38 17 42 17 49 17 54 23 54 31 54 35 53 38 51 41 49 33 44 27 37 26 34 25.6 31 25 29 23Z" fill="#7a5a3a"/>` +
+      `<path d="M28.6 26.6C22.6 26.6 18.4 31 19.2 36.8 21 34.6 24 33.6 27.4 34.6Z" fill="#f2b33d"/><path d="M19.2 36.8C20.2 35.6 21.6 35 23 35" fill="none" stroke="#9a6a1c" stroke-width="1"/>` +
+      `<circle cx="33.4" cy="28.4" r="2.6" fill="#f2b33d"/><circle cx="33.4" cy="28.4" r="1.4" fill="#1a120d"/><path d="M33.6 31.4C32.4 35 33 38.4 35.4 41" fill="none" stroke="#5a4028" stroke-width="2.2" stroke-linecap="round"/>` +
+      `<path d="M36 48l2 3M42 50l2 3M33 55l2 3M40 57l2 3" stroke="#b9a37f" stroke-width="1.4" stroke-linecap="round"/>` },
+    { id: 'lion', bg: ['#c8432f', '#5e140d'], d: (() => {
+      let p = ''; for (let i = 0; i < 32; i++) { const a = i / 32 * Math.PI * 2, r = i % 2 ? 18.6 : 24; p += (i ? 'L' : 'M') + (32 + Math.cos(a) * r).toFixed(1) + ' ' + (34 + Math.sin(a) * r).toFixed(1); }
+      return `<path d="${p}Z" fill="#d98e3c"/><circle cx="32" cy="34" r="17" fill="#e8a44a"/><circle cx="21.6" cy="23.6" r="4" fill="#f2c46c"/><circle cx="42.4" cy="23.6" r="4" fill="#f2c46c"/>` +
+        `<ellipse cx="32" cy="35" rx="11.4" ry="12.6" fill="#f2c46c"/><ellipse cx="32" cy="41" rx="6.6" ry="5" fill="#fbe2a8"/><path d="M29 36.6h6l-3 3.4Z" fill="#5a2e1a"/>` +
+        `<path d="M32 40v2.4M32 42.4Q29.6 44.6 27.6 43.4M32 42.4Q34.4 44.6 36.4 43.4" fill="none" stroke="#5a2e1a" stroke-width="1.1" stroke-linecap="round"/>` +
+        `<ellipse cx="27.4" cy="31.4" rx="1.5" ry="1.2" fill="#3a1d10"/><ellipse cx="36.6" cy="31.4" rx="1.5" ry="1.2" fill="#3a1d10"/>`;
+    })() },
+    { id: 'horse', bg: ['#7a58aa', '#2c1b45'], d:
+      `<path d="M21 64C21 48 23 37 27.4 28.6 30.8 21.6 35 15.6 40 12.4L42 6 45.2 12C50.4 15 53.4 20.4 54.4 26.4 55.4 31 56.4 36.2 54.2 40.2 52 43.4 47.8 43.2 46 41 44 38.8 41.8 38 39.8 39.4 36.6 41.6 35.4 47 35.4 64Z" fill="#f3e7cf"/>` +
+      `<path d="M27.4 28.6C30.8 21.6 35 15.6 40 12.4 36 18.6 33 25.6 32 34.4 30.4 43 30 52 31 64H22.6C22.6 48 24 37 27.4 28.6Z" fill="#b48a4e"/>` +
+      `<circle cx="45" cy="23.4" r="1.7" fill="#1a120d"/><ellipse cx="52.4" cy="36.8" rx="1.2" ry=".9" fill="#7a6648"/><path d="M41 31.4C44 33.6 48 34.4 52 33" fill="none" stroke="#d8c6a2" stroke-width="1.2"/>` },
+    { id: 'wolf', bg: ['#66798a', '#232c36'], d:
+      `<path d="M13.6 17L24 26.4C28 24.4 36 24.4 40 26.4L50.4 17 49.2 34.6C49.2 44.6 40.4 54.4 32 56.4 23.6 54.4 14.8 44.6 14.8 34.6Z" fill="#c9d1d8"/>` +
+      `<path d="M16.6 21.4L23 27 19 31.6ZM47.4 21.4L41 27 45 31.6Z" fill="#8c98a3"/>` +
+      `<path d="M24.6 38.6C27 44 30 46.6 32 46.6S37 44 39.4 38.6C37 41.4 34.6 42 32 42S27 41.4 24.6 38.6Z" fill="#eef1f4"/><path d="M25 40C27 47 29.6 52 32 52S37 47 39 40C36 44.6 34 46 32 46S28 44.6 25 40Z" fill="#eef1f4"/>` +
+      `<ellipse cx="32" cy="45" rx="3.2" ry="2.2" fill="#232c36"/><path d="M25 33.4L30 34.6 25.6 36Z M39 33.4L34 34.6 38.4 36Z" fill="#f2c14e"/><path d="M26.4 32.6L30.4 33.8M37.6 32.6L33.6 33.8" stroke="#232c36" stroke-width="1"/>` },
+    { id: 'swords', bg: ['#3a4c60', '#111a24'], d: (() => {
+      const one = `<path d="M17.6 50C25.6 36 36 22 51 9.6 45 22 36.6 34.4 21.6 52.6Z" fill="#e9eef2"/><path d="M19.6 51.4C27 38.6 37 25 49 12.8" fill="none" stroke="#aab6c0" stroke-width=".9"/>` +
+        `<path d="M13 45.4L25.2 55" stroke="#e2b04a" stroke-width="3.2" stroke-linecap="round"/><path d="M19.4 50.4L12.2 58.6" stroke="#6b3a1f" stroke-width="3.6" stroke-linecap="round"/><circle cx="11.4" cy="59.4" r="2.3" fill="#e2b04a"/>`;
+      return one + `<g transform="translate(64 0) scale(-1 1)">${one}</g>`;
+    })() },
+    { id: 'shield', bg: ['#2f8a78', '#0f3a32'], d:
+      `<circle cx="32" cy="33" r="21" fill="#a8692f" stroke="#e2b04a" stroke-width="3.2"/>` +
+      [0, 1, 2, 3, 4, 5, 6, 7].map(i => { const a = i / 8 * Math.PI * 2; return `<path d="M${(32 + Math.cos(a) * 6).toFixed(1)} ${(33 + Math.sin(a) * 6).toFixed(1)}L${(32 + Math.cos(a) * 19).toFixed(1)} ${(33 + Math.sin(a) * 19).toFixed(1)}" stroke="#7a4a1f" stroke-width="1.6"/>`; }).join('') +
+      [0, 1, 2, 3, 4, 5, 6, 7].map(i => { const a = (i + 0.5) / 8 * Math.PI * 2; return `<circle cx="${(32 + Math.cos(a) * 16.4).toFixed(1)}" cy="${(33 + Math.sin(a) * 16.4).toFixed(1)}" r="1.3" fill="#e2b04a"/>`; }).join('') +
+      `<circle cx="32" cy="33" r="6.4" fill="#e2b04a"/><circle cx="30.4" cy="31.4" r="2" fill="#f7dc8c"/>` },
+    { id: 'tower', bg: ['#93734f', '#3b2a18'], d:
+      `<path d="M8 58h48v6H8z" fill="#5a4228"/><path d="M21.6 24h20.8l1.6 34H20z" fill="#efe1c4"/><path d="M19 17.4h4.6v-4.8h4.2v4.8h8.4v-4.8h4.2v4.8H45v7.2H19z" fill="#e2d1ae"/>` +
+      `<path d="M27.6 58V48.6a4.4 4.4 0 0 1 8.8 0V58z" fill="#3b2a18"/><path d="M31 31h2v7h-2z" fill="#3b2a18"/><path d="M24 40h16" stroke="#cdb98f" stroke-width="1"/>` +
+      `<path d="M32 12.6V3" stroke="#3b2a18" stroke-width="1.4"/><path d="M32.6 3.4L42 6.2 32.6 9Z" fill="#c8402f"/>` },
+    { id: 'sun', bg: ['#f3a43c', '#b4441c'], d:
+      `<circle cx="32" cy="30" r="11" fill="#fff1c2"/><circle cx="32" cy="30" r="15" fill="#fff1c2" opacity=".25"/>` +
+      `<path d="M0 45C14 37 25 43 36 41S54 35 64 39V64H0Z" fill="#8a3412"/><path d="M0 53C16 47 30 55 44 51 52 49 58 49 64 51V64H0Z" fill="#4a1c0a"/>` +
+      `<path d="M10 20q3-3 6 0q3-3 6 0" fill="none" stroke="#7a2e10" stroke-width="1.3" stroke-linecap="round"/>` },
+    { id: 'palm', bg: ['#3fb0a4', '#16514b'], d:
+      `<ellipse cx="32" cy="58" rx="22" ry="6" fill="#e9cf8f"/><path d="M31 57C30 46 31.6 34 35 24" fill="none" stroke="#8a5a2b" stroke-width="4.2" stroke-linecap="round"/>` +
+      `<path d="M31.6 52h3.6M31 46h3.8M31.2 40h3.6M32.2 34h3.4" stroke="#6b4220" stroke-width="1.1"/>` +
+      `<path d="M35 24C28 17 18 17 12 23 20 21 27 22 35 24ZM35 24C31 15 33 8 39 5 37 12 37 18 35 24ZM35 24C42 16 51 16 56 21 48 20 42 21 35 24ZM35 24C43 24 50 29 52 36 46 30 41 27 35 24ZM35 24C28 25 21 30 19 37 25 31 30 27 35 24Z" fill="#2e8a3e"/>` +
+      `<circle cx="33.4" cy="26.4" r="2" fill="#5a3a1a"/><circle cx="36.6" cy="26.8" r="2" fill="#5a3a1a"/>` },
+    { id: 'lamp', bg: ['#8a4ab3', '#2e1340'], d:
+      `<path d="M12.6 40.6C18 34.6 29 34 37.6 37.6L51.6 31.6C48.4 38.4 45.6 43.4 38.6 46.4 30 50 19.6 48.4 12.6 40.6Z" fill="#f2c14e"/>` +
+      `<path d="M21 36.4C22 30.6 26 28.4 29.4 28.4S36.8 30.6 37.8 36.4Z" fill="#e0a93b"/><circle cx="29.4" cy="27" r="2.2" fill="#f2c14e"/><path d="M13 40.6C8 39.4 6.6 33.6 10.4 31.6 13 30.4 15.6 33 16 36" fill="none" stroke="#e0a93b" stroke-width="2.4"/>` +
+      `<path d="M24 50h12l2 4H22z" fill="#c9922a"/><path d="M52.4 30.6C50.6 26.6 51.4 22.4 54 19.6 55.4 23 57 26.6 54.6 30.6Z" fill="#ffb347"/><path d="M53.4 29.6C52.6 27.6 53 25.6 54.2 24.2 54.8 26 55.4 27.8 54.4 29.6Z" fill="#fff1c2"/>` },
+    { id: 'compass', bg: ['#2a6aa1', '#0d2640'], d:
+      `<circle cx="32" cy="32" r="21" fill="#f4ead6" stroke="#e2b04a" stroke-width="3"/><circle cx="32" cy="32" r="16.4" fill="none" stroke="#c9b48a" stroke-width="1"/>` +
+      `<path d="M32 13L35.4 32 32 51 28.6 32Z" fill="#30455c"/><path d="M32 13L35.4 32H28.6Z" fill="#c8402f"/><path d="M13 32L32 28.6 51 32 32 35.4Z" fill="#7d8c9c"/><circle cx="32" cy="32" r="2.4" fill="#e2b04a"/>` },
+    { id: 'coin', bg: ['#45a05a', '#174323'], d:
+      `<circle cx="32" cy="32" r="20" fill="#f2c14e" stroke="#c9922a" stroke-width="3"/><circle cx="32" cy="32" r="14.6" fill="none" stroke="#c9922a" stroke-width="1.4" stroke-dasharray="1.6 1.8"/>` +
+      [0, 1, 2, 3, 4, 5].map(i => `<ellipse cx="32" cy="25.4" rx="2.6" ry="6.4" fill="#e0a93b" transform="rotate(${i * 60} 32 32)"/>`).join('') + `<circle cx="32" cy="32" r="3" fill="#c9922a"/>` },
+    { id: 'crown', bg: ['#a8293c', '#4a0d18'], d:
+      `<path d="M13.6 44L15.6 21.6 24 32 32 17.4 40 32 48.4 21.6 50.4 44Z" fill="#f2c14e"/><path d="M13 44h38v6.6H13z" fill="#e0a93b"/>` +
+      `<circle cx="15.6" cy="21" r="2.4" fill="#f7dc8c"/><circle cx="32" cy="16.6" r="2.6" fill="#f7dc8c"/><circle cx="48.4" cy="21" r="2.4" fill="#f7dc8c"/>` +
+      `<circle cx="22" cy="47.3" r="2" fill="#2a9df4"/><circle cx="32" cy="47.3" r="2.4" fill="#c0392b"/><circle cx="42" cy="47.3" r="2" fill="#2fa36b"/><path d="M32 29.6l3 4.4-3 4.4-3-4.4z" fill="#c0392b"/>` },
+    { id: 'ship', bg: ['#3293d1', '#0f3a5f'], d:
+      `<path d="M30.4 9.6V42" stroke="#5a3a1a" stroke-width="1.8"/><path d="M31.6 10.6C41 18 48 28 50.6 38.6L22.4 38.6C27.4 31 30.4 22 31.6 10.6Z" fill="#f4ead6"/><path d="M31.6 10.6C36 22 37.4 30 37.4 38.6" fill="none" stroke="#d8c7a3" stroke-width="1"/>` +
+      `<path d="M10.6 41.4H53.4C51.4 48 45 52.6 37 52.6H23.4C17.6 51 13 47.4 10.6 41.4Z" fill="#7a4a24"/><path d="M13 44.6H51.6" stroke="#a8692f" stroke-width="1.2"/>` +
+      `<path d="M4 57q4-3 8 0t8 0 8 0 8 0 8 0 8 0 8 0" fill="none" stroke="#bfe3f7" stroke-width="1.8" stroke-linecap="round"/>` },
+    { id: 'scorpion', bg: ['#de8a2e', '#6a3208'], d:
+      `<g fill="#2a1408" stroke="#2a1408" stroke-linecap="round">` +
+      `<path d="M25 33L16 29M25 37L14 37M26 41L15 45M27 44L19 51M39 33L48 29M39 37L50 37M38 41L49 45M37 44L45 51" stroke-width="1.8" fill="none"/>` +
+      `<path d="M27.6 30L22 22.6M36.4 30L42 22.6" stroke-width="2.6" fill="none"/><path d="M22 22.6C17.6 21 16.4 16.4 19.6 14 19.4 17.4 21.4 18.6 23.6 18.4 23.8 20.4 23.4 21.8 22 22.6Z" stroke-width="0"/><path d="M42 22.6C46.4 21 47.6 16.4 44.4 14 44.6 17.4 42.6 18.6 40.4 18.4 40.2 20.4 40.6 21.8 42 22.6Z" stroke-width="0"/>` +
+      `<ellipse cx="32" cy="32.6" rx="6.4" ry="5.2" stroke-width="0"/><ellipse cx="32" cy="40.4" rx="7" ry="5.6" stroke-width="0"/><ellipse cx="32" cy="47.6" rx="5.6" ry="4" stroke-width="0"/>` +
+      `<path d="M32 50.6C34 56.6 42 58.6 46.6 53.6 51 48.6 50 40.6 46.4 36.6" stroke-width="3.6" fill="none"/><path d="M46.4 36.6L43.6 31.6 49.4 34.6Z" stroke-width="0"/></g>` }
+  ];
+  const AVI = {}; AV.forEach((a, i) => { AVI[a.id] = i; });
+  const hash = s => { let h = 7; s = String(s || ''); for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; };
+  const avId = (id, uid) => (id && AVI[id] != null ? id : AV[hash(uid) % 8].id);
+  function avatar(id, uid, cls) {
+    const a = AV[AVI[avId(id, uid)]], g = 'avg-' + a.id;
+    return `<svg class="av${cls ? ' ' + cls : ''}" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="${g}" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="${a.bg[0]}"/><stop offset="1" stop-color="${a.bg[1]}"/></radialGradient><clipPath id="avclip"><circle cx="32" cy="32" r="32"/></clipPath></defs><circle cx="32" cy="32" r="32" fill="url(#${g})"/><g clip-path="url(#avclip)">${a.d}</g></svg>`;
+  }
+
+  // ---------- achievements: four tiers each (bronze, silver, gold, diamond)
+  const st = (S, k) => (S.stats && S.stats[k]) || 0;
+  const ACH = [
+    { k: 'quests', ic: 'scroll', tiers: [10, 40, 100, 250], v: S => (S.quest || 0) + (S.sideDone || 0) },
+    { k: 'trades', ic: 'camel', tiers: [5, 25, 100, 400], v: S => st(S, 'trades') },
+    { k: 'profit', ic: 'r2', tiers: [2000, 20000, 100000, 500000], v: S => st(S, 'profit') },
+    { k: 'builds', ic: 'main', tiers: [20, 80, 250, 700], v: S => st(S, 'builds') },
+    { k: 'trained', ic: 'barracks', tiers: [50, 500, 3000, 15000], v: S => st(S, 'trained') },
+    { k: 'baseRaids', ic: 'atk', tiers: [5, 25, 100, 300], v: S => st(S, 'baseRaids') },
+    { k: 'cvRaids', ic: 'dust', tiers: [3, 15, 50, 150], v: S => st(S, 'cvRaids') },
+    { k: 'hijacks', ic: 'leader', tiers: [1, 5, 20, 60], v: S => st(S, 'hijacks') },
+    { k: 'spies', ic: 'spy', tiers: [5, 25, 100, 300], v: S => st(S, 'spies') },
+    { k: 'conquests', ic: 'gov', tiers: [1, 3, 10, 25], v: S => st(S, 'conquests') },
+    { k: 'looted', ic: 'bag', tiers: [5000, 50000, 250000, 1000000], v: S => st(S, 'looted') },
+    { k: 'points', ic: 'pw', tiers: [650, 2200, 5600, 9800], v: (S, G) => G.points(S) },
+    { k: 'days', ic: 'clock', tiers: [3, 7, 30, 100], v: S => S.days || 1 }
+  ];
+  const tierOf = (a, v) => a.tiers.reduce((n, x) => (v >= x ? n + 1 : n), 0);
+  const achState = (S, G) => ACH.map(a => { const v = Math.floor(a.v(S, G) || 0), tr = tierOf(a, v); return { k: a.k, ic: a.ic, v, tier: tr, next: tr < 4 ? a.tiers[tr] : null, need: tr ? a.tiers[tr - 1] : a.tiers[0] }; });
+  const achPub = (S, G) => { const o = {}; for (const a of achState(S, G)) if (a.tier) o[a.k] = a.tier; return o; };
+
+  // ---------- chat filter (Turkish + English), whole words, with common ways of hiding them
+  const ROOTS = ['amına', 'amina', 'amcık', 'amcik', 'orospu', 'orosbu', 'siktir', 'sikerim', 'sikeyim', 'sikim', 'sikik', 'sikis', 'sikiş', 'yarrak', 'yarak', 'yarram', 'taşak', 'tasak', 'kahpe', 'pezevenk', 'pezeveng', 'ibne', 'gavat', 'yavşak', 'yavsak', 'sürtük', 'surtuk', 'kaltak', 'şerefsiz', 'serefsiz', 'puşt', 'pust', 'dalyarak', 'ananı', 'anani', 'ananın', 'avradını', 'avradini', 'göt', 'piç', 'gerizekal', 'fuck', 'fuk', 'shit', 'bitch', 'cunt', 'asshole', 'bastard', 'whore', 'slut', 'nigg', 'faggot', 'retard', 'motherf'];
+  const EXACT = ['aq', 'amk', 'amq', 'mk', 'oç', 'oc', 'sik', 'dick', 'fag', 'fck', 'fuk'];
+  const SAFE = ['götür', 'gotur', 'sikke', 'sikayet', 'sikil', 'sikinti', 'sikic', 'sikist', 'sikisik', 'sikma', 'sikca', 'sikl', 'pustu', 'yarakt', 'ibnel', 'shitake', 'piçel', 'pice', 'picnic', 'picture'];
+  const LEET = { 0: 'o', 1: 'i', 3: 'e', 4: 'a', 5: 's', 7: 't', '@': 'a', $: 's', '!': 'i' };
+  const norm = w => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '').toLocaleLowerCase('tr').replace(/[013457@$!]/g, c => LEET[c]).replace(/[^\p{L}]/gu, '');
+  const squeeze = w => w.replace(/(\p{L})\1+/gu, '$1');
+  function badWord(w) {
+    const n = norm(w); if (!n) return false;
+    const forms = [n, squeeze(n)];
+    if (SAFE.some(s => n.startsWith(s))) return false;
+    return forms.some(f => EXACT.includes(f) || ROOTS.some(r => f.startsWith(r)));
+  }
+  const clean = txt => String(txt == null ? '' : txt).replace(/[^\s]+/g, w => (badWord(w) ? w[0] + '*'.repeat(Math.max(2, w.length - 1)) : w));
+  const bad = txt => String(txt == null ? '' : txt).split(/\s+/).some(badWord);
+
+  root.KSOC = { AV, avatar, avId, ACH, achState, achPub, tierOf, clean, bad };
+
+  // ---------- texts
+  Object.assign(L.tr, {
+    'err.sameip': 'Bu oyuncuyla aynı internet bağlantısını kullanıyorsunuz. Birbirinize saldıramaz, destek ya da takas gönderemezsiniz.', 'err.server': 'Sunucu bunu yapamadı, tekrar dene.', 'err.bad': 'Sunucu bu isteği kabul etmedi.', 'err.noPlayer': 'Bu adla bir oyuncu yok.',
+    introSet: 'Açılış animasyonu', introOn: 'Açık', introOff: 'Kapalı', accFacebook: 'Facebook hesabı', accDel: 'Hesabımı sil', accDelQ: 'Hesabın, köylerin ve mesajların kalıcı olarak silinir. Bu geri alınamaz. Emin misin?', accDelYes: 'Evet, hesabımı sil', accDeleted: 'Hesabın silindi.',
+    // new layout: tabs, menu and account
+    'nav.menu': 'Menü', 'nav.home': 'Köy', 'nav.account': 'Hesap', menuT: 'Menü', mEdit: 'Düzenle', mEditDone: 'Bitti', mEditHint: 'Yerlerini değiştirmek istediğin iki simgeye sırayla dokun. Bitince "Bitti"ye bas.', mReset: 'İlk sıraya dön', mResetDone: 'Menü ilk sırasına döndü',
+    'mn.main': 'Ana Han', 'mn.recruit': 'Asker topla', 'mn.rally': 'İçtima meydanı', 'mn.mail': 'Mesajlar', 'mn.reports': 'Raporlar', 'mn.clan': 'Klan', 'mn.chat': 'Klan sohbeti', 'mn.inc': 'Gelen saldırılar', 'mn.rank': 'Sıralama', 'mn.profile': 'Profil', 'mn.overview': 'Genel bakış', 'mn.market': 'Pazar',
+    'mn.trade': 'Kervan seferi', 'mn.ledger': 'Kervan defteri', 'mn.gemx': 'Sarraf', 'mn.mass': 'Toplu işlemler', 'mn.sim': 'Simülatör', 'mn.marks': 'Harita işaretleri', 'mn.castle': 'Klan kalesi', 'mn.dip': 'Diplomasi', 'mn.book': 'Kitapçık', 'mn.bug': 'Hata bildir', 'mn.settings': 'Ayarlar', 'mn.world': 'Dünya haberleri', supOwnT: 'Köylerime destek gönder', supFrom: 'Hangi köyden gitsin?', supFromOne: 'Gönderen köy: {n}', renB: '{n} adını değiştir', renHint: 'Köyün adını değiştirmek için yanındaki kaleme dokun. Ad en fazla 24 harf olur ve haritada herkese görünür.', uHomeT: 'Bu köyde',
+    recS: 'bütün eğitim binaları', recNo: 'Henüz kurulmadı: {b}', rallyS: 'askerler ve seferler', rallyMap: 'Haritadan hedef seç', rallyHint: 'Saldırı ve destek göndermek için haritada bir köye ya da kervana dokun.',
+    accNoName: 'İsimsiz oyuncu', accRank: '{n}. sırada', accVils: '{n} köy', accGemsH: 'Mücevher ve Premium', accGemsL: 'Mücevherler', accBal: 'Bakiye: {n}', accShopS: 'Mücevher paketleri', accPasif: 'Pasif', accGemxS: 'Hammaddeyi mücevhere çevir',
+    accAccH: 'Hesap', accLogin: 'Hesap ve giriş', accClock: 'saat ve bağlantı', accSetH: 'Ayarlar', accSetS: 'Dil, rehber, duyuru, yeni oyun', accUpdS: 'Son 5 güncelleme', accHelpH: 'Yardım', accBugS: 'Yöneticiye yaz',
+    // incoming tags, report sharing, map marks and filter, mass actions, night bonus
+    itagT: 'Etiket', itagPh: 'Kendi notun (ör. 2. dalga)', itagDel: 'Etiketi kaldır', itagHint: 'Etiketler sadece senin telefonunda görünür; saldırı listesinde hangisinin ne olduğunu ayırmana yarar.', itagSaved: 'Etiket kaydedildi', itagRemoved: 'Etiket kaldırıldı',
+    'itag.gov': 'Vali', 'itag.fake': 'Sahte', 'itag.clear': 'Temizlik', 'itag.spy': 'Casus', 'itag.big': 'Büyük ordu',
+    incShare: 'Klana bildir', incShareMsg: '⚔ Saldırı geliyor: {from} · {b} → {to} · varış {t}', incShared: 'Klan sohbetine yazıldı',
+    nightT: 'Gece bonusu', nightOn: 'şu an etkin', nightOff: 'şu an etkin değil', nightNow: 'Gece bonusu şu an etkin: oyuncu köylerinin savunması 2 kat sayılıyor.', nightInc: 'Bu saldırı gece bonusu saatinde varıyor: savunman 2 kat sayılacak.', nightWarn: 'Varış gece bonusu saatine (00:00–08:00) denk geliyor: hedefin savunması 2 kat sayılacak.', nightSim: 'Gece bonusu', offL: 'kapalı',
+    nightRep: 'Saldırı gece bonusu saatinde vardı: savunma 2 kat sayıldı.', nightRepD: 'Gece bonusu sayesinde savunman 2 kat sayıldı.', nightRepS: 'Gece bonusu vardı: savunma 2 kat sayıldı.',
+    repShare: 'Klana paylaş', repShareMsg: '📜 Rapor: {s}', repShared: 'Rapor klan sohbetinde paylaşıldı', srepOpen: 'Raporu açmak için dokun', srepBy: '{n} paylaştı', srepGone: 'Bu mesaj artık sohbette yok.', srepBad: 'Bu rapor açılamadı.',
+    srepSpyFail: 'Casuslar yakalandı, bilgi gelmedi.', srepBld: 'Binalar', srepConq: 'Köy fethedildi!', srepAttWon: 'Saldıran kazandı', srepDefWon: 'Savunan kazandı', srepGo: 'Haritada göster ({x}|{y})',
+    'rp.ship': 'Kaynaklar ulaştı · {n}', shipText: 'Katır ve develer kaynakları {n} köyüne bıraktı ve geri dönüyor.', shipGone: 'Hedef köy artık senin değil; kaynaklar geri dönüyor.', shipGot: 'Teslim edilen', shipBack: 'Geri getirilen', shipFull: 'Depoda yer kalmadığı için bir kısmı geri dönüyor.',
+    mkT: 'Haritada işaretle', 'mk.1': 'Hedef', 'mk.2': 'Dikkat', 'mk.3': 'Dost', 'mk.4': 'Mavi', 'mk.5': 'Mor', mkNotePh: 'Not (isteğe bağlı)', mkDel: 'İşareti kaldır', mkSaved: 'İşaret kaydedildi', mkRemoved: 'İşaret kaldırıldı', mkList: 'İşaretlerim ({n})', mkNone: 'Henüz işaret yok. Bir köye dokunup aşağıdan renk seçebilirsin.',
+    mapfT: 'Harita filtresi', mapfS: 'Haritada neyin görüneceğini seç. Kendi köylerin hep görünür.', mapfReset: 'Hepsini göster',
+    'mapf.ai': 'Haydut köyleri', 'mapf.pl': 'Diğer oyuncular', 'mapf.clan': 'Klanım ve dostlar', 'mapf.en': 'Düşmanlar', 'mapf.cv': 'Kervanlar', 'mapf.mk': 'Sadece işaretliler',
+    'mapfH.ai': 'Bilgisayarın yönettiği köyler', 'mapfH.pl': 'Klansız ya da başka klandaki oyuncular', 'mapfH.clan': 'Klan arkadaşların, müttefik ve saldırmazlık klanları', 'mapfH.en': 'Düşman ve savaştaki klanlar', 'mapfH.cv': 'Başkalarının kervanları (seninkiler hep görünür)', 'mapfH.mk': 'Açıkken sadece işaret koyduğun köyler görünür',
+    massOpen: 'Toplu işlemler', shipOpen: 'Köylerime kaynak gönder', massT: 'Toplu işlemler', massS: '{n} köy', massRec: 'Toplu asker', massRes: 'Kaynak gönder',
+    massHome: 'Köyde {n}', massQ: 'sırada {n}', massPer: 'tanesi', massEach: 'Her köye', massFill: 'Doldur', massGo: 'Hepsini eğit', massHint: 'Her köy kendi kaynağıyla ve kendi binasında eğitir. "Doldur" her köye yazdığın sayıyı, yetmeyen köye de basabildiği kadarını yazar.',
+    massTot: '{n} birlik · {v} köy', massEmpty: 'Köylerin yanına kaç tane basılacağını yaz.', massDone: '{n} köyde eğitim başladı', massFail: '{n} köyde yetmedi',
+    shipOne: 'Kaynak göndermek için en az iki köyün olmalı.', shipTo: 'Kaynakların gideceği köy', shipRoom: 'Hedef depoda boş yer', shipCapL: '{n} taşır', shipGo: 'Gönder', shipAll: 'Hepsini gönder',
+    shipHint: 'Kaynakları köylerindeki katır ve develer taşır; önce hızlı olan katırlar kullanılır. Hayvanlar teslim edince boş döner. Depoya sığmayan kısım geri gelir.',
+    shipTot: '{v} köyden gidecek', shipEmpty: 'Bir köyün kutularına miktar yaz ya da "En çok"a bas.', shipSent: '{n} sevkiyat yola çıktı · varış {t}',
+    'err.shipNone': 'Gönderilecek miktarı yaz', 'err.shipCap': 'Hayvanlar yetmiyor (en çok {n} taşır)', 'err.shipTo': 'Sadece kendi köylerine gönderebilirsin',
+    'mv.ship': 'Kaynak sevkiyatı',
+    incBanner: '{n} saldırı', incAll: 'Bütün gelen saldırılar ({n})', incLike: '{u} hızında', incT: 'Gelen saldırılar ({n})', incS: 'Köy köy, varış sırasına göre', incCv: 'Kervanlarına gelenler', incHint: 'Bir saldırıya dokununca ayrıntısı açılır. Gelen birliklerin sayısı görünmez; yalnızca yol hızından içindeki en yavaş birim tahmin edilir.',
+    incOne: 'Gelen saldırı', incGone: 'Bu saldırı vardı ya da geri çekildi.', incFromP: 'Saldıran', incFromB: 'Saldıranın köyü', incTo: 'Hedef', incFields: '{n} kare', incLeft: 'Yola çıkış', incRemain: 'Kalan süre', incSlowest: 'Bu hızla gelen en yavaş birim: {u}', incSlowestHint: 'Ordu içindeki en yavaş birimin hızıyla gelir. Vali hızındaysa köyünü fethetmeye geliyor olabilir.', incCvHint: 'Kervanına gelen saldırının hızı, kervanın yolunu kestiği için hesaplanamaz.', incGoVil: 'Hedef köye geç', incBack: 'Bütün gelen saldırılar',
+    cvMerchant: 'Tüccar {n}',
+    csTab: 'Kale', csT: 'Klan kalesi', csNoClan: 'Klan kalesi için önce bir klana katıl.', csIntro: 'Klan kalesi bütün üyelere ortak güç verir: üretim, inşaat hızı, eğitim hızı, kervan hızı, yağma ve fetih geliştirmeleri. Kaleyi lider kurar; kale ve geliştirmeleri, klan kervanlarının kaleye taşıdığı mallarla yükseltilir.', csFound: 'Kaleyi kur', csOnlyLead: 'Kaleyi ve geliştirmeleri yalnızca lider yönetir; sen kale kervanına mal ekleyerek katkı verirsin.',
+    csIntro2: 'Kalenin seviyesi geliştirmelerin üst sınırıdır: kale 5. seviyedeyse her geliştirme en fazla +%5 olur. Geliştirmeler klanın bütün üyelerine işler.', csStore: 'Kale ambarı', csStoreEmpty: 'Ambar boş. Mal getirmek için kale kervanı gönderin.', csNext: '{n}. seviye için gereken', csUp: 'Kaleyi {n}. seviyeye yükselt', csMax: 'Kale en üst seviyede.', csPerks: 'Geliştirmeler', csPerksHint: 'Her geliştirme seviyesi +%1 verir; kalenin seviyesini geçemez.', csPerkCap: 'Kalenin seviyesine ulaştı; önce kaleyi yükseltin.',
+    'pk.prod': 'Üretim', 'pk.build': 'İnşaat hızı', 'pk.train': 'Eğitim hızı', 'pk.cvspd': 'Kervan hızı', 'pk.loot': 'Yağma', 'pk.conq': 'Fetih', 'pkd.prod': 'Erzak, malzeme ve altın üretimi artar.', 'pkd.build': 'Binalar daha hızlı yapılır.', 'pkd.train': 'Birlikler daha hızlı eğitilir.', 'pkd.cvspd': 'Ticaret kervanları daha hızlı gider.', 'pkd.loot': 'Askerler yağmada daha çok taşır.', 'pkd.conq': 'Vali sadakati daha çok düşürür.',
+    cskT: 'Kale kervanı', cskIntro: 'Lider kale kervanını açar; toplanma süresinde üyeler katır, deve, muhafız ve mal ekler. Kervan yola çıkar ve vardığında mallar kale ambarına girer; hayvanlar ve askerler sahiplerine döner. Yolda soyulabilir: soyan klanın ganimeti üyeleri arasında bölünür.', cskStart: 'Kale kervanını aç', cskOnlyLead: 'Kale kervanını yalnızca lider açabilir.', cskGoes: 'Bu kervanın malları kale ambarına gider.', cskRule: 'Eklediğin mallar kaleye bağışlanır, geri gelmez. Hayvanlar ve askerler kervan dönünce geri gelir. Saldırı olursa kayıplar herkese oranla dağılır.', cskRoad: 'Kale kervanı yolda. Vardığında mallar kale ambarına girer.', cskBusy: 'Klanının şu an bir kale kervanı var; aynı anda tek klan kervanı olabilir.', csGo: 'Kaleye git',
+    csFounded: 'Klan kalesi kuruldu.', csUpDone: 'Kale yükseltildi.', csPerkDone: '{n} geliştirildi.', cskStarted: 'Kale kervanı açıldı; üyeler mal ekleyebilir.', 'err.castleGoods': 'Kale ambarında yeterli mal yok.', 'err.perkCap': 'Geliştirme kalenin seviyesini geçemez.', 'err.noCastle': 'Önce kaleyi kurun.', 'err.max': 'En üst seviyede.', 'rp.cskDone': 'Kale kervanı kaleye vardı', cskDoneText: 'Kale kervanı vardı; eklediğin mallar kale ambarına kondu.',
+    govClimb: 'Her yeni Vali daha pahalı: şu an {n} Vali sayılıyor (elindekiler, eğitimdekiler ve fetihte harcananlar).',
+    updNewT: 'Oyun güncellendi', updNewS: 'Bu güncellemede neler değişti', updLater: 'Bunu sonra Hesap → Güncellemeler\'den yine okuyabilirsin.', updsT: 'Güncellemeler', updsS: 'Son 5 güncellemede değişenler',
+    repDel: 'Raporu sil', repDeleted: 'Rapor silindi.', msgDel: 'Mesajı sil', msgDeleted: 'Mesaj silindi.',
+    warBtn: 'Seçili klana savaş ilan et', warSure: 'Emin misin? Savaş ilan et', warAsk: '{n} klanına savaş ilan edilecek: o klanın bütün üyelerine bildiri gider. Onaylamak için bir daha bas.', warDone: '{n} klanına savaş ilan edildi.', warEnd: 'Savaşı bitir',
+    'dip.w': 'Savaş', 'dip.ws': 'Savaştakiler', 'dipThey.w': 'size savaş ilan etti', 'dipIs.w': 'Bu oyuncunun klanıyla savaştasınız.', 'dipSet.w': '{n} klanına savaş ilan edildi.',
+    'rp.war': '{n} size savaş ilan etti', warText: '{n} klanı klanınıza savaş ilan etti (ilan eden: {by}). Haritada artık birbirinizi düşman renginde görürsünüz. Diplomasi bölümünden durumu görebilirsin.',
+    reqNone: 'Henüz başvuru yok. Biri başvurunca burada görünür; kabul ya da ret edersin.', rkOld: 'oyunu güncelleyince görünecek',
+    cvyT: 'Klan konvoyu', cvyIntro: 'Klanından biri bir şehre konvoy açar; toplanma süresi boyunca herkes katır, deve, muhafız ve mal ekler. Konvoy tek büyük kervan olarak yola çıkar, muhafızlar hep birlikte savunur. Şehirde herkes kendi malını kendi fiyatıyla satar, altın ve hayvanlar sahiplerine döner.', cvyGather: 'Toplanma süresi', cvyStart: 'Konvoy başlat',
+    cvyBy: 'Açan', cvyLeaves: 'Yola çıkış', cvyLoad: 'Yük / taşıma', cvyMembers: 'Katılanlar', cvyNobody: 'Henüz kimse katılmadı.', cvyJoin: 'Konvoya katıl', cvyAddMore: 'Daha fazla ekle', cvyJoinBtn: 'Ekle', cvyRule: 'Eklediğin hayvan, asker ve mallar hemen köyünden çıkar. Konvoya saldırı olursa kayıplar herkese oranla dağılır. Yükü taşıyacak kadar katır ya da deve gerekir.', cvyRoad: 'Konvoy yolda. Vardığında herkes kendi payını satar ve geri alır.',
+    cvyStarted: 'Konvoy açıldı. Klan arkadaşların katılabilir.', cvyJoined: 'Kervana eklendi.', 'err.ccvBusy': 'Klanının zaten açık bir konvoyu var.', 'err.ccvClosed': 'Konvoy yola çıktı; artık katılamazsın.', 'err.ccvPop': 'Konvoya bu kadar asker sığmıyor.', 'err.ccvCarry': 'Bu yükü taşıyacak kadar katır ya da deve yok.', 'err.ccvCargo': 'Konvoy dolu.', 'err.noclan': 'Önce bir klana katıl.',
+    'rp.cvyDone': 'Klan konvoyu {c} şehrine vardı', 'rp.cvyCancel': 'Klan konvoyu yola çıkmadı', 'rp.cvyShare': '[{tag}] konvoyundan yağma payı', cvyDoneText: 'Konvoy {c} şehrine vardı. Malından sağ kalanlar senin fiyatınla satıldı.', cvyCancelText: 'Konvoyda yeterli katır ya da deve olmadığı için yola çıkmadı; eklediklerin geri geldi.', cvyBack: 'Geri dönenler', cvyShareText: 'Klanın [{tag}] konvoyunu soydu; yağma {n} kişi arasında eşit paylaşıldı.',
+    repTab: 'Raporlar', newsTab: 'Dünya', wNewsT: 'Dünya haberleri', newsHint: 'Son 24 saatte soyulan kervanlar. Haberin üstüne basınca haritada yerini gösterir; soyulan yer 2 saat boyunca haritada işaretli kalır.', newsNone: 'Son 24 saatte soyulan kervan yok.',
+    'nw.raid': '{by}, {vic} kervanını yağmaladı', 'nw.capt': '{by}, {vic} kervanını kaçırdı', nwMerchant: 'tüccar {n}', nwNear: '{c} yolunda',
+    wT: 'Dünya hakimiyeti', wRule: 'Bir klan bütün oyuncu köylerinin %{p} kadarını {d} gün boyunca elinde tutarsa dünyayı kazanır.', wNotYet: 'Dünyada şu an {n} oyuncu köyü var; yarış {m} köyden sonra başlar.', wHolding: 'Sınırı tutuyor: kazanmasına {t} kaldı', wWonT: 'Dünya kazanıldı', wWon: '{n} klanı dünyayı kazandı!',
+    ratioRule: 'Takasın iki tarafının değeri arasında en fazla 2 kat fark olabilir (erzak, malzeme ve altın 1, mallar kendi fiyatı kadar sayılır).', 'err.ratio': 'Bu takas çok dengesiz: iki tarafın değeri arasında en fazla 2 kat fark olabilir.',
+    mhT: 'Teklif geçmişi', mhSub: 'Son 30 pazar işlemin', 'mh.post': 'Teklif verdin', 'mh.cancel': 'Teklifini geri çektin', 'mh.buy': '{n} oyuncusunun teklifini aldın', 'mh.sold': '{n} teklifini aldı',
+    bigT: 'Büyük sipariş', bigWant: '{c} {q} {g} istiyor', bigPer: 'Her teslimatta', bigBonus: 'Tamamlanınca ödül:', bigLeft: 'Kalan süre', bigHint: 'Birden çok kervanla parça parça teslim edebilirsin; her teslimat hemen ödenir, hepsi süre bitmeden gelirse büyük ödülü alırsın.',
+    bigPartT: 'Büyük sipariş: {d} {g} teslim edildi ({got}/{q})', bigDoneT: 'Büyük sipariş tamamlandı! ({q} {g})',
+    rtOpen: 'Rota hesaplayıcı', rtT: 'Rota hesaplayıcı', rtSub: 'Aynı yük, bütün şehirler', rtGuess: 'Yük seçmediğin için ambarındaki en değerli mallarla hesaplandı:', rtCargo: 'Seçtiğin yük:', rtAnimals: 'taşıma {n}',
+    rtOrder: 'sipariş', rtWay: 'gidiş {t}', rtSale: 'satış', rtHour: 'saatte {n}', rtPick: 'Seç', rtBack: 'Kervan ekranına dön', rtNote: 'Tahmindir: aynı şehre çok mal satınca fiyat düşer, yolda saldırı olabilir. Saatlik kazanç gidiş-dönüş süresine göredir.',
+    ldT: 'Kervan defteri', ldSub: 'Son 40 ticaret seferin', ldAll: 'Bütün seferler', ldSum: 'Tamamlanan {n} seferde toplam satış: {g} altın.', ldRoad: 'yolda', ldBack: 'dönüyor', ldDone: 'tamamlandı', ldRecalled: 'geri çağrıldı', ldLost: 'kaybedildi', ldHits: '{n} saldırı',
+    ldSold: 'Satılan:', ldCarried: 'Götürülen:', ldBought: 'Alınan:', ldOrder: 'Sipariş: {q} {g} → {n} altın', ldHome: 'Eve getirilen: {n} altın', ldCapt: '{from} kervanı kaçırdı', ldHeld: '{from} saldırdı, kervan dayandı', ldRobbed: '{from} kervanı yağmaladı',
+    rcBtn: 'Geri çağır', rcSure: 'Emin misin?', rcAsk: 'Kervan olduğu yerden geri döner, malları satmadan eve getirir. Onaylamak için bir daha bas.', rcDone: 'Kervan geri dönüyor, eve varışı {t}.', 'err.noRecall': 'Bu kervan artık geri çağrılamaz.', 'mv.recalled': 'Geri çağrıldı',
+    'rp.turned': 'Kervan geri dönmüş', turnedText: 'Ordun vardığında kervan geri çağrılmış ve yolunu değiştirmişti; onu bulamadı ve eve dönüyor.',
+    supSendT: 'Destek gönder', supSendBtn: 'Desteği gönder', supSendHint: 'Askerlerin bu köyde durur ve saldırı gelirse savunur. Oradan saldıramaz, yağma yapamazlar. İstediğin zaman İçtima meydanından geri çağırırsın; köy sahibi de geri gönderebilir.', supOnlyClan: 'Destek askeri yalnızca klan arkadaşlarına gönderilebilir.',
+    supInP: '{n} oyuncusunun desteği', supOutP: 'Birliklerin {p} oyuncusunun {n} köyünde', supSentP: 'Destek sahibine geri gönderildi.', 'err.supClan': 'Yalnızca kendi köylerine ve klan arkadaşlarına destek gönderebilirsin.', 'err.supPack': 'Katır ve deve destek olarak gönderilemez.',
+    'rp.sup': 'Destek vardı: {n}', 'rp.supNo': 'Destek varamadı: {n}', 'rp.supin': '{from} destek gönderdi', 'rp.supleft': '{from} desteğini geri çağırdı', 'rp.suploss': 'Destek kayıp verdi: {n}', 'rp.supret': 'Destek geri gönderildi: {n}',
+    'rpb.sup': 'Askerlerin {n} köyüne vardı ve orayı savunuyor.', 'rpb.supNo': 'Askerlerin {n} köyüne destek veremedi (köy değişti ya da artık klan arkadaşın değil) ve geri dönüyor.', 'rpb.supin': '{from} köyüne destek gönderdi. Bu askerler köyünü savunur.', 'rpb.supleft': '{from} köyündeki desteğini geri çağırdı.', 'rpb.suploss': '{n} köyündeki destek askerlerin saldırıda kayıp verdi:', 'rpb.supret': '{n} köyündeki askerlerin geri gönderildi, eve dönüyorlar.',
+    noTroops: 'Gönderecek askerin yok.',
+    dipTab: 'Diplomasi', dipT: 'Klan diplomasisi', dipText: 'Klan lideri diğer klanları müttefik, saldırmazlık anlaşması ya da düşman olarak işaretler. İşaretler haritada renkle görünür: müttefik turkuaz, saldırmazlık mor, düşman pembe-kırmızı. İşaret tek taraflıdır; karşı klan da kendi listesini tutar.',
+    dipNoClan: 'Diplomasi için önce bir klana katıl.', dipAdd: 'Klan ekle', dipClan: 'Klan', dipRemove: 'Kaldır', dipNone: 'Henüz yok.', dipNoOther: 'Eklenecek başka klan yok.',
+    dipLeadHint: 'Müttefik ve saldırmazlık anlaşması saldırıyı engellemez; saldırı ekranı seni uyarır. Klan üyelerinin hepsi bu listeyi görür.', dipOnlyLead: 'Diplomasiyi yalnızca klan lideri değiştirebilir.',
+    'dip.a': 'Müttefik', 'dip.n': 'Saldırmazlık', 'dip.e': 'Düşman', 'dip.as': 'Müttefikler', 'dip.ns': 'Saldırmazlık anlaşmaları', 'dip.es': 'Düşmanlar',
+    'dipThey.a': 'onlar sizi müttefik ekledi', 'dipThey.n': 'onlar sizinle saldırmazlık yaptı', 'dipThey.e': 'onlar sizi düşman ilan etti', dipUs: 'Sizi listesine ekleyen klanlar',
+    'dipIs.a': 'Bu oyuncunun klanı müttefikiniz.', 'dipIs.n': 'Bu oyuncunun klanıyla saldırmazlık anlaşmanız var.', 'dipIs.e': 'Bu oyuncunun klanı düşmanınız.',
+    'dipWarn.a': 'Dikkat: bu oyuncunun klanı müttefikiniz.', 'dipWarn.n': 'Dikkat: bu oyuncunun klanıyla saldırmazlık anlaşmanız var.',
+    'dipSet.a': '{n} müttefik olarak eklendi.', 'dipSet.n': '{n} ile saldırmazlık anlaşması eklendi.', 'dipSet.e': '{n} düşman ilan edildi.', dipRemoved: 'Kaldırıldı.', dipPick: 'Önce bir klan seç.', dipMax: 'En fazla 60 klan işaretleyebilirsin.',
+    'lg.al': 'Müttefik', 'lg.nap': 'Saldırmazlık', 'lg.en': 'Düşman',
+    'rk.pts': 'Puan', 'rk.clan': 'Klanlar', 'rk.pr': 'Tüccar', 'rk.lo': 'Yağmacı', 'rk.cv': 'Kervan avcısı', 'rk.sp': 'Casus', 'rk.cq': 'Fatih',
+    'rkT.pts': 'En iyi oyuncular', 'rkT.pr': 'En iyi tüccarlar', 'rkT.lo': 'En büyük yağmacılar', 'rkT.cv': 'Kervan avcıları', 'rkT.sp': 'Casuslar', 'rkT.cq': 'Fatihler',
+    'rkh.pts': 'Bina seviyelerinden gelen puan.', 'rkh.pr': 'Kervan ticaretinden kazanılan toplam kâr.', 'rkh.lo': 'Köylerden ve kervanlardan yağmalanan toplam mal ve kaynak.', 'rkh.cv': 'Yağmalanan ve kaçırılan kervan sayısı.', 'rkh.sp': 'Gönderilen casus sayısı.', 'rkh.cq': 'Fethedilen köy sayısı.',
+    'rkd.pr': 'altın kâr', 'rkd.lo': 'yağma', 'rkd.cv': 'kervan', 'rkd.sp': 'casus görevi', 'rkd.cq': 'fetih', rkEmpty: 'Bu sıralamada henüz kimse yok.',
+    blindCv: 'Casussuz saldırıda kervanın muhafızlarını bilmeden gidersin. Kaybedersen kervanın içini göremezsin.',
+    moraleWarn: 'Moral %{n}: bu oyuncu senden çok küçük, askerlerin gücünün sadece %{n} kadarıyla vurur.', moraleRep: 'Moral %{n}: hedef senden çok küçük olduğu için askerlerin %{n} güçle vurdu.', morale: 'Moral',
+    lpL: 'Önce yağmalanacak kaynak', lpEven: 'Eşit paylaştır',
+    spyChance: 'Başarı ihtimali', spyOddsUnknown: 'Köyde kaç casus olduğunu bilmiyorsun; daha çok casus göndermek şansını artırır.', spyOddsFrom: 'Son casus raporuna göre köyde {n} casus var ({a}).',
+    simMix: 'Saldırı türü', clsI: 'piyade', clsC: 'süvari', clsA: 'okçu', simMixHint: 'Savunanlar bu oranlara göre piyade, süvari ve okçu savunmalarıyla karşı koyar.', simOldIntel: 'Casus bilgisi {a} alındı; köy o zamandan beri değişmiş olabilir. Sonuç tahminidir.',
+    cvUnknown: 'Kervan', cvGoingTo: 'Gidiyor:', aVillage: 'bir köy',
+    pnameLeft: 'İsmini en fazla 2 kez değiştirebilirsin. Kalan hakkın: {n}', 'err.pnameMax': 'İsmini zaten 2 kez değiştirdin.',
+    bugT: 'Hata bildir', bugS: 'Yöneticiye doğrudan gider', bugL: 'Ne oldu?', bugPh: 'Ne yaparken oldu, ne bekliyordun, ne oldu?', bugSend: 'Gönder', bugNote: 'Oyun sürümü ve cihaz bilgisi de eklenir.', bugShort: 'Biraz daha ayrıntı yaz.', bugThanks: 'Teşekkürler, bildirimin yöneticiye ulaştı.', 'rep.bug': 'Hata bildirimi',
+    buyHow: 'Almak istediğin her malın ya da kaynağın miktarını yaz; birden fazla seçebilirsin. Kervan yukarıdan aşağı sırayla, altını ve yük yeri yettiği kadar alır.', bFill: 'Doldur', bFillNoPack: 'Önce kervana katır ya da deve ekle.', bFillFull: 'Kervanda boş yer kalmadı.',
+    buyOverCap: 'Kervan en fazla {n} yük taşır; fazlası alınmaz.', buyOverGold: 'Altın yetmeyebilir: kervan sırayla alabildiği kadarını alır.', loadU: 'yük',
+    'nav.quests': 'Görevler', ovMainHint: 'Binayı aç ve yükselt', ovHint2: 'Köydeki Ana Han binasına dokununca bu pencere açılır.',
+    rallyT: 'İçtima meydanı', supIn: '{n} köyünden gelen destek', supOut: 'Birliklerin {n} köyünde duruyor', supBack: 'Geri gönder', supCall: 'Geri çağır',
+    supHint: 'Destek birlikleri durdukları köyü savunur ama saldırıda ve yağmada kullanılamaz. Geri gönderirsen geldikleri köye dönerler.', supSent: 'Birlikler {n} köyüne dönüyor.', supMerged: 'Birliklerin geldiği köy artık senin değil; birlikler bu köye katıldı.',
+    stayedText: 'Fetheden birlikler {n} köyünde destek olarak kaldı. Genel bakıştaki İçtima meydanından geri gönderebilirsin:',
+    spyAway: 'Dışarıdaki birlikler', spyAwayNone: 'Dışarıda birliği yok.', spyAwayHid: 'Dışarıdaki birlikleri görmek için köydeki casusların en az 2 katı kadar casus gönder.',
+    exMaxN: 'Çubuğun en sağı: {n} mücevher', exResGive: 'Ya da vereceğin {r} miktarını yaz', exResGet: 'Ya da almak istediğin {r} miktarını yaz', exTooLittle: 'Bu kadar {r} 1 mücevher etmez; 1 mücevher için en az {n} gerekir.', tipGoods: 'Ticaret malları (toplam)',
+    exT: 'Sarraf', exIntro: 'Hammaddeni mücevhere, mücevherini hammaddeye anında çevir.', exSellS: 'Satış:', exBuyS: 'Alış:', exPer: 'Rakamlar 1 mücevherin kaç kaynak ettiğini gösterir.', exOpen: 'Sarrafa git',
+    exSell: 'Hammadde sat', exBuy: 'Hammadde al', exNow: 'Şu anki fiyat', exRateSell: '1 mücevher için {n} {r}', exRateBuy: '1 mücevhere {n} {r}', exGemsGet: 'Kaç mücevher almak istiyorsun?', exGemsPay: 'Kaç mücevher harcamak istiyorsun?',
+    exEnter: 'Mücevher sayısını yaz.', exGive: 'Vereceğin', exGet: 'Alacağın', exSellBtn: 'Sat', exBuyBtn: 'Satın al', exSold: '{n} {r} sattın, {g} mücevher aldın.', exBought: '{g} mücevherle {n} {r} aldın.',
+    exHow: 'Fiyat değişkendir: bir kaynağı çok satarsan değeri düşer, çok alırsan yükselir; birkaç saat içinde eski haline döner. Fiyat köylerinin üretimine göre ayarlanır. Sarraf her işlemden %5 pay alır.',
+    'err.exNum': 'En az 1 mücevherlik işlem yap.', 'err.exDry': 'Sarrafın bu kaynak için mücevheri kalmadı, biraz sonra tekrar dene.', 'err.exRes': 'Bu kadar kaynağın yok.', 'err.exSpace': 'Ambarında bu kadar yer yok.',
+    dngFx0: 'Satış {s}. Kervandaki casuslar 3 kat güçlü, rakip casuslar yarı güçte sayılır.', dngFx1: 'Satış {s}. Kervandaki casuslar 2 kat güçlü, rakip casuslar %25 zayıf sayılır.',
+    dngFx2: 'Satış {s}. Casuslar eşit güçte: kimin casusu çoksa o kazanır.', dngFx3: 'Satış {s}. Kervanın haritada herkese açık: yükü, muhafızları ve gittiği yer casussuz görünür.',
+    cvSpyRule0: 'Güvenli yol: kervandaki her casus 3, senin her casusun yarım sayılır. Kervan casuslarını geçemezsen casusların yakalanır.', cvSpyRule1: 'Az tehlikeli yol: kervandaki her casus 2, senin her casusun 0,75 sayılır. Kervan casuslarını geçemezsen casusların yakalanır.',
+    cvSpyRule2: 'Tehlikeli yol: casuslar eşit güçte. Kervandakinden çok casus gönderirsen kazanırsın; eşitlikte kervan kazanır.', cvSpyRule3: 'Çok tehlikeli yol: bu kervanın yükü ve muhafızları herkese açık. Casuslar eşit güçte.',
+    cvOpen: 'Çok tehlikeli yolda: yükü, muhafızları ve gittiği yer herkese açık.', cvSpyTip: 'Kervana casus katarsan rakip casusları yakalar. Güvenli yollarda kervan casusları daha güçlüdür.', roadBonus: 'Yol primi',
+    slowTag: 'ürkmüş', cvSlowNow: 'Ürkmüş: bu yolu yarı hızla gidiyor (bitiş {t})', spySlowNew: 'Kervan casusu fark edip ürktü: bu yolun kalanını yarı hızla gidecek. Yeni varış: {t}', spySlowOld: 'Kervan zaten ürkmüş, yarı hızla gidiyor. Varış: {t}',
+    spyCvSlow: 'Casusun başarılı olursa kervan ürker ve bu yolun kalanını yarı hızla gider. Saldırına zaman kalır.', 'rp.pslow': '{from} kervanını gözetledi, kervan yavaşladı',
+    pslowText: '{from} kervanını gözetledi. Kervan ürktü, {city} yolunun kalanını yarı hızla gidiyor. Şehre varış: {t}. Saldırı gelebilir!', pslowBack: '{from} kervanını gözetledi. Kervan ürktü, eve dönüş yolunu yarı hızla gidiyor. Eve varış: {t}. Saldırı gelebilir!',
+    'nav.profile': 'Profil', profTab: 'Profilim', msgTab: 'Mesajlar', profJoin: 'Profilin, online dünyaya katılınca diğer oyunculara görünür.',
+    rankN: '{n}. sırada', daysN: '{n} gündür oyunda', about: 'Hakkımda', bioPh: 'Kendini tanıt ya da rakiplerine meydan oku…', bioEmpty: 'Henüz bir şey yazmadın.', bioNone: 'Henüz bir şey yazmamış.',
+    edit: 'Düzenle', saved: 'Kaydedildi', avPick: 'Profil resmini seç', avHint: 'Resme dokunup değiştirebilirsin',
+    achs: 'Başarımlar', achN: '{a}/{b} açıldı', 'tier1': 'Bronz', 'tier2': 'Gümüş', 'tier3': 'Altın', 'tier4': 'Elmas', achLocked: 'Henüz açılmadı', achNext: 'Sonraki kademe: {t} · {v}/{n}', achMax: 'En yüksek kademeye ulaştı!', achGoal: 'Hedef', achNoneO: 'Henüz başarımı yok.',
+    'ach.quests': 'Görevlerin Adamı', 'achd.quests': '{n} görev tamamla', 'acht.quests': '{n} görev tamamladı',
+    'ach.trades': 'Tüccar', 'achd.trades': '{n} ticaret seferi yap', 'acht.trades': '{n} ticaret seferi yaptı',
+    'ach.profit': 'Altın Kese', 'achd.profit': 'Ticaretten {n} altın kazan', 'acht.profit': 'Ticaretten {n} altın kazandı',
+    'ach.builds': 'Usta Mimar', 'achd.builds': '{n} inşaat tamamla', 'acht.builds': '{n} inşaat tamamladı',
+    'ach.trained': 'Komutan', 'achd.trained': '{n} birlik eğit', 'acht.trained': '{n} birlik eğitti',
+    'ach.baseRaids': 'Yağmacı', 'achd.baseRaids': '{n} kervansaray yağmala', 'acht.baseRaids': '{n} kervansaray yağmaladı',
+    'ach.cvRaids': 'Kervan Avcısı', 'achd.cvRaids': '{n} kervana saldır', 'acht.cvRaids': '{n} kervana saldırdı',
+    'ach.hijacks': 'Yol Kesen', 'achd.hijacks': '{n} kervan kaçır', 'acht.hijacks': '{n} kervan kaçırdı',
+    'ach.spies': 'Gölge', 'achd.spies': '{n} kez casus gönder', 'acht.spies': '{n} kez casus gönderdi',
+    'ach.conquests': 'Fatih', 'achd.conquests': '{n} kervansaray fethet', 'acht.conquests': '{n} kervansaray fethetti',
+    'ach.looted': 'Ganimetçi', 'achd.looted': 'Yağmadan {n} kaynak topla', 'acht.looted': 'Yağmadan {n} kaynak topladı',
+    'ach.points': 'Yükselen Yıldız', 'achd.points': '{n} puana ulaş', 'acht.points': '{n} puana ulaştı',
+    'ach.days': 'Sadık', 'achd.days': '{n} gün oyna', 'acht.days': '{n} gün oynadı',
+    noMsgs: 'Henüz mesajın yok. Haritada ya da sıralamada bir oyuncuya dokunup "Mesaj gönder"e bas.', msgSend: 'Mesaj gönder', msgPh: 'Mesajını yaz…',
+    block: 'Engelle', unblock: 'Engeli kaldır', blockedDone: 'Oyuncu engellendi. Artık sana mesaj atamaz.', unblockedDone: 'Engel kaldırıldı.', youBlocked: 'Bu oyuncuyu engelledin. Mesajlaşmak için engeli kaldır.',
+    report: 'Şikayet et', reportT: 'Şikayet et', reportWhy: 'Neden şikayet ediyorsun?', 'rep.insult': 'Küfür veya hakaret', 'rep.harass': 'Taciz veya tehdit', 'rep.spam': 'Spam veya reklam', 'rep.profile': 'Uygunsuz isim veya profil yazısı', 'rep.cheat': 'Hile veya açık kullanımı', 'rep.other': 'Diğer',
+    repNote: 'İstersen kısa bir açıklama ekle', repSend: 'Şikayeti gönder', repSent: 'Şikayetin yöneticiye iletildi. Teşekkürler!', repPick: 'Bir neden seç.',
+    delChat: 'Sohbeti sil', delChatDone: 'Sohbet silindi.', viewProfile: 'Profili gör',
+    rulesT: 'Topluluk kuralları', rulesIntro: 'Mesajlaşmadan önce kuralları kabul etmelisin:', 'rule1': 'Küfür, hakaret ve aşağılama yok.', 'rule2': 'Taciz, tehdit ve zorbalık yok.', 'rule3': 'Spam, reklam ve dolandırıcılık yok.', 'rule4': 'Kimsenin kişisel bilgisini (telefon, adres, şifre) isteme ve paylaşma.', 'rule5': 'Hile yapma; bulduğun açıkları yöneticiye bildir.',
+    rulesBreak: 'Kurallara uymayanlar susturulur ya da oyundan uzaklaştırılır. Rahatsız olursan oyuncuyu engelleyebilir ve şikayet edebilirsin.', rulesOk: 'Kabul ediyorum',
+    'err.muted': 'Susturuldun, şu an mesaj atamazsın. Bitiş: {t}', 'err.blocked': 'Bu oyuncu senden mesaj almıyor.', 'err.slow': 'Çok hızlı yazıyorsun, biraz bekle.', 'err.empty': 'Bir şey yaz.', 'err.pbad': 'Bu isim uygun değil, başka bir isim seç.',
+    mutedTag: 'Susturuldu', mutedYou: 'Susturuldun. Bitiş: {t}', mutePerm: 'süresiz',
+    adminReports: 'Şikayetler', noCompl: 'Şikayet yok.', mute1: '1 gün sustur', mute7: '7 gün sustur', muteP: 'Süresiz sustur', unmute: 'Susturmayı kaldır', dismiss: 'Kapat', mutedList: 'Susturulanlar', mutedDone: 'Oyuncu susturuldu.', unmutedDone: 'Susturma kaldırıldı.', reportedTxt: 'Şikayet edilen içerik', repBy: '{a} şikayet etti',
+    guideOff: 'Rehberi kapat', guideOffDone: 'Rehber kapatıldı. Hesap → Ayarlar\'dan yeniden açabilirsin.', guideSet: 'Görev rehberi', guideOn: 'Açık', guideOffL: 'Kapalı', guideShow: 'Göster', guideTap: 'Buraya dokun', guideWait: 'Bitmesini bekle, sonra ödülünü al',
+    ovGoods: 'mal', invDepot: 'Ambar dolu: {n} mal Hazine\'de bekliyor, yer açılınca ambara geçer.',
+    depotT: 'Hazine', depotEmpty: 'Boş', depotNone: 'Hazine binası yok: ambar doluyken gelenler çöpe gider. Kurmak için dokun.', depotCapS: 'sığar', prodPaused: 'durdu', depotTip: 'Ambar doluyken kervandan, yağmadan, ödüllerden ve iadelerden gelenler çöpe gitmez: Hazine binasına girer. Ambarda yer açıldıkça kendiliğinden ambara geçer. Hazine yağmalanamaz; seviyesi arttıkça daha çok alır. Üretim ise ambar dolunca durur.',
+    qEnds: 'Bitiş {t}', qWait: 'Sırada', qFinish: 'Bitir', bInQ: 'İnşaatta → {n}', 'err.busy': 'Bu bina zaten inşaatta. Bitince bir sonraki seviyeyi sıraya ekleyebilirsin; o arada başka binaları ekleyebilirsin.',
+    wvAdd: 'Saldırı ekle', wvN: '{n}. dalga', wvMore: 'Diğer dalgalar ({n})', wvDel: 'Dalgayı sil', wvCount: 'Dalga', wvTag: 'dalga {i}/{n}', wvSent: '{n} dalga yola çıktı.', wvHint: 'Her basışta son dalganın bir kopyası eklenir; sayıları dalga dalga değiştirebilirsin. Dalgalar birlikte yürür ve hedefe sırayla, milisaniye arayla girer.', wvArr: '{n} dalga, ilki ile sonuncusu arasında {ms} milisaniye.',
+    ovTitle: 'Genel bakış', ovSub: 'Kaynaklar, birlikler ve hareketler', ovUnits: 'Köydeki birlikler', ovAway: 'Dışarıda', ovMoves: 'Hareketler', ovBuild: 'İnşaat', ovTrain: 'Eğitim', ovHint: 'Köydeki Ana Han binasına dokununca bu pencere açılır.', ovGo: 'Köye git', perH: '/sa', newsT: 'Duyuru', newsFrom: 'Yönetici', newsOk: 'Anladım', newsAdmin: 'Duyuru gönder', newsAdminD: 'Yazdığın duyuru, oyunu açan herkesin ekranında bir kez açılır. Sonradan Hesap sekmesinden tekrar okunabilir.', newsSend: 'Herkese gönder', newsDel: 'Duyuruyu kaldır', newsSent: 'Duyuru gönderildi. Oyuncular oyunu açınca görecek.', newsRemoved: 'Duyuru kaldırıldı.', newsLive: 'Yayında olan duyuru: {t}', tradeGuideT: 'Kervan ticareti nasıl çalışır?', tradeGuide: "Selam kervancılar! Ticaret sistemi yenilendi, kısaca anlatayım:\n\n1) UCUZA AL, PAHALIYA SAT\nHer şehir bazı malları ucuza satar, bazılarını pahalıya alır. Pazar sekmesindeki fiyat tablosunda yeşil ucuz, turuncu pahalı demek.\n\n2) KÂR İKİ SEFERDE GELİR\n• Kervana altın koy, malı ucuz satan bir şehre gönder ve orada mal al (ör. 400 altına yaklaşık 400 tuz).\n• Kervan malı eve getirir. Raporda yazan \"Eve dönen altın\" kazanç değil, harcanmayan bozukluktur.\n• Sonra o malı pahalı alan şehre götürüp sat. Asıl kâr burada gelir (400 tuz yaklaşık 1.500 altın eder).\nKervan ekranı ve raporlar malın en iyi nerede satıldığını gösterir.\n\n3) ERZAK VE MALZEME DE ALINIR\nKervan ekranındaki \"Orada ne alınsın?\" listesinden Erzak ya da Malzeme seçebilirsin. Ormanlık kuzey şehirlerinde malzeme, bozkırda ve baharat kıyısında erzak ucuzdur.\n\n4) ŞEHİR SİPARİŞLERİ\nPazar sekmesinde şehirlerin istediği mallar yazar. Teslim edersen normal satıştan yaklaşık 1,6 kat fazla altın + erzak + malzeme alırsın. Siparişler 24 saat geçerli.\n\n5) İTİBAR\nAynı şehirle ticaret yaptıkça itibarın artar: Yabancı → Tanıdık → Dost → Saygın → Onurlu. Her seviye satışta +%3, alışta −%3 ve sipariş ödülünde +%10 kazandırır.\n\n6) İPUÇLARI\n• Ticaretten gelen altın ambar dolu olsa da kaybolmaz.\n• Tehlikeli yollarda haydut pusuları olabilir; kervanın yanına mızraklı ya da kılıçlı kat.\n• Aynı anda gönderebileceğin kervan sayısı Pazar seviyen kadardır. Pazar'ı yükselt, daha çok kervan gönder.\n\nİyi ticaretler!", resGroup: 'Kaynak', goodsGroup: 'Mal', resTip2: 'Kervan yaklaşık {q} {r} alıp eve getirecek; kaynak eve gelince ambar dolu olsa da kaybolmaz.', resPrices: 'Kaynak fiyatı (altın/adet)', repT: 'İtibar', rep0: 'Yabancı', rep1: 'Tanıdık', rep2: 'Dost', rep3: 'Saygın', rep4: 'Onurlu', repPerk: 'satış +%{s} · alış −%{b} · sipariş +%{o}', repNone: 'Ticaret yaptıkça indirim kazanırsın', repNext: 'Sonraki: {n} · {v}/{m}', repMax: 'En yüksek itibar!', repUp: '{c} şehrinde itibarın yükseldi: {n}!', ordersT: 'Şehir siparişleri', ordersD: 'Şehirler belirli malları istiyor. Teslim edersen normal satıştan çok daha fazla öder, üstüne erzak ve malzeme verir.', ordT: '{c}: {q} {g}', ordHave: 'Ambarında {n} var, gönderebilirsin', ordNeed: 'Ambarında {n} var · ucuz alınır: {c}', ordGo: 'Gönder', ordNone: 'Şu an sipariş yok, birazdan yenisi gelir.', ordWill: 'Sipariş teslim edilecek ({q} {g}), ödül:', ordDone: 'Sipariş teslim edildi: {q} {g}', saleIncome: 'Satıştan kazanç', tradeWorth: 'Aldığın {q} {g}, en iyi fiyatı veren {c} şehrinde yaklaşık {v} altın eder. Kârını almak için malı oraya götürüp sat.', tradeTip: 'Kervan {q} {g} alıp eve getirecek. Kâr, bu malı pahalı alan bir şehre götürüp sattığında gelir: en iyisi {c} (adedi {p}) → yaklaşık {v} altın.', tradeHow: 'Nasıl kâr edilir? 1) Altınla, malı ucuz satan bir şehirden mal al. 2) Kervan malı eve getirir. 3) O malı pahalı alan şehre götürüp sat. Kâr 3. adımda gelir.', updT: 'Yeni güncelleme var!', updD: 'Yeni özellikler için sayfayı yenile.', updBtn: 'Yenile', forN: '{n} birim için', basesH: 'Kervansarayları', premT: 'Premium üyelik', premOn: 'Premium · bitiş {t}', premNo: 'Premium üye değilsin', builder: 'İnşaatçı', bBusy: 'Meşgul', bIdle: 'Boşta', bNext: 'Bitiş', premPerks: 'Premium ile', premP1: 'İnşaat sırası 2 yerine 10 olur: uyumadan önce 10 binayı sıraya koy.', premP2: 'İnşaatçı göstergesi her zaman elinin altında.', premBuy: 'Premium al', premDays: '{n} gün', premGet: 'Satın al', premPick: 'Bir paket seç', 'err.premPick': 'Önce bir paket seç.', premDone: 'Premium etkin! İnşaat sırası artık 10.', premExt: 'Premium varsa süresine eklenir.', bldrHint: 'İnşaatçı: {s} · sıra {n}/{m}', fullIn: '{t} sonra dolar', isFull: 'Ambar dolu!', resTip: 'Üretimi ya da kapasiteyi artırmak için satıra dokunup binayı yükselt.', circT: 'Klan sirküleri', circD: 'Tek mesajla bütün klan üyelerine yaz.', circNew: 'Sirküler yaz', circL: 'Sirküler', circTo: '{n} üyeye gidecek', circPh: 'Klanına duyurunu yaz…', circSend: 'Tüm üyelere gönder', circSent: 'Sirküler {n} üyeye gönderildi.', 'err.notLead': 'Bunu sadece klan lideri yapabilir.', 'err.youBlocked': 'Bu oyuncuyu engelledin. Mesajlaşmak için engeli kaldır.', ovTap: 'Birimin adını görmek için üstüne dokun.', bookT: 'Oyun kitapçığı', bookSub: 'Oyun nasıl oynanır, ne işe yarar', bookChip: 'Kitapçık', bookToc: 'İçindekiler', bookRead: 'Oyun kitapçığını oku', uInfo: 'Bilgi', 'ui.fight': 'Savaş', 'ui.move': 'Yol ve yük', 'ui.train': 'Eğitim', 'ui.noAtt': 'Saldırmaz', 'ui.defI': 'Piyadeye karşı savunma', 'ui.defC': 'Atlıya karşı savunma', 'ui.defA': 'Okçuya karşı savunma', 'ui.spd': 'Hız', 'ui.spdV': '1 kare {s} saniye', 'ui.spd10': '10 kare yol', 'ui.spdT': 'Kervanla giderken', 'ui.spdA': 'Saldırıda', 'ui.carryV': '{n} kaynak ya da mal', 'ui.noCarry': 'Ganimet taşımaz', 'ui.slow': 'Bir ordu ya da kervan, içindeki en yavaş birimin hızıyla gider. Kervanlar normal hızdan %40 hızlı, saldırılar %50 yavaş ilerler.', 'ui.cost': 'Maliyet (tek birim)', 'ui.pop': 'Nüfus', 'ui.time': 'Eğitim süresi', 'ui.where': 'Eğitildiği yer', 'ui.req': 'Gerekenler', 'ui.noCls': 'Savaşçı değil', 'ui.pack': 'Kervanlarda mal ve altın taşır. Saldırıya katılmaz; kervan saldırıya uğrarsa savunmaya biraz katkı verir.', 'ui.siege.ram': 'Suru yıkar: her sur seviyesi için seviye + 2 koçbaşı gerekir. Kaybedilen saldırıda bile yarısı kadar etki eder.', 'ui.siege.cat': 'Saldırı ekranında seçtiğin binayı yıkar. Saldırıyı kazanırsan sağ kalan mancınıklar iş görür.', 'ui.spy': 'Casuslar savaşa girmez. Hedefin askerlerini, kaynaklarını ve sur seviyesini öğrenir.', 'ui.leader': 'Kervan ele geçirmek için gerekir: her kazanılan saldırıda kervanın sadakatini düşürür.', 'ui.gov': 'Köy ele geçirmek için gerekir: her kazanılan saldırıda köyün sadakatini 25-35 düşürür (bir saldırıda yalnız bir Vali sayılır).', 'ui.cls.i': 'Piyade: savunanlar ona piyade savunmasıyla karşı koyar.', 'ui.cls.c': 'Atlı: savunanlar ona atlı savunmasıyla karşı koyar. Mızraklılar atlılara karşı çok güçlüdür.', 'ui.cls.a': 'Okçu: savunanlar ona okçu savunmasıyla karşı koyar.', loyHint: 'Sadakat 0 olursa Vali saldırısıyla köy ele geçirilir. Saatte yaklaşık 10 puan geri dolar.', 'err.denied': 'Sunucu bu işleme izin vermedi (Firebase kuralı).', 'err.noclan': 'Bir klanda değilsin.', 'u.ram': 'Koçbaşı', 'u.cat': 'Mancınık', 'ud.ram': 'Surları yıkar. Kazanırsan sur seviyesini düşürür; kaybetsen bile savaştan önce biraz zarar verir.', 'ud.cat': 'Binaları yıkar. Kazanırsan seçtiğin binanın seviyesini düşürür.', catTgt: 'Mancınık hedefi', catHint: 'Saldırıyı kazanırsan sağ kalan mancınıklar bu binanın seviyesini düşürür. Bina seviyesi yükseldikçe daha çok mancınık gerekir.', ramHint: 'Koçbaşılar savaştan önce suru zayıflatır, kazanırsan suru yıkar.', ramRes: 'Sur (koçbaşı)', catRes: '{b} (mancınık)', noDamage: 'hasar yok', 'err.siegeCv': 'Koçbaşı ve mancınık kervanlara saldıramaz.', invsT: 'Klan davetleri', invBy: '{n} seni davet etti', invT: 'Oyuncu davet et', invD: 'Davet edilen oyuncu kabul ederse klanın kapalı olsa bile katılır. Oyuncunun kartından da davet gönderebilirsin.', invPh: 'Oyuncu adı', invSend: 'Davet et', invSent: 'Gönderilen davetler', invUndo: 'Geri al', invBtn: 'Klana davet et', invDone: 'Klan davetin gönderildi', invOk: '{n} klana davet edildi.', 'err.noPlayer': 'Bu isimde bir oyuncu bulunamadı.', 'err.inThisClan': 'Bu oyuncu zaten klanında.', mvCancel: 'İptal', 'mv.cancelled': 'İptal edildi, geri dönüyor', mvCancelled: 'İptal edildi. Birlikler {t} içinde geri döner.', 'err.noCancel': 'Artık iptal edilemez: ilk 2 dakika geçti.', cancelHint: 'İlk 2 dakika içinde Hareketler listesinden iptal edebilirsin.', blindWhy: 'Askerlerinden hiçbiri geri dönmedi. Düşmanın gücü hakkında bilgi toplanamadı.', blindDef: 'Bilinmiyor: geri dönen asker olmadığı için savunanlar görülemedi.'
+  });
+  Object.assign(L.en, {
+    'err.sameip': 'You and this player use the same internet connection, so you cannot attack, support or trade with each other.', 'err.server': 'The server could not do that, try again.', 'err.bad': 'The server did not accept this.', 'err.noPlayer': 'No player with that name.',
+    introSet: 'Opening animation', introOn: 'On', introOff: 'Off', accFacebook: 'Facebook account', accDel: 'Delete my account', accDelQ: 'Your account, villages and messages are deleted for good. This cannot be undone. Are you sure?', accDelYes: 'Yes, delete my account', accDeleted: 'Your account was deleted.',
+    'nav.menu': 'Menu', 'nav.home': 'Village', 'nav.account': 'Account', menuT: 'Menu', mEdit: 'Edit', mEditDone: 'Done', mEditHint: 'Tap two icons one after the other to swap them. Tap "Done" when you are finished.', mReset: 'Back to the first order', mResetDone: 'The menu is back in its first order',
+    'mn.main': 'Main Hall', 'mn.recruit': 'Recruit', 'mn.rally': 'Rally point', 'mn.mail': 'Messages', 'mn.reports': 'Reports', 'mn.clan': 'Clan', 'mn.chat': 'Clan chat', 'mn.inc': 'Incoming', 'mn.rank': 'Rankings', 'mn.profile': 'Profile', 'mn.overview': 'Overview', 'mn.market': 'Market',
+    'mn.trade': 'New caravan', 'mn.ledger': 'Caravan ledger', 'mn.gemx': 'Money Changer', 'mn.mass': 'Mass actions', 'mn.sim': 'Simulator', 'mn.marks': 'Map marks', 'mn.castle': 'Clan castle', 'mn.dip': 'Diplomacy', 'mn.book': 'Guidebook', 'mn.bug': 'Report a bug', 'mn.settings': 'Settings', 'mn.world': 'World news', supOwnT: 'Send support to my villages', supFrom: 'Which village sends it?', supFromOne: 'Sent from: {n}', renB: 'Rename {n}', renHint: 'Tap the pencil next to a village to rename it. Names are up to 24 letters and everyone sees them on the map.', uHomeT: 'In this village',
+    recS: 'all training buildings', recNo: 'Not built yet: {b}', rallyS: 'troops and marches', rallyMap: 'Pick a target on the map', rallyHint: 'To send an attack or support, tap a village or a caravan on the map.',
+    accNoName: 'Unnamed player', accRank: 'rank {n}', accVils: '{n} villages', accGemsH: 'Gems and Premium', accGemsL: 'Gems', accBal: 'Balance: {n}', accShopS: 'Gem packs', accPasif: 'Inactive', accGemxS: 'Turn resources into gems',
+    accAccH: 'Account', accLogin: 'Account and sign-in', accClock: 'clock and connection', accSetH: 'Settings', accSetS: 'Language, guide, announcements, new game', accUpdS: 'The last 5 updates', accHelpH: 'Help', accBugS: 'Write to the admin',
+    itagT: 'Tag', itagPh: 'Your own note (e.g. 2nd wave)', itagDel: 'Remove tag', itagHint: 'Tags are only shown on your phone; they help you tell the attacks in the list apart.', itagSaved: 'Tag saved', itagRemoved: 'Tag removed',
+    'itag.gov': 'Governor', 'itag.fake': 'Fake', 'itag.clear': 'Clearing', 'itag.spy': 'Spy', 'itag.big': 'Big army',
+    incShare: 'Tell my clan', incShareMsg: '⚔ Attack coming: {from} · {b} → {to} · arrives {t}', incShared: 'Posted in clan chat',
+    nightT: 'Night bonus', nightOn: 'active now', nightOff: 'not active now', nightNow: 'The night bonus is active now: player villages defend at double strength.', nightInc: 'This attack arrives during the night bonus: your defence counts double.', nightWarn: 'The arrival falls in the night bonus (00:00–08:00): the target defends at double strength.', nightSim: 'Night bonus', offL: 'off',
+    nightRep: 'The attack arrived during the night bonus: the defence counted double.', nightRepD: 'Thanks to the night bonus your defence counted double.', nightRepS: 'Night bonus: the defence counted double.',
+    repShare: 'Share with my clan', repShareMsg: '📜 Report: {s}', repShared: 'Report shared in clan chat', srepOpen: 'Tap to open the report', srepBy: 'shared by {n}', srepGone: 'This message is no longer in the chat.', srepBad: 'This report could not be opened.',
+    srepSpyFail: 'The spies were caught; no information came back.', srepBld: 'Buildings', srepConq: 'The village was conquered!', srepAttWon: 'The attacker won', srepDefWon: 'The defender won', srepGo: 'Show on the map ({x}|{y})',
+    'rp.ship': 'Resources delivered · {n}', shipText: 'The mules and camels left the resources in {n} and are walking back.', shipGone: 'The target village is no longer yours; the resources are coming back.', shipGot: 'Delivered', shipBack: 'Brought back', shipFull: 'The storehouse was full, so part of the load is coming back.',
+    mkT: 'Mark on the map', 'mk.1': 'Target', 'mk.2': 'Careful', 'mk.3': 'Friend', 'mk.4': 'Blue', 'mk.5': 'Purple', mkNotePh: 'Note (optional)', mkDel: 'Remove mark', mkSaved: 'Mark saved', mkRemoved: 'Mark removed', mkList: 'My marks ({n})', mkNone: 'No marks yet. Tap a village and pick a colour at the bottom.',
+    mapfT: 'Map filter', mapfS: 'Choose what the map shows. Your own villages are always shown.', mapfReset: 'Show everything',
+    'mapf.ai': 'Bandit villages', 'mapf.pl': 'Other players', 'mapf.clan': 'My clan and friends', 'mapf.en': 'Enemies', 'mapf.cv': 'Caravans', 'mapf.mk': 'Marked only',
+    'mapfH.ai': 'Villages run by the computer', 'mapfH.pl': 'Players without a clan or in other clans', 'mapfH.clan': 'Clan mates, allied and pact clans', 'mapfH.en': 'Enemy clans and clans at war', 'mapfH.cv': 'Other people\'s caravans (yours are always shown)', 'mapfH.mk': 'When on, only villages you marked are shown',
+    massOpen: 'Mass actions', shipOpen: 'Send resources to my villages', massT: 'Mass actions', massS: '{n} villages', massRec: 'Mass recruit', massRes: 'Send resources',
+    massHome: '{n} at home', massQ: '{n} queued', massPer: 'each', massEach: 'Per village', massFill: 'Fill in', massGo: 'Train all', massHint: 'Each village trains with its own resources in its own building. "Fill in" writes your number for every village, or as many as a village can afford.',
+    massTot: '{n} units · {v} villages', massEmpty: 'Write how many to train next to your villages.', massDone: 'Training started in {n} villages', massFail: 'not enough in {n} villages',
+    shipOne: 'You need at least two villages to send resources.', shipTo: 'Village the resources go to', shipRoom: 'Free space in the target storehouse', shipCapL: 'carries {n}', shipGo: 'Send', shipAll: 'Send all',
+    shipHint: 'Your villages\' mules and camels carry the resources; the faster mules are used first. The animals walk back empty after delivering. Whatever does not fit in the storehouse comes back.',
+    shipTot: 'from {v} villages', shipEmpty: 'Write amounts in a village\'s boxes or tap "Max".', shipSent: '{n} shipments on the way · arrival {t}',
+    'err.shipNone': 'Write an amount to send', 'err.shipCap': 'Not enough animals (they carry at most {n})', 'err.shipTo': 'You can only send to your own villages',
+    'mv.ship': 'Resource shipment',
+    incBanner: '{n} attacks', incAll: 'All incoming attacks ({n})', incLike: 'at {u} speed', incT: 'Incoming attacks ({n})', incS: 'Village by village, in arrival order', incCv: 'Against your caravans', incHint: 'Tap an attack for details. The number of incoming troops is hidden; only the slowest unit is guessed from the march speed.',
+    incOne: 'Incoming attack', incGone: 'This attack has arrived or was called off.', incFromP: 'Attacker', incFromB: 'Attacker\'s village', incTo: 'Target', incFields: '{n} fields', incLeft: 'Set off', incRemain: 'Time left', incSlowest: 'The slowest unit at this speed: {u}', incSlowestHint: 'An army moves at the speed of its slowest unit. At Governor speed it may be coming to conquer your village.', incCvHint: 'The speed of an attack on your caravan cannot be worked out, because it cuts the caravan\'s road.', incGoVil: 'Switch to the target village', incBack: 'All incoming attacks',
+    cvMerchant: 'Merchant {n}',
+    csTab: 'Castle', csT: 'Clan castle', csNoClan: 'Join a clan to use the clan castle.', csIntro: 'The clan castle gives every member shared strength: production, building speed, training speed, caravan speed, plunder and conquest upgrades. The leader founds it; the castle and its upgrades are paid with goods clan caravans carry into it.', csFound: 'Found the castle', csOnlyLead: 'Only the leader runs the castle and its upgrades; you help by adding goods to the castle caravan.',
+    csIntro2: 'The castle level caps the upgrades: at castle level 5 each upgrade can be at most +5%. Upgrades work for every member of the clan.', csStore: 'Castle store', csStoreEmpty: 'The store is empty. Send a castle caravan to bring goods.', csNext: 'Needed for level {n}', csUp: 'Upgrade the castle to level {n}', csMax: 'The castle is at its top level.', csPerks: 'Upgrades', csPerksHint: 'Each upgrade level gives +1%; it cannot pass the castle level.', csPerkCap: 'At the castle level; upgrade the castle first.',
+    'pk.prod': 'Production', 'pk.build': 'Building speed', 'pk.train': 'Training speed', 'pk.cvspd': 'Caravan speed', 'pk.loot': 'Plunder', 'pk.conq': 'Conquest', 'pkd.prod': 'More provisions, materials and gold.', 'pkd.build': 'Buildings go up faster.', 'pkd.train': 'Units train faster.', 'pkd.cvspd': 'Trade caravans travel faster.', 'pkd.loot': 'Troops carry more loot.', 'pkd.conq': 'Governors lower loyalty more.',
+    cskT: 'Castle caravan', cskIntro: 'The leader opens the castle caravan; while it gathers members add mules, camels, guards and goods. When it arrives the goods go into the castle store and the animals and troops go back to their owners. It can be robbed on the way: the robbing clan shares the loot among its members.', cskStart: 'Open the castle caravan', cskOnlyLead: 'Only the leader can open the castle caravan.', cskGoes: 'This caravan\'s goods go into the castle store.', cskRule: 'The goods you add are given to the castle and do not come back. Animals and troops come back when it returns. If it is attacked, losses are shared in proportion.', cskRoad: 'The castle caravan is on the road. When it arrives the goods go into the castle store.', cskBusy: 'Your clan has a castle caravan out; only one clan caravan at a time.', csGo: 'Go to the castle',
+    csFounded: 'The clan castle was founded.', csUpDone: 'The castle was upgraded.', csPerkDone: '{n} upgraded.', cskStarted: 'Castle caravan opened; members can add goods.', 'err.castleGoods': 'Not enough goods in the castle store.', 'err.perkCap': 'An upgrade cannot pass the castle level.', 'err.noCastle': 'Found the castle first.', 'err.max': 'At the top level.', 'rp.cskDone': 'The castle caravan reached the castle', cskDoneText: 'The castle caravan arrived; the goods you added are in the castle store.',
+    govClimb: 'Every new Governor costs more: {n} Governors count right now (yours, in training and spent on conquests).',
+    updNewT: 'The game was updated', updNewS: 'What changed in this update', updLater: 'You can read this again later in Account → Updates.', updsT: 'Updates', updsS: 'What changed in the last 5 updates',
+    repDel: 'Delete report', repDeleted: 'Report deleted.', msgDel: 'Delete message', msgDeleted: 'Message deleted.',
+    warBtn: 'Declare war on the chosen clan', warSure: 'Sure? Declare war', warAsk: 'You are about to declare war on {n}: every member of that clan is told. Tap again to confirm.', warDone: 'War declared on {n}.', warEnd: 'End the war',
+    'dip.w': 'War', 'dip.ws': 'At war', 'dipThey.w': 'declared war on you', 'dipIs.w': 'You are at war with this player\'s clan.', 'dipSet.w': 'War declared on {n}.',
+    'rp.war': '{n} declared war on you', warText: 'The clan {n} declared war on your clan (declared by {by}). You now see each other in the enemy colour on the map. See Menu → Diplomacy.',
+    reqNone: 'No applications yet. When someone applies they show here; accept or reject them.', rkOld: 'shows once they update the game',
+    cvyT: 'Clan convoy', cvyIntro: 'Someone in your clan opens a convoy to a city; while it gathers everyone adds mules, camels, guards and goods. It travels as one big caravan and the guards defend it together. At the city everyone sells their own goods at their own prices, and the gold and animals go back to their owners.', cvyGather: 'Gathering time', cvyStart: 'Open a convoy',
+    cvyBy: 'Opened by', cvyLeaves: 'Leaves in', cvyLoad: 'Load / capacity', cvyMembers: 'Members', cvyNobody: 'Nobody has joined yet.', cvyJoin: 'Join the convoy', cvyAddMore: 'Add more', cvyJoinBtn: 'Add', cvyRule: 'What you add leaves your village at once. If the convoy is attacked, losses are shared in proportion. It needs enough mules or camels to carry the load.', cvyRoad: 'The convoy is on the road. When it arrives everyone sells and gets back their share.',
+    cvyStarted: 'Convoy opened. Your clanmates can join.', cvyJoined: 'Added to the caravan.', 'err.ccvBusy': 'Your clan already has an open convoy.', 'err.ccvClosed': 'The convoy has left; you can no longer join.', 'err.ccvPop': 'That many troops do not fit in the convoy.', 'err.ccvCarry': 'Not enough mules or camels to carry this load.', 'err.ccvCargo': 'The convoy is full.', 'err.noclan': 'Join a clan first.',
+    'rp.cvyDone': 'The clan convoy reached {c}', 'rp.cvyCancel': 'The clan convoy did not leave', 'rp.cvyShare': 'Your share of the loot from the [{tag}] convoy', cvyDoneText: 'The convoy reached {c}. Your goods that survived were sold at your prices.', cvyCancelText: 'The convoy did not leave because it had too few mules or camels; what you added came back.', cvyBack: 'Came back', cvyShareText: 'Your clan robbed the [{tag}] convoy; the loot was shared equally among {n}.',
+    repTab: 'Reports', newsTab: 'World', wNewsT: 'World news', newsHint: 'Caravans robbed in the last 24 hours. Tap one to see where on the map; the spot stays marked on the map for 2 hours.', newsNone: 'No caravan was robbed in the last 24 hours.',
+    'nw.raid': '{by} plundered {vic}\'s caravan', 'nw.capt': '{by} hijacked {vic}\'s caravan', nwMerchant: 'merchant {n}', nwNear: 'on the road to {c}',
+    wT: 'World domination', wRule: 'A clan that holds {p}% of all player villages for {d} days wins the world.', wNotYet: 'The world has {n} player villages now; the race starts after {m}.', wHolding: 'Holding the line: {t} left to win', wWonT: 'The world is won', wWon: 'The clan {n} has won the world!',
+    ratioRule: 'The two sides of a trade can differ in value by at most 2 times (provisions, materials and gold count 1, goods count their price).', 'err.ratio': 'This trade is too uneven: the two sides can differ in value by at most 2 times.',
+    mhT: 'Offer history', mhSub: 'Your last 30 market deals', 'mh.post': 'You posted an offer', 'mh.cancel': 'You withdrew your offer', 'mh.buy': 'You took {n}\'s offer', 'mh.sold': '{n} took your offer',
+    bigT: 'Big order', bigWant: '{c} wants {q} {g}', bigPer: 'Each delivery', bigBonus: 'Bonus when finished:', bigLeft: 'Time left', bigHint: 'Deliver in parts with several caravans; each delivery is paid at once, and if all of it arrives in time you get the big bonus.',
+    bigPartT: 'Big order: {d} {g} delivered ({got}/{q})', bigDoneT: 'Big order finished! ({q} {g})',
+    rtOpen: 'Route calculator', rtT: 'Route calculator', rtSub: 'Same cargo, every city', rtGuess: 'You picked no cargo, so this uses the most valuable goods in your storehouse:', rtCargo: 'Your cargo:', rtAnimals: 'capacity {n}',
+    rtOrder: 'order', rtWay: 'one way {t}', rtSale: 'sale', rtHour: '{n} an hour', rtPick: 'Pick', rtBack: 'Back to the caravan', rtNote: 'An estimate: selling a lot in one city lowers its price, and the caravan can be attacked. Per hour counts the round trip.',
+    ldT: 'Caravan ledger', ldSub: 'Your last 40 trade trips', ldAll: 'All trips', ldSum: 'Total sales over {n} finished trips: {g} gold.', ldRoad: 'on the road', ldBack: 'coming back', ldDone: 'done', ldRecalled: 'called back', ldLost: 'lost', ldHits: '{n} attacks',
+    ldSold: 'Sold:', ldCarried: 'Carried:', ldBought: 'Bought:', ldOrder: 'Order: {q} {g} → {n} gold', ldHome: 'Brought home: {n} gold', ldCapt: '{from} hijacked the caravan', ldHeld: '{from} attacked, the caravan held', ldRobbed: '{from} plundered the caravan',
+    rcBtn: 'Call back', rcSure: 'Sure?', rcAsk: 'The caravan turns around where it is and brings the goods home unsold. Tap again to confirm.', rcDone: 'The caravan is coming back, home in {t}.', 'err.noRecall': 'This caravan can no longer be called back.', 'mv.recalled': 'Called back',
+    'rp.turned': 'The caravan had turned back', turnedText: 'When your army arrived the caravan had been called back and changed its route; your army could not find it and is heading home.',
+    supSendT: 'Send support', supSendBtn: 'Send the support', supSendHint: 'Your troops stand in this village and defend it if it is attacked. They cannot attack or raid from there. Call them back any time from the Rally point; the owner can also send them back.', supOnlyClan: 'Support can only be sent to clan mates.',
+    supInP: 'Support from {n}', supOutP: 'Your troops in {p}\'s village {n}', supSentP: 'The support was sent back to its owner.', 'err.supClan': 'You can only support your own villages and clan mates.', 'err.supPack': 'Mules and camels cannot be sent as support.',
+    'rp.sup': 'Support arrived: {n}', 'rp.supNo': 'Support could not arrive: {n}', 'rp.supin': '{from} sent support', 'rp.supleft': '{from} called their support back', 'rp.suploss': 'Support took losses: {n}', 'rp.supret': 'Support sent back: {n}',
+    'rpb.sup': 'Your troops reached {n} and are defending it.', 'rpb.supNo': 'Your troops could not support {n} (the village changed or they are no longer your clan mate) and are heading home.', 'rpb.supin': '{from} sent support to your village. These troops defend it.', 'rpb.supleft': '{from} called back their support from your village.', 'rpb.suploss': 'Your support troops in {n} took losses in an attack:', 'rpb.supret': 'Your troops in {n} were sent back and are heading home.',
+    noTroops: 'You have no troops to send.',
+    dipTab: 'Diplomacy', dipT: 'Clan diplomacy', dipText: 'The clan leader marks other clans as ally, non-aggression pact or enemy. The marks show as colours on the map: ally turquoise, pact purple, enemy pink-red. Marks are one-sided; the other clan keeps its own list.',
+    dipNoClan: 'Join a clan to use diplomacy.', dipAdd: 'Add a clan', dipClan: 'Clan', dipRemove: 'Remove', dipNone: 'None yet.', dipNoOther: 'There is no other clan to add.',
+    dipLeadHint: 'Allies and pacts do not block attacks; the attack screen warns you. All clan members see this list.', dipOnlyLead: 'Only the clan leader can change diplomacy.',
+    'dip.a': 'Ally', 'dip.n': 'Pact', 'dip.e': 'Enemy', 'dip.as': 'Allies', 'dip.ns': 'Non-aggression pacts', 'dip.es': 'Enemies',
+    'dipThey.a': 'they marked you as ally', 'dipThey.n': 'they made a pact with you', 'dipThey.e': 'they declared you an enemy', dipUs: 'Clans that listed you',
+    'dipIs.a': 'This player\'s clan is your ally.', 'dipIs.n': 'You have a non-aggression pact with this player\'s clan.', 'dipIs.e': 'This player\'s clan is your enemy.',
+    'dipWarn.a': 'Careful: this player\'s clan is your ally.', 'dipWarn.n': 'Careful: you have a non-aggression pact with this player\'s clan.',
+    'dipSet.a': '{n} added as ally.', 'dipSet.n': 'Pact with {n} added.', 'dipSet.e': '{n} declared an enemy.', dipRemoved: 'Removed.', dipPick: 'Pick a clan first.', dipMax: 'You can mark at most 60 clans.',
+    'lg.al': 'Ally', 'lg.nap': 'Pact', 'lg.en': 'Enemy',
+    'rk.pts': 'Points', 'rk.clan': 'Clans', 'rk.pr': 'Trader', 'rk.lo': 'Plunderer', 'rk.cv': 'Caravan hunter', 'rk.sp': 'Spy', 'rk.cq': 'Conqueror',
+    'rkT.pts': 'Top players', 'rkT.pr': 'Top traders', 'rkT.lo': 'Top plunderers', 'rkT.cv': 'Caravan hunters', 'rkT.sp': 'Spies', 'rkT.cq': 'Conquerors',
+    'rkh.pts': 'Points from building levels.', 'rkh.pr': 'Total profit from caravan trade.', 'rkh.lo': 'Total goods and resources plundered from villages and caravans.', 'rkh.cv': 'Caravans plundered and hijacked.', 'rkh.sp': 'Spy missions sent.', 'rkh.cq': 'Villages conquered.',
+    'rkd.pr': 'gold profit', 'rkd.lo': 'plundered', 'rkd.cv': 'caravans', 'rkd.sp': 'missions', 'rkd.cq': 'conquests', rkEmpty: 'Nobody in this ranking yet.',
+    blindCv: 'Without spying you go in blind to the guards. If you lose, you will not see inside the caravan.',
+    moraleWarn: 'Morale {n}%: this player is much smaller than you, so your troops hit with only {n}% of their strength.', moraleRep: 'Morale {n}%: the target is much smaller than you, so your troops hit with {n}% strength.', morale: 'Morale',
+    lpL: 'Resource to plunder first', lpEven: 'Share equally',
+    spyChance: 'Chance of success', spyOddsUnknown: 'You do not know how many spies the village has; more spies raise your chances.', spyOddsFrom: 'Your last spy report saw {n} spies there ({a}).',
+    simMix: 'Attack type', clsI: 'infantry', clsC: 'cavalry', clsA: 'archers', simMixHint: 'Defenders resist with their infantry, cavalry and archer defence in these shares.', simOldIntel: 'The spy report is from {a}; the village may have changed since. The result is an estimate.',
+    cvUnknown: 'Caravan', cvGoingTo: 'Heading to:', aVillage: 'a village',
+    pnameLeft: 'You can change your name at most twice. Changes left: {n}', 'err.pnameMax': 'You have already changed your name twice.',
+    bugT: 'Report a bug', bugS: 'Goes straight to the admin', bugL: 'What happened?', bugPh: 'What were you doing, what did you expect, what happened?', bugSend: 'Send', bugNote: 'The game version and device details are added.', bugShort: 'Please add a little more detail.', bugThanks: 'Thanks, your report reached the admin.', 'rep.bug': 'Bug report',
+    buyHow: 'Type how much of each good or resource to buy; you can pick several. The caravan buys from top to bottom as far as its gold and room allow.', bFill: 'Fill', bFillNoPack: 'Add mules or camels to the caravan first.', bFillFull: 'The caravan has no room left.',
+    buyOverCap: 'The caravan carries at most {n}; the rest is not bought.', buyOverGold: 'Gold may run short: the caravan buys what it can, in order.', loadU: 'load',
+    'nav.quests': 'Quests', ovMainHint: 'Open and upgrade the building', ovHint2: 'Tap the Main Hall in your village to open this window.',
+    rallyT: 'Rally point', supIn: 'Support from {n}', supOut: 'Your troops standing in {n}', supBack: 'Send back', supCall: 'Call back',
+    supHint: 'Support troops defend the village they stand in but cannot attack or raid from it. Send them back and they return to their home village.', supSent: 'The troops are heading back to {n}.', supMerged: 'Their home village is no longer yours; the troops joined this village.',
+    stayedText: 'The troops that took {n} stay there as support. You can send them back from the Rally point in the overview:',
+    spyAway: 'Troops away from home', spyAwayNone: 'No troops away from home.', spyAwayHid: 'To see troops away from home, send at least twice as many spies as the village has.',
+    exMaxN: 'Slider all the way right: {n} gems', exResGive: 'Or type how much {r} to give', exResGet: 'Or type how much {r} you want', exTooLittle: 'That much {r} is not worth 1 gem; 1 gem needs at least {n}.', tipGoods: 'Trade goods (total)',
+    exT: 'Money Changer', exIntro: 'Turn your resources into gems, or gems into resources, at once.', exSellS: 'Sell:', exBuyS: 'Buy:', exPer: 'The numbers show how many resources 1 gem is worth.', exOpen: 'Visit the money changer',
+    exSell: 'Sell resources', exBuy: 'Buy resources', exNow: 'Current price', exRateSell: '{n} {r} for 1 gem', exRateBuy: '1 gem buys {n} {r}', exGemsGet: 'How many gems do you want?', exGemsPay: 'How many gems do you want to spend?',
+    exEnter: 'Type a number of gems.', exGive: 'You give', exGet: 'You get', exSellBtn: 'Sell', exBuyBtn: 'Buy', exSold: 'You sold {n} {r} for {g} gems.', exBought: 'You bought {n} {r} with {g} gems.',
+    exHow: 'Prices move: sell a lot of one resource and it gets cheaper, buy a lot and it gets dearer; it returns to normal within a few hours. Prices follow your villages\' production. The money changer keeps 5% of every trade.',
+    'err.exNum': 'Trade at least 1 gem.', 'err.exDry': 'The money changer has no gems left for this resource; try again later.', 'err.exRes': 'You do not have that many resources.', 'err.exSpace': 'Your storehouse does not have that much room.',
+    dngFx0: 'Sales {s}. Spies with the caravan count 3 times, enemy spies only half.', dngFx1: 'Sales {s}. Spies with the caravan count twice, enemy spies 25% weaker.',
+    dngFx2: 'Sales {s}. Spies are equal: whoever sends more wins.', dngFx3: 'Sales {s}. Your caravan is open to everyone on the map: cargo, guards and destination show without spying.',
+    cvSpyRule0: 'Safe road: each spy with the caravan counts as 3, each of yours as half. If you cannot beat its spies, yours are caught.', cvSpyRule1: 'Low-risk road: each spy with the caravan counts as 2, each of yours as 0.75. If you cannot beat its spies, yours are caught.',
+    cvSpyRule2: 'Dangerous road: spies are equal. Send more than the caravan has to win; on a tie the caravan wins.', cvSpyRule3: 'Very dangerous road: this caravan\'s cargo and guards are open to everyone. Spies are equal.',
+    cvOpen: 'On a very dangerous road: its cargo, guards and destination are open to everyone.', cvSpyTip: 'Spies riding with the caravan catch enemy spies. On safe roads they are stronger.', roadBonus: 'Road bonus',
+    slowTag: 'spooked', cvSlowNow: 'Spooked: half speed on this road (until {t})', spySlowNew: 'The caravan noticed your spy and got spooked: it moves at half speed for the rest of this road. New arrival: {t}', spySlowOld: 'The caravan is already spooked and moving at half speed. Arrival: {t}',
+    spyCvSlow: 'If your spy succeeds, the caravan gets spooked and moves at half speed for the rest of this road, giving your attack time to catch it.', 'rp.pslow': '{from} spied on your caravan; it slowed down',
+    pslowText: '{from} spied on your caravan. It got spooked and moves at half speed for the rest of the road to {city}. Arrival at the city: {t}. An attack may follow!', pslowBack: '{from} spied on your caravan. It got spooked and moves at half speed on the way home. Arrival home: {t}. An attack may follow!',
+    'nav.profile': 'Profile', profTab: 'My profile', msgTab: 'Messages', profJoin: 'Your profile becomes visible to other players once you join the online world.',
+    rankN: 'Rank #{n}', daysN: 'Playing for {n} days', about: 'About me', bioPh: 'Introduce yourself or challenge your rivals…', bioEmpty: 'Nothing written yet.', bioNone: 'Nothing written yet.',
+    edit: 'Edit', saved: 'Saved', avPick: 'Choose your picture', avHint: 'Tap the picture to change it',
+    achs: 'Achievements', achN: '{a}/{b} unlocked', 'tier1': 'Bronze', 'tier2': 'Silver', 'tier3': 'Gold', 'tier4': 'Diamond', achLocked: 'Not unlocked yet', achNext: 'Next tier: {t} · {v}/{n}', achMax: 'Top tier reached!', achGoal: 'Goal', achNoneO: 'No achievements yet.',
+    'ach.quests': 'Quest Master', 'achd.quests': 'Complete {n} quests', 'acht.quests': 'Completed {n} quests',
+    'ach.trades': 'Merchant', 'achd.trades': 'Make {n} trade runs', 'acht.trades': 'Made {n} trade runs',
+    'ach.profit': 'Golden Purse', 'achd.profit': 'Earn {n} gold from trade', 'acht.profit': 'Earned {n} gold from trade',
+    'ach.builds': 'Master Builder', 'achd.builds': 'Complete {n} constructions', 'acht.builds': 'Completed {n} constructions',
+    'ach.trained': 'Commander', 'achd.trained': 'Train {n} units', 'acht.trained': 'Trained {n} units',
+    'ach.baseRaids': 'Raider', 'achd.baseRaids': 'Plunder {n} caravanserais', 'acht.baseRaids': 'Plundered {n} caravanserais',
+    'ach.cvRaids': 'Caravan Hunter', 'achd.cvRaids': 'Attack {n} caravans', 'acht.cvRaids': 'Attacked {n} caravans',
+    'ach.hijacks': 'Highwayman', 'achd.hijacks': 'Hijack {n} caravans', 'acht.hijacks': 'Hijacked {n} caravans',
+    'ach.spies': 'Shadow', 'achd.spies': 'Send spies {n} times', 'acht.spies': 'Sent spies {n} times',
+    'ach.conquests': 'Conqueror', 'achd.conquests': 'Conquer {n} caravanserais', 'acht.conquests': 'Conquered {n} caravanserais',
+    'ach.looted': 'Plunderer', 'achd.looted': 'Loot {n} resources', 'acht.looted': 'Looted {n} resources',
+    'ach.points': 'Rising Star', 'achd.points': 'Reach {n} points', 'acht.points': 'Reached {n} points',
+    'ach.days': 'Loyal', 'achd.days': 'Play on {n} days', 'acht.days': 'Played on {n} days',
+    noMsgs: 'No messages yet. Tap a player on the map or in the ranking and press "Send message".', msgSend: 'Send message', msgPh: 'Write a message…',
+    block: 'Block', unblock: 'Unblock', blockedDone: 'Player blocked. They can no longer message you.', unblockedDone: 'Player unblocked.', youBlocked: 'You blocked this player. Unblock to message them.',
+    report: 'Report', reportT: 'Report', reportWhy: 'Why are you reporting?', 'rep.insult': 'Swearing or insults', 'rep.harass': 'Harassment or threats', 'rep.spam': 'Spam or advertising', 'rep.profile': 'Offensive name or profile text', 'rep.cheat': 'Cheating or exploiting a bug', 'rep.other': 'Other',
+    repNote: 'Add a short note if you like', repSend: 'Send report', repSent: 'Your report was sent to the admin. Thank you!', repPick: 'Pick a reason.',
+    delChat: 'Delete chat', delChatDone: 'Chat deleted.', viewProfile: 'View profile',
+    rulesT: 'Community rules', rulesIntro: 'Accept the rules before you send messages:', 'rule1': 'No swearing, insults or put-downs.', 'rule2': 'No harassment, threats or bullying.', 'rule3': 'No spam, advertising or scams.', 'rule4': 'Never ask for or share personal details (phone, address, passwords).', 'rule5': 'No cheating; report any bugs you find to the admin.',
+    rulesBreak: 'Players who break the rules are muted or removed from the game. If someone bothers you, you can block and report them.', rulesOk: 'I accept',
+    'err.muted': 'You are muted and cannot send messages right now. Ends: {t}', 'err.blocked': 'This player does not accept your messages.', 'err.slow': 'You are typing too fast, wait a moment.', 'err.empty': 'Write something.', 'err.pbad': 'That name is not allowed, pick another.',
+    mutedTag: 'Muted', mutedYou: 'You are muted. Ends: {t}', mutePerm: 'indefinitely',
+    adminReports: 'Reports', noCompl: 'No reports.', mute1: 'Mute 1 day', mute7: 'Mute 7 days', muteP: 'Mute indefinitely', unmute: 'Unmute', dismiss: 'Dismiss', mutedList: 'Muted players', mutedDone: 'Player muted.', unmutedDone: 'Player unmuted.', reportedTxt: 'Reported content', repBy: 'reported by {a}',
+    guideOff: 'Turn off guide', guideOffDone: 'Guide turned off. You can turn it back on in Account → Settings.', guideSet: 'Quest guide', guideOn: 'On', guideOffL: 'Off', guideShow: 'Show me', guideTap: 'Tap here', guideWait: 'Wait for it to finish, then claim',
+    ovGoods: 'goods', invDepot: 'Storehouse full: {n} goods wait in the Treasury and move in as room appears.',
+    depotT: 'Treasury', depotEmpty: 'Empty', depotNone: 'No Treasury yet: what arrives while the storehouse is full is lost. Tap to build it.', depotCapS: 'fits', prodPaused: 'paused', depotTip: 'While the storehouse is full, what comes from caravans, loot, rewards and refunds is not thrown away: it goes into the Treasury building and flows into the storehouse by itself as room appears. The Treasury cannot be looted and holds more at higher levels. Production stops while the storehouse is full.',
+    qEnds: 'Done at {t}', qWait: 'Waiting', qFinish: 'Finish', bInQ: 'Building → {n}', 'err.busy': 'This building is already under construction. Queue its next level when it is done; meanwhile you can queue other buildings.',
+    wvAdd: 'Add attack', wvN: 'Wave {n}', wvMore: 'More waves ({n})', wvDel: 'Remove wave', wvCount: 'Waves', wvTag: 'wave {i}/{n}', wvSent: '{n} waves are on their way.', wvHint: 'Each tap adds a copy of the last wave; change the numbers wave by wave. The waves march together and hit the target one after another, milliseconds apart.', wvArr: '{n} waves, {ms} milliseconds between the first and the last.',
+    ovTitle: 'Overview', ovSub: 'Resources, units and movements', ovUnits: 'Units at home', ovAway: 'Away', ovMoves: 'Movements', ovBuild: 'Construction', ovTrain: 'Training', ovHint: 'Tap the Main Hall in your village to open this window.', ovGo: 'Go to village', perH: '/h', newsT: 'Announcement', newsFrom: 'Admin', newsOk: 'Got it', newsAdmin: 'Send an announcement', newsAdminD: 'Your announcement pops up once for everyone who opens the game. It can be read again in the Account tab.', newsSend: 'Send to everyone', newsDel: 'Remove announcement', newsSent: 'Announcement sent. Players will see it when they open the game.', newsRemoved: 'Announcement removed.', newsLive: 'Live announcement: {t}', tradeGuideT: 'How caravan trading works', tradeGuide: "Hello caravaneers! Trading has been updated, here is how it works:\n\n1) BUY LOW, SELL HIGH\nEvery city sells some goods cheap and pays well for others. In the Market price table green means cheap, orange means dear.\n\n2) PROFIT COMES IN TWO TRIPS\n\u2022 Load gold, send the caravan to a city that sells a good cheap and buy it there (e.g. about 400 salt for 400 gold).\n\u2022 The caravan brings the goods home. \"Unspent gold coming home\" in the report is change, not profit.\n\u2022 Then take the goods to a city that pays well and sell them. That is where the profit comes (400 salt \u2248 1,500 gold).\nThe trade screen and reports show where a good sells best.\n\n3) YOU CAN BUY PROVISIONS AND MATERIALS\nPick Provisions or Materials under \"What to buy there?\". Materials are cheap in the northern woods, provisions on the steppe and the spice coast.\n\n4) CITY ORDERS\nThe Market tab lists goods that cities want. Deliver them for about 1.6\u00d7 the market value in gold plus provisions and materials. Orders last 24 hours.\n\n5) REPUTATION\nTrading with the same city raises your standing: Stranger \u2192 Known \u2192 Friend \u2192 Respected \u2192 Honoured. Each level gives +3% when selling, \u22123% when buying and +10% on order rewards.\n\n6) TIPS\n\u2022 Gold from trade is never lost, even with full storage.\n\u2022 Dangerous roads can have bandit ambushes; send spearmen or swordsmen along.\n\u2022 You can run as many caravans at once as your Market level. Upgrade the Market to send more.\n\nHappy trading!", resGroup: 'Resources', goodsGroup: 'Goods', resTip2: 'The caravan will bring home about {q} {r}; it is never lost, even if your storage is full.', resPrices: 'Resource price (gold each)', repT: 'Reputation', rep0: 'Stranger', rep1: 'Known', rep2: 'Friend', rep3: 'Respected', rep4: 'Honoured', repPerk: 'sell +{s}% · buy −{b}% · orders +{o}%', repNone: 'Trade here to earn better prices', repNext: 'Next: {n} · {v}/{m}', repMax: 'Highest reputation!', repUp: 'Your reputation in {c} rose: {n}!', ordersT: 'City orders', ordersD: 'Cities ask for certain goods. Deliver them and they pay far more than the market, plus provisions and materials.', ordT: '{c}: {q} {g}', ordHave: 'You have {n} in storage, ready to send', ordNeed: 'You have {n} · cheap in {c}', ordGo: 'Send', ordNone: 'No orders right now, a new one comes soon.', ordWill: 'Order will be delivered ({q} {g}), reward:', ordDone: 'Order delivered: {q} {g}', saleIncome: 'Income from sales', tradeWorth: 'The {q} {g} you bought are worth about {v} gold in {c}, which pays the most. Take them there and sell to make your profit.', tradeTip: 'The caravan will bring home {q} {g}. Profit comes when you sell them in a city that pays well: best is {c} ({p} each) → about {v} gold.', tradeHow: 'How to profit: 1) Use gold to buy goods where they are cheap. 2) The caravan brings them home. 3) Take them to a city that pays well and sell. Profit comes in step 3.', updT: 'A new update is out!', updD: 'Reload the page to get the new features.', updBtn: 'Reload', forN: 'for {n} units', basesH: 'Caravanserais', premT: 'Premium membership', premOn: 'Premium · ends {t}', premNo: 'You are not a Premium member', builder: 'Builder', bBusy: 'Busy', bIdle: 'Idle', bNext: 'Done in', premPerks: 'With Premium', premP1: 'Build queue of 10 instead of 2: line up 10 buildings before you sleep.', premP2: 'The builder status is always at hand.', premBuy: 'Get Premium', premDays: '{n} days', premGet: 'Buy', premPick: 'Pick a plan', 'err.premPick': 'Pick a plan first.', premDone: 'Premium active! Your build queue is now 10.', premExt: 'If you already have Premium, the time is added.', bldrHint: 'Builder: {s} · queue {n}/{m}', fullIn: 'full in {t}', isFull: 'Storage full!', resTip: 'Tap a row and upgrade the building to raise production or capacity.', circT: 'Clan circular', circD: 'Write to every clan member with one message.', circNew: 'Write circular', circL: 'Circular', circTo: 'Goes to {n} members', circPh: 'Write your announcement to the clan…', circSend: 'Send to all members', circSent: 'Circular sent to {n} members.', 'err.notLead': 'Only the clan leader can do this.', 'err.youBlocked': 'You blocked this player. Unblock to message them.', ovTap: 'Tap a unit to see its name.', bookT: 'Guidebook', bookSub: 'How to play and what everything does', bookChip: 'Guide', bookToc: 'Contents', bookRead: 'Read the guidebook', uInfo: 'Info', 'ui.fight': 'Combat', 'ui.move': 'Travel and load', 'ui.train': 'Training', 'ui.noAtt': 'Does not attack', 'ui.defI': 'Defence vs infantry', 'ui.defC': 'Defence vs cavalry', 'ui.defA': 'Defence vs archers', 'ui.spd': 'Speed', 'ui.spdV': '{s} seconds per field', 'ui.spd10': '10 fields away', 'ui.spdT': 'With a caravan', 'ui.spdA': 'In an attack', 'ui.carryV': '{n} resources or goods', 'ui.noCarry': 'Carries no loot', 'ui.slow': 'An army or caravan moves at the speed of its slowest unit. Caravans travel 40% faster than the base pace, attacks 50% slower.', 'ui.cost': 'Cost (one unit)', 'ui.pop': 'Population', 'ui.time': 'Training time', 'ui.where': 'Trained in', 'ui.req': 'Requires', 'ui.noCls': 'Not a fighter', 'ui.pack': 'Carries goods and gold in caravans. It does not attack; if the caravan is attacked it adds a little defence.', 'ui.siege.ram': 'Breaks walls: each wall level needs level + 2 rams. Even in a lost attack it does half the work.', 'ui.siege.cat': 'Destroys the building you pick in the attack screen. If you win, the surviving catapults do the damage.', 'ui.spy': 'Spies do not fight. They learn the target\'s troops, resources and wall level.', 'ui.leader': 'Needed to capture caravans: each won attack lowers the caravan\'s loyalty.', 'ui.gov': 'Needed to capture villages: each won attack lowers the village\'s loyalty by 25-35 (only one Governor counts per attack).', 'ui.cls.i': 'Infantry: defenders meet it with their infantry defence.', 'ui.cls.c': 'Cavalry: defenders meet it with their cavalry defence. Spearmen are very strong against cavalry.', 'ui.cls.a': 'Archer: defenders meet it with their archer defence.', loyHint: 'At 0 loyalty a Governor attack takes the village. It refills by about 10 points an hour.', 'err.denied': 'The server refused this (Firebase rule).', 'err.noclan': 'You are not in a clan.', 'u.ram': 'Ram', 'u.cat': 'Catapult', 'ud.ram': 'Breaks walls. If you win it lowers the wall; even in defeat it does some damage before the battle.', 'ud.cat': 'Destroys buildings. If you win it lowers the building you chose.', catTgt: 'Catapult target', catHint: 'If you win, the surviving catapults lower this building. Higher levels need more catapults.', ramHint: 'Rams weaken the wall before the battle and break it if you win.', ramRes: 'Wall (rams)', catRes: '{b} (catapults)', noDamage: 'no damage', 'err.siegeCv': 'Rams and catapults cannot attack caravans.', invsT: 'Clan invitations', invBy: '{n} invited you', invT: 'Invite a player', invD: 'If the player accepts, they join even if your clan is closed. You can also invite from a player\'s card.', invPh: 'Player name', invSend: 'Invite', invSent: 'Sent invitations', invUndo: 'Withdraw', invBtn: 'Invite to clan', invDone: 'Clan invitation sent', invOk: '{n} was invited to the clan.', 'err.noPlayer': 'No player with that name.', 'err.inThisClan': 'This player is already in your clan.', mvCancel: 'Cancel', 'mv.cancelled': 'Cancelled, returning', mvCancelled: 'Cancelled. The troops will be back in {t}.', 'err.noCancel': 'Too late to cancel: the first 2 minutes have passed.', cancelHint: 'You can cancel it from the Movements list within 2 minutes.', blindWhy: 'None of your troops returned. No information about the enemy strength could be gathered.', blindDef: 'Unknown: no troops came back, so the defenders could not be seen.'
+  });
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* Kervan Savaşları — online layer: shared world, clans, chat, player market, cloud save, Turkey clock.
+   Everything goes through the artifact's shared database (claude.use('db')). Without it the game stays single-player. */
+(function (root) {
+  'use strict';
+  const D = root.KD, G = root.KG;
+  const PROT = root.KON_PROT != null ? root.KON_PROT : 3 * 86400; // new-player protection: 3 days, like Tribal Wars beginner protection (seconds)
+  const ONLINE = 180;              // seen within 3 min = online
+  const K = {
+    st: 'off',                     // off | wait | on | ro (cannot write) | none (no shared data here)
+    uid: null, db: null, user: null, off: 0, synced: false,
+    P: {}, C: {}, M: {}, Q: {}, I: {}, castles: {}, ccvs: {}, offers: {}, marches: [], hits: [], chat: [], mail: [], bans: {}, blocks: [], reports: [],
+    loaded: {}, dirty: {}, onChange: null, err: null, PROT
+  };
+  const tsNow = () => (Date.now() + K.off) / 1000;
+  K.now = tsNow;
+
+  // ---------- Turkey time (UTC+3 all year)
+  const TR_OFF = 3 * 3600;
+  const pad = n => String(n).padStart(2, '0');
+  K.clock = (ts, sec) => { const d = new Date((ts + TR_OFF) * 1000); return `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}${sec === false ? '' : ':' + pad(d.getUTCSeconds())}`; };
+  const MON = { tr: ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'], en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] };
+  K.dayKey = ts => { const d = new Date((ts + TR_OFF) * 1000); return d.getUTCFullYear() * 400 + d.getUTCMonth() * 32 + d.getUTCDate(); };
+  K.date = (ts, lang) => { const d = new Date((ts + TR_OFF) * 1000); return `${d.getUTCDate()} ${(MON[lang] || MON.en)[d.getUTCMonth()]}`; };
+  K.when = (ts, lang, today, yest) => {
+    const k = K.dayKey(ts), n = K.dayKey(tsNow());
+    const day = k === n ? today : k === K.dayKey(tsNow() - 86400) ? yest : K.date(ts, lang);
+    return `${day} ${K.clock(ts, false)}`;
+  };
+  async function clockSync() {
+    try {
+      const t0 = Date.now();
+      const r = await fetch(location.href.split('#')[0], { method: 'HEAD', cache: 'no-store' });
+      const t1 = Date.now(), d = r.headers.get('date');
+      const srv = d ? Date.parse(d) : NaN;
+      if (isFinite(srv)) { const off = srv + 500 - (t0 + t1) / 2; if (Math.abs(off) > 1500) K.off = off; K.synced = true; }
+    } catch (e) { /* device clock stays */ }
+  }
+
+  // ---------- helpers
+  const emit = what => { K.dirty[what] = true; if (K.onChange) K.onChange(what); };
+  const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+  const num = (x, d) => (typeof x === 'number' && isFinite(x) ? x : d);
+  const str = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u001f]/g, '').slice(0, n);
+  const cleanB = b => { const o = {}; for (const k of D.BORDER) o[k] = Math.max(0, Math.min(40, Math.floor(num(b && b[k], 0)))); return o; };
+  const cleanU = u => { const o = {}; for (const k of D.UORDER) { const n = Math.floor(num(u && u[k], 0)); if (n > 0) o[k] = Math.min(1e6, n); } return o; };
+  const cleanG = g => { const o = {}; for (const k of D.GORDER) { const n = Math.floor(num(g && g[k], 0)); if (n > 0) o[k] = Math.min(1e7, n); } return o; };
+  const snapU = u => { const o = {}; for (const k in u) { const n = Math.floor(u[k] || 0); if (n > 0) o[k] = n; } return o; };
+  const r2 = p => [Math.round(p[0] * 100) / 100, Math.round(p[1] * 100) / 100];
+  const flat = pts => { const o = []; for (const p of pts) { const q = r2(p); o.push(q[0], q[1]); } return o; };
+  function handleErr(e) {
+    const c = e && e.code;
+    if (c === 'invalid_argument') { K.st = 'ro'; K.err = 'write'; emit('state'); }
+    else if (c === 'revoked' || c === 'not_granted' || c === 'capability_disabled' || c === 'capability_removed') { K.st = 'none'; emit('state'); }
+    else if (c === 'quota_exceeded') { K.err = 'quota'; emit('state'); }
+  }
+  const mapDocs = sn => { const o = {}; sn.docs.forEach(d => { if (d.exists) o[d.id] = d.data(); }); return o; };
+
+  // ---------- land test (for spawn spots)
+  function pip(p, poly) {
+    let c = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const a = poly[i], b = poly[j];
+      if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c;
+    }
+    return c;
+  }
+  K.isLand = p => {
+    if (!((pip(p, D.LAND) && !pip(p, D.INSEA)) || D.ISLANDS.some(s => pip(p, s)))) return false;
+    for (const [x, y, rx, ry] of D.LAKES) if (((p[0] - x) / (rx + 1.5)) ** 2 + ((p[1] - y) / (ry + 1.5)) ** 2 < 1) return false;
+    return true;
+  };
+  // New players: a random direction, near enough to be neighbours (9-18 fields from the closest player),
+  // preferring the outer edge of the settled area and spots with bandit caravanserais around (Tribal Wars style).
+  K.SPAWN = { min: 9, max: 18 };
+  K.findSpot = (S, prefer, rnd) => {
+    rnd = rnd || Math.random;
+    const taken = [];
+    for (const uid in K.P) if (uid !== K.uid) for (const b of (K.P[uid].bases || [])) { const x = +b.x, y = +b.y; if (isFinite(x) && isFinite(y)) taken.push([x, y]); }
+    const forts = (S ? S.bases.filter(b => b.owner === 'ai').map(b => b.xy) : D.AIB.map(a => [a[0], a[1]]));
+    const cities = D.CORDER.map(c => D.CITIES[c].p);
+    const ok = p => p[0] > 6 && p[0] < D.W - 6 && p[1] > 6 && p[1] < D.H - 6 && K.isLand(p) && forts.every(q => G.dist(p, q) >= 7) && cities.every(q => G.dist(p, q) >= 5) && K.isLand([p[0] + 2, p[1]]) && K.isLand([p[0] - 2, p[1]]) && K.isLand([p[0], p[1] + 2]) && K.isLand([p[0], p[1] - 2]);
+    const near = p => forts.filter(q => G.dist(p, q) <= 15).length;
+    if (!taken.length) {
+      const c = D.PLAYER; let best = null;
+      for (let i = 0; i < 300; i++) {
+        const a = rnd() * Math.PI * 2, r = rnd() * 14, p = [Math.round(c[0] + Math.cos(a) * r), Math.round(c[1] + Math.sin(a) * r * 0.75)];
+        if (!ok(p)) continue;
+        const sc = Math.min(near(p), 4) * 3 + rnd() * 4;
+        if (!best || sc > best.sc) best = { p, sc };
+      }
+      return best ? best.p : (prefer && ok(prefer) ? prefer : c.slice());
+    }
+    const cx = taken.reduce((a, q) => a + q[0], 0) / taken.length, cy = taken.reduce((a, q) => a + q[1], 0) / taken.length;
+    for (const MIN of [K.SPAWN.min, 7, 5.5, 4]) {
+      const MAX = Math.max(K.SPAWN.max, MIN + 8);
+      let best = null;
+      for (let i = 0; i < 900; i++) {
+        const q = taken[Math.floor(rnd() * taken.length)], a = rnd() * Math.PI * 2, r = MIN + rnd() * (MAX - MIN);
+        const p = [Math.round(q[0] + Math.cos(a) * r), Math.round(q[1] + Math.sin(a) * r)];
+        if (!ok(p)) continue;
+        let dmin = Infinity; for (const t of taken) dmin = Math.min(dmin, G.dist(p, t));
+        if (dmin < MIN || dmin > MAX) continue;
+        const sc = Math.hypot(p[0] - cx, p[1] - cy) * 0.6 + Math.min(near(p), 4) * 3 + rnd() * 8;
+        if (!best || sc > best.sc) best = { p, sc };
+      }
+      if (best) return best.p;
+    }
+    for (let r = 5; r < 160; r += 1.5) {
+      const a0 = rnd() * Math.PI * 2;
+      for (let k = 0; k < 24; k++) {
+        const a = a0 + k / 24 * Math.PI * 2, p = [Math.round(cx + Math.cos(a) * r), Math.round(cy + Math.sin(a) * r * 0.75)];
+        if (ok(p) && taken.every(t => G.dist(p, t) >= 3)) return p;
+      }
+    }
+    return prefer || D.PLAYER.slice();
+  };
+
+  // ---------- relations
+  K.clanOf = uid => { const m = K.M[uid]; return m && m.cid && K.C[m.cid] ? m.cid : null; };
+  K.myClan = () => K.clanOf(K.uid);
+  K.rel = uid => uid === K.uid ? 'me' : (K.myClan() && K.clanOf(uid) === K.myClan() ? 'clan' : 'other');
+  K.online = uid => { const p = K.P[uid]; return !!(p && num(p.seen, 0) > tsNow() - ONLINE); };
+  K.prot = uid => { const p = K.P[uid]; return p ? Math.max(0, num(p.prot, 0) - tsNow()) : 0; };
+  K.canHit = uid => {
+    if (!uid) return null;
+    if (uid === K.uid) return 'self';
+    if (K.rel(uid) === 'clan') return 'clan';
+    if (K.prot(uid) > 0) return 'prot';
+    return null;
+  };
+  K.onlineCount = () => Object.keys(K.P).filter(K.online).length;
+  // clan diplomacy (like Tribal Wars): a clan's leader marks other clans as ally (a), non-aggression pact (n) or enemy (e)
+  //   and can declare war (w): the other clan is told, and war shows on both sides' maps
+  const DIPV = ['a', 'n', 'e', 'w'];
+  K.dipOf = cid => { const c = K.C[cid], d = c && c.dip && typeof c.dip === 'object' ? c.dip : {}, o = {}; for (const k in d) if (k !== cid && K.C[k] && DIPV.includes(d[k])) o[k] = d[k]; return o; };
+  K.dipRel = uid => {
+    const me = K.myClan(), o = uid ? K.clanOf(uid) : null; if (!me || !o || o === me) return null;
+    return K.dipOf(me)[o] || (K.dipOf(o)[me] === 'w' ? 'w' : null);
+  };
+  K.dipToUs = () => { const me = K.myClan(); if (!me) return []; return Object.keys(K.C).filter(c => c !== me && K.dipOf(c)[me]).map(c => ({ c, r: K.dipOf(c)[me] })); };
+  K.tagOf = uid => { const c = K.clanOf(uid); return c ? str(K.C[c].tag, 6) : ''; };
+  K.nameOf = uid => (K.P[uid] ? str(K.P[uid].n, 20) : '?');
+  K.members = cid => Object.keys(K.M).filter(u => K.M[u].cid === cid && K.P[u]);
+  K.clanPts = cid => K.members(cid).reduce((a, u) => a + num(K.P[u].pts, 0), 0);
+
+  // ---------- start
+  let unChat = null, chatCid = null;
+  K.init = async function () {
+    if (!(root.claude && typeof root.claude.use === 'function')) { K.st = 'none'; emit('state'); return false; }
+    K.st = 'wait'; emit('state');
+    clockSync();
+    let db = null, user = null;
+    try { [db, user] = await Promise.all([root.claude.use('db'), root.claude.use('user')]); } catch (e) { db = null; }
+    if (!db || !user) { K.st = 'none'; emit('state'); return false; }
+    let uid = null; try { uid = await user.id(); } catch (e) { uid = null; }
+    if (!uid) { K.st = 'none'; emit('state'); return false; }
+    K.db = db; K.user = user; K.uid = uid;
+    try { if (typeof user.can === 'function' && (await user.can('data.write')) === false) { K.st = 'ro'; K.err = 'write'; } } catch (e) { /* unknown: try writing */ }
+    subscribe();
+    if (K.st === 'wait') K.st = 'on';
+    emit('state');
+    return true;
+  };
+  function sub(q, fn, key) {
+    q.onSnapshot(sn => { fn(sn); if (!sn.metadata.fromCache) K.loaded[key] = true; emit(key); }, e => { handleErr(e); K.loaded[key] = true; emit(key); });
+  }
+  function subscribe() {
+    const db = K.db;
+    sub(db.collection('players'), sn => { K.P = mapDocs(sn); }, 'players');
+    sub(db.collection('clans'), sn => { K.C = mapDocs(sn); chatSub(); applyPerks(); }, 'clans');
+    sub(db.collection('members'), sn => { K.M = mapDocs(sn); chatSub(); applyPerks(); }, 'members');
+    sub(db.collection('clanreq'), sn => { K.Q = mapDocs(sn); }, 'reqs');
+    sub(db.collection('claninv'), sn => { K.I = mapDocs(sn); }, 'invs');
+    sub(db.collection('castle'), sn => { K.castles = mapDocs(sn); applyPerks(); }, 'castle');
+    sub(db.collection('ccv'), sn => { K.ccvs = mapDocs(sn); }, 'ccv');
+    sub(db.collection('offers'), sn => { K.offers = mapDocs(sn); }, 'offers');
+    sub(db.collection('marches').where('to', '==', K.uid), sn => { K.marches = sn.docs.filter(d => d.exists).map(d => Object.assign({ id: d.id }, d.data())); }, 'marches');
+    sub(db.collection('hits').where('to', '==', K.uid), sn => { K.hits = sn.docs.filter(d => d.exists).map(d => Object.assign({}, d.data(), { id: d.id })); }, 'hits');
+    sub(db.collection('mail/' + K.uid + '/m').orderBy('t', 'desc').limit(300), sn => { K.mail = sn.docs.filter(d => d.exists).map(d => Object.assign({ id: d.id }, d.data())).reverse(); }, 'mail');
+    sub(db.collection('bans'), sn => { K.bans = mapDocs(sn); }, 'bans');
+    db.doc('blocks/' + K.uid).onSnapshot(sn => { const d = sn.exists ? sn.data() : null; K.blocks = d && Array.isArray(d.u) ? d.u.map(String) : []; K.loaded.blocks = true; emit('blocks'); }, e => { handleErr(e); K.loaded.blocks = true; });
+  }
+  function chatSub() {
+    const cid = K.myClan();
+    if (cid === chatCid) return;
+    if (unChat) { unChat(); unChat = null; }
+    chatCid = cid; K.chat = []; emit('chat');
+    if (!cid) return;
+    unChat = K.db.collection('clanchat/' + cid + '/m').orderBy('t', 'desc').limit(60).onSnapshot(sn => {
+      K.chat = sn.docs.filter(d => d.exists).map(d => Object.assign({ id: d.id }, d.data())).reverse();
+      emit('chat');
+    }, e => handleErr(e));
+  }
+  K.ready = () => K.st === 'on' && K.loaded.players && K.loaded.members;
+  K.canWrite = () => K.st === 'on';
+
+  // ---------- cloud save (private to each player)
+  K.loadCloud = async () => {
+    if (!K.db || !K.uid) return null;
+    try {
+      const sn = await K.db.doc('data/users/' + K.uid + '/save').get();
+      if (sn.exists) { const d = sn.data(); return d && typeof d.s === 'string' ? JSON.parse(d.s) : null; }
+    } catch (e) { handleErr(e); }
+    return null;
+  };
+  let lastCloud = '', cloudBusy = false;
+  K.saveCloud = async S => {
+    if (K.st !== 'on' || cloudBusy || !S) return;
+    const s = JSON.stringify(S);
+    if (s === lastCloud || s.length > 240000) return;
+    cloudBusy = true;
+    try { await K.db.doc('data/users/' + K.uid + '/save').set({ s, upd: Date.now() }); lastCloud = s; } catch (e) { handleErr(e); }
+    cloudBusy = false;
+  };
+
+  // ---------- my public record
+  function cvPub(m) {
+    const base = { id: m.id, spd: m.spd, u: snapU(m.units), c: cleanG(m.cargo), city: m.tgt.id, home: m.home, d: m.dng != null ? m.dng : G.segsDng(m.segs) };
+    if (m.sl) base.sl = m.sl.slice();
+    if (m.recalled) base.rc = Math.floor(m.recalled);
+    if (m.phase === 'out') {
+      const back = m.path.slice().reverse().slice(1);
+      return Object.assign(base, { pts: flat(m.path.concat(back)), t0: m.legT0, t1: m.legT0 + 2 * m.L * m.spd + G.slowLost(m.sl) });
+    }
+    return Object.assign(base, { pts: flat(m.pts), t0: m.legT0, t1: m.t2, back: true });
+  }
+  // numbers for the separate rankings: trader, plunderer, caravan hunter, spy, conqueror
+  function rankStats(S) {
+    const st = S.stats || {}, n = k => Math.max(0, Math.floor(num(st[k], 0)));
+    return { pr: n('profit'), tr: n('trades'), lo: n('looted'), cv: n('cvRaids') + n('hijacks'), sp: n('spies'), cq: n('conquests') };
+  }
+  function buildPub(S) {
+    return {
+      v: 1, n: S.pname, pts: G.points(S), adm: !!S.admin, rt: S.t, seen: tsNow(), prot: S.prot || 0, ah: (S.ah || []).slice(-40),
+      news: S.news && S.news.id ? { id: num(S.news.id, 0), t: num(S.news.t, 0), title: str(S.news.title, 80), text: String(S.news.text || '').replace(/[\u0000-\u0009\u000b-\u001f]/g, '').slice(0, 2400) } : null,
+      av: str(S.av || '', 20), bio: root.KSOC ? root.KSOC.clean(str(S.bio || '', 160)) : str(S.bio || '', 160), ach: root.KSOC ? root.KSOC.achPub(S, G) : {}, days: S.days || 1,
+      bases: G.myBases(S).map(b => ({ id: b.id, n: str(b.name, 24), x: r2(b.xy)[0], y: r2(b.xy)[1], b: Object.assign({}, b.b), u: snapU(G.defUnits(b)), a: snapU(G.awayUnits(S, b.id)), r: b.res.map(Math.floor), loy: Math.floor(b.loy), pts: G.basePts(b) })),
+      cvs: S.moves.filter(m => m.kind === 'trade' && m.phase !== 'done').map(cvPub),
+      rs: rankStats(S),
+      ev: (S.wev || []).filter(e => tsNow() - num(e.t, 0) < 86400).slice(-10).map(e => ({ t: num(e.t, 0), k: e.k === 'capt' ? 'capt' : 'raid', x: num(e.x, 0), y: num(e.y, 0), vic: str(e.vic, 30), pl: !!e.pl, city: D.CITIES[e.city] ? e.city : null }))
+    };
+  }
+  K.buildPub = buildPub;
+  // the parts of the copies of other players worth keeping when a state is saved or sent without them
+  K.keepOf = S => {
+    const b = {}, c = {};
+    for (const x of S.bases) if (x.owner === 'pl' && x.intel) b[x.id] = x.intel;
+    for (const x of S.cvs) if (x.remote) c[x.id] = { loy: x.loy, rev: x.rev, sl: x.sl || null, t0: x.t0, t1: x.t1 };
+    return Object.keys(b).length || Object.keys(c).length ? { b, c } : null;
+  };
+  const sigOf = d => JSON.stringify([d.n, d.pts, d.adm, d.prot, d.ah, d.news ? d.news.id : 0, d.av, d.bio, d.ach, d.days, d.bases.map(b => [b.id, b.n, b.x, b.y, b.b, b.u, b.a]), d.cvs.map(c => [c.id, c.t0, c.t1, c.u, c.c, c.rc]), d.rs, d.ev.length, d.ev.length ? d.ev[d.ev.length - 1].t : 0]);
+  let lastSig = '', lastPub = 0, pubBusy = false;
+  K.publish = async (S, force) => {
+    if (K.st !== 'on' || !S || !S.pname || pubBusy) return;
+    const d = buildPub(S), sig = sigOf(d), T = Date.now();
+    if (!force) {
+      if (sig === lastSig && T - lastPub < 150000) return;
+      if (T - lastPub < 5000) return;
+    }
+    pubBusy = true;
+    try { await K.db.doc('players/' + K.uid).set(d); lastSig = sig; lastPub = T; } catch (e) { handleErr(e); }
+    pubBusy = false;
+  };
+
+  // ---------- outbox: engine side effects that must reach other players
+  let flushing = false;
+  K.flush = async S => {
+    if (K.st !== 'on' || flushing || !S || !S.outbox || !S.outbox.length) return;
+    flushing = true;
+    try {
+      while (S.outbox.length) {
+        const x = S.outbox[0];
+        if (x.type === 'hit') {
+          if (!x.hid) x.hid = rid();
+          const fb = G.base(S, x.from);
+          const body = Object.assign({}, x, { id: x.hid, fromU: K.uid, fromN: x.fromN || S.pname || '?', fromB: fb ? str(fb.name, 24) : '' });
+          delete body.type; delete body.hid; delete body.from;
+          await K.db.doc('hits/' + x.hid).set(body);
+          if (x.k === 'cvslow' && x.to !== K.uid) {
+            S.pend = S.pend || {};
+            (S.pend[x.to] = S.pend[x.to] || []).push({ id: x.hid, k: 'cvslow', mid: x.mid, at: x.at, f: x.f, t: tsNow() });
+          }
+          if ((x.k === 'base' || x.k === 'cv') && x.to !== K.uid) {
+            S.pend = S.pend || {};
+            (S.pend[x.to] = S.pend[x.to] || []).push({ id: x.hid, k: x.k, bid: x.bid, mid: x.mid, defLoss: x.defLoss || {}, lootRes: x.lootRes || null, lootG: x.lootG || null, loyDrop: x.loyDrop || 0, captured: !!x.captured, conq: !!x.conq, wallDrop: x.wallDrop || 0, catK: x.catK || null, catDrop: x.catDrop || 0, t: tsNow() });
+          }
+        } else if (x.type === 'march') {
+          const fb = G.base(S, x.from);
+          await K.db.doc('marches/' + K.uid + '~' + x.mid).set({ to: x.to, fromU: K.uid, fromN: S.pname || '?', fromB: fb ? str(fb.name, 24) : '', fx: fb ? fb.xy[0] : 0, fy: fb ? fb.xy[1] : 0, kind: x.kind, action: x.action, tb: x.tb, tc: x.tc, t0: x.t0, t1: x.t1 });
+        } else if (x.type === 'unmarch') {
+          await K.db.doc('marches/' + K.uid + '~' + x.mid).delete();
+        } else if (x.type === 'ccvhit') {
+          const d = K.ccvs[x.id];
+          if (d) {
+            const xs = K.ccvState(d, tsNow()), units = Object.assign({}, xs.units), cargo = Object.assign({}, xs.cargo);
+            for (const u in x.defLoss || {}) units[u] = Math.max(0, (units[u] || 0) - Math.floor(num(x.defLoss[u], 0)));
+            for (const g in x.lootG || {}) cargo[g] = Math.max(0, (cargo[g] || 0) - Math.floor(num(x.lootG[g], 0)));
+            const myC = K.myClan(), hit = { uid: K.uid, n: str(S.pname || '?', 20), cid: myC || null, tag: myC && K.C[myC] ? str(K.C[myC].tag, 6) : '', win: !!x.win, lootG: cleanG(x.lootG), pot: !!x.pot, t: tsNow() };
+            const hits = (Array.isArray(d.hits) ? d.hits : []).slice(-80).concat([hit]);
+            await K.db.doc('ccv/' + x.id).update({ units: cleanU(units), cargo: cleanG(cargo), hits, st: 'road', spd: xs.spd, t1: xs.t1 });
+          }
+        }
+        S.outbox.shift();
+      }
+    } catch (e) {
+      handleErr(e);
+      if (e && (e.code === 'denied' || e.code === 'invalid_argument' || e.code === 'not_found')) S.outbox.shift();
+    }
+    flushing = false;
+  };
+
+  // ---------- apply what other players did to me (in time order)
+  const done = new Set();
+  K.process = S => {
+    if (!K.hits.length) return 0;
+    const T = tsNow(); let n = 0;
+    const due = K.hits.filter(h => !done.has(h.id) && num(h.at, 0) <= T + 0.5).sort((a, b) => a.at - b.at);
+    for (const h of due) {
+      done.add(h.id);
+      if (h.at > S.t) G.advance(S, Math.min(h.at, T));
+      if (G.applyHit(S, h)) n++;
+      K.db.doc('hits/' + h.id).delete().catch(handleErr);
+    }
+    return n;
+  };
+  K.deliveries = () => K.hits.filter(h => h.k === 'pay' && !done.has(h.id)).sort((a, b) => a.at - b.at);
+
+  // ---------- bring other players into my world
+  K.sync = S => {
+    if (!K.uid || !S) return;
+    const T = S.t, me = K.uid, mine = G.myBases(S), mineIds = new Set(mine.map(b => b.id));
+    const oldB = {}; for (const b of S.bases) if (b.owner === 'pl') oldB[b.id] = b;
+    const oldC = {}; for (const c of S.cvs) if (c.remote) oldC[c.id] = c;
+    // what this player learned about others (spy reports, spooked or revealed caravans), kept while the copies were away
+    if (S.plKeep) { for (const id in S.plKeep.b || {}) if (!oldB[id]) oldB[id] = { intel: S.plKeep.b[id] }; for (const id in S.plKeep.c || {}) if (!oldC[id]) oldC[id] = S.plKeep.c[id]; delete S.plKeep; }
+    S.bases = S.bases.filter(b => b.owner !== 'pl');
+    S.cvs = S.cvs.filter(c => !c.remote);
+    const occupied = [];
+    S.pend = S.pend || {};
+    for (const uid in K.P) {
+      if (uid === me) continue;
+      const p = K.P[uid];
+      if (!p || !Array.isArray(p.bases)) continue;
+      const ack = new Set(Array.isArray(p.ah) ? p.ah : []);
+      const pend = (S.pend[uid] || []).filter(x => !ack.has(x.id) && T - x.t < 2 * 86400);
+      if (pend.length) S.pend[uid] = pend; else delete S.pend[uid];
+      const dt = Math.max(0, T - num(p.rt, T)), pname = str(p.n, 20);
+      for (const pb of p.bases.slice(0, 50)) {
+        const id = 'r~' + uid + '~' + str(pb.id, 40), xy = [num(pb.x, NaN), num(pb.y, NaN)];
+        if (!isFinite(xy[0]) || !isFinite(xy[1]) || mineIds.has(id)) continue;
+        if (mine.some(b => G.dist(b.xy, xy) < 1)) continue;
+        const b = G.mkBase(id, 'pl', xy, str(pb.n, 24), cleanB(pb.b), [0, 0, 0], cleanU(pb.u));
+        b.uid = uid; b.bid = str(pb.id, 40); b.pname = pname; b.lastBase = p.bases.length <= 1; b.pts = num(pb.pts, 0); b.ppts = num(p.pts, 0); b.away = cleanU(pb.a);
+        const prod = G.prod(b), cap = G.cap(b), r = Array.isArray(pb.r) ? pb.r : [];
+        b.res = [0, 1, 2].map(i => Math.min(cap, Math.max(0, num(r[i], 0)) + prod[i] * dt));
+        b.loy = Math.min(100, Math.max(0, num(pb.loy, 100)) + dt / 360);
+        if (oldB[id] && oldB[id].intel) b.intel = oldB[id].intel;
+        for (const x of pend) if (x.k === 'base' && x.bid === b.bid) {
+          for (const u in x.defLoss) b.units[u] = Math.max(0, (b.units[u] || 0) - x.defLoss[u]);
+          if (x.lootRes) for (let i = 0; i < 3; i++) b.res[i] = Math.max(0, b.res[i] - (x.lootRes[i] || 0));
+          b.loy = Math.max(0, b.loy - (x.loyDrop || 0));
+          if (x.wallDrop > 0) b.b.wall = Math.max(0, b.b.wall - x.wallDrop);
+          if (x.catK && D.B[x.catK] && x.catDrop > 0) b.b[x.catK] = Math.max(0, b.b[x.catK] - x.catDrop);
+        }
+        S.bases.push(b); occupied.push(xy);
+      }
+      for (const c of (Array.isArray(p.cvs) ? p.cvs : []).slice(0, 30)) {
+        const id = 'r~' + uid + '~' + c.id, t0 = num(c.t0, 0), spd = num(c.spd, 0);
+        const t1 = num(c.t1, 0);
+        const csl = Array.isArray(c.sl) && c.sl.length === 3 ? c.sl.map(q => num(q, 0)) : null;
+        const pubSl = csl && csl[1] > csl[0] && csl[2] > 1 && csl[2] <= 4 ? csl : null;
+        if (!(spd > 0) || !Array.isArray(c.pts) || c.pts.length < 2) continue;
+        let pts;
+        if (Array.isArray(c.pts[0])) pts = c.pts.map(q => [num(q[0], 0), num(q[1], 0)]);
+        else { pts = []; for (let i = 0; i + 1 < c.pts.length; i += 2) pts.push([num(c.pts[i], 0), num(c.pts[i + 1], 0)]); }
+        if (pts.length < 2) continue;
+        let L = 0; for (let i = 1; i < pts.length; i++) L += G.dist(pts[i - 1], pts[i]);
+        const units = cleanU(c.u), cargo = cleanG(c.c);
+        let gone = false;
+        for (const x of pend) if (x.k === 'cv' && x.mid === c.id) {
+          if (x.captured) gone = true;
+          for (const u in x.defLoss) units[u] = Math.max(0, (units[u] || 0) - x.defLoss[u]);
+          if (x.lootG) for (const g in x.lootG) cargo[g] = Math.max(0, (cargo[g] || 0) - x.lootG[g]);
+        }
+        if (gone) continue;
+        const city = D.CITIES[c.city] ? c.city : null, o = oldC[id];
+        const size = num(c.z, 0) || Object.keys(units).reduce((a, u) => a + D.U[u].pts * units[u], 0);
+        let h = 7; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+        const dng = Math.max(0, Math.min(3, Math.floor(num(c.d, 1))));
+        const cv = { id, remote: true, uid, mid: c.id, a: c.back ? city : null, b: c.back ? null : city, back: !!c.back, homeN: '', pts, L, spd, t0, t1, units, cargo, spies: Math.floor(units.spy || 0), dng, loy: o ? o.loy : 100, rev: o ? o.rev : 0, jx: ((h % 100) / 100 - 0.5) * 8, jy: (((h >> 8) % 100) / 100 - 0.5) * 8, tier: Math.max(1, Math.min(5, Math.ceil(size / 40))), name: pname };
+        cv.rc = Math.max(0, Math.floor(num(c.rc, 0)));
+        if (pubSl) cv.sl = pubSl;
+        else {
+          // my spy spooked it but the owner has not confirmed yet: keep it slow on my map
+          const ps = pend.find(x => x.k === 'cvslow' && x.mid === c.id);
+          if (ps) G.slowCv(cv, num(ps.at, T), num(ps.f, G.SPY_SLOW));
+          else if (o && o.sl && o.t0 === t0) G.slowCv(cv, o.sl[0], o.sl[2]);
+        }
+        if (!(cv.t1 > T)) continue;
+        if ((o && o.rev >= o.t1 - 1) || G.dng(dng).open) cv.rev = Math.max(cv.rev, cv.t1);
+        S.cvs.push(cv);
+      }
+    }
+    if (occupied.length) S.bases = S.bases.filter(b => b.owner !== 'ai' || !occupied.some(xy => G.dist(xy, b.xy) < 1.5));
+    // clan caravans on the road are on everyone's map
+    for (const id in K.ccvs) {
+      const d = K.ccvs[id], x = K.ccvState(d, T);
+      if (x.st !== 'road' || !(x.t1 > T)) continue;
+      const pts = ccvPts(d); if (pts.length < 2) continue;
+      const cl = K.C[d.cid], tag = str(d.tag, 6);
+      S.cvs.push({ id: 'cc~' + id, remote: true, ccv: id, ccvCid: d.cid, ccvTag: tag, uid: null, a: null, b: D.CITIES[d.to] ? d.to : null, back: false, homeN: '', pts, L: num(d.L, 0), spd: x.spd, t0: num(d.tg, 0), t1: x.t1, units: x.units, cargo: x.cargo, spies: 0, dng: Math.max(0, Math.min(3, Math.floor(num(d.d, 1)))), loy: 100, rev: 1e12, jx: 0, jy: 0, tier: 5, name: (cl ? str(cl.n, 24) : str(d.cn, 24)) + ' [' + tag + ']' });
+    }
+  };
+
+  // ---------- joining the world
+  K.nameOk = name => /^[\p{L}\p{N} _.\-]{3,16}$/u.test(name);
+  K.nameTaken = name => Object.keys(K.P).some(u => u !== K.uid && str(K.P[u].n, 20).toLowerCase() === name.toLowerCase());
+  K.join = async (S, name) => {
+    name = name.trim();
+    if (!K.nameOk(name)) return { ok: false, err: 'pname' };
+    if (root.KSOC && root.KSOC.bad(name)) return { ok: false, err: 'pbad' };
+    if (K.nameTaken(name)) return { ok: false, err: 'ptaken' };
+    if (K.st !== 'on') return { ok: false, err: 'offline' };
+    const first = !K.P[K.uid];
+    // a player name can be changed at most twice after joining
+    if (!first && S.pname && S.pname !== name) { if ((S.nameCh || 0) >= 2) return { ok: false, err: 'pnameMax' }; S.nameCh = (S.nameCh || 0) + 1; }
+    S.pname = name;
+    if (first) {
+      const mine = G.myBases(S);
+      if (mine.length === 1) {
+        const b = mine[0], xy = K.findSpot(S, b.xy);
+        if (xy !== b.xy) {
+          b.xy = xy.slice();
+          for (const m of S.moves) if (m.home === b.id) { /* moves keep their path; they return to the new spot */ }
+        }
+      }
+      if (!S.prot) S.prot = tsNow() + PROT;
+    }
+    await K.publish(S, true);
+    return { ok: true, moved: first };
+  };
+
+  // ---------- private messages, blocks, reports, mutes
+  // mail/<owner>/m/<id>: every message is written twice, into the receiver's box and into the sender's own box.
+  const nowMs = () => Date.now() + K.off;
+  K.PERM = 4102444800000; // muted "for good" (year 2100)
+  K.mutedUntil = uid => { const b = K.bans[uid]; const u = b ? num(b.until, 0) : 0; return u > nowMs() ? u : 0; };
+  const sentBy = {};
+  K.sendDM = async (S, to, txt) => {
+    const sentAt = sentBy[K.uid] || (sentBy[K.uid] = []);
+    if (K.st !== 'on' || !S || !S.pname) return { ok: false, err: 'offline' };
+    txt = str(txt, 400).trim();
+    if (!txt) return { ok: false, err: 'empty' };
+    if (K.mutedUntil(K.uid)) return { ok: false, err: 'muted' };
+    if (K.blocks.includes(to)) return { ok: false, err: 'youBlocked' };
+    const T = Date.now();
+    while (sentAt.length && T - sentAt[0] > 30000) sentAt.shift();
+    if (sentAt.length >= 6 || (sentAt.length && T - sentAt[sentAt.length - 1] < 1200)) return { ok: false, err: 'slow' };
+    if (root.KSOC) txt = root.KSOC.clean(txt);
+    const id = rid(), m = { from: K.uid, to: String(to), fn: str(S.pname, 20), txt, t: tsNow() };
+    try { await K.db.doc('mail/' + to + '/m/' + id).set(m); } catch (e) { handleErr(e); return { ok: false, err: e && e.code === 'denied' ? (K.mutedUntil(K.uid) ? 'muted' : 'blocked') : 'net' }; }
+    sentAt.push(T);
+    try { await K.db.doc('mail/' + K.uid + '/m/' + id).set(m); } catch (e) { handleErr(e); }
+    if (!K.mail.some(x => x.id === id)) { K.mail.push(Object.assign({ id }, m)); emit('mail'); }
+    return { ok: true };
+  };
+  // clan circular: the leader writes once, every member gets it in their own mailbox
+  const circBy = {};
+  K.sendCircular = async (S, txt) => {
+    if (K.st !== 'on' || !S || !S.pname) return { ok: false, err: 'offline' };
+    const cid = K.myClan();
+    if (!cid || !K.isLead()) return { ok: false, err: 'notLead' };
+    txt = str(txt, 400).trim();
+    if (!txt) return { ok: false, err: 'empty' };
+    if (K.mutedUntil(K.uid)) return { ok: false, err: 'muted' };
+    if (Date.now() - (circBy[K.uid] || 0) < 60000) return { ok: false, err: 'slow' };
+    if (root.KSOC) txt = root.KSOC.clean(txt);
+    const id = rid(), base = { from: K.uid, fn: str(S.pname, 20), txt, t: tsNow(), c: str(K.C[cid].tag, 6) };
+    let n = 0;
+    for (const u of K.members(cid)) {
+      if (u === K.uid) continue;
+      try { await K.db.doc('mail/' + u + '/m/' + id).set(Object.assign({ to: u }, base)); n++; } catch (e) { handleErr(e); }
+    }
+    const mine = Object.assign({ to: 'clan:' + cid }, base);
+    try { await K.db.doc('mail/' + K.uid + '/m/' + id).set(mine); } catch (e) { handleErr(e); }
+    circBy[K.uid] = Date.now();
+    if (!K.mail.some(x => x.id === id)) { K.mail.push(Object.assign({ id }, mine)); emit('mail'); }
+    return { ok: true, n };
+  };
+  K.other = m => (m.from === K.uid ? m.to : m.from);
+  K.convs = S => {
+    const by = {}, read = (S && S.mread) || {};
+    for (const m of K.mail) {
+      const u = K.other(m); if (!u || K.blocks.includes(u)) continue;
+      const c = by[u] || (by[u] = { u, last: null, unread: 0, n: 0, name: '' });
+      c.n++; c.last = m; if (m.from !== K.uid) { c.name = str(m.fn, 20); if (num(m.t, 0) > (read[u] || 0)) c.unread++; }
+    }
+    return Object.values(by).sort((a, b) => num(b.last.t, 0) - num(a.last.t, 0));
+  };
+  K.unreadDM = S => K.convs(S).filter(c => c.unread).length;
+  K.thread = u => K.mail.filter(m => K.other(m) === u);
+  // delete one message from my own mailbox (the other side keeps their copy)
+  K.delMsg = async id => {
+    if (!id || !K.mail.some(m => m.id === id)) return { ok: false };
+    try { await K.db.doc('mail/' + K.uid + '/m/' + id).delete(); } catch (e) { handleErr(e); return { ok: false }; }
+    K.mail = K.mail.filter(m => m.id !== id);
+    return { ok: true };
+  };
+  K.delChat = async u => {
+    const mine = K.thread(u);
+    for (const m of mine) { try { await K.db.doc('mail/' + K.uid + '/m/' + m.id).delete(); } catch (e) { handleErr(e); } }
+    K.mail = K.mail.filter(m => K.other(m) !== u); emit('mail');
+    return { ok: true };
+  };
+  K.setBlocked = async (uid, on) => {
+    const s = new Set(K.blocks); if (on) s.add(String(uid)); else s.delete(String(uid));
+    const u = [...s].slice(-300);
+    try { await K.db.doc('blocks/' + K.uid).set({ u }); K.blocks = u; emit('blocks'); return { ok: true }; } catch (e) { handleErr(e); return { ok: false, err: 'net' }; }
+  };
+  K.report = async (S, target, reason, note, txt) => {
+    if (K.st !== 'on') return { ok: false, err: 'offline' };
+    const id = rid();
+    try {
+      await K.db.doc('reports/' + id).set({ from: K.uid, fn: str(S && S.pname, 20), target: String(target), tn: K.nameOf(target), reason: str(reason, 20), note: str(note, 300), txt: str(txt, 1500), t: tsNow() });
+      return { ok: true };
+    } catch (e) { handleErr(e); return { ok: false, err: 'net' }; }
+  };
+  let unRep = null;
+  K.watchReports = () => {
+    if (unRep || !K.db) return;
+    unRep = K.db.collection('reports').orderBy('t', 'desc').limit(100).onSnapshot(sn => { K.reports = sn.docs.filter(d => d.exists).map(d => Object.assign({ id: d.id }, d.data())); emit('reports'); }, e => handleErr(e));
+  };
+  K.mute = async (uid, secs) => {
+    try { await K.db.doc('bans/' + uid).set({ until: secs ? Math.round(nowMs() + secs * 1000) : K.PERM, n: K.nameOf(uid), by: K.uid, t: tsNow() }); return { ok: true }; } catch (e) { handleErr(e); return { ok: false, err: 'net' }; }
+  };
+  K.unmute = async uid => { try { await K.db.doc('bans/' + uid).delete(); return { ok: true }; } catch (e) { handleErr(e); return { ok: false, err: 'net' }; } };
+  K.delReport = async id => { try { await K.db.doc('reports/' + id).delete(); K.reports = K.reports.filter(r => r.id !== id); emit('reports'); return { ok: true }; } catch (e) { handleErr(e); return { ok: false, err: 'net' }; } };
+
+  // ---------- clans
+  const clanErr = e => { handleErr(e); return { ok: false, err: e && e.code === 'denied' ? 'denied' : 'net' }; };
+  K.tagOk = tag => /^[\p{L}\p{N}]{2,5}$/u.test(tag);
+  K.createClan = async (name, tag) => {
+    name = name.trim(); tag = tag.trim().toUpperCase();
+    if (name.length < 3 || name.length > 24) return { ok: false, err: 'cname' };
+    if (!K.tagOk(tag)) return { ok: false, err: 'ctag' };
+    if (Object.values(K.C).some(c => str(c.tag, 6).toUpperCase() === tag)) return { ok: false, err: 'ctaken' };
+    if (K.myClan()) return { ok: false, err: 'inclan' };
+    const cid = rid();
+    try {
+      await K.db.doc('clans/' + cid).set({ n: name, tag, d: '', lead: K.uid, open: true, t: tsNow() });
+      await K.db.doc('members/' + K.uid).set({ cid, t: tsNow() });
+      if (K.Q[K.uid]) await K.db.doc('clanreq/' + K.uid).delete();
+    } catch (e) { return clanErr(e); }
+    return { ok: true };
+  };
+  K.joinClan = async cid => {
+    const c = K.C[cid]; if (!c) return { ok: false, err: 'gone' };
+    if (K.myClan()) return { ok: false, err: 'inclan' };
+    try {
+      if (c.open) { await K.db.doc('members/' + K.uid).set({ cid, t: tsNow() }); if (K.Q[K.uid]) await K.db.doc('clanreq/' + K.uid).delete(); return { ok: true, joined: true }; }
+      await K.db.doc('clanreq/' + K.uid).set({ cid, t: tsNow(), n: str(K.nameOf(K.uid), 20) });
+    } catch (e) { return clanErr(e); }
+    return { ok: true, joined: false };
+  };
+  K.cancelReq = async () => { try { await K.db.doc('clanreq/' + K.uid).delete(); } catch (e) { return clanErr(e); } return { ok: true }; };
+  const isLead = () => { const c = K.myClan(); return !!(c && K.C[c].lead === K.uid); };
+  K.isLead = isLead;
+  K.accept = async u => {
+    const cid = K.myClan(); if (!isLead() || !K.Q[u] || K.Q[u].cid !== cid) return { ok: false };
+    try { if (!K.clanOf(u)) await K.db.doc('members/' + u).set({ cid, t: tsNow() }); await K.db.doc('clanreq/' + u).delete(); } catch (e) { return clanErr(e); }
+    return { ok: true };
+  };
+  // invitations: the leader invites a player; the player accepts and joins even a closed clan
+  K.invited = u => { const cid = K.myClan(); return !!(cid && K.I[u + '_' + cid]); };
+  K.sentInvites = () => { const cid = K.myClan(); return Object.values(K.I).filter(v => v && v.cid === cid && K.P[v.u] && K.clanOf(v.u) !== cid); };
+  K.myInvites = () => Object.values(K.I).filter(v => v && v.u === K.uid && K.C[v.cid]);
+  K.invite = async u => {
+    const cid = K.myClan(); if (!isLead()) return { ok: false, err: 'notLead' };
+    if (!K.P[u] || u === K.uid) return { ok: false, err: 'gone' };
+    if (K.clanOf(u) === cid) return { ok: false, err: 'inThisClan' };
+    try { await K.db.doc('claninv/' + u + '_' + cid).set({ u, cid, by: K.uid, t: tsNow() }); } catch (e) { return clanErr(e); }
+    return { ok: true };
+  };
+  K.cancelInvite = async u => { const cid = K.myClan(); if (!isLead()) return { ok: false }; try { await K.db.doc('claninv/' + u + '_' + cid).delete(); } catch (e) { return clanErr(e); } return { ok: true }; };
+  K.acceptInvite = async cid => {
+    if (!K.C[cid] || !K.I[K.uid + '_' + cid]) return { ok: false, err: 'gone' };
+    if (K.myClan()) return { ok: false, err: 'inclan' };
+    try {
+      await K.db.doc('members/' + K.uid).set({ cid, t: tsNow() });
+      await K.db.doc('claninv/' + K.uid + '_' + cid).delete();
+      if (K.Q[K.uid]) await K.db.doc('clanreq/' + K.uid).delete();
+    } catch (e) { return clanErr(e); }
+    return { ok: true };
+  };
+  K.declineInvite = async cid => { try { await K.db.doc('claninv/' + K.uid + '_' + cid).delete(); } catch (e) { return clanErr(e); } return { ok: true }; };
+  K.reject = async u => { if (!isLead()) return { ok: false }; try { await K.db.doc('clanreq/' + u).delete(); } catch (e) { return clanErr(e); } return { ok: true }; };
+  K.kick = async u => { const cid = K.myClan(); if (!isLead() || u === K.uid || K.clanOf(u) !== cid) return { ok: false }; try { await K.db.doc('members/' + u).delete(); } catch (e) { return clanErr(e); } return { ok: true }; };
+  K.leave = async () => {
+    const cid = K.myClan(); if (!cid) return { ok: false };
+    const others = K.members(cid).filter(u => u !== K.uid).sort((a, b) => num(K.P[b].pts, 0) - num(K.P[a].pts, 0));
+    try {
+      if (K.C[cid].lead === K.uid) {
+        if (others.length) await K.db.doc('clans/' + cid).update({ lead: others[0] });
+        else await K.db.doc('clans/' + cid).delete();
+      }
+      await K.db.doc('members/' + K.uid).delete();
+    } catch (e) { return clanErr(e); }
+    return { ok: true };
+  };
+  K.setClan = async f => {
+    const cid = K.myClan(); if (!isLead()) return { ok: false };
+    const o = {}; if (f.d != null) o.d = str(f.d, 300); if (f.open != null) o.open = !!f.open;
+    try { await K.db.doc('clans/' + cid).update(o); } catch (e) { return clanErr(e); }
+    return { ok: true };
+  };
+  K.setDip = async (cid, r) => {
+    const me = K.myClan(); if (!isLead() || !K.C[cid] || cid === me) return { ok: false };
+    const d = Object.assign({}, K.dipOf(me)); if (DIPV.includes(r)) d[cid] = r; else delete d[cid];
+    if (Object.keys(d).length > 60) return { ok: false, err: 'dipMax' };
+    try { await K.db.doc('clans/' + me).update({ dip: d }); } catch (e) { return clanErr(e); }
+    return { ok: true };
+  };
+  // ---------- world news: caravans robbed in the last day, from everyone's published record
+  K.news = () => {
+    const out = [], T = tsNow();
+    for (const u in K.P) for (const e of Array.isArray(K.P[u].ev) ? K.P[u].ev : []) {
+      const t = num(e.t, 0); if (!(T - t < 86400)) continue;
+      out.push({ t, k: e.k === 'capt' ? 'capt' : 'raid', x: num(e.x, 0), y: num(e.y, 0), vic: str(e.vic, 30), pl: !!e.pl, city: D.CITIES[e.city] ? e.city : null, by: K.nameOf(u), uid: u });
+    }
+    return out.sort((a, b) => b.t - a.t).slice(0, 40);
+  };
+  // ---------- world victory (like Tribal Wars): a clan holding 70% of all player villages for 14 days wins the world
+  K.WIN_SHARE = 0.7; K.WIN_DAYS = 14; K.WIN_MIN = 20;
+  K.world = () => {
+    let total = 0; const by = {};
+    for (const u in K.P) { const n = (K.P[u].bases || []).length; if (!n) continue; total += n; const c = K.clanOf(u); if (c) by[c] = (by[c] || 0) + n; }
+    const rows = Object.keys(by).map(c => ({ c, v: by[c], share: total ? by[c] / total : 0, dom: num(K.C[c].dom, 0), won: num(K.C[c].won, 0) })).sort((a, b) => b.v - a.v);
+    const winner = rows.find(r => r.won > 0) || null;
+    return { total, rows, winner, ready: total >= K.WIN_MIN };
+  };
+  // the leader's game keeps the clan's clock: when it took 70%, and when the 14 days were up
+  let domBusy = false;
+  K.keepDom = async () => {
+    const cid = K.myClan(); if (!cid || !isLead() || domBusy || K.st !== 'on') return;
+    const w = K.world(), r = w.rows.find(x => x.c === cid), C = K.C[cid], T = tsNow(), o = {};
+    const hold = !!(r && w.ready && r.share >= K.WIN_SHARE);
+    if (C.won) return;
+    if (hold && !C.dom) o.dom = T;
+    else if (!hold && C.dom) o.dom = 0;
+    else if (hold && C.dom && T - C.dom >= K.WIN_DAYS * 86400 && !w.winner) o.won = T;
+    if (!Object.keys(o).length) return;
+    domBusy = true;
+    try { await K.db.doc('clans/' + cid).update(o); } catch (e) { handleErr(e); }
+    domBusy = false;
+  };
+  // war: mark the clan and tell every one of its members (a report in their game)
+  K.declareWar = async (S, cid) => {
+    const me = K.myClan(); if (!isLead() || !K.C[cid] || cid === me) return { ok: false, err: 'notLead' };
+    const r = await K.setDip(cid, 'w'); if (!r.ok) return r;
+    const T = tsNow();
+    for (const u of K.members(cid)) (S.outbox = S.outbox || []).push({ type: 'hit', to: u, at: T, k: 'war', cn: str(K.C[me].n, 24), tag: str(K.C[me].tag, 6) });
+    K.flush(S);
+    return { ok: true };
+  };
+  K.say = async (text, rp) => {
+    const cid = K.myClan(); text = str(text, 200).trim();
+    if (!text) return { ok: false };
+    if (!cid) return { ok: false, err: 'noclan' };
+    if (K.st !== 'on') return { ok: false, err: 'offline' };
+    if (K.mutedUntil(K.uid)) return { ok: false, err: 'muted' };
+    if (root.KSOC) text = root.KSOC.clean(text);
+    const col = K.db.collection('clanchat/' + cid + '/m');
+    const doc = { uid: K.uid, m: text, t: tsNow() };
+    if (rp && typeof rp === 'object') { try { const js = JSON.stringify(rp); if (js.length < 6000) doc.rp = JSON.parse(js); } catch (e) { /* not shareable */ } }
+    try { await col.doc(rid()).set(doc); } catch (e) { return clanErr(e); }
+    if (K.chat.length >= 55) {
+      col.orderBy('t', 'desc').limit(300).get().then(sn => sn.docs.slice(50).forEach(d => col.doc(d.id).delete().catch(() => {}))).catch(() => {});
+    }
+    return { ok: true };
+  };
+
+  // ---------- clan castle: shared upgrades paid with goods brought in by clan caravans
+  K.PERKS = ['prod', 'build', 'train', 'cvspd', 'loot', 'conq'];
+  K.PERK_G = { prod: ['salt', 'oil'], build: ['glass', 'amber'], train: ['fur', 'carpet'], cvspd: ['silk', 'spice'], loot: ['fur', 'salt'], conq: ['amber', 'silk'] };
+  K.CASTLE_MAX = 20;
+  K.castleCost = L => { const c = Math.round(300 * Math.pow(1.28, L - 2)); return { silk: c, fur: c, carpet: c, amber: c }; };
+  K.perkCost = (k, P) => { const c = Math.round(200 * Math.pow(1.25, P - 1)), o = {}; for (const g of K.PERK_G[k]) o[g] = c; return o; };
+  K.ccvCap = lvl => ({ cargo: 2000 + 1000 * lvl, pop: 100 + 60 * lvl });
+  K.CCV_DUR = [1800, 3600, 7200];
+  K.myCastle = () => { const c = K.myClan(); return c ? K.castles[c] || null : null; };
+  K.perkLvl = (cs, k) => (cs ? Math.min(Math.max(0, Math.floor(num(cs.perk && cs.perk[k], 0))), Math.floor(num(cs.lvl, 0))) : 0);
+  function applyPerks() { const cs = K.myCastle(); for (const k of K.PERKS) G.PERK[k] = K.perkLvl(cs, k) * 0.01; }
+  const gEnough = (store, cost) => Object.keys(cost).every(g => num(store && store[g], 0) >= cost[g]);
+  const gMinus = (store, cost) => { const o = cleanG(store || {}); for (const g in cost) o[g] = Math.max(0, num(o[g], 0) - cost[g]); return cleanG(o); };
+  const gAdd = (a, b) => { const o = Object.assign({}, a); for (const k in b) o[k] = (o[k] || 0) + b[k]; return o; };
+  K.castleFound = async () => {
+    const cid = K.myClan(); if (!isLead()) return { ok: false, err: 'notLead' };
+    if (K.castles[cid]) return { ok: true };
+    try { await K.db.doc('castle/' + cid).set({ lvl: 1, perk: {}, store: {}, t: tsNow() }); } catch (e) { return clanErr(e); }
+    return { ok: true };
+  };
+  K.castleUp = async () => {
+    const cid = K.myClan(), cs = K.castles[cid]; if (!isLead() || !cs) return { ok: false, err: 'notLead' };
+    const L = Math.floor(num(cs.lvl, 1)) + 1; if (L > K.CASTLE_MAX) return { ok: false, err: 'max' };
+    const cost = K.castleCost(L); if (!gEnough(cs.store, cost)) return { ok: false, err: 'castleGoods' };
+    try { await K.db.doc('castle/' + cid).update({ lvl: L, store: gMinus(cs.store, cost) }); } catch (e) { return clanErr(e); }
+    return { ok: true };
+  };
+  K.perkUp = async k => {
+    const cid = K.myClan(), cs = K.castles[cid]; if (!isLead() || !cs || !K.PERK_G[k]) return { ok: false, err: 'notLead' };
+    const P = Math.floor(num(cs.perk && cs.perk[k], 0)) + 1; if (P > Math.floor(num(cs.lvl, 1))) return { ok: false, err: 'perkCap' };
+    const cost = K.perkCost(k, P); if (!gEnough(cs.store, cost)) return { ok: false, err: 'castleGoods' };
+    try { await K.db.doc('castle/' + cid).update({ ['perk.' + k]: P, store: gMinus(cs.store, cost) }); } catch (e) { return clanErr(e); }
+    return { ok: true };
+  };
+
+  // ---------- clan caravans
+  const ccvPts = d => { const a = Array.isArray(d.pts) ? d.pts : [], p = []; for (let i = 0; i + 1 < a.length; i += 2) p.push([num(a[i], 0), num(a[i + 1], 0)]); return p; };
+  K.ccvList = () => Object.keys(K.ccvs).map(id => Object.assign({ id }, K.ccvs[id]));
+  K.ccvActive = cid => K.ccvList().filter(d => d.cid === cid && (d.st === 'gather' || d.st === 'road')).sort((a, b) => num(b.t0, 0) - num(a.t0, 0))[0] || null;
+  // the caravan's state worked out from its document and the clock, the same on every phone
+  K.ccvState = (d, T) => {
+    let units = {}, cargo = {};
+    if (d.units) { units = cleanU(d.units); cargo = cleanG(d.cargo); }
+    else for (const u in d.contrib || {}) { const c = d.contrib[u] || {}; units = gAdd(units, cleanU(c.u)); cargo = gAdd(cargo, cleanG(c.g)); }
+    const tg = num(d.tg, 0), L = num(d.L, 0), cs = K.castles[d.cid];
+    const animals = (units.mule || 0) + (units.camel || 0);
+    const spd = num(d.spd, 0) || (G.speed(units) * G.TRADE_SPD * (1 - K.perkLvl(cs, 'cvspd') * 0.01));
+    const t1 = num(d.t1, 0) || tg + L * spd;
+    let st = d.st;
+    if (st === 'gather' && T >= tg) st = animals > 0 ? 'road' : 'cancel';
+    if (st === 'road' && T >= t1) st = 'arrived';
+    return { st, units, cargo, spd, t1, tg };
+  };
+  // clan convoy: any member opens it toward a city, members add animals, guards and goods while it gathers,
+  // it travels as one big caravan, and at the city each member sells their own share at their own prices
+  K.CONVOY_POP = 2000;
+  K.convoyStart = async (S, dur, city) => {
+    const cid = K.myClan(); if (!cid) return { ok: false, err: 'noclan' };
+    if (K.ccvActive(cid)) return { ok: false, err: 'ccvBusy' };
+    const b = G.base(S, S.cur); if (!b || b.owner !== 'me') return { ok: false, err: 'gone' };
+    if (!D.CITIES[city]) return { ok: false, err: 'gone' };
+    if (!K.CCV_DUR.includes(dur)) dur = K.CCV_DUR[1];
+    const p = G.pathToCity(b, city); if (!p || !p.pts || p.pts.length < 2) return { ok: false, err: 'gone' };
+    const flat = []; for (const q of p.pts) flat.push(Math.round(q[0] * 100) / 100, Math.round(q[1] * 100) / 100);
+    const T = tsNow(), id = rid();
+    try { await K.db.doc('ccv/' + id).set({ cid, tag: str(K.C[cid].tag, 6), cn: str(K.C[cid].n, 24), lead: K.uid, ln: str(S.pname || '?', 20), mode: 'sell', st: 'gather', t0: T, tg: T + dur, to: city, d: G.segsDng(p.segs), pts: flat, L: Math.round(p.L * 100) / 100, contrib: {}, hits: [] }); } catch (e) { return clanErr(e); }
+    return { ok: true };
+  };
+  K.ccvStart = async (S, dur) => {
+    const cid = K.myClan(), cs = K.castles[cid]; if (!isLead()) return { ok: false, err: 'notLead' };
+    if (!cs) return { ok: false, err: 'noCastle' };
+    if (K.ccvActive(cid)) return { ok: false, err: 'ccvBusy' };
+    const b = G.base(S, S.cur); if (!b || b.owner !== 'me') return { ok: false, err: 'gone' };
+    if (!K.CCV_DUR.includes(dur)) dur = K.CCV_DUR[1];
+    // the road to the castle treasury: the nearest city at least 18 fields away
+    const all = D.CORDER.map(c => ({ c, p: G.pathToCity(b, c) })).filter(o => o.p && o.p.pts && o.p.pts.length > 1);
+    const far = all.filter(o => o.p.L >= 18).sort((x, y) => x.p.L - y.p.L), o = far[0] || all.sort((x, y) => y.p.L - x.p.L)[0];
+    if (!o) return { ok: false, err: 'gone' };
+    const flat = []; for (const q of o.p.pts) flat.push(Math.round(q[0] * 100) / 100, Math.round(q[1] * 100) / 100);
+    const T = tsNow(), id = rid();
+    try { await K.db.doc('ccv/' + id).set({ cid, tag: str(K.C[cid].tag, 6), cn: str(K.C[cid].n, 24), lead: K.uid, st: 'gather', t0: T, tg: T + dur, to: o.c, pts: flat, L: Math.round(o.p.L * 100) / 100, contrib: {}, hits: [] }); } catch (e) { return clanErr(e); }
+    return { ok: true };
+  };
+  K.ccvJoin = async (S, units, goods) => {
+    const cid = K.myClan(), d = K.ccvActive(cid), T = tsNow();
+    if (!d || d.st !== 'gather' || T >= num(d.tg, 0)) return { ok: false, err: 'ccvClosed' };
+    const cs = K.castles[cid], cap = d.mode === 'sell' ? { cargo: 1e9, pop: K.CONVOY_POP } : K.ccvCap(Math.floor(num(cs && cs.lvl, 1))), x = K.ccvState(d, T);
+    const U2 = gAdd(x.units, cleanU(units)), load = Object.values(gAdd(x.cargo, cleanG(goods))).reduce((a, v) => a + v, 0);
+    const pop = Object.keys(U2).reduce((a, u) => a + (D.U[u].pack ? 0 : D.U[u].pop * U2[u]), 0);
+    if (pop > cap.pop) return { ok: false, err: 'ccvPop' };
+    if (load > cap.cargo) return { ok: false, err: 'ccvCargo' };
+    if (load > G.cargoCap(U2)) return { ok: false, err: 'ccvCarry' };
+    const r = G.ccvTake(S, S.cur, units, goods); if (!r.ok) return r;
+    const mine = (d.contrib && d.contrib[K.uid]) || {};
+    try { await K.db.doc('ccv/' + d.id).update({ ['contrib.' + K.uid]: { n: str(S.pname || '?', 20), u: gAdd(cleanU(mine.u), r.units), g: gAdd(cleanG(mine.g), r.goods), t: T } }); }
+    catch (e) { G.ccvGive(S, r.units, r.goods); return clanErr(e); }
+    return { ok: true };
+  };
+  const ccvBusy = {};
+  // departures, deliveries, returns and loot shares; any clan member's phone can do the bookkeeping
+  K.ccvTick = S => {
+    if (!K.uid || !S || K.st !== 'on') return false;
+    const T = tsNow(), me = K.uid, myC = K.myClan();
+    let changed = false;
+    S.ccvGot = S.ccvGot || {}; S.ccvPot = S.ccvPot || {};
+    for (const id in K.ccvs) {
+      const d = K.ccvs[id], x = K.ccvState(d, T), ref = K.db.doc('ccv/' + id);
+      if (d.cid === myC && !ccvBusy[id]) {
+        if (d.st === 'gather' && x.st === 'road') { ccvBusy[id] = 1; ref.update({ st: 'road', units: x.units, cargo: x.cargo, spd: x.spd, t1: x.t1 }).catch(handleErr).finally(() => { delete ccvBusy[id]; }); }
+        else if (d.st === 'gather' && x.st === 'cancel') { ccvBusy[id] = 1; ref.update({ st: 'cancel', fin: T }).catch(handleErr).finally(() => { delete ccvBusy[id]; }); }
+        else if (x.st === 'arrived' && !d.dlv) {
+          ccvBusy[id] = 1;
+          const cs = K.castles[d.cid];
+          ref.update({ st: 'done', dlv: true, fin: T, units: x.units, cargo: x.cargo, spd: x.spd, t1: x.t1 })
+            .then(() => cs && d.mode !== 'sell' ? K.db.doc('castle/' + d.cid).update({ store: gAdd(cleanG(cs.store), x.cargo) }) : null)
+            .catch(handleErr).finally(() => { delete ccvBusy[id]; });
+        }
+      }
+      // members get back what survived (everything, if the caravan never left)
+      const mine = d.contrib && d.contrib[me];
+      if (mine && !S.ccvGot[id] && (d.st === 'done' || d.st === 'cancel')) {
+        const mu = cleanU(mine.u), mg = cleanG(mine.g), back = {}, lost = {};
+        if (d.st === 'cancel') Object.assign(back, mu);
+        else {
+          const tot = {}; for (const u in d.contrib) { const cu = cleanU((d.contrib[u] || {}).u); for (const k in cu) tot[k] = (tot[k] || 0) + cu[k]; }
+          const fin = cleanU(d.units);
+          for (const k in mu) { const n = Math.min(mu[k], Math.floor(mu[k] * Math.min(1, (fin[k] || 0) / (tot[k] || 1)))); if (n > 0) back[k] = n; if (mu[k] - n > 0) lost[k] = mu[k] - n; }
+        }
+        let sale = null;
+        if (d.st === 'done' && d.mode === 'sell') {
+          // my goods that survived the road, in the same share as the convoy's cargo survived, sold at my prices
+          const totG = {}; for (const u in d.contrib) { const cg = cleanG((d.contrib[u] || {}).g); for (const g in cg) totG[g] = (totG[g] || 0) + cg[g]; }
+          const finG = cleanG(d.cargo), myG = {};
+          for (const g in mg) { const q = Math.floor(mg[g] * Math.min(1, (finG[g] || 0) / (totG[g] || 1))); if (q > 0) myG[g] = q; }
+          sale = G.convoySell(S, d.to, myG, num(d.d, 1));
+        }
+        const b = G.ccvGive(S, back, d.st === 'cancel' ? mg : null);
+        if (b && sale && sale.rev > 0) b.res[2] += sale.rev;
+        S.ccvGot[id] = 1; changed = true;
+        G.report(S, { type: 'ccvret', home: b ? b.id : null, tag: str(d.tag, 6), cancel: d.st === 'cancel', castle: d.mode !== 'sell', back, lost, goods: mg, city: d.to || null, sold: sale ? sale.sold : null, rev: sale ? sale.rev : 0 });
+      }
+      // raiders from one clan share that clan's loot equally
+      if (d.st === 'done' && myC && d.cid !== myC && !S.ccvPot[id]) {
+        const hs = (Array.isArray(d.hits) ? d.hits : []).filter(h => h && h.cid === myC), who = [...new Set(hs.map(h => h.uid))];
+        if (who.includes(me)) {
+          let pot = {}; for (const h of hs) if (h.pot) pot = gAdd(pot, cleanG(h.lootG));
+          const share = {}; for (const g in pot) { const q = Math.floor(pot[g] / who.length); if (q > 0) share[g] = q; }
+          const b = G.ccvGive(S, {}, share);
+          G.report(S, { type: 'ccvshare', home: b ? b.id : null, tag: str(d.tag, 6), share, n: who.length });
+          changed = true;
+        }
+        S.ccvPot[id] = 1;
+      }
+      // old clan caravans are cleared away after three days
+      if ((d.st === 'done' || d.st === 'cancel') && d.cid === myC && T - num(d.fin, T) > 3 * 86400 && !ccvBusy[id]) { ccvBusy[id] = 1; ref.delete().catch(handleErr); }
+    }
+    return changed;
+  };
+
+  // ---------- player market (offers between players)
+  K.resKey = k => /^r[012]$/.test(k) || !!D.GOODS[k];
+  K.have = (b, k) => (/^r[012]$/.test(k) ? Math.floor(b.res[+k[1]]) : Math.floor(b.goods[k] || 0));
+  const take = (b, k, q) => { if (/^r[012]$/.test(k)) b.res[+k[1]] -= q; else { b.goods[k] -= q; if (b.goods[k] <= 0) delete b.goods[k]; } };
+  const give = (b, k, q) => { if (/^r[012]$/.test(k)) b.res[+k[1]] += q; else b.goods[k] = (b.goods[k] || 0) + q; };
+  K.myOffers = () => Object.keys(K.offers).filter(id => K.offers[id].uid === K.uid);
+  K.travel = (a, b) => Math.max(60, G.dist(a, b) * D.U.mule.spd * G.TRADE_SPD);
+  // market value of an offer side: provisions, materials and gold count 1 each, a good counts its base price
+  K.val = (k, q) => (/^r[012]$/.test(k) ? 1 : D.GOODS[k] || 0) * Math.max(0, q || 0);
+  K.RATIO = 2;
+  K.ratioOk = (gk, gq, wk, wq) => { const a = K.val(gk, gq), w = K.val(wk, wq); return a > 0 && w > 0 && a <= K.RATIO * w && w <= K.RATIO * a; };
+  const mh = (S, e) => { S.mh = S.mh || []; S.mh.unshift(Object.assign({ t: tsNow() }, e)); if (S.mh.length > 30) S.mh.length = 30; };
+  K.postOffer = async (S, b, gk, gq, wk, wq) => {
+    gq = Math.floor(gq); wq = Math.floor(wq);
+    if (!K.resKey(gk) || !K.resKey(wk) || gk === wk || !(gq > 0) || !(wq > 0)) return { ok: false, err: 'offer' };
+    if (!K.ratioOk(gk, gq, wk, wq)) return { ok: false, err: 'ratio' };
+    if (K.have(b, gk) < gq) return { ok: false, err: 'res' };
+    if (K.myOffers().length >= 5) return { ok: false, err: 'offers' };
+    take(b, gk, gq);
+    const id = rid();
+    try { await K.db.doc('offers/' + id).set({ uid: K.uid, n: S.pname || '?', bid: b.id, x: b.xy[0], y: b.xy[1], gk, gq, wk, wq, t: tsNow() }); }
+    catch (e) { give(b, gk, gq); return clanErr(e); }
+    mh(S, { id, k: 'post', gk, gq, wk, wq });
+    return { ok: true };
+  };
+  K.cancelOffer = async (S, id) => {
+    const o = K.offers[id]; if (!o || o.uid !== K.uid) return { ok: false };
+    try { const sn = await K.db.doc('offers/' + id).get(); if (!sn.exists) return { ok: false, err: 'gone' }; await K.db.doc('offers/' + id).delete(); } catch (e) { return clanErr(e); }
+    const b = G.base(S, o.bid) && G.base(S, o.bid).owner === 'me' ? G.base(S, o.bid) : G.myBases(S)[0];
+    give(b, o.gk, o.gq);
+    mh(S, { id, k: 'cancel', gk: o.gk, gq: o.gq, wk: o.wk, wq: o.wq });
+    return { ok: true };
+  };
+  K.acceptOffer = async (S, id, b) => {
+    const o = K.offers[id]; if (!o || o.uid === K.uid) return { ok: false, err: 'gone' };
+    if (K.have(b, o.wk) < o.wq) return { ok: false, err: 'res' };
+    if (!K.ratioOk(o.gk, o.gq, o.wk, o.wq)) return { ok: false, err: 'ratio' };
+    try { const sn = await K.db.doc('offers/' + id).get(); if (!sn.exists) return { ok: false, err: 'gone' }; await K.db.doc('offers/' + id).delete(); } catch (e) { return clanErr(e); }
+    take(b, o.wk, o.wq);
+    const T = tsNow(), at = T + K.travel(b.xy, [o.x, o.y]);
+    (S.outbox = S.outbox || []).push({ type: 'hit', to: o.uid, at, k: 'pay', bid: o.bid, oid: id, items: { [o.wk]: o.wq }, from: b.id });
+    S.outbox.push({ type: 'hit', to: K.uid, at, k: 'pay', bid: b.id, items: { [o.gk]: o.gq }, from: b.id, fromN: str(o.n, 20) });
+    mh(S, { id, k: 'buy', who: str(o.n, 20), gk: o.gk, gq: o.gq, wk: o.wk, wq: o.wq });
+    K.flush(S);
+    return { ok: true, at };
+  };
+
+  // ---------- game server mode: the server keeps the world and runs every action; this phone only asks
+  const NET = root.KNET;
+  if (NET) {
+    K.net = true;
+    K.CMDS = ['join', 'sendDM', 'sendCircular', 'delMsg', 'delChat', 'setBlocked', 'report', 'mute', 'unmute', 'delReport', 'createClan', 'joinClan', 'cancelReq', 'accept', 'reject', 'invite', 'cancelInvite', 'acceptInvite', 'declineInvite', 'kick', 'leave', 'setClan', 'setDip', 'declareWar', 'say', 'castleFound', 'castleUp', 'perkUp', 'convoyStart', 'ccvStart', 'ccvJoin', 'postOffer', 'cancelOffer', 'acceptOffer'];
+    const enc = x => (x && typeof x === 'object' && x.v === 2 && Array.isArray(x.bases) ? '$S'
+      : x && typeof x === 'object' && Array.isArray(x.xy) && Array.isArray(x.res) && x.id != null && x.owner ? { $b: x.id } : x);
+    for (const name of K.CMDS) K[name] = (...args) => NET.rpc('K.' + name, args.map(enc));
+    K.loadCloud = async () => (NET.welcome ? NET.welcome.S : null);
+    K.saveCloud = async () => {};
+    K.publish = async () => {};
+    K.flush = async S => { if (S) S.outbox = []; };
+    K.process = () => 0;
+    K.ccvTick = () => false;
+    K.keepDom = async () => {};
+    K.deliveries = () => [];
+    K.watchReports = () => {};
+    const feedTo = { players: 'P', clans: 'C', members: 'M', clanreq: 'Q', claninv: 'I', castle: 'castles', ccv: 'ccvs', offers: 'offers', bans: 'bans' };
+    const lists = { marches: 'marches', mail: 'mail', chat: 'chat', reports: 'reports' };
+    K.init = async function () {
+      K.st = 'wait'; emit('state');
+      clockSync();
+      const w = await NET.ready();
+      K.uid = w.uid; K.off = w.off || 0; K.synced = true;
+      K.user = { id: async () => w.uid, isOwner: async () => !!w.owner, can: async () => true };
+      NET.onFeed = (f, docs) => {
+        if (feedTo[f]) { K[feedTo[f]] = docs; K.loaded[f === 'clanreq' ? 'reqs' : f === 'claninv' ? 'invs' : f] = true; if (f === 'clans' || f === 'members' || f === 'castle') applyPerks(); emit(f === 'clanreq' ? 'reqs' : f === 'claninv' ? 'invs' : f); }
+        else if (lists[f]) { K[lists[f]] = Object.keys(docs).map(id => Object.assign({ id }, docs[id])).sort((a, b) => num(a.t, 0) - num(b.t, 0)); K.loaded[f] = true; emit(f); }
+        else if (f === 'blocks') { const d = docs.me; K.blocks = d && Array.isArray(d.u) ? d.u.map(String) : []; K.loaded.blocks = true; emit('blocks'); }
+        else if (f === 'me') { K.me = docs.me || {}; emit('state'); }
+      };
+      NET.onConn = on => { const st = on ? 'on' : 'wait'; if (K.st !== st) { K.st = st; emit('state'); } };
+      for (const f in w.feeds) NET.onFeed(f, w.feeds[f]);
+      K.loaded.hits = true;
+      K.st = NET.connected() ? 'on' : 'wait';
+      emit('state');
+      return true;
+    };
+    K.me = {};
+    K.sameIp = uid => !!(K.me && Array.isArray(K.me.ipm) && K.me.ipm.includes(uid));
+    const baseHit = K.canHit;
+    K.canHit = uid => baseHit(uid) || (K.sameIp(uid) ? 'sameip' : null);
+  }
+
+  root.KON = K;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* Kervan Savaşları — game server.
+   One Cloudflare Durable Object holds the whole world. Phones only say what the player wants to do;
+   the server runs the same game engine, settles battles between players in time order, and sends each
+   player their own state plus the shared lists (players, clans, market, mail, chat).
+   This file is joined after i18n.js, data.js, engine.js, social.js and online.js by web/build.py. */
+
+const D = globalThis.KD, G = globalThis.KG, K = globalThis.KON, KS = globalThis.KSOC;
+const VERSION = globalThis.KV_BUILD || 'dev';
+const OWNERS_DEF = ['0PqAFEJWXthQ0Li7p6dvs34LOuF3'];
+const PROJECT_DEF = 'kervan-savaslari';
+const ORIGINS_DEF = ['https://rdvnds.github.io'];
+const IP_DAYS = 30;            // two accounts that used the same internet address in the last 30 days may not deal with each other
+const MAINT_S = 3600;          // housekeeping at least every hour (clan caravans, world victory clock)
+
+const nowS = () => Date.now() / 1000;
+const num = (x, d) => (typeof x === 'number' && isFinite(x) ? x : d);
+const str = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u001f]/g, '').slice(0, n);
+const clone = o => (o === undefined ? undefined : JSON.parse(JSON.stringify(o)));
+const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+const ID_RE = /^[A-Za-z0-9_~:.-]{1,120}$/;
+
+// ---------- checks on what a phone sends
+const cleanU = u => { const o = {}; if (!isObj(u)) return o; for (const k of D.UORDER) { const n = Math.floor(num(u[k], 0)); if (n > 0) o[k] = Math.min(1e6, n); } return o; };
+const cleanG = g => { const o = {}; if (!isObj(g)) return o; for (const k of D.GORDER) { const n = Math.floor(num(g[k], 0)); if (n > 0) o[k] = Math.min(1e7, n); } return o; };
+const int = (x, max) => { const n = Math.floor(num(+x, 0)); return Math.max(0, Math.min(max || 1e7, n)); };
+const bad = () => { throw { bad: true }; };
+
+// engine commands: the types of their arguments after the state (now = the server's clock, never the phone's)
+const GCMD = {
+  upgrade: ['bid', 'bkey', 'now'],
+  cancelBuild: ['bid', 'now'],
+  speedBuild: ['bid', 'word', 'now'],
+  recruit: ['bid', 'ukey', 'int', 'now'],
+  cancelRecruit: ['bid', 'word', 'now'],
+  buyPrem: ['int', 'now'],
+  exTrade: ['bid', 'int', 'word', 'int', 'now'],
+  sendTrade: ['bid', 'city', 'units', 'goods', 'int', 'buy', 'now'],
+  recallTrade: ['mid', 'now'],
+  cancelMove: ['mid', 'now'],
+  sendSpy: ['bid', 'tgt', 'int', 'now'],
+  sendAttack: ['bid', 'tgt', 'units', 'word', 'now', 'word?', 'int?'],
+  sendWaves: ['bid', 'tgt', 'waves', 'word', 'now', 'word?', 'int?'],
+  sendSup: ['bid', 'tgt', 'units', 'now'],
+  sendSupBack: ['bid', 'int', 'now'],
+  recallSup: ['word', 'now'],
+  sendShip: ['bid', 'bid', 'res', 'now'],
+  claimQuest: ['bid'],
+  claimSide: ['any', 'bid']
+};
+// online actions (clans, mail, market...): the same code the phone used to run, now run here for the player
+const KCMD = {
+  join: ['$S', 'name'], sendDM: ['$S', 'uid', 'text'], sendCircular: ['$S', 'text'], delMsg: ['id'], delChat: ['uid'], setBlocked: ['uid', 'bool'],
+  report: ['$S', 'uid', 'text', 'text', 'text'], mute: ['uid', 'int'], unmute: ['uid'], delReport: ['id'],
+  createClan: ['text', 'text'], joinClan: ['id'], cancelReq: [], accept: ['uid'], reject: ['uid'], invite: ['uid'], cancelInvite: ['uid'],
+  acceptInvite: ['id'], declineInvite: ['id'], kick: ['uid'], leave: [], setClan: ['obj'], setDip: ['id', 'word?'], declareWar: ['$S', 'id'],
+  say: ['text', 'obj?'], castleFound: [], castleUp: [], perkUp: ['word'],
+  convoyStart: ['$S', 'int', 'city'], ccvStart: ['$S', 'int'], ccvJoin: ['$S', 'units', 'goods'],
+  postOffer: ['$S', '$b', 'word', 'int', 'word', 'int'], cancelOffer: ['$S', 'id'], acceptOffer: ['$S', 'id', '$b']
+};
+const KOWNER = { mute: 1, unmute: 1, delReport: 1 };
+// at most n calls in s seconds
+const THROTTLE = { say: [8, 10], report: [10, 3600], createClan: [5, 3600], postOffer: [20, 600], invite: [30, 600] };
+
+function argOf(type, x, S, T) {
+  const opt = type.endsWith('?'); if (opt) { type = type.slice(0, -1); if (x == null) return undefined; }
+  switch (type) {
+    case 'now': return T;
+    case '$S': return S;
+    case 'bid': { const b = S.bases.find(q => q.id === x); if (!b || b.owner !== 'me') bad(); return b.id; }
+    case '$b': { const id = x && x.$b; const b = S.bases.find(q => q.id === id); if (!b || b.owner !== 'me') bad(); return b; }
+    case 'bkey': if (typeof x !== 'string' || !D.B[x]) bad(); return x;
+    case 'ukey': if (typeof x !== 'string' || !D.U[x]) bad(); return x;
+    case 'city': if (typeof x !== 'string' || !D.CITIES[x]) bad(); return x;
+    case 'int': return int(x);
+    case 'mid': if (!(typeof x === 'number' && isFinite(x))) bad(); return x;
+    case 'word': if (typeof x !== 'string' || x.length > 80) bad(); return x;
+    case 'any': if (!(typeof x === 'number' && isFinite(x)) && !(typeof x === 'string' && x.length <= 80)) bad(); return x;
+    case 'units': return cleanU(x);
+    case 'goods': return cleanG(x);
+    case 'res': { if (!Array.isArray(x)) bad(); return [0, 1, 2].map(i => int(x[i])); }
+    case 'waves': { if (!Array.isArray(x) || x.length > 12) bad(); return x.map(cleanU); }
+    case 'tgt': {
+      if (!isObj(x) || !['base', 'cv', 'city'].includes(x.t)) bad();
+      if (!(typeof x.id === 'string' || typeof x.id === 'number') || String(x.id).length > 160) bad();
+      return { t: x.t, id: x.id };
+    }
+    case 'buy': {
+      if (x == null) return null;
+      if (typeof x === 'string') { if (!(G.isRes(x) || D.GOODS[x])) bad(); return x; }
+      if (!isObj(x)) bad();
+      const o = {}; for (const k in x) if (G.isRes(k) || D.GOODS[k]) { const q = int(x[k]); if (q > 0) o[k] = q; } return o;
+    }
+    case 'name': return str(x, 40);
+    case 'text': return str(x, 2000);
+    case 'uid': if (typeof x !== 'string' || !ID_RE.test(x)) bad(); return x;
+    case 'id': if (typeof x !== 'string' || !ID_RE.test(x)) bad(); return x;
+    case 'bool': return !!x;
+    case 'obj': { if (!isObj(x)) bad(); const js = JSON.stringify(x); if (js.length > 6000) bad(); return JSON.parse(js); }
+  }
+  bad();
+}
+
+// ---------- Firebase sign-in check (the same ID token the phone gets from Firebase Auth)
+const JWK_URL = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
+let jwk = { keys: [], exp: 0 };
+const b64 = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return s; };
+const b64bytes = s => Uint8Array.from(atob(b64(s)), c => c.charCodeAt(0));
+async function jwkKeys(force) {
+  if (!force && jwk.exp > Date.now() && jwk.keys.length) return jwk.keys;
+  const r = await fetch(JWK_URL);
+  const j = await r.json();
+  const m = /max-age=(\d+)/.exec(r.headers.get('cache-control') || '');
+  jwk = { keys: Array.isArray(j.keys) ? j.keys : [], exp: Date.now() + (m ? +m[1] : 3600) * 1000 };
+  return jwk.keys;
+}
+async function verifyToken(tok, project) {
+  try {
+    const parts = String(tok || '').split('.');
+    if (parts.length !== 3) return null;
+    const head = JSON.parse(new TextDecoder().decode(b64bytes(parts[0]))), body = JSON.parse(new TextDecoder().decode(b64bytes(parts[1])));
+    if (head.alg !== 'RS256') return null;
+    let keys;
+    try { keys = await jwkKeys(); } catch (e) { return { retry: true }; }
+    let key = keys.find(k => k.kid === head.kid);
+    if (!key) { try { key = (await jwkKeys(true)).find(k => k.kid === head.kid); } catch (e) { return { retry: true }; } }
+    if (!key) return null;
+    const ck = await crypto.subtle.importKey('jwk', key, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+    const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', ck, b64bytes(parts[2]), new TextEncoder().encode(parts[0] + '.' + parts[1]));
+    if (!ok) return null;
+    const T = nowS();
+    if (body.aud !== project || body.iss !== 'https://securetoken.google.com/' + project) return null;
+    if (!(body.exp > T) || !(body.iat <= T + 300) || !(num(body.auth_time, 0) <= T + 300)) return null;
+    if (typeof body.sub !== 'string' || !ID_RE.test(body.sub)) return null;
+    const prov = body.firebase && body.firebase.sign_in_provider;
+    if (prov === 'anonymous') return null;   // no guest accounts: one person, one account
+    return body.sub;
+  } catch (e) { return null; }
+}
+
+// ---------- the shared lists, kept in memory and in SQLite
+class Store {
+  constructor(sql, onWrite) {
+    this.sql = sql; this.onWrite = onWrite; this.cols = {};
+    sql.exec('CREATE TABLE IF NOT EXISTS docs (c TEXT NOT NULL, id TEXT NOT NULL, v TEXT NOT NULL, PRIMARY KEY (c, id))');
+    for (const r of sql.exec('SELECT c, id, v FROM docs').toArray()) { try { this.col(r.c)[r.id] = JSON.parse(r.v); } catch (e) { /* skip a broken row */ } }
+  }
+  col(c) { return this.cols[c] || (this.cols[c] = {}); }
+  split(path) { const i = path.lastIndexOf('/'); return [path.slice(0, i), path.slice(i + 1)]; }
+  get(path) { const [c, id] = this.split(path); const v = this.cols[c] && this.cols[c][id]; return v === undefined ? null : v; }
+  set(path, v) {
+    const [c, id] = this.split(path); if (!c || !id) return;
+    const old = this.get(path);
+    this.col(c)[id] = v;
+    this.sql.exec('INSERT OR REPLACE INTO docs (c, id, v) VALUES (?, ?, ?)', c, id, JSON.stringify(v));
+    this.onWrite(c, id, v, old);
+  }
+  del(path) {
+    const [c, id] = this.split(path);
+    const old = this.get(path); if (old == null) return;
+    delete this.cols[c][id];
+    this.sql.exec('DELETE FROM docs WHERE c = ? AND id = ?', c, id);
+    this.onWrite(c, id, null, old);
+  }
+}
+// the same small database calls online.js uses (doc / collection / get / set / update / delete), answered at once
+function makeDb(store) {
+  const setPath = (o, key, v) => { const ks = key.split('.'); let cur = o; for (let i = 0; i < ks.length - 1; i++) { if (!isObj(cur[ks[i]])) cur[ks[i]] = {}; cur = cur[ks[i]]; } cur[ks[ks.length - 1]] = v; };
+  const snapOf = (id, v) => ({ id, exists: v != null, data: () => (v == null ? undefined : clone(v)), metadata: { fromCache: false } });
+  const docRef = path => {
+    const id = path.slice(path.lastIndexOf('/') + 1);
+    return {
+      id, path,
+      get: async () => snapOf(id, store.get(path)),
+      set: async v => { store.set(path, clone(v)); },
+      update: async patch => { const cur = store.get(path); if (cur == null) throw { code: 'not_found' }; const o = clone(cur); for (const k in patch) setPath(o, k, clone(patch[k])); store.set(path, o); },
+      delete: async () => { store.del(path); },
+      onSnapshot: () => () => {},
+      collection: sub => colRef(path + '/' + sub)
+    };
+  };
+  const colRef = (path, q) => {
+    q = q || {};
+    const list = () => {
+      let rows = Object.entries(store.col(path)).map(([id, v]) => ({ id, v }));
+      if (q.w) { const [f, op, val] = q.w; rows = rows.filter(r => (op === '==' ? r.v[f] === val : true)); }
+      if (q.o) { const [f, d] = q.o; rows.sort((a, b) => (num(a.v[f], 0) - num(b.v[f], 0)) * (d === 'desc' ? -1 : 1)); }
+      if (q.l) rows = rows.slice(0, q.l);
+      return rows;
+    };
+    return {
+      path,
+      doc: id => docRef(path + '/' + (id || rid())),
+      add: async v => { const r = docRef(path + '/' + rid()); await r.set(v); return r; },
+      where: (f, op, v) => colRef(path, Object.assign({}, q, { w: [f, op, v] })),
+      orderBy: (f, d) => colRef(path, Object.assign({}, q, { o: [f, d] })),
+      limit: n => colRef(path, Object.assign({}, q, { l: n })),
+      get: async () => { const rows = list(); return { docs: rows.map(r => snapOf(r.id, r.v)), size: rows.length, empty: !rows.length }; },
+      onSnapshot: () => () => {}
+    };
+  };
+  return { doc: docRef, collection: colRef };
+}
+
+const GLOBAL_FEEDS = ['clans', 'members', 'clanreq', 'claninv', 'castle', 'ccv', 'offers', 'bans'];
+
+// ---------- the world
+class World {
+  constructor(state, env) {
+    this.ctx = state; this.env = env || {};
+    this.owners = String(this.env.OWNERS || OWNERS_DEF.join(',')).split(',').map(s => s.trim()).filter(Boolean);
+    this.project = this.env.PROJECT_ID || PROJECT_DEF;
+    this.ready = null;
+    if (state.setWebSocketAutoResponse && globalThis.WebSocketRequestResponsePair) {
+      try { state.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong')); } catch (e) { /* older runtime */ }
+    }
+    if (state.blockConcurrencyWhile) state.blockConcurrencyWhile(async () => this.load());
+    else this.load();
+  }
+
+  load() {
+    if (this.loaded) return;
+    const sql = this.ctx.storage.sql;
+    this.sql = sql;
+    sql.exec('CREATE TABLE IF NOT EXISTS ps (uid TEXT PRIMARY KEY, s TEXT NOT NULL)');
+    sql.exec('CREATE TABLE IF NOT EXISTS hq (id TEXT PRIMARY KEY, to_uid TEXT NOT NULL, at REAL NOT NULL, v TEXT NOT NULL)');
+    sql.exec('CREATE TABLE IF NOT EXISTS ips (uid TEXT NOT NULL, ip TEXT NOT NULL, t REAL NOT NULL, PRIMARY KEY (uid, ip))');
+    sql.exec('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT NOT NULL)');
+    this.dirty = new Set(); this.pubs = {}; this.pubOut = {}; this.seen = {};
+    this.store = new Store(sql, (c, id, v, old) => this.onDoc(c, id, v, old));
+    this.ps = {};
+    for (const r of sql.exec('SELECT uid, s FROM ps').toArray()) { try { this.ps[r.uid] = JSON.parse(r.s); } catch (e) { /* skip */ } }
+    this.hq = [];
+    for (const r of sql.exec('SELECT id, to_uid, at, v FROM hq').toArray()) { try { this.hq.push(JSON.parse(r.v)); } catch (e) { /* skip */ } }
+    this.ips = {};
+    for (const r of sql.exec('SELECT uid, ip, t FROM ips').toArray()) (this.ips[r.uid] = this.ips[r.uid] || {})[r.ip] = r.t;
+    const kv = {}; for (const r of sql.exec('SELECT k, v FROM kv').toArray()) kv[r.k] = r.v;
+    this.lastMaint = num(+kv.maint, 0);
+    // online.js runs here for every player in turn
+    K.st = 'on'; K.off = 0; K.synced = true; K.db = makeDb(this.store); K.user = null;
+    K.P = this.pubs;
+    K.C = this.store.col('clans'); K.M = this.store.col('members'); K.Q = this.store.col('clanreq'); K.I = this.store.col('claninv');
+    K.castles = this.store.col('castle'); K.ccvs = this.store.col('ccv'); K.offers = this.store.col('offers'); K.bans = this.store.col('bans');
+    K.publish = async S => { this.refreshPub(K.uid, S); };
+    K.flush = async S => { this.flushOutbox(K.uid, S); };
+    K.saveCloud = async () => {}; K.loadCloud = async () => null;
+    G.hooks.canHit = uid => K.canHit(uid) || (this.sameIp(K.uid, uid) ? 'sameip' : null);
+    G.hooks.canSup = uid => K.rel(uid) === 'clan' && !this.sameIp(K.uid, uid);
+    G.hooks.myClan = () => K.myClan();
+    for (const uid in this.ps) this.refreshPub(uid, this.ps[uid], true);
+    this.loaded = true;
+  }
+
+  // ---------- helpers
+  isOwner(uid) { return this.owners.includes(uid); }
+  socketsOf(uid) { return this.sockets().filter(w => this.att(w).uid === uid); }
+  sockets() { return this.ctx.getWebSockets(); }
+  att(w) { try { return w.deserializeAttachment() || {}; } catch (e) { return {}; } }
+  send(w, m) { try { w.send(JSON.stringify(m)); } catch (e) { /* closed */ } }
+  sendUid(uid, m) { const js = JSON.stringify(m); for (const w of this.socketsOf(uid)) { try { w.send(js); } catch (e) { /* closed */ } } }
+  sendAll(m) { const js = JSON.stringify(m); for (const w of this.sockets()) if (this.att(w).uid) { try { w.send(js); } catch (e) { /* closed */ } } }
+  clanOf(uid) { const m = this.store.col('members')[uid]; return m && m.cid && this.store.col('clans')[m.cid] ? m.cid : null; }
+
+  // run a piece of online.js code as this player
+  asUser(uid, fn) {
+    K.uid = uid;
+    const mb = this.store.col('mail/' + uid + '/m');
+    K.mail = Object.keys(mb).map(id => Object.assign({ id }, mb[id])).sort((a, b) => num(a.t, 0) - num(b.t, 0));
+    const bl = this.store.get('blocks/' + uid); K.blocks = bl && Array.isArray(bl.u) ? bl.u.map(String) : [];
+    const cid = this.clanOf(uid), ch = cid ? this.store.col('clanchat/' + cid + '/m') : {};
+    K.chat = Object.keys(ch).map(id => Object.assign({ id }, ch[id])).sort((a, b) => num(a.t, 0) - num(b.t, 0)).slice(-60);
+    G.hooks.hold = null;
+    return fn();
+  }
+
+  // ---------- same internet address
+  sameIp(a, b) {
+    if (!a || !b || a === b) return false;
+    const A = this.ips[a], B = this.ips[b]; if (!A || !B) return false;
+    const T = nowS() - IP_DAYS * 86400;
+    for (const ip in A) if (ip && A[ip] > T && B[ip] > T) return true;
+    return false;
+  }
+  ipMates(uid) { return Object.keys(this.ips).filter(u => u !== uid && this.sameIp(uid, u)); }
+  noteIp(uid, ip) {
+    if (!ip) return;
+    const o = this.ips[uid] || (this.ips[uid] = {}), T = nowS(), was = this.ipMates(uid).join(',');
+    if (o[ip] && T - o[ip] < 3600) return;
+    o[ip] = T;
+    this.sql.exec('INSERT OR REPLACE INTO ips (uid, ip, t) VALUES (?, ?, ?)', uid, ip, T);
+    const mates = this.ipMates(uid);
+    if (mates.join(',') !== was) for (const u of [uid, ...mates]) this.sendUid(u, { t: 'f', f: 'me', id: 'me', v: this.meDoc(u) });
+  }
+  meDoc(uid) { return { ipm: this.ipMates(uid), owner: this.isOwner(uid) }; }
+
+  // ---------- public records
+  pubFor(uid, S) {
+    K.uid = uid;
+    const p = K.buildPub(S);
+    p.seen = num(S.seenT, 0);
+    p.adm = this.isOwner(uid);
+    return p;
+  }
+  // what other phones may see: no troops, resources or caravan contents (those come from spying)
+  outPub(p) {
+    const o = clone(p);
+    delete o.ah;
+    o.bases = (o.bases || []).map(b => Object.assign(b, { u: {}, a: {}, r: [0, 0, 0] }));
+    o.cvs = (o.cvs || []).map(c => { const u = c.u || {}; const z = Object.keys(u).reduce((a, k) => a + (D.U[k] ? D.U[k].pts * u[k] : 0), 0); return Object.assign(c, { u: {}, c: {}, z: Math.max(1, z) }); });
+    return o;
+  }
+  refreshPub(uid, S, quiet) {
+    S = S || this.ps[uid];
+    if (!S || !S.pname) { if (this.pubs[uid]) { delete this.pubs[uid]; delete this.pubOut[uid]; if (!quiet) this.sendAll({ t: 'f', f: 'players', id: uid, v: null }); } return; }
+    const p = this.pubFor(uid, S);
+    this.pubs[uid] = p;
+    const o = this.outPub(p), js = JSON.stringify(o);
+    if (this.pubOut[uid] && JSON.stringify(this.pubOut[uid]) === js) return;
+    this.pubOut[uid] = o;
+    if (!quiet) this.sendAll({ t: 'f', f: 'players', id: uid, v: o });
+  }
+
+  // ---------- what a player's phone gets of their own state: their villages and moves, not the copies of others
+  outState(S) {
+    if (!S) return null;
+    const keep = K.keepOf(S), o = clone(S);
+    o.bases = o.bases.filter(b => b.owner !== 'pl');
+    o.cvs = (o.cvs || []).filter(c => !c.remote);
+    o.outbox = []; delete o.pend;
+    if (keep) o.plKeep = keep; else delete o.plKeep;
+    return o;
+  }
+  saveState(uid) {
+    const S = this.ps[uid]; if (!S) return;
+    S.upd = Date.now();
+    const o = this.outState(S);
+    this.sql.exec('INSERT OR REPLACE INTO ps (uid, s) VALUES (?, ?)', uid, JSON.stringify(o));
+  }
+  // bring the copies of other players' villages and caravans into this player's state (online.js K.sync)
+  syncFor(uid) {
+    const S = this.ps[uid]; if (!S) return;
+    this.asUser(uid, () => K.sync(S));
+  }
+
+  // ---------- settling things in time order
+  nextX(uid) {
+    const S = this.ps[uid]; if (!S) return null;
+    let t = null;
+    for (const m of S.moves) if (m.phase === 'out' && G.remoteMove(m, S) && (t === null || m.t1 < t)) t = m.t1;
+    return t;
+  }
+  nextHit() { let h = null; for (const x of this.hq) if (!h || x.at < h.at) h = x; return h; }
+  runUntil(T) {
+    for (let guard = 0; guard < 3000; guard++) {
+      let best = null;
+      for (const uid in this.ps) { const t = this.nextX(uid); if (t !== null && t <= T && (!best || t < best.t)) best = { t, uid }; }
+      const h = this.nextHit();
+      if (h && h.at <= T && (!best || h.at < best.t)) { this.applyHitNow(h); continue; }
+      if (!best) break;
+      this.pvpStep(best.uid, best.t);
+    }
+  }
+  advanceHeld(uid, t) {
+    const S = this.ps[uid]; if (!S || !(t > S.t)) return;
+    this.asUser(uid, () => { G.hooks.hold = (m, s) => m.phase === 'out' && G.remoteMove(m, s); G.advance(S, t); G.hooks.hold = null; });
+    this.flushOutbox(uid, S); this.dirty.add(uid);
+  }
+  pvpStep(uid, t) {
+    const S = this.ps[uid];
+    const tg = new Set();
+    for (const m of S.moves) if (m.phase === 'out' && m.t1 <= t + 1e-6) { const q = G.remoteUid(m, S); if (q && q !== uid && this.ps[q]) tg.add(q); }
+    for (const q of tg) { this.advanceHeld(q, t); this.refreshPub(q, this.ps[q], true); }
+    this.syncFor(uid);
+    this.asUser(uid, () => G.advance(S, t));
+    this.flushOutbox(uid, S);
+    this.dirty.add(uid); for (const q of tg) this.dirty.add(q);
+  }
+  queueHit(h) {
+    this.hq.push(h);
+    this.sql.exec('INSERT OR REPLACE INTO hq (id, to_uid, at, v) VALUES (?, ?, ?, ?)', h.id, h.to, h.at, JSON.stringify(h));
+  }
+  dropHit(h) {
+    const i = this.hq.indexOf(h); if (i >= 0) this.hq.splice(i, 1);
+    this.sql.exec('DELETE FROM hq WHERE id = ?', h.id);
+  }
+  applyHitNow(h) {
+    this.dropHit(h);
+    const S = this.ps[h.to]; if (!S) return;
+    if (h.at > S.t) this.advanceHeld(h.to, h.at);
+    this.asUser(h.to, () => G.applyHit(S, h));
+    this.flushOutbox(h.to, S);
+    this.dirty.add(h.to);
+  }
+  // what the engine wants to tell other players (online.js K.flush, done here)
+  flushOutbox(uid, S) {
+    if (!S || !S.outbox || !S.outbox.length) return;
+    const box = S.outbox; S.outbox = [];
+    for (const x of box) {
+      if (x.type === 'hit') {
+        if (x.k === 'grant' && !this.isOwner(uid)) continue;
+        if (!x.to || !this.ps[x.to]) continue;
+        const fb = G.base(S, x.from);
+        const h = Object.assign({}, x, { id: rid(), fromU: uid, fromN: x.fromN || S.pname || '?', fromB: fb ? str(fb.name, 24) : '' });
+        delete h.type; delete h.from; h.at = num(h.at, S.t);
+        this.queueHit(h);
+      } else if (x.type === 'march') {
+        const fb = G.base(S, x.from);
+        this.store.set('marches/' + uid + '~' + x.mid, { to: x.to, fromU: uid, fromN: S.pname || '?', fromB: fb ? str(fb.name, 24) : '', fx: fb ? fb.xy[0] : 0, fy: fb ? fb.xy[1] : 0, kind: x.kind, action: x.action || null, tb: x.tb == null ? null : x.tb, tc: x.tc == null ? null : x.tc, t0: x.t0, t1: x.t1 });
+      } else if (x.type === 'unmarch') {
+        this.store.del('marches/' + uid + '~' + x.mid);
+      } else if (x.type === 'ccvhit') {
+        const d = this.store.col('ccv')[x.id];
+        if (!d) continue;
+        this.asUser(uid, () => {
+          const xs = K.ccvState(d, nowS()), units = Object.assign({}, xs.units), cargo = Object.assign({}, xs.cargo);
+          for (const u in x.defLoss || {}) units[u] = Math.max(0, (units[u] || 0) - Math.floor(num(x.defLoss[u], 0)));
+          for (const g in x.lootG || {}) cargo[g] = Math.max(0, (cargo[g] || 0) - Math.floor(num(x.lootG[g], 0)));
+          const myC = K.myClan(), C = this.store.col('clans');
+          const hit = { uid, n: str(S.pname || '?', 20), cid: myC || null, tag: myC && C[myC] ? str(C[myC].tag, 6) : '', win: !!x.win, lootG: cleanG(x.lootG), pot: !!x.pot, t: nowS() };
+          const hits = (Array.isArray(d.hits) ? d.hits : []).slice(-80).concat([hit]);
+          this.store.set('ccv/' + x.id, Object.assign(clone(d), { units: cleanU(units), cargo: cleanG(cargo), hits, st: 'road', spd: xs.spd, t1: xs.t1 }));
+        });
+      }
+    }
+  }
+
+  // ---------- housekeeping: clan caravans leave, arrive and pay out; the world victory clock
+  async maint(T, force) {
+    const ccv = this.store.col('ccv'), who = new Set();
+    for (const id in ccv) {
+      const d = ccv[id], x = K.ccvState(d, T);
+      const members = Object.keys(this.store.col('members')).filter(u => this.store.col('members')[u].cid === d.cid && this.ps[u]);
+      if (x.st !== d.st || (x.st === 'arrived' && !d.dlv)) { const u = members.includes(d.lead) ? d.lead : members[0]; if (u) who.add(u); }
+      if (d.st === 'done' || d.st === 'cancel') {
+        for (const u in d.contrib || {}) if (this.ps[u] && !(this.ps[u].ccvGot || {})[id]) who.add(u);
+        for (const h of Array.isArray(d.hits) ? d.hits : []) if (h && this.ps[h.uid] && !(this.ps[h.uid].ccvPot || {})[id]) who.add(h.uid);
+        if (T - num(d.fin, T) > 3 * 86400 && members[0]) who.add(members[0]);
+      }
+    }
+    for (let round = 0; round < 3 && who.size; round++) {
+      const list = [...who]; who.clear();
+      for (const u of list) {
+        const S = this.ps[u]; if (!S) continue;
+        this.syncFor(u);
+        this.asUser(u, () => { G.advance(S, T); if (K.ccvTick(S)) this.dirty.add(u); });
+        this.dirty.add(u);
+        await null; await null; await null;
+        for (const id in ccv) { const d = ccv[id]; if (d.st === 'done' || d.st === 'cancel') for (const c in d.contrib || {}) if (this.ps[c] && !(this.ps[c].ccvGot || {})[id]) who.add(c); }
+      }
+    }
+    if (force || T - this.lastMaint > MAINT_S - 5) {
+      this.lastMaint = T;
+      this.sql.exec('INSERT OR REPLACE INTO kv (k, v) VALUES (?, ?)', 'maint', String(T));
+      const C = this.store.col('clans');
+      for (const cid in C) { const lead = C[cid].lead; if (this.ps[lead]) { this.asUser(lead, () => K.keepDom()); await null; await null; } }
+    }
+  }
+  nextWake(T) {
+    let t = T + MAINT_S;
+    for (const uid in this.ps) { const x = this.nextX(uid); if (x !== null && x < t) t = x; }
+    const h = this.nextHit(); if (h && h.at < t) t = h.at;
+    for (const d of Object.values(this.store.col('ccv'))) {
+      if (d.st === 'gather' && num(d.tg, 0) < t) t = num(d.tg, 0);
+      if (d.st === 'road') { const x = K.ccvState(d, T); if (x.t1 < t) t = x.t1; }
+    }
+    return Math.max(T + 0.05, t);
+  }
+  async schedule(T) {
+    const at = Math.round(this.nextWake(T) * 1000);
+    if (this.alarmAt && Math.abs(this.alarmAt - at) < 20) return;
+    this.alarmAt = at;
+    try { await this.ctx.storage.setAlarm(at); } catch (e) { /* keep going */ }
+  }
+  // save and tell every phone that something of theirs changed
+  finish(skip) {
+    for (const uid of this.dirty) {
+      const S = this.ps[uid]; if (!S) continue;
+      this.saveState(uid);
+      this.refreshPub(uid, S);
+      if (uid !== skip) this.sendUid(uid, { t: 's', S: this.outState(S) });
+    }
+    this.dirty.clear();
+  }
+
+  // ---------- shared list changes go to the phones that may see them
+  onDoc(c, id, v, old) {
+    if (GLOBAL_FEEDS.includes(c)) {
+      this.sendAll({ t: 'f', f: c, id, v });
+      if (c === 'members') { const u = id; for (const w of this.socketsOf(u)) this.send(w, { t: 'F', f: 'chat', all: this.chatFeed(u) }); }
+      return;
+    }
+    if (c === 'marches') { const to = (v || old || {}).to; if (to) this.sendUid(to, { t: 'f', f: 'marches', id, v }); return; }
+    if (c === 'blocks') { this.sendUid(id, { t: 'f', f: 'blocks', id: 'me', v }); return; }
+    if (c === 'reports') { for (const o of this.owners) this.sendUid(o, { t: 'f', f: 'reports', id, v }); return; }
+    let m = /^mail\/([^/]+)\/m$/.exec(c);
+    if (m) { this.sendUid(m[1], { t: 'f', f: 'mail', id, v }); return; }
+    m = /^clanchat\/([^/]+)\/m$/.exec(c);
+    if (m) { const cid = m[1], M = this.store.col('members'); for (const u in M) if (M[u].cid === cid) this.sendUid(u, { t: 'f', f: 'chat', id, v }); }
+  }
+  chatFeed(uid) {
+    const cid = this.clanOf(uid); if (!cid) return {};
+    const ch = this.store.col('clanchat/' + cid + '/m');
+    const ids = Object.keys(ch).sort((a, b) => num(ch[a].t, 0) - num(ch[b].t, 0)).slice(-60), o = {};
+    for (const id of ids) o[id] = ch[id];
+    return o;
+  }
+  feedsFor(uid) {
+    const f = { players: this.pubOut };
+    for (const c of GLOBAL_FEEDS) f[c] = this.store.col(c);
+    const mr = this.store.col('marches'); f.marches = {}; for (const id in mr) if (mr[id].to === uid) f.marches[id] = mr[id];
+    f.mail = this.store.col('mail/' + uid + '/m');
+    f.blocks = { me: this.store.get('blocks/' + uid) };
+    f.chat = this.chatFeed(uid);
+    if (this.isOwner(uid)) { const r = this.store.col('reports'), ids = Object.keys(r).sort((a, b) => num(r[b].t, 0) - num(r[a].t, 0)).slice(0, 100); f.reports = {}; for (const id of ids) f.reports[id] = r[id]; }
+    f.me = { me: this.meDoc(uid) };
+    return f;
+  }
+
+  // ---------- requests
+  async fetch(req) {
+    if ((req.headers.get('Upgrade') || '').toLowerCase() !== 'websocket') return new Response('expected websocket', { status: 426 });
+    const pair = new WebSocketPair(), client = pair[0], server = pair[1];
+    this.ctx.acceptWebSocket(server);
+    server.serializeAttachment({ ip: str(req.headers.get('x-ip') || '', 64), uid: null });
+    return new Response(null, { status: 101, webSocket: client });
+  }
+  async webSocketMessage(ws, data) {
+    if (typeof data !== 'string') return;
+    if (data === 'ping') { this.send(ws, 'pong'); return; }
+    if (data.length > 64000) return;
+    let m; try { m = JSON.parse(data); } catch (e) { return; }
+    if (!isObj(m)) return;
+    const a = this.att(ws);
+    if (m.t === 'hello') return this.hello(ws, a, m);
+    if (!a.uid) return;
+    if (!this.rate(ws)) { if (m.t === 'c') this.send(ws, { t: 'r', id: m.id, res: { ok: false, err: 'slow' } }); return; }
+    if (m.t === 'c') return this.cmd(ws, a.uid, m);
+  }
+  async webSocketClose(ws) { if (this.rates) this.rates.delete(ws); try { ws.close(); } catch (e) { /* gone */ } }
+  async webSocketError() {}
+  rate(ws) {
+    this.rates = this.rates || new Map();
+    const T = Date.now(), r = this.rates.get(ws) || { n: 0, t: T };
+    if (T - r.t > 4000) { r.n = 0; r.t = T; }
+    r.n++; this.rates.set(ws, r);
+    return r.n <= 120;
+  }
+  async alarm() {
+    this.alarmAt = 0;
+    const T = nowS();
+    this.runUntil(T);
+    await this.maint(T);
+    this.runUntil(nowS());
+    this.finish();
+    await this.schedule(nowS());
+  }
+
+  async hello(ws, a, m) {
+    let uid = null;
+    const tok = String(m.tok || '');
+    if (this.env.TEST === '1' && /^test:[A-Za-z0-9_-]{1,40}$/.test(tok)) uid = tok.slice(5);
+    else uid = await verifyToken(tok, this.project);
+    if (uid && uid.retry) { this.send(ws, { t: 'auth', ok: false, retry: true }); try { ws.close(4002, 'retry'); } catch (e) { /* gone */ } return; }
+    if (!uid) { this.send(ws, { t: 'auth', ok: false }); try { ws.close(4001, 'auth'); } catch (e) { /* gone */ } return; }
+    if (this.env.TEST === '1' && typeof m.ip === 'string') a.ip = str(m.ip, 64);
+    a.uid = uid; ws.serializeAttachment(a);
+    this.noteIp(uid, a.ip);
+    const T = nowS();
+    this.runUntil(T);
+    let S = this.ps[uid], fresh = false;
+    if (!S) { S = G.newGame(T, {}); S.gems = G.START_GEMS; this.ps[uid] = S; fresh = true; }
+    const dk = K.dayKey(T); if (S.dayK !== dk) { S.dayK = dk; S.days = (S.days || 0) + 1; }
+    if (this.isOwner(uid)) S.admin = true;
+    S.seenT = T;
+    this.syncFor(uid);
+    this.asUser(uid, () => G.advance(S, T));
+    this.flushOutbox(uid, S);
+    this.dirty.add(uid);
+    this.finish(uid);
+    this.send(ws, { t: 'welcome', uid, now: T, owner: this.isOwner(uid), fresh, v: VERSION, S: this.outState(S), feeds: this.feedsFor(uid) });
+    await this.schedule(nowS());
+  }
+
+  async cmd(ws, uid, m) {
+    const fn = String(m.fn || ''), args = Array.isArray(m.a) ? m.a : [];
+    let res;
+    const T = nowS();
+    try {
+      this.runUntil(T);
+      const S = this.ps[uid]; if (!S) throw { bad: true };
+      if (T - num(S.seenT, 0) > 60) S.seenT = T;
+      this.syncFor(uid);
+      this.asUser(uid, () => G.advance(S, T));
+      if (fn.startsWith('G.') && GCMD[fn.slice(2)]) {
+        const name = fn.slice(2), spec = GCMD[name];
+        const xs = spec.map((ty, i) => argOf(ty, args[i], S, T));
+        res = this.asUser(uid, () => G[name](S, ...xs));
+      } else if (fn.startsWith('K.') && KCMD[fn.slice(2)]) {
+        const name = fn.slice(2), spec = KCMD[name];
+        if (KOWNER[name] && !this.isOwner(uid)) throw { bad: true };
+        const xs = spec.map((ty, i) => argOf(ty, args[i], S, T));
+        if (name === 'acceptOffer') { const o = this.store.col('offers')[xs[1]]; if (o && this.sameIp(uid, o.uid)) throw { err: 'sameip' }; }
+        if (name === 'sendDM' && !this.ps[xs[1]]) throw { err: 'noPlayer' };
+        if (THROTTLE[name]) { this.fnAt = this.fnAt || {}; const k = uid + ':' + name, last = this.fnAt[k] || []; const Tn = Date.now(); const keep = last.filter(x => Tn - x < THROTTLE[name][1] * 1000); if (keep.length >= THROTTLE[name][0]) throw { err: 'slow' }; keep.push(Tn); this.fnAt[k] = keep; }
+        res = await this.asUser(uid, () => K[name](...xs));
+        await null; await null;
+      } else if (fn === 'P.set') res = this.prefs(uid, S, args[0]);
+      else if (fn === 'S.reset') res = this.reset(uid, S, T);
+      else if (fn === 'S.delete') res = await this.deleteAccount(uid);
+      else if (fn === 'A.self') res = this.adminSelf(uid, S, args[0], T);
+      else if (fn === 'A.grant') res = this.adminGrant(uid, S, args[0], args[1], args[2], T);
+      else throw { bad: true };
+      if (this.ps[uid]) this.flushOutbox(uid, this.ps[uid]);
+    } catch (e) {
+      res = { ok: false, err: e && e.err ? e.err : e && e.bad ? 'bad' : 'server' };
+      if (!(e && (e.err || e.bad)) && globalThis.console) console.log('cmd error', fn, e && e.stack ? e.stack : e);
+    }
+    this.dirty.add(uid);
+    this.runUntil(nowS());
+    this.finish(uid);
+    let out; try { out = JSON.parse(JSON.stringify(res == null ? { ok: true } : res)); } catch (e) { out = { ok: true }; }
+    this.send(ws, { t: 'r', id: m.id, res: out, S: this.outState(this.ps[uid]) });
+    await this.schedule(nowS());
+  }
+
+  // small settings the phone keeps in the state (current village, read marks, map marks, avatar...)
+  prefs(uid, S, p) {
+    if (!isObj(p) || JSON.stringify(p).length > 30000) return { ok: false };
+    if (p.cur != null) { const b = S.bases.find(x => x.id === p.cur); if (b && b.owner === 'me') S.cur = b.id; }
+    for (const k of ['chatSeen', 'clSeen', 'newsSeen']) if (p[k] != null) S[k] = num(+p[k], S[k] || 0);
+    for (const k of ['guideOff', 'rulesOk']) if (p[k] != null) S[k] = !!p[k];
+    for (const k of ['mread', 'mark', 'mapF', 'itag']) if (p[k] !== undefined) { if (p[k] === null) delete S[k]; else if (isObj(p[k]) && Object.keys(p[k]).length <= 400) S[k] = clone(p[k]); }
+    if (Array.isArray(p.menuOrder) && p.menuOrder.length <= 60) S.menuOrder = p.menuOrder.map(x => str(x, 20));
+    if (p.menuOrder === null) delete S.menuOrder;
+    if (p.av != null) S.av = str(p.av, 20);
+    if (p.bio != null) S.bio = KS ? KS.clean(str(p.bio, 160)) : str(p.bio, 160);
+    if (isObj(p.names)) for (const id in p.names) { const b = S.bases.find(x => x.id === id); const n = str(p.names[id], 24).trim(); if (b && b.owner === 'me' && n) b.name = KS ? KS.clean(n) : n; }
+    if (Array.isArray(p.rread)) { const ids = new Set(p.rread.map(Number)); for (const r of S.reports) if (ids.has(r.id)) r.read = true; }
+    if (Array.isArray(p.rdel)) { const ids = new Set(p.rdel.map(Number)); S.reports = S.reports.filter(r => !ids.has(r.id)); }
+    if (p.news !== undefined && this.isOwner(uid)) {
+      if (p.news === null) S.news = null;
+      else if (isObj(p.news)) S.news = { id: num(p.news.id, 0), t: num(p.news.t, 0), title: str(p.news.title, 80), text: String(p.news.text || '').replace(/[\u0000-\u0009\u000b-\u001f]/g, '').slice(0, 2400) };
+    }
+    return { ok: true };
+  }
+  reset(uid, S, T) {
+    const keep = { pname: S.pname, chatSeen: S.chatSeen, nameCh: S.nameCh, days: S.days, dayK: S.dayK };
+    for (const m of S.moves) if (m.pvp) this.store.del('marches/' + uid + '~' + m.id);
+    this.asUser(uid, () => {
+      const N = G.newGame(T, {});
+      Object.assign(N, keep); N.gems = G.START_GEMS;
+      if (keep.pname) { const b = G.myBases(N)[0]; if (b) b.xy = K.findSpot(N, b.xy).slice(); N.prot = T + K.PROT; }
+      this.ps[uid] = N;
+    });
+    return { ok: true };
+  }
+  async deleteAccount(uid) {
+    const S = this.ps[uid];
+    if (S) for (const m of S.moves) if (m.pvp) this.store.del('marches/' + uid + '~' + m.id);
+    if (this.clanOf(uid)) { await this.asUser(uid, () => K.leave()); await null; }
+    for (const c of ['members', 'clanreq']) this.store.del(c + '/' + uid);
+    for (const id of Object.keys(this.store.col('claninv'))) if (this.store.col('claninv')[id].u === uid) this.store.del('claninv/' + id);
+    for (const id of Object.keys(this.store.col('offers'))) if (this.store.col('offers')[id].uid === uid) this.store.del('offers/' + id);
+    for (const id of Object.keys(this.store.col('marches'))) { const d = this.store.col('marches')[id]; if (d.to === uid || d.fromU === uid) this.store.del('marches/' + id); }
+    for (const id of Object.keys(this.store.col('mail/' + uid + '/m'))) this.store.del('mail/' + uid + '/m/' + id);
+    this.store.del('blocks/' + uid);
+    for (const h of this.hq.slice()) if (h.to === uid) this.dropHit(h);
+    delete this.ps[uid]; this.sql.exec('DELETE FROM ps WHERE uid = ?', uid);
+    delete this.ips[uid]; this.sql.exec('DELETE FROM ips WHERE uid = ?', uid);
+    this.dirty.delete(uid);
+    this.refreshPub(uid, null);
+    return { ok: true };
+  }
+  adminSelf(uid, S, a, T) {
+    if (!this.isOwner(uid)) return { ok: false, err: 'bad' };
+    const b = G.base(S, S.cur) && G.base(S, S.cur).owner === 'me' ? G.base(S, S.cur) : G.myBases(S)[0];
+    if (!b) return { ok: false };
+    S.admin = true;
+    if (a === 'amax') { for (const k of D.BORDER) b.b[k] = D.B[k].max; b.bq = []; }
+    else if (a === 'ares') { const cap = G.cap(b); b.res = [cap, cap, cap]; for (const g of D.GORDER) b.goods[g] = Math.floor(cap / D.GORDER.length); }
+    else if (a === 'agems') S.gems = (S.gems || 0) + 1000;
+    else if (a === 'aarmy') { const add = { spear: 100, sword: 100, axe: 100, archer: 50, raider: 50, harcher: 20, spy: 20, leader: 2, gov: 1, mule: 50, camel: 30 }; for (const u in add) b.units[u] = (b.units[u] || 0) + add[u]; }
+    else if (a === 'aqueue') { let e = T; for (const q of b.bq) { q.end = e; e += 0.01; } for (const k in b.rq) for (const it of b.rq[k]) it.start = T - it.per * it.n - 1; this.asUser(uid, () => G.advance(S, T)); }
+    else if (a === 'aprot') S.prot = 0;
+    else return { ok: false };
+    return { ok: true };
+  }
+  adminGrant(uid, S, g, n, who) {
+    if (!this.isOwner(uid)) return { ok: false, err: 'bad' };
+    if (!['max', 'res', 'gems', 'army', 'queue', 'prot'].includes(g)) return { ok: false };
+    const us = who === '*' ? Object.keys(this.pubs).filter(u => u !== uid) : (typeof who === 'string' && this.ps[who] ? [who] : []);
+    for (const u of us) (S.outbox = S.outbox || []).push({ type: 'hit', to: u, at: S.t, k: 'grant', g, n: int(n, 100000), from: S.cur });
+    return { ok: true, n: us.length };
+  }
+}
+
+const allowedOrigin = (o, env) => {
+  const list = String((env && env.ORIGINS) || ORIGINS_DEF.join(',')).split(',').map(s => s.trim()).filter(Boolean);
+  return list.includes(o) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o);
+};
+const worker = {
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    if (url.pathname === '/ws') {
+      if ((req.headers.get('Upgrade') || '').toLowerCase() !== 'websocket') return new Response('expected websocket', { status: 426 });
+      if (!allowedOrigin(req.headers.get('Origin') || '', env)) return new Response('forbidden', { status: 403 });
+      const h = new Headers(req.headers); h.set('x-ip', req.headers.get('CF-Connecting-IP') || '');
+      const stub = env.WORLD.get(env.WORLD.idFromName('world1'));
+      return stub.fetch(new Request(req.url, { headers: h }));
+    }
+    if (url.pathname === '/' || url.pathname === '/health') {
+      return new Response(JSON.stringify({ ok: true, game: 'kervan-savaslari', v: VERSION }), { headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*' } });
+    }
+    return new Response('not found', { status: 404 });
+  }
+};
+globalThis.KSRV = { World, worker, verifyToken, makeDb, Store };
+
+export { World };
+export default worker;

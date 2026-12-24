@@ -1,0 +1,30 @@
+{
+  "name": "kervan-savaslari",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "WORLD",
+        "class_name": "World"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "World"
+      ]
+    }
+  ],
+  "vars": {
+    "PROJECT_ID": "kervan-savaslari",
+    "OWNERS": "0PqAFEJWXthQ0Li7p6dvs34LOuF3",
+    "ORIGINS": "https://rdvnds.github.io"
+  }
+}
