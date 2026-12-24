@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261224-005702">
+<meta name="kv-build" content="20261224-174214">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1252,6 +1252,75 @@ html.vlock body{position:fixed;left:0;right:0;top:0;width:100%}
 #view.menumode .btn.wide{flex:none;margin:4px 0 0}
 /* full-body unit figures: no frame, a little taller look */
 .pt-u.fig{overflow:visible}
+/* sign-in: Facebook button, privacy link; account deletion */
+.fbl-btn.f{background:#1877f2;color:#fff;border:0;box-shadow:0 4px 0 #0e4fa8,0 8px 20px rgba(0,0,0,.3);margin-top:12px}
+.fbl-ver a{color:rgba(255,233,207,.6);text-decoration:underline}
+.warnbox{border:1px solid #d23d2c;border-radius:10px;padding:10px;margin:10px 0;display:grid;gap:8px;background:rgba(210,61,44,.08)}
+/* opening and cover: an old map unrolls on a wooden table, the caravan road is inked in, the red seal is pressed */
+.fblogin.i2{display:block;padding:0;background:#1d0f06;cursor:default;-webkit-tap-highlight-color:transparent}
+.i2-table{position:absolute;inset:0;background:
+  repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 58px,rgba(0,0,0,.35) 58px 59.5px),
+  repeating-linear-gradient(90deg,rgba(255,220,170,.03) 0 4px,rgba(0,0,0,.04) 4px 9px),
+  linear-gradient(170deg,#4a2a14,#2c1709 60%,#1d0f06)}
+.i2-table::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 52%,transparent 40%,rgba(0,0,0,.65))}
+.i2-stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,50dvh);aspect-ratio:1/2;container-type:inline-size}
+@supports not (height:1dvh){.i2-stage{width:min(100vw,50vh)}}
+.i2-shk{position:absolute;inset:0}
+.i2-map{position:absolute;left:6.5%;width:87%;top:25%;height:42%;filter:drop-shadow(0 2cqw 4cqw rgba(0,0,0,.6))}
+.i2-map svg{width:100%;height:100%;display:block}
+.i2-roll{position:absolute;top:24.3%;height:43.4%;width:4.6cqw;border-radius:2.3cqw;left:calc(50% - 2.3cqw);
+  background:linear-gradient(90deg,#7a5228,#e7c88d 35%,#f6e2b6 50%,#c9a466 70%,#6b451f);box-shadow:0 1.5cqw 3cqw rgba(0,0,0,.5)}
+.i2-roll.l{transform:translateX(-42.5cqw)}.i2-roll.r{transform:translateX(42.5cqw)}
+.i2-seal{position:absolute;width:26cqw;height:26cqw;left:4cqw;top:54%;z-index:4;transform:rotate(-10deg);filter:drop-shadow(0 1.4cqw 1.6cqw rgba(0,0,0,.55))}
+.i2-seal svg{width:100%;height:100%;display:block}
+.i2-cmp,.i2-pl{transform-box:fill-box;transform-origin:center}
+.i2-top{position:absolute;left:0;right:0;top:9cqw;text-align:center;z-index:5;pointer-events:none}
+.i2-ttl{margin:0;font-family:"Cinzel","Philosopher",Georgia,serif;font-weight:800;line-height:.95;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,240,.95) 50%,transparent 60%) no-repeat,linear-gradient(180deg,#fff6d6 0%,#ffd77a 36%,#e09a34 60%,#a8601e 78%,#f2c46c 100%);
+  background-size:260% 100%,100% 100%;background-position:130% 0,0 0;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 .5cqw 0 #3b1a0c) drop-shadow(0 2cqw 5cqw rgba(0,0,0,.6))}
+.i2-ttl span{display:block}
+.i2-ttl .t1{font-size:15.5cqw;letter-spacing:.07em}
+.i2-ttl .t2{font-size:10.6cqw;letter-spacing:.15em;margin-top:1.2cqw}
+.i2-orn{display:flex;align-items:center;gap:2.4cqw;width:68%;margin:3cqw auto 0}
+.i2-orn i{flex:1;height:.45cqw;background:linear-gradient(90deg,transparent,#e8b45a)}.i2-orn i:last-child{background:linear-gradient(90deg,#e8b45a,transparent)}
+.i2-orn b{width:2.3cqw;height:2.3cqw;transform:rotate(45deg);background:#f3c36a;box-shadow:0 0 2.6cqw #ffb24d}
+.i2-panel{position:absolute;left:4cqw;right:4cqw;bottom:5cqw;width:auto;margin:0;padding:3.4cqw 3.4cqw 2cqw;border-radius:6cqw;z-index:6;animation:none}
+.i2-panel .fbl-btn{min-height:12.5cqw;font-size:4.2cqw;border-radius:3.8cqw;gap:3cqw}
+.i2-panel .fbl-btn.f{margin-top:2.6cqw}
+.i2-panel .fbl-note{margin:2.6cqw 1cqw 1.4cqw;font-size:3.2cqw}
+.i2-panel .fbl-ver{font-size:2.7cqw}
+.fblogin.i2:not(.login) .i2-panel{visibility:hidden}
+/* the timeline (only while it plays; a tap or "skip" shows the end at once) */
+@keyframes i2unroll{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes i2rollL{from{transform:none}to{transform:translateX(-42.5cqw)}}
+@keyframes i2rollR{from{transform:none}to{transform:translateX(42.5cqw)}}
+@keyframes i2stamp{0%{opacity:0;transform:scale(2.8) rotate(-28deg)}60%{opacity:1;transform:scale(.9) rotate(-8deg)}78%{transform:scale(1.05) rotate(-11deg)}100%{opacity:1;transform:scale(1) rotate(-10deg)}}
+@keyframes i2shake{0%,100%{transform:none}20%{transform:translate(-.8cqw,.6cqw)}40%{transform:translate(.7cqw,-.5cqw)}60%{transform:translate(-.4cqw,.3cqw)}80%{transform:translate(.2cqw,0)}}
+@keyframes i2spin{from{opacity:0;transform:rotate(-200deg) scale(.4)}to{opacity:1;transform:none}}
+@keyframes i2ink{from{opacity:0}to{opacity:1}}
+@keyframes i2ttl{from{opacity:0;transform:scale(1.12)}to{opacity:1;transform:none}}
+@keyframes i2sp1{from{letter-spacing:.45em}to{letter-spacing:.07em}}
+@keyframes i2sp2{from{letter-spacing:.5em}to{letter-spacing:.15em}}
+@keyframes i2shine{from{background-position:130% 0,0 0}to{background-position:-30% 0,0 0}}
+@keyframes i2grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes i2pop{0%{transform:rotate(45deg) scale(0)}70%{transform:rotate(45deg) scale(1.5)}100%{transform:rotate(45deg) scale(1)}}
+@keyframes i2up{from{opacity:0;transform:translateY(5cqw)}to{opacity:1;transform:none}}
+.i2.play .i2-map{animation:i2unroll 1.5s .4s cubic-bezier(.5,0,.3,1) both}
+.i2.play .i2-roll.l{animation:i2rollL 1.5s .4s cubic-bezier(.5,0,.3,1) both}
+.i2.play .i2-roll.r{animation:i2rollR 1.5s .4s cubic-bezier(.5,0,.3,1) both}
+.i2.play .i2-cmp{animation:i2spin 1.4s 1.8s cubic-bezier(.2,.7,.2,1) both}
+.i2.play .i2-pl{animation:i2ink .6s both}
+.i2.play .i2-seal{animation:i2stamp .7s 4.7s cubic-bezier(.5,0,.4,1) both}
+.i2.play .i2-shk{animation:i2shake .45s 5.1s both}
+.i2.play .i2-ttl{animation:i2ttl 1.5s 5.3s cubic-bezier(.2,.7,.2,1) both,i2shine 1.8s 6.4s ease-in-out both}
+.i2.play .i2-ttl .t1{animation:i2sp1 1.6s 5.3s cubic-bezier(.2,.7,.2,1) both}
+.i2.play .i2-ttl .t2{animation:i2sp2 1.8s 5.3s cubic-bezier(.2,.7,.2,1) both}
+.i2.play .i2-orn i{animation:i2grow .9s 6.1s ease-out both}.i2-orn i:first-child{transform-origin:right}.i2-orn i:last-child{transform-origin:left}
+.i2.play .i2-orn b{animation:i2pop .6s 6s ease-out both}
+.i2.play .i2-panel{animation:i2up .9s 6.9s ease-out both}
+.i2.skip .i2-panel{animation:i2up .5s ease-out both}
+@media (prefers-reduced-motion:reduce){.i2 *{animation:none!important}}
 
 </style>
 </head>
@@ -1546,14 +1615,15 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
 
   Object.assign(tr, {
     'nav.clan': 'Klan', account: 'Hesap', accGuest: 'Misafir hesap', accGoogle: 'Google hesabı', accGuestNote: 'Misafir ilerlemen sadece bu tarayıcıda. Google hesabına bağlarsan her cihazdan devam edersin.', accLink: 'Google hesabına bağla', accId: 'Oyuncu kimliğin', accCopy: 'Kimliği kopyala', accOut: 'Çıkış yap', accLinked: 'Google hesabına bağlandı!', accInUse: 'Bu Google hesabı başka bir oyuncuya bağlı.', accCopied: 'Kopyalandı.', adminMe: 'Kendi kervansarayım', aProtO: 'Korumasını kaldır', aProtOD: 'Yeni oyuncu korumasını bitirir; ona saldırılabilir.', adminOthers: 'Diğer oyuncular', adminOthersD: 'Test için arkadaşlarının kervansaraylarını güçlendir. Onlar oyunu açınca uygulanır.', adminAll: 'Tüm oyuncular', playersN: 'oyuncu', noPlayers: 'Henüz başka oyuncu yok.', back: 'Geri',
-    grantHow: 'Seçtiğin şey bu oyuncunun şu anki kervansarayına uygulanır; oyunu açık değilse açtığında uygulanır. Adının yanında "test" etiketi çıkar.', grantSent: '{n} için gönderildi.',
-    'rp.grant': 'Yönetici hediyesi · {from}', 'grantText.max': '{from} kervansarayındaki tüm binaları en üst seviyeye çıkardı.', 'grantText.res': '{from} ambarlarını doldurdu.', 'grantText.gems': '{from} sana {n} mücevher gönderdi.',
-    'grantText.army': '{from} kervansarayına bir ordu gönderdi.', 'grantText.queue': '{from} inşaat ve asker sıralarını anında bitirdi.', 'grantText.prot': '{from} yeni oyuncu korumanı kaldırdı.', grantNote: 'Bu bir test hediyesi; sıralamada adının yanında "test" etiketi görünür.', shop: 'Mağaza', shopSoon: 'Satın alma, oyun App Store ve Google Play\'e çıkınca açılacak. Şimdilik vitrin; fiyatlar örnek.', starter: 'Başlangıç paketi', starterD: '500 mücevher + her kaynaktan 5.000 + 10 deve · tek seferlik',
+    grantHow: 'Binalar, ambar, ordu ve sıra aşağıda seçtiğin kervansaraylara uygulanır; mücevher ve koruma hesaba uygulanır. Oyunu açık değilse açtığında uygulanır. Adının yanında "test" etiketi çıkar.', grantSent: '{n} için gönderildi.', grantSentV: '{n} · {v} kervansaray için gönderildi.',
+    agVils: 'Kervansaraylar', agAllV: 'Hepsi', agPicked: '{n} / {m} seçili', agNone: 'Önce en az bir kervansaray seç.', agNoVils: 'Bu oyuncunun kervansarayı görünmüyor.', 'agM.all': 'Her oyuncunun bütün kervansarayları', 'agMH.all': 'Hediye her oyuncunun tüm kervansaraylarına uygulanır.', 'agM.cur': 'Sadece açık olan kervansaray', 'agMH.cur': 'Her oyuncuda o an seçili olan kervansaraya uygulanır.', grantVils: '{n} kervansarayına uygulandı: {v}',
+    'rp.grant': 'Padişahtan hediye', 'grantText.max': 'Padişah kervansarayındaki tüm binaları en üst seviyeye çıkardı.', 'grantText.res': 'Padişah ambarlarını doldurdu.', 'grantText.gems': 'Padişah sana {n} mücevher gönderdi.',
+    'grantText.army': 'Padişah kervansarayına bir ordu gönderdi.', 'grantText.udef': 'Padişah kervansarayına savunma birlikleri gönderdi.', 'grantText.uoff': 'Padişah kervansarayına saldırı birlikleri gönderdi.', 'grantText.uspy': 'Padişah kervansarayına casus gönderdi.', 'grantText.ugov': 'Padişah kervansarayına bir Vali gönderdi.', 'grantText.ulead': 'Padişah kervansarayına bir Kervanbaşı gönderdi.', 'grantText.upack': 'Padişah kervansarayına katır ve deve gönderdi.', 'grantText.queue': 'Padişah inşaat ve asker sıralarını anında bitirdi.', 'grantText.prot': 'Padişah yeni oyuncu korumanı kaldırdı.', grantNote: 'Bu bir test hediyesi; sıralamada adının yanında "test" etiketi görünür.', shop: 'Mağaza', shopSoon: 'Satın alma, oyun App Store ve Google Play\'e çıkınca açılacak. Şimdilik vitrin; fiyatlar örnek.', starter: 'Başlangıç paketi', starterD: '500 mücevher + her kaynaktan 5.000 + 10 deve · tek seferlik',
     gemPacks: 'Mücevher paketleri', firstBuy: 'İlk alışverişte paketteki mücevher iki katı.', guild: 'Üyelik', guildT: 'Tüccar Loncası', guild1: 'Aynı anda 3 bina inşa et (+1 sıra)', guild2: '+1 ticaret yeri', guild3: 'Her gün 20 mücevher', guild4: 'Adının yanında altın sancak', month: 'ay',
     looks: 'Görünümler', 'look.l1': 'Lâl kırmızısı kervan', 'look.l2': 'Firuze sancak', 'look.l3': 'Altın işlemeli bayrak', 'look.l4': 'Mermer kervansaray', shopFair: 'Mağaza asker ya da kaynak satmaz: savaşları parası olan değil, iyi oynayan kazanır.', pricesEx: 'Fiyatlar örnektir; mağazaya çıkarken birlikte belirleriz.',
     admin: 'Yönetici paneli', adminOpen: 'Yönetici panelini aç', adminSub: 'Sadece oyunun sahibi görür', adminWarn: 'Bunları kullanınca sıralamada adının yanında "test" etiketi çıkar; arkadaşların bilsin diye.',
-    aMax: 'Binaları fulle', aMaxD: 'Bu kervansaraydaki tüm binalar en üst seviyeye çıkar.', aRes: 'Ambarları doldur', aResD: 'Erzak, malzeme, altın ve mallar ambar kapasitesine kadar dolar.', aGems: '+1.000 mücevher', aGemsD: 'Hızlandırmaları denemek için.',
-    aArmy: 'Ordu ekle', aArmyD: 'Her birimden asker, casus, Kervanbaşı, Vali, katır ve deve gelir.', aQueue: 'Sırayı bitir', aQueueD: 'İnşaat ve asker sıraları anında tamamlanır.', aProt: 'Korumamı kaldır', aProtD: 'Yeni oyuncu korumanı bitirir; sana saldırılabilir.',
+    aMax: 'Binaları fulle', aMaxD: 'Bu kervansaraydaki tüm binalar en üst seviyeye çıkar.', aMaxOD: 'Seçili kervansaraylardaki tüm binalar en üst seviyeye çıkar.', aRes: 'Ambarları doldur', aResD: 'Erzak, malzeme, altın ve mallar ambar kapasitesine kadar dolar.', aGems: '+1.000 mücevher', aGemsD: 'Hızlandırmaları denemek için.',
+    aArmy: 'Ordu ekle', aArmyD: 'Her birimden asker, casus, Kervanbaşı, Vali, katır ve deve gelir.', aUnitsH: 'Asker ekle', aUeach: 'Her seçili kervansaraya: {u}', aUdef: 'Savunma birlikleri', aUoff: 'Saldırı birlikleri', aUspy: 'Casus', aUgov: 'Vali', aUlead: 'Kervanbaşı', aUpack: 'Katır ve deve', aQueue: 'Sırayı bitir', aQueueD: 'İnşaat ve asker sıraları anında tamamlanır.', aProt: 'Korumamı kaldır', aProtD: 'Yeni oyuncu korumanı bitirir; sana saldırılabilir.',
     aDone: 'Tamam!', testTag: 'test', bSkip: 'Atla', bReplay: 'Tekrar izle', bVictory: 'ZAFER!', bDefeat: 'YENİLGİ', bAttWon: '{n} kazandı', bDefWon: '{n} dayandı', bAria: 'Savaş sahnesi', sim: 'Savaş simülatörü', simSub: 'İki orduyu gir, sonucu gör', simNoIntel: 'Bu hedefin casus raporu yok: savunmayı tahmin edip kendin gir ya da önce casus gönder.', simOpen: 'Simülatör', simCard: 'Saldırmadan önce kimin kazanacağını, kayıpları ve ganimeti gör.', simBase: 'Kervansaraya', simCv: 'Kervana', simHome: 'Evdeki askerlerim', simIntel: 'Casus raporundan', simClear: 'Temizle', simGo: 'Bu orduyla saldır', simNote: 'Simülatör ortalamayı gösterir; gerçek savaşta kayıplar ±1 asker oynayabilir. Savunanların bilgisi casus raporu kadar günceldir.', simEmpty: 'Saldıran tarafa asker gir.', simWin: 'Saldıran kazanır', simLose: 'Savunan kazanır', simCarry: 'Taşınabilecek ganimet', simNeed: 'Kazanmak için en az', simWhich: 'Savunanlar {k} saldırısına karşı savunma değerleriyle sayıldı.', 'cls.i': 'piyade', 'cls.c': 'atlı', 'cls.a': 'okçu', you: 'Sen', attPow: 'Saldırı', defPow: 'Savunma', whyAtt: 'Saldırı gücü ({a}) savunmadan ({d}) büyüktü, saldıran kazandı. Savunanların hepsi düştü; saldıranlar güçler birbirine ne kadar yakınsa o kadar kayıp verdi ve taşıyabildikleri kadar ganimet aldı.', whyDef: 'Savunma gücü ({d}) saldırıdan ({a}) büyüktü, savunan kazandı. Saldıran birliklerin hepsi düştü; savunanlar güçler birbirine ne kadar yakınsa o kadar kayıp verdi. Ganimet yok.', wallNote: 'Sur seviyesi {n}: savunmaya %{p} ekledi.', renameP: 'Adını değiştir', today: 'Bugün', yesterday: 'Dün', pBase: '{n} kervansarayı', playerTag: 'oyuncu', arrAt: 'varış {t}', cvTo: '{c} kervanın',
     pIncoming: '{from} saldırıyor → {base}', pCvIncoming: '{from} kervanına saldırıyor → {base}', 'mv.pinc': '{from} saldırıyor',
     connecting: 'Dünyaya bağlanılıyor…', roTitle: 'Sadece izleyebiliyorsun', roText: 'Oyunu online oynamak için oyunun sahibi seni e-postanla "Düzenleyici" olarak davet etmeli. O zamana kadar tek başına oynarsın.',
@@ -1600,14 +1670,15 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
 
   Object.assign(en, {
     'nav.clan': 'Clan', account: 'Account', accGuest: 'Guest account', accGoogle: 'Google account', accGuestNote: 'As a guest your progress lives only in this browser. Link Google to continue on any device.', accLink: 'Link Google account', accId: 'Your player ID', accCopy: 'Copy ID', accOut: 'Sign out', accLinked: 'Linked to Google!', accInUse: 'That Google account belongs to another player.', accCopied: 'Copied.', adminMe: 'My caravanserai', aProtO: 'Remove their protection', aProtOD: 'Ends their new-player protection; they can be attacked.', adminOthers: 'Other players', adminOthersD: "Boost your friends' caravanserais for testing. It applies when they open the game.", adminAll: 'All players', playersN: 'players', noPlayers: 'No other players yet.', back: 'Back',
-    grantHow: "What you pick applies to this player's current caravanserai; if they are not playing, it applies when they open the game. A \"test\" tag shows next to their name.", grantSent: 'Sent to {n}.',
-    'rp.grant': 'Admin gift · {from}', 'grantText.max': '{from} raised every building in your caravanserai to its top level.', 'grantText.res': '{from} filled your stores.', 'grantText.gems': '{from} sent you {n} gems.',
-    'grantText.army': '{from} sent an army to your caravanserai.', 'grantText.queue': '{from} finished your building and training queues.', 'grantText.prot': '{from} removed your new-player protection.', grantNote: 'This is a test gift; a "test" tag shows next to your name in the ranking.', shop: 'Shop', shopSoon: 'Purchases open once the game is on the App Store and Google Play. For now this is a preview; prices are examples.', starter: 'Starter pack', starterD: '500 gems + 5,000 of each resource + 10 camels · one time only',
+    grantHow: "Buildings, stores, army and queues go to the caravanserais you pick below; gems and protection go to the account. If they are not playing, it applies when they open the game. A \"test\" tag shows next to their name.", grantSent: 'Sent to {n}.', grantSentV: 'Sent to {n} · {v} caravanserais.',
+    agVils: 'Caravanserais', agAllV: 'All', agPicked: '{n} / {m} picked', agNone: 'Pick at least one caravanserai first.', agNoVils: "This player's caravanserais are not visible.", 'agM.all': "Every player's caravanserais", 'agMH.all': "The gift goes to all of each player's caravanserais.", 'agM.cur': 'Only the open caravanserai', 'agMH.cur': 'It goes to the caravanserai each player has open at the time.', grantVils: 'Given to {n} caravanserais: {v}',
+    'rp.grant': 'A gift from the Sultan', 'grantText.max': 'The Sultan raised every building in your caravanserai to its top level.', 'grantText.res': 'The Sultan filled your stores.', 'grantText.gems': 'The Sultan sent you {n} gems.',
+    'grantText.army': 'The Sultan sent an army to your caravanserai.', 'grantText.udef': 'The Sultan sent defensive troops to your caravanserai.', 'grantText.uoff': 'The Sultan sent attack troops to your caravanserai.', 'grantText.uspy': 'The Sultan sent spies to your caravanserai.', 'grantText.ugov': 'The Sultan sent a Governor to your caravanserai.', 'grantText.ulead': 'The Sultan sent a Caravan Master to your caravanserai.', 'grantText.upack': 'The Sultan sent mules and camels to your caravanserai.', 'grantText.queue': 'The Sultan finished your building and training queues.', 'grantText.prot': 'The Sultan removed your new-player protection.', grantNote: 'This is a test gift; a "test" tag shows next to your name in the ranking.', shop: 'Shop', shopSoon: 'Purchases open once the game is on the App Store and Google Play. For now this is a preview; prices are examples.', starter: 'Starter pack', starterD: '500 gems + 5,000 of each resource + 10 camels · one time only',
     gemPacks: 'Gem packs', firstBuy: 'Your first purchase gives double gems.', guild: 'Membership', guildT: "Merchants' Guild", guild1: 'Build 3 buildings at once (+1 queue)', guild2: '+1 trade slot', guild3: '20 gems every day', guild4: 'Gold banner next to your name', month: 'month',
     looks: 'Looks', 'look.l1': 'Ruby-red caravan', 'look.l2': 'Turquoise banner', 'look.l3': 'Gold-embroidered flag', 'look.l4': 'Marble caravanserai', shopFair: 'The shop sells no troops or resources: battles are won by good play, not money.', pricesEx: 'Prices are examples; we will set them together before launch.',
     admin: 'Admin panel', adminOpen: 'Open admin panel', adminSub: 'Only the game owner sees this', adminWarn: 'Using these puts a "test" tag next to your name in the ranking, so your friends know.',
-    aMax: 'Max all buildings', aMaxD: 'Every building in this caravanserai goes to its top level.', aRes: 'Fill the stores', aResD: 'Provisions, materials, gold and goods fill up to capacity.', aGems: '+1,000 gems', aGemsD: 'To try speed-ups.',
-    aArmy: 'Add an army', aArmyD: 'Troops of every kind, spies, a Caravan Master, a Governor, mules and camels.', aQueue: 'Finish queues', aQueueD: 'Building and training queues complete at once.', aProt: 'Remove my protection', aProtD: 'Ends your new-player protection; you can be attacked.',
+    aMax: 'Max all buildings', aMaxD: 'Every building in this caravanserai goes to its top level.', aMaxOD: 'Every building in the picked caravanserais goes to its top level.', aRes: 'Fill the stores', aResD: 'Provisions, materials, gold and goods fill up to capacity.', aGems: '+1,000 gems', aGemsD: 'To try speed-ups.',
+    aArmy: 'Add an army', aArmyD: 'Troops of every kind, spies, a Caravan Master, a Governor, mules and camels.', aUnitsH: 'Add troops', aUeach: 'To each picked caravanserai: {u}', aUdef: 'Defensive troops', aUoff: 'Attack troops', aUspy: 'Spies', aUgov: 'Governor', aUlead: 'Caravan Master', aUpack: 'Mules and camels', aQueue: 'Finish queues', aQueueD: 'Building and training queues complete at once.', aProt: 'Remove my protection', aProtD: 'Ends your new-player protection; you can be attacked.',
     aDone: 'Done!', testTag: 'test', bSkip: 'Skip', bReplay: 'Replay', bVictory: 'VICTORY!', bDefeat: 'DEFEAT', bAttWon: '{n} won', bDefWon: '{n} held', bAria: 'Battle scene', sim: 'Battle simulator', simSub: 'Enter both armies, see the result', simNoIntel: 'No spy report for this target: guess the defence yourself or send spies first.', simOpen: 'Simulator', simCard: 'See who wins, the losses and the loot before you attack.', simBase: 'Caravanserai', simCv: 'Caravan', simHome: 'My troops at home', simIntel: 'From spy report', simClear: 'Clear', simGo: 'Attack with this army', simNote: 'The simulator shows the average; in a real battle losses can differ by ±1 unit. Defender data is only as fresh as your spy report.', simEmpty: 'Enter troops for the attacker.', simWin: 'Attacker wins', simLose: 'Defender wins', simCarry: 'Loot it can carry', simNeed: 'To win you need at least', simWhich: 'Defenders counted with their defence against {k} attacks.', 'cls.i': 'infantry', 'cls.c': 'cavalry', 'cls.a': 'archer', you: 'You', attPow: 'Attack', defPow: 'Defence', whyAtt: 'Attack power ({a}) beat defence ({d}), so the attacker won. All defenders fell; the attackers lost more the closer the two powers were, and carried off as much loot as they could.', whyDef: 'Defence power ({d}) beat attack ({a}), so the defender won. All attacking units fell; the defenders lost more the closer the two powers were. No loot.', wallNote: 'Wall level {n}: added {p}% to the defence.', renameP: 'Change name', today: 'Today', yesterday: 'Yesterday', pBase: "{n}'s caravanserai", playerTag: 'player', arrAt: 'arrives {t}', cvTo: 'your caravan to {c}',
     pIncoming: '{from} is attacking → {base}', pCvIncoming: '{from} is attacking your caravan → {base}', 'mv.pinc': '{from} is attacking',
     connecting: 'Connecting to the world…', roTitle: 'You can only watch', roText: 'To play online, the game owner must invite you by email as an "Editor". Until then you play on your own.',
@@ -1876,6 +1947,13 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     return pts[pts.length - 1].slice();
   }
   G.dist = dist; G.pointAt = pointAt;
+  // a move aimed at another player's village or caravan, or a clan caravan: the server settles these
+  G.remoteMove = (m, s) => {
+    if (!(m && m.tgt && typeof m.tgt.id === 'string' && (m.tgt.id.startsWith('r~') || m.tgt.id.startsWith('cc~')))) return false;
+    if (s && m.tgt.t !== 'cv') { const b = s.bases.find(x => x.id === m.tgt.id); if (b && b.owner === 'me') return false; } // a village I took from a player keeps its id
+    return true;
+  };
+  G.remoteUid = (m, s) => (G.remoteMove(m, s) && m.tgt.id.startsWith('r~') ? m.tgt.id.split('~')[1] : null);
   // online hooks (set by the online layer): canHit(uid) -> null | 'prot' | 'clan' | 'self'
   G.hooks = {};
   G.PERK = { prod: 0, build: 0, train: 0, cvspd: 0, loot: 0, conq: 0 };
@@ -2361,7 +2439,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       if (b.bq.length) consider(b.bq[0].end, () => finishBuild(s, b));
       for (const k in b.rq) { const q = b.rq[k]; if (q.length) { const it = q[0]; consider(it.start + it.per * (it.done + 1), () => finishUnit(s, b, k)); } }
     }
-    for (const m of s.moves) { const t = moveNext(m); if (t != null) consider(t, () => moveEvent(s, m)); }
+    for (const m of s.moves) { if (G.hooks.hold && G.hooks.hold(m, s)) continue; const t = moveNext(m); if (t != null) consider(t, () => moveEvent(s, m)); }
     for (const c of s.cvs) consider(c.t1, () => cvArrive(s, c));
     consider(s.nextSpawn, () => spawnTick(s));
     consider(s.nextRaid, () => raidTick(s));
@@ -3184,7 +3262,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
           // Tribal Wars rule: one attack lowers loyalty once (25–35), however many Governors ride in it
           const drop = G.govDrop(rnd(s));
           obj.loy -= drop; rep.loyFrom = Math.round(obj.loy + drop); rep.loyTo = Math.max(0, Math.round(obj.loy));
-          if (obj.loy <= 0) {
+          if (obj.loy <= 0 && pvp && obj.lastBase) { obj.loy = 1; rep.loyTo = 1; }   // a player's last village cannot be taken
+          else if (obj.loy <= 0) {
             obj.owner = 'me'; obj.loy = 25; obj.units = {}; obj.sup = []; obj.gmax = null; obj.bq = []; obj.rq = EMPTYRQ(); obj.intel = null;
             if (pvp) { delete obj.uid; delete obj.bid; delete obj.pname; delete obj.lastBase; obj.goods = {}; }
             m.units.gov -= 1; clean(m.units);
@@ -3227,6 +3306,16 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   }
 
   // ---------- incoming player actions (applied on the defender's side)
+  // admin gifts of troops, per village: everything at once, or one kind
+  G.GRANT_U = {
+    army: { spear: 100, sword: 100, axe: 100, archer: 50, raider: 50, harcher: 20, ram: 20, cat: 10, spy: 20, leader: 2, gov: 1, mule: 50, camel: 30 },
+    udef: { spear: 300, sword: 300, archer: 200 },
+    uoff: { axe: 300, raider: 150, harcher: 50, ram: 30, cat: 15 },
+    uspy: { spy: 50 },
+    ugov: { gov: 1 },
+    ulead: { leader: 1 },
+    upack: { mule: 100, camel: 50 }
+  };
   G.applyHit = (s, h) => {
     s.ah = s.ah || [];
     if (s.ah.includes(h.id)) return false;
@@ -3246,7 +3335,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       let lost = false;
       if (h.loyDrop > 0) {
         b.loy = Math.max(0, b.loy - h.loyDrop);
-        if (h.conq && b.loy <= 0 && G.myBases(s).length > 1) {
+        if (h.conq && G.myBases(s).length > 1) {   // the attacker took it: the village goes, whatever this side's loyalty rounding says
+          b.loy = 0;
           lost = true;
           supEvict(s, b);
           s.bases.splice(s.bases.indexOf(b), 1);
@@ -3307,17 +3397,23 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       return true;
     }
     if (h.k === 'grant') {
-      const b = G.base(s, s.cur) && G.base(s, s.cur).owner === 'me' ? G.base(s, s.cur) : G.myBases(s)[0];
+      const cb = G.base(s, s.cur) && G.base(s, s.cur).owner === 'me' ? G.base(s, s.cur) : G.myBases(s)[0];
+      // the admin picks the villages: all of them ('*'), a list of ids, or (old gifts, 'cur') the one open now
+      let bs = h.v === '*' ? G.myBases(s) : Array.isArray(h.v) ? G.myBases(s).filter(x => h.v.includes(x.id)) : [cb];
+      if (!bs.length) bs = [cb];
       const n = Math.max(0, Math.min(100000, Math.floor(h.n || 0)));
-      if (h.g === 'max') { for (const k of D.BORDER) b.b[k] = D.B[k].max; b.bq = []; }
-      else if (h.g === 'res') { const cap = G.cap(b); b.res = [cap, cap, cap]; for (const g of D.GORDER) b.goods[g] = Math.floor(cap / D.GORDER.length); }
-      else if (h.g === 'gems') s.gems = (s.gems || 0) + n;
-      else if (h.g === 'army') { const add = { spear: 100, sword: 100, axe: 100, archer: 50, raider: 50, harcher: 20, ram: 20, cat: 10, spy: 20, leader: 2, gov: 1, mule: 50, camel: 30 }; for (const u in add) b.units[u] = (b.units[u] || 0) + add[u]; }
-      else if (h.g === 'queue') { let e = s.t; for (const q of b.bq) { q.end = e; e += 0.01; } for (const k in b.rq) for (const it of b.rq[k]) it.start = s.t - it.per * it.n - 1; }
+      const add = G.GRANT_U[h.g] || null, vil = !!add || ['max', 'res', 'queue'].includes(h.g);
+      for (const b of vil ? bs : []) {
+        if (h.g === 'max') { for (const k of D.BORDER) b.b[k] = D.B[k].max; b.bq = []; }
+        else if (h.g === 'res') { const cap = G.cap(b); b.res = [cap, cap, cap]; for (const g of D.GORDER) b.goods[g] = Math.floor(cap / D.GORDER.length); }
+        else if (add) { for (const u in add) b.units[u] = (b.units[u] || 0) + add[u]; }
+        else if (h.g === 'queue') { let e = s.t; for (const q of b.bq) { q.end = e; e += 0.01; } for (const k in b.rq) for (const it of b.rq[k]) it.start = s.t - it.per * it.n - 1; }
+      }
+      if (h.g === 'gems') s.gems = (s.gems || 0) + n;
       else if (h.g === 'prot') s.prot = 0;
-      else return true;
+      else if (!vil) return true;
       s.admin = true;
-      report(s, { type: 'grant', home: b.id, from: fromN, g: h.g, n });
+      report(s, { type: 'grant', home: vil ? bs[0].id : cb.id, from: fromN, g: h.g, n, vn: vil ? bs.length : 0, vs: vil ? bs.slice(0, 8).map(x => x.name) : null, units: add ? Object.assign({}, add) : null });
       return true;
     }
     if (h.k === 'cvslow') {
@@ -3679,6 +3775,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
 
   // ---------- texts
   Object.assign(L.tr, {
+    'err.sameip': 'Bu oyuncuyla aynı internet bağlantısını kullanıyorsunuz. Birbirinize saldıramaz, destek ya da takas gönderemezsiniz.', 'err.server': 'Sunucu bunu yapamadı, tekrar dene.', 'err.bad': 'Sunucu bu isteği kabul etmedi.', 'err.noPlayer': 'Bu adla bir oyuncu yok.',
+    introSet: 'Açılış animasyonu', introOn: 'Açık', introOff: 'Kapalı', accFacebook: 'Facebook hesabı', accDel: 'Hesabımı sil', accDelQ: 'Hesabın, köylerin ve mesajların kalıcı olarak silinir. Bu geri alınamaz. Emin misin?', accDelYes: 'Evet, hesabımı sil', accDeleted: 'Hesabın silindi.',
     // new layout: tabs, menu and account
     'nav.menu': 'Menü', 'nav.home': 'Köy', 'nav.account': 'Hesap', menuT: 'Menü', mEdit: 'Düzenle', mEditDone: 'Bitti', mEditHint: 'Yerlerini değiştirmek istediğin iki simgeye sırayla dokun. Bitince "Bitti"ye bas.', mReset: 'İlk sıraya dön', mResetDone: 'Menü ilk sırasına döndü',
     'mn.main': 'Ana Han', 'mn.recruit': 'Asker topla', 'mn.rally': 'İçtima meydanı', 'mn.mail': 'Mesajlar', 'mn.reports': 'Raporlar', 'mn.clan': 'Klan', 'mn.chat': 'Klan sohbeti', 'mn.inc': 'Gelen saldırılar', 'mn.rank': 'Sıralama', 'mn.profile': 'Profil', 'mn.overview': 'Genel bakış', 'mn.market': 'Pazar',
@@ -3724,6 +3822,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     reqNone: 'Henüz başvuru yok. Biri başvurunca burada görünür; kabul ya da ret edersin.', rkOld: 'oyunu güncelleyince görünecek',
     cvyT: 'Klan konvoyu', cvyIntro: 'Klanından biri bir şehre konvoy açar; toplanma süresi boyunca herkes katır, deve, muhafız ve mal ekler. Konvoy tek büyük kervan olarak yola çıkar, muhafızlar hep birlikte savunur. Şehirde herkes kendi malını kendi fiyatıyla satar, altın ve hayvanlar sahiplerine döner.', cvyGather: 'Toplanma süresi', cvyStart: 'Konvoy başlat',
     cvyBy: 'Açan', cvyLeaves: 'Yola çıkış', cvyLoad: 'Yük / taşıma', cvyMembers: 'Katılanlar', cvyNobody: 'Henüz kimse katılmadı.', cvyJoin: 'Konvoya katıl', cvyAddMore: 'Daha fazla ekle', cvyJoinBtn: 'Ekle', cvyRule: 'Eklediğin hayvan, asker ve mallar hemen köyünden çıkar. Konvoya saldırı olursa kayıplar herkese oranla dağılır. Yükü taşıyacak kadar katır ya da deve gerekir.', cvyRoad: 'Konvoy yolda. Vardığında herkes kendi payını satar ve geri alır.',
+    mybCur: 'seçili', mybEnter: 'Köye gir', mybSel: 'Bu köyü seç', mybSelDone: 'Seçili köy: {n}', mybInc: '{n} saldırı geliyor', mybAway: '{n} asker şu an dışarıda.', mybHint: 'Destek ve kaynak başka köylerinden buraya gönderilir. Kervan seferi ve içtima meydanı bu köyden açılır.', mybOne: 'Kervan seferi ve içtima meydanı bu köyden açılır. İkinci bir köyün olunca buraya destek ve kaynak da gönderebilirsin.',
     cvyStarted: 'Konvoy açıldı. Klan arkadaşların katılabilir.', cvyJoined: 'Kervana eklendi.', 'err.ccvBusy': 'Klanının zaten açık bir konvoyu var.', 'err.ccvClosed': 'Konvoy yola çıktı; artık katılamazsın.', 'err.ccvPop': 'Konvoya bu kadar asker sığmıyor.', 'err.ccvCarry': 'Bu yükü taşıyacak kadar katır ya da deve yok.', 'err.ccvCargo': 'Konvoy dolu.', 'err.noclan': 'Önce bir klana katıl.',
     'rp.cvyDone': 'Klan konvoyu {c} şehrine vardı', 'rp.cvyCancel': 'Klan konvoyu yola çıkmadı', 'rp.cvyShare': '[{tag}] konvoyundan yağma payı', cvyDoneText: 'Konvoy {c} şehrine vardı. Malından sağ kalanlar senin fiyatınla satıldı.', cvyCancelText: 'Konvoyda yeterli katır ya da deve olmadığı için yola çıkmadı; eklediklerin geri geldi.', cvyBack: 'Geri dönenler', cvyShareText: 'Klanın [{tag}] konvoyunu soydu; yağma {n} kişi arasında eşit paylaşıldı.',
     repTab: 'Raporlar', newsTab: 'Dünya', wNewsT: 'Dünya haberleri', newsHint: 'Son 24 saatte soyulan kervanlar. Haberin üstüne basınca haritada yerini gösterir; soyulan yer 2 saat boyunca haritada işaretli kalır.', newsNone: 'Son 24 saatte soyulan kervan yok.',
@@ -3821,6 +3920,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     ovTitle: 'Genel bakış', ovSub: 'Kaynaklar, birlikler ve hareketler', ovUnits: 'Köydeki birlikler', ovAway: 'Dışarıda', ovMoves: 'Hareketler', ovBuild: 'İnşaat', ovTrain: 'Eğitim', ovHint: 'Köydeki Ana Han binasına dokununca bu pencere açılır.', ovGo: 'Köye git', perH: '/sa', newsT: 'Duyuru', newsFrom: 'Yönetici', newsOk: 'Anladım', newsAdmin: 'Duyuru gönder', newsAdminD: 'Yazdığın duyuru, oyunu açan herkesin ekranında bir kez açılır. Sonradan Hesap sekmesinden tekrar okunabilir.', newsSend: 'Herkese gönder', newsDel: 'Duyuruyu kaldır', newsSent: 'Duyuru gönderildi. Oyuncular oyunu açınca görecek.', newsRemoved: 'Duyuru kaldırıldı.', newsLive: 'Yayında olan duyuru: {t}', tradeGuideT: 'Kervan ticareti nasıl çalışır?', tradeGuide: "Selam kervancılar! Ticaret sistemi yenilendi, kısaca anlatayım:\n\n1) UCUZA AL, PAHALIYA SAT\nHer şehir bazı malları ucuza satar, bazılarını pahalıya alır. Pazar sekmesindeki fiyat tablosunda yeşil ucuz, turuncu pahalı demek.\n\n2) KÂR İKİ SEFERDE GELİR\n• Kervana altın koy, malı ucuz satan bir şehre gönder ve orada mal al (ör. 400 altına yaklaşık 400 tuz).\n• Kervan malı eve getirir. Raporda yazan \"Eve dönen altın\" kazanç değil, harcanmayan bozukluktur.\n• Sonra o malı pahalı alan şehre götürüp sat. Asıl kâr burada gelir (400 tuz yaklaşık 1.500 altın eder).\nKervan ekranı ve raporlar malın en iyi nerede satıldığını gösterir.\n\n3) ERZAK VE MALZEME DE ALINIR\nKervan ekranındaki \"Orada ne alınsın?\" listesinden Erzak ya da Malzeme seçebilirsin. Ormanlık kuzey şehirlerinde malzeme, bozkırda ve baharat kıyısında erzak ucuzdur.\n\n4) ŞEHİR SİPARİŞLERİ\nPazar sekmesinde şehirlerin istediği mallar yazar. Teslim edersen normal satıştan yaklaşık 1,6 kat fazla altın + erzak + malzeme alırsın. Siparişler 24 saat geçerli.\n\n5) İTİBAR\nAynı şehirle ticaret yaptıkça itibarın artar: Yabancı → Tanıdık → Dost → Saygın → Onurlu. Her seviye satışta +%3, alışta −%3 ve sipariş ödülünde +%10 kazandırır.\n\n6) İPUÇLARI\n• Ticaretten gelen altın ambar dolu olsa da kaybolmaz.\n• Tehlikeli yollarda haydut pusuları olabilir; kervanın yanına mızraklı ya da kılıçlı kat.\n• Aynı anda gönderebileceğin kervan sayısı Pazar seviyen kadardır. Pazar'ı yükselt, daha çok kervan gönder.\n\nİyi ticaretler!", resGroup: 'Kaynak', goodsGroup: 'Mal', resTip2: 'Kervan yaklaşık {q} {r} alıp eve getirecek; kaynak eve gelince ambar dolu olsa da kaybolmaz.', resPrices: 'Kaynak fiyatı (altın/adet)', repT: 'İtibar', rep0: 'Yabancı', rep1: 'Tanıdık', rep2: 'Dost', rep3: 'Saygın', rep4: 'Onurlu', repPerk: 'satış +%{s} · alış −%{b} · sipariş +%{o}', repNone: 'Ticaret yaptıkça indirim kazanırsın', repNext: 'Sonraki: {n} · {v}/{m}', repMax: 'En yüksek itibar!', repUp: '{c} şehrinde itibarın yükseldi: {n}!', ordersT: 'Şehir siparişleri', ordersD: 'Şehirler belirli malları istiyor. Teslim edersen normal satıştan çok daha fazla öder, üstüne erzak ve malzeme verir.', ordT: '{c}: {q} {g}', ordHave: 'Ambarında {n} var, gönderebilirsin', ordNeed: 'Ambarında {n} var · ucuz alınır: {c}', ordGo: 'Gönder', ordNone: 'Şu an sipariş yok, birazdan yenisi gelir.', ordWill: 'Sipariş teslim edilecek ({q} {g}), ödül:', ordDone: 'Sipariş teslim edildi: {q} {g}', saleIncome: 'Satıştan kazanç', tradeWorth: 'Aldığın {q} {g}, en iyi fiyatı veren {c} şehrinde yaklaşık {v} altın eder. Kârını almak için malı oraya götürüp sat.', tradeTip: 'Kervan {q} {g} alıp eve getirecek. Kâr, bu malı pahalı alan bir şehre götürüp sattığında gelir: en iyisi {c} (adedi {p}) → yaklaşık {v} altın.', tradeHow: 'Nasıl kâr edilir? 1) Altınla, malı ucuz satan bir şehirden mal al. 2) Kervan malı eve getirir. 3) O malı pahalı alan şehre götürüp sat. Kâr 3. adımda gelir.', updT: 'Yeni güncelleme var!', updD: 'Yeni özellikler için sayfayı yenile.', updBtn: 'Yenile', forN: '{n} birim için', basesH: 'Kervansarayları', premT: 'Premium üyelik', premOn: 'Premium · bitiş {t}', premNo: 'Premium üye değilsin', builder: 'İnşaatçı', bBusy: 'Meşgul', bIdle: 'Boşta', bNext: 'Bitiş', premPerks: 'Premium ile', premP1: 'İnşaat sırası 2 yerine 10 olur: uyumadan önce 10 binayı sıraya koy.', premP2: 'İnşaatçı göstergesi her zaman elinin altında.', premBuy: 'Premium al', premDays: '{n} gün', premGet: 'Satın al', premPick: 'Bir paket seç', 'err.premPick': 'Önce bir paket seç.', premDone: 'Premium etkin! İnşaat sırası artık 10.', premExt: 'Premium varsa süresine eklenir.', bldrHint: 'İnşaatçı: {s} · sıra {n}/{m}', fullIn: '{t} sonra dolar', isFull: 'Ambar dolu!', resTip: 'Üretimi ya da kapasiteyi artırmak için satıra dokunup binayı yükselt.', circT: 'Klan sirküleri', circD: 'Tek mesajla bütün klan üyelerine yaz.', circNew: 'Sirküler yaz', circL: 'Sirküler', circTo: '{n} üyeye gidecek', circPh: 'Klanına duyurunu yaz…', circSend: 'Tüm üyelere gönder', circSent: 'Sirküler {n} üyeye gönderildi.', 'err.notLead': 'Bunu sadece klan lideri yapabilir.', 'err.youBlocked': 'Bu oyuncuyu engelledin. Mesajlaşmak için engeli kaldır.', ovTap: 'Birimin adını görmek için üstüne dokun.', bookT: 'Oyun kitapçığı', bookSub: 'Oyun nasıl oynanır, ne işe yarar', bookChip: 'Kitapçık', bookToc: 'İçindekiler', bookRead: 'Oyun kitapçığını oku', uInfo: 'Bilgi', 'ui.fight': 'Savaş', 'ui.move': 'Yol ve yük', 'ui.train': 'Eğitim', 'ui.noAtt': 'Saldırmaz', 'ui.defI': 'Piyadeye karşı savunma', 'ui.defC': 'Atlıya karşı savunma', 'ui.defA': 'Okçuya karşı savunma', 'ui.spd': 'Hız', 'ui.spdV': '1 kare {s} saniye', 'ui.spd10': '10 kare yol', 'ui.spdT': 'Kervanla giderken', 'ui.spdA': 'Saldırıda', 'ui.carryV': '{n} kaynak ya da mal', 'ui.noCarry': 'Ganimet taşımaz', 'ui.slow': 'Bir ordu ya da kervan, içindeki en yavaş birimin hızıyla gider. Kervanlar normal hızdan %40 hızlı, saldırılar %50 yavaş ilerler.', 'ui.cost': 'Maliyet (tek birim)', 'ui.pop': 'Nüfus', 'ui.time': 'Eğitim süresi', 'ui.where': 'Eğitildiği yer', 'ui.req': 'Gerekenler', 'ui.noCls': 'Savaşçı değil', 'ui.pack': 'Kervanlarda mal ve altın taşır. Saldırıya katılmaz; kervan saldırıya uğrarsa savunmaya biraz katkı verir.', 'ui.siege.ram': 'Suru yıkar: her sur seviyesi için seviye + 2 koçbaşı gerekir. Kaybedilen saldırıda bile yarısı kadar etki eder.', 'ui.siege.cat': 'Saldırı ekranında seçtiğin binayı yıkar. Saldırıyı kazanırsan sağ kalan mancınıklar iş görür.', 'ui.spy': 'Casuslar savaşa girmez. Hedefin askerlerini, kaynaklarını ve sur seviyesini öğrenir.', 'ui.leader': 'Kervan ele geçirmek için gerekir: her kazanılan saldırıda kervanın sadakatini düşürür.', 'ui.gov': 'Köy ele geçirmek için gerekir: her kazanılan saldırıda köyün sadakatini 25-35 düşürür (bir saldırıda yalnız bir Vali sayılır).', 'ui.cls.i': 'Piyade: savunanlar ona piyade savunmasıyla karşı koyar.', 'ui.cls.c': 'Atlı: savunanlar ona atlı savunmasıyla karşı koyar. Mızraklılar atlılara karşı çok güçlüdür.', 'ui.cls.a': 'Okçu: savunanlar ona okçu savunmasıyla karşı koyar.', loyHint: 'Sadakat 0 olursa Vali saldırısıyla köy ele geçirilir. Saatte yaklaşık 10 puan geri dolar.', 'err.denied': 'Sunucu bu işleme izin vermedi (Firebase kuralı).', 'err.noclan': 'Bir klanda değilsin.', 'u.ram': 'Koçbaşı', 'u.cat': 'Mancınık', 'ud.ram': 'Surları yıkar. Kazanırsan sur seviyesini düşürür; kaybetsen bile savaştan önce biraz zarar verir.', 'ud.cat': 'Binaları yıkar. Kazanırsan seçtiğin binanın seviyesini düşürür.', catTgt: 'Mancınık hedefi', catHint: 'Saldırıyı kazanırsan sağ kalan mancınıklar bu binanın seviyesini düşürür. Bina seviyesi yükseldikçe daha çok mancınık gerekir.', ramHint: 'Koçbaşılar savaştan önce suru zayıflatır, kazanırsan suru yıkar.', ramRes: 'Sur (koçbaşı)', catRes: '{b} (mancınık)', noDamage: 'hasar yok', 'err.siegeCv': 'Koçbaşı ve mancınık kervanlara saldıramaz.', invsT: 'Klan davetleri', invBy: '{n} seni davet etti', invT: 'Oyuncu davet et', invD: 'Davet edilen oyuncu kabul ederse klanın kapalı olsa bile katılır. Oyuncunun kartından da davet gönderebilirsin.', invPh: 'Oyuncu adı', invSend: 'Davet et', invSent: 'Gönderilen davetler', invUndo: 'Geri al', invBtn: 'Klana davet et', invDone: 'Klan davetin gönderildi', invOk: '{n} klana davet edildi.', 'err.noPlayer': 'Bu isimde bir oyuncu bulunamadı.', 'err.inThisClan': 'Bu oyuncu zaten klanında.', mvCancel: 'İptal', 'mv.cancelled': 'İptal edildi, geri dönüyor', mvCancelled: 'İptal edildi. Birlikler {t} içinde geri döner.', 'err.noCancel': 'Artık iptal edilemez: ilk 2 dakika geçti.', cancelHint: 'İlk 2 dakika içinde Hareketler listesinden iptal edebilirsin.', blindWhy: 'Askerlerinden hiçbiri geri dönmedi. Düşmanın gücü hakkında bilgi toplanamadı.', blindDef: 'Bilinmiyor: geri dönen asker olmadığı için savunanlar görülemedi.'
   });
   Object.assign(L.en, {
+    'err.sameip': 'You and this player use the same internet connection, so you cannot attack, support or trade with each other.', 'err.server': 'The server could not do that, try again.', 'err.bad': 'The server did not accept this.', 'err.noPlayer': 'No player with that name.',
+    introSet: 'Opening animation', introOn: 'On', introOff: 'Off', accFacebook: 'Facebook account', accDel: 'Delete my account', accDelQ: 'Your account, villages and messages are deleted for good. This cannot be undone. Are you sure?', accDelYes: 'Yes, delete my account', accDeleted: 'Your account was deleted.',
     'nav.menu': 'Menu', 'nav.home': 'Village', 'nav.account': 'Account', menuT: 'Menu', mEdit: 'Edit', mEditDone: 'Done', mEditHint: 'Tap two icons one after the other to swap them. Tap "Done" when you are finished.', mReset: 'Back to the first order', mResetDone: 'The menu is back in its first order',
     'mn.main': 'Main Hall', 'mn.recruit': 'Recruit', 'mn.rally': 'Rally point', 'mn.mail': 'Messages', 'mn.reports': 'Reports', 'mn.clan': 'Clan', 'mn.chat': 'Clan chat', 'mn.inc': 'Incoming', 'mn.rank': 'Rankings', 'mn.profile': 'Profile', 'mn.overview': 'Overview', 'mn.market': 'Market',
     'mn.trade': 'New caravan', 'mn.ledger': 'Caravan ledger', 'mn.gemx': 'Money Changer', 'mn.mass': 'Mass actions', 'mn.sim': 'Simulator', 'mn.marks': 'Map marks', 'mn.castle': 'Clan castle', 'mn.dip': 'Diplomacy', 'mn.book': 'Guidebook', 'mn.bug': 'Report a bug', 'mn.settings': 'Settings', 'mn.world': 'World news', supOwnT: 'Send support to my villages', supFrom: 'Which village sends it?', supFromOne: 'Sent from: {n}', renB: 'Rename {n}', renHint: 'Tap the pencil next to a village to rename it. Names are up to 24 letters and everyone sees them on the map.', uHomeT: 'In this village',
@@ -3864,6 +3965,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     reqNone: 'No applications yet. When someone applies they show here; accept or reject them.', rkOld: 'shows once they update the game',
     cvyT: 'Clan convoy', cvyIntro: 'Someone in your clan opens a convoy to a city; while it gathers everyone adds mules, camels, guards and goods. It travels as one big caravan and the guards defend it together. At the city everyone sells their own goods at their own prices, and the gold and animals go back to their owners.', cvyGather: 'Gathering time', cvyStart: 'Open a convoy',
     cvyBy: 'Opened by', cvyLeaves: 'Leaves in', cvyLoad: 'Load / capacity', cvyMembers: 'Members', cvyNobody: 'Nobody has joined yet.', cvyJoin: 'Join the convoy', cvyAddMore: 'Add more', cvyJoinBtn: 'Add', cvyRule: 'What you add leaves your village at once. If the convoy is attacked, losses are shared in proportion. It needs enough mules or camels to carry the load.', cvyRoad: 'The convoy is on the road. When it arrives everyone sells and gets back their share.',
+    mybCur: 'current', mybEnter: 'Enter village', mybSel: 'Select this village', mybSelDone: 'Current village: {n}', mybInc: '{n} attacks incoming', mybAway: '{n} troops are out right now.', mybHint: 'Support and resources are sent here from your other villages. A caravan and the rally point open from this village.', mybOne: 'A caravan and the rally point open from this village. Once you have a second village you can also send support and resources here.',
     cvyStarted: 'Convoy opened. Your clanmates can join.', cvyJoined: 'Added to the caravan.', 'err.ccvBusy': 'Your clan already has an open convoy.', 'err.ccvClosed': 'The convoy has left; you can no longer join.', 'err.ccvPop': 'That many troops do not fit in the convoy.', 'err.ccvCarry': 'Not enough mules or camels to carry this load.', 'err.ccvCargo': 'The convoy is full.', 'err.noclan': 'Join a clan first.',
     'rp.cvyDone': 'The clan convoy reached {c}', 'rp.cvyCancel': 'The clan convoy did not leave', 'rp.cvyShare': 'Your share of the loot from the [{tag}] convoy', cvyDoneText: 'The convoy reached {c}. Your goods that survived were sold at your prices.', cvyCancelText: 'The convoy did not leave because it had too few mules or camels; what you added came back.', cvyBack: 'Came back', cvyShareText: 'Your clan robbed the [{tag}] convoy; the loot was shared equally among {n}.',
     repTab: 'Reports', newsTab: 'World', wNewsT: 'World news', newsHint: 'Caravans robbed in the last 24 hours. Tap one to see where on the map; the spot stays marked on the map for 2 hours.', newsNone: 'No caravan was robbed in the last 24 hours.',
@@ -4118,6 +4220,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         '**Dünya hakimiyeti**: bir klan bütün oyuncu köylerinin **%70**\'ini **14 gün** elinde tutarsa dünyayı kazanır. Durum Menü → Sıralama\'nın üstünde yazar. Yarış dünyada 20 oyuncu köyü olunca başlar.',
         '**Klan kalesi** (Menü → Klan kalesi): lider kaleyi kurar. Kale 20 seviyedir ve 6 geliştirmesi vardır: üretim, inşaat hızı, eğitim hızı, kervan hızı, yağma ve fetih. Her geliştirme seviyesi bütün üyelere +%1 verir, kalenin seviyesini geçemez. Kale ve geliştirmeler kale ambarındaki mallarla ödenir.',
         '**Kale kervanı**: lider açar, toplanma süresinde üyeler katır, deve, muhafız ve mal ekler. Vardığında mallar kale ambarına girer, hayvanlar ve askerler sahiplerine döner. Yolda soyulabilir; soyan klanın ganimeti üyeleri arasında bölünür. Aynı anda klanın tek kervanı (konvoy ya da kale kervanı) olabilir.',
+        'Klan kervanları (konvoy ve kale kervanı) ağır yürür: bir kareyi en az **18 dakikada** geçer. Kalenin kervan hızı bonusu bunu en fazla **16 dakikaya** indirir. En hızlı atlılar bir kareyi 15 dakikada geçtiği için klan kervanını arkadan kovalayıp yakalayabilirler.',
         '**Başvurular**: klanı başvuruyla alıma açarsan (kapalı klan), Klan ekranında **Başvurular** paneli görünür; gelen başvuruları kabul ya da ret edersin.',
         '**Rapor paylaşma**: bir savaş ya da casus raporunu açıp **Klana paylaş**\'a bas. Rapor klan sohbetinde kart olarak görünür; arkadaşların dokunup askerleri, kayıpları, ganimeti ve casus bilgisini görür, **Haritada göster** ile hedefe gider.']
     ] },
@@ -4137,6 +4240,17 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       ['Takasın iki tarafının değeri arasında **en fazla 2 kat** fark olabilir (erzak, malzeme ve altın 1, mallar kendi fiyatı kadar sayılır). Böylece başka hesaba bedava kaynak aktarılamaz.',
         '**Teklif geçmişi**: verdiğin, geri çektiğin, aldığın ve satılan tekliflerin son 30 tanesi listelenir.']
     ] },
+    { ic: 'def', srv: true, t: 'Hesap ve adil oyun', s: 'Giriş, sunucu, aynı internet kuralı, hesap silme', b: [
+      'Oyuna **Google** ya da **Facebook** hesabınla girersin. Misafir girişi yoktur: her oyuncunun bir hesabı olur ve ilerlemen her cihazda seninle gelir.',
+      'Oyun **sunucuda** çalışır. Bina, asker, kervan, saldırı ve ticaret gibi her işi sunucu hesaplar; telefonun sadece ne yapmak istediğini söyler ve sonucu gösterir. Bu yüzden kimse kendi telefonunda oynayarak hile yapamaz.',
+      'İnternet bağlantın koparsa oyun kendiliğinden yeniden bağlanır. Bağlantı yokken yaptığın işler sunucuya ulaşmaz; bağlantı gelince oyun sunucudaki son hâline döner.',
+      '## Aynı internet kuralı',
+      ['Son 30 gün içinde **aynı internet bağlantısından** (aynı IP adresi) giren hesaplar birbirine **saldıramaz, casus gönderemez, destek gönderemez** ve pazarda birbirinin teklifini alamaz.',
+        'Aynı evde ya da aynı ağda oynayan arkadaşlar da bu kurala girer.',
+        'Böyle bir oyuncuya bir şey göndermeye çalışırsan oyun seni uyarır. Mesajlaşmak ve aynı klanda olmak serbesttir.'],
+      '## Hesabını silmek',
+      'Hesap sekmesinde **Ayarlar**\'ı aç, en alttaki **Hesabımı sil** düğmesine bas. Hesabın, köylerin ve mesajların kalıcı olarak silinir. Bu geri alınamaz.'
+    ] },
     { ic: 'crown', t: 'İpuçları', s: 'Avantaj sağlayan alışkanlıklar', b: [
       ['Ambarını taşırma; kaynaklarını sürekli harca.',
         'İnşaat sırasını boş bırakma. Uzun inşaatları uyumadan önce başlat.',
@@ -4152,6 +4266,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Oyun güncellenince neyin değiştiği bir kez gösterilir; son 5 güncellemeyi Hesap → **Güncellemeler**\'den okursun.',
         'Raporlardan en yeni 15 tanesi tutulur; açtığın raporu **Raporu sil** ile silebilirsin. Özel mesajlarda mesajın yanındaki çöp kutusu o mesajı, sohbet listesindeki çöp kutusu bütün sohbeti siler.',
         '**Gelen saldırılara etiket**: saldırıya dokun, **Vali**, **Sahte**, **Temizlik**, **Casus** ya da **Büyük ordu** etiketini seç veya kendi notunu yaz. Etiket listede saldırının yanında görünür ve sadece sen görürsün. **Klana bildir** saldırıyı klan sohbetine yazar.',
+        '**Haritada kendi köyün**: haritada kendi köylerinden birine dokununca o köyün kaynakları, sadakati ve içindeki birlikler açılır. Buradan **Köye gir**, **Bu köyü seç** (köye girmeden seçili köy yapar), **Destek gönder** ve **Kaynak gönder** (başka köylerinden buraya), **Kervan seferi** ve **İçtima meydanı** (bu köyden) seçebilirsin.',
         '**Harita işaretleri**: bir köye dokunup en alttaki **Haritada işaretle** bölümünden renk (Hedef, Dikkat, Dost, Mavi, Mor) ve not seç. Haritanın sağındaki **filtre** düğmesiyle haydutları, oyuncuları, klanını, düşmanları ve kervanları gizleyip gösterebilir ya da sadece işaretli köyleri görebilirsin. İşaretlerinin listesi de orada.',
         '**Toplu işlemler** (Menü → Toplu işlemler): **Toplu asker**de birimi seç, köylerin yanına sayı yaz (ya da **Her köye** yazıp **Doldur**) ve **Hepsini eğit**. **Kaynak gönder**de hedef köyü seç; diğer köylerinin katır ve develeri kaynakları taşır, teslim edince boş döner. Depoya sığmayan kısım geri gelir. Pazar binasından da açılır.',
         'Oyuncuların çevrimiçi olup olmadığı kimseye gösterilmez; böylece kimse çevrimdışı olduğun anı kollayamaz.']
@@ -4308,6 +4423,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         '**World domination**: a clan that holds **70%** of all player villages for **14 days** wins the world. The standing shows at the top of Menu → Rankings. The race starts once the world has 20 player villages.',
         '**Clan castle** (Menu → Clan castle): the leader founds it. It has 20 levels and 6 upgrades: production, building speed, training speed, caravan speed, plunder and conquest. Each upgrade level gives every member +1% and cannot pass the castle level. The castle and its upgrades are paid with goods from the castle store.',
         '**Castle caravan**: the leader opens it; while it gathers members add mules, camels, guards and goods. When it arrives the goods go into the castle store and the animals and troops go back to their owners. It can be robbed on the way; the robbing clan shares the loot among its members. A clan has one caravan out at a time (convoy or castle caravan).',
+        'Clan caravans (convoys and castle caravans) move slowly: they take at least **18 minutes** per field. The castle\'s caravan-speed bonus brings that down to **16 minutes** at most. The fastest horsemen take 15 minutes per field, so they can chase a clan caravan down from behind.',
         '**Applications**: if your clan takes applications (closed clan), the Clan screen shows an **Applications** panel where you accept or reject them.',
         '**Sharing reports**: open a battle or spy report and tap **Share with my clan**. The report appears as a card in clan chat; your clan mates tap it to see the troops, losses, loot and spy information, and go to the target with **Show on the map**.']
     ] },
@@ -4327,6 +4443,17 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       ['The two sides of a trade can differ in value by **at most 2 times** (provisions, materials and gold count 1, goods count their price), so free resources cannot be pushed to another account.',
         '**Offer history**: your last 30 posted, withdrawn, taken and sold offers.']
     ] },
+    { ic: 'def', srv: true, t: 'Account and fair play', s: 'Sign-in, the server, the same-connection rule, deleting your account', b: [
+      'You sign in with your **Google** or **Facebook** account. There is no guest play: every player has one account and your progress follows you to every device.',
+      'The game runs on a **server**. Every building, unit, caravan, attack and trade is worked out there; your phone only says what you want to do and shows the result. So nobody can cheat by playing on their own phone.',
+      'If your connection drops, the game reconnects by itself. What you do while offline does not reach the server; when the connection is back, the game returns to the server\'s latest state.',
+      '## Same-connection rule',
+      ['Accounts that used the **same internet connection** (the same IP address) in the last 30 days **cannot attack, spy on or support** each other, and cannot take each other\'s market offers.',
+        'Friends who play from the same home or the same network are covered by this rule too.',
+        'If you try to send something to such a player, the game tells you. Messaging and being in the same clan are allowed.'],
+      '## Deleting your account',
+      'In the Account tab open **Settings** and press **Delete my account** at the bottom. Your account, villages and messages are deleted for good. This cannot be undone.'
+    ] },
     { ic: 'crown', t: 'Tips', s: 'Habits that give you an edge', b: [
       ['Do not let storage overflow; keep spending.',
         'Never leave the build queue empty. Start long builds before you sleep.',
@@ -4342,12 +4469,110 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'When the game is updated, what changed is shown once; read the last 5 updates in Account → **Updates**.',
         'The newest 15 reports are kept; delete any report you open with **Delete report**. In private messages the bin next to a message deletes it, and the bin in the conversation list deletes the whole conversation.',
         '**Tag incoming attacks**: tap an attack and pick **Governor**, **Fake**, **Clearing**, **Spy** or **Big army**, or write your own note. The tag shows next to the attack in the list, and only you see it. **Tell my clan** posts the attack in clan chat.',
+        '**Your own village on the map**: tap one of your villages on the map to see its resources, loyalty and the troops in it. From there choose **Enter village**, **Select this village** (makes it the current village without going in), **Send support** and **Send resources** (from your other villages to this one), **New caravan** and **Rally point** (from this village).',
         '**Map marks**: tap a village and pick a colour (Target, Careful, Friend, Blue, Purple) and a note under **Mark on the map** at the bottom. The **filter** button on the right of the map hides or shows bandits, players, your clan, enemies and caravans, or shows only marked villages. Your list of marks is there too.',
         '**Mass actions** (Menu → Mass actions): in **Mass recruit** pick a unit, write a number next to your villages (or write **Per village** and tap **Fill in**) and tap **Train all**. In **Send resources** pick the target village; the mules and camels of your other villages carry the resources and walk back empty. Whatever does not fit in the storehouse comes back. You can also open it from the Market.',
         'Nobody is shown whether a player is online, so nobody can wait for the moment you go offline.']
     ] }
   ];
   root.KBOOK = { tr, en };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* Kervan Savaşları — connection to the game server (Cloudflare). The server keeps the world;
+   this phone sends what the player wants to do and gets back its own state and the shared lists. */
+(function (root) {
+  'use strict';
+  if (!(root.KFB_CONFIG && root.KFB_CONFIG.server)) return;   // no game server set: the old shared database is used
+  const N = { welcome: null, me: {}, off: 0, onState: null, onFeed: null, onConn: null, onReject: null, onAuthFail: null };
+  let ws = null, url = '', getTok = null, seq = 0, open = false, tries = 0, timer = 0, started = false;
+  const pend = new Map(), feeds = {};
+  let readyRes = null;
+  const readyP = new Promise(r => { readyRes = r; });
+  N.ready = () => readyP;
+  N.connected = () => open;
+  N.start = (u, tokFn) => { if (started) return; started = true; url = u; getTok = tokFn; connect(); };
+  N.stop = () => { started = false; clearTimeout(timer); if (ws) { const s = ws; ws = null; try { s.close(); } catch (e) { /* gone */ } } open = false; };
+
+  function connect() {
+    clearTimeout(timer);
+    if (!started) return;
+    let s;
+    try { s = new WebSocket(url); } catch (e) { retry(); return; }
+    ws = s;
+    s.onopen = async () => {
+      let tok = '';
+      try { tok = await getTok(); } catch (e) { tok = ''; }
+      if (ws !== s) return;
+      const hello = { t: 'hello', tok };
+      if (root.__TEST_IP) hello.ip = root.__TEST_IP;
+      try { s.send(JSON.stringify(hello)); } catch (e) { /* closed */ }
+    };
+    s.onmessage = ev => { if (ev.data === 'pong') return; let m; try { m = JSON.parse(ev.data); } catch (e) { return; } handle(m); };
+    s.onclose = () => {
+      if (ws !== s) return;
+      ws = null;
+      const was = open; open = false;
+      if (was && N.onConn) N.onConn(false);
+      for (const p of pend.values()) p({ ok: false, err: 'offline' });
+      pend.clear();
+      retry();
+    };
+    s.onerror = () => {};
+  }
+  function retry() { if (!started) return; const d = Math.min(15000, 700 * Math.pow(2, tries++)); timer = setTimeout(connect, d); }
+
+  function handle(m) {
+    if (m.t === 'welcome') {
+      tries = 0; open = true;
+      N.off = m.now * 1000 - Date.now();
+      for (const f in m.feeds) feeds[f] = m.feeds[f] || {};
+      N.me = (feeds.me && feeds.me.me) || {};
+      const first = !N.welcome;
+      N.welcome = m;
+      if (first) readyRes(m);
+      else {
+        if (N.onState) N.onState(m.S, true);
+        if (N.onFeed) for (const f in feeds) N.onFeed(f, feeds[f]);
+      }
+      if (N.onConn) N.onConn(true);
+    } else if (m.t === 'auth') {
+      if (m.retry) return;              // the server could not check the sign-in just now; it tries again on reconnect
+      if (N.onAuthFail) N.onAuthFail();
+    } else if (m.t === 's') {
+      if (N.onState && m.S) N.onState(m.S);
+    } else if (m.t === 'f') {
+      const c = feeds[m.f] || (feeds[m.f] = {});
+      if (m.v == null) delete c[m.id]; else c[m.id] = m.v;
+      if (m.f === 'me') N.me = c.me || {};
+      if (N.onFeed) N.onFeed(m.f, c);
+    } else if (m.t === 'F') {
+      feeds[m.f] = m.all || {};
+      if (N.onFeed) N.onFeed(m.f, feeds[m.f]);
+    } else if (m.t === 'r') {
+      if (m.S && N.onState) N.onState(m.S);
+      const p = pend.get(m.id);
+      if (p) { pend.delete(m.id); p(m.res || { ok: true }); }
+    }
+  }
+  function send(fn, a, done) {
+    if (!open || !ws) { done({ ok: false, err: 'offline' }); return; }
+    const id = ++seq;
+    pend.set(id, done);
+    try { ws.send(JSON.stringify({ t: 'c', id, fn, a })); } catch (e) { pend.delete(id); done({ ok: false, err: 'offline' }); }
+  }
+  // ask and wait for the answer
+  N.rpc = (fn, a) => new Promise(res => send(fn, a || [], res));
+  // the phone already did it on its own copy; the server does it for real, and only a refusal is shown
+  N.cmd = (fn, a) => send(fn, a || [], r => { if (r && r.ok === false && N.onReject) N.onReject(r, fn); });
+
+  // keep the line open (answered by Cloudflare without waking the server), and come back quickly after the phone sleeps
+  setInterval(() => { if (open && ws) { try { ws.send('ping'); } catch (e) { /* closed */ } } }, 30000);
+  if (root.document) root.document.addEventListener('visibilitychange', () => {
+    if (!root.document.hidden && started && !open && (!ws || ws.readyState > 1)) { tries = 0; connect(); }
+  });
+  root.KNET = N;
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
@@ -4588,12 +4813,20 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       v: 1, n: S.pname, pts: G.points(S), adm: !!S.admin, rt: S.t, seen: tsNow(), prot: S.prot || 0, ah: (S.ah || []).slice(-40),
       news: S.news && S.news.id ? { id: num(S.news.id, 0), t: num(S.news.t, 0), title: str(S.news.title, 80), text: String(S.news.text || '').replace(/[\u0000-\u0009\u000b-\u001f]/g, '').slice(0, 2400) } : null,
       av: str(S.av || '', 20), bio: root.KSOC ? root.KSOC.clean(str(S.bio || '', 160)) : str(S.bio || '', 160), ach: root.KSOC ? root.KSOC.achPub(S, G) : {}, days: S.days || 1,
-      bases: G.myBases(S).map(b => ({ id: b.id, n: str(b.name, 24), x: r2(b.xy)[0], y: r2(b.xy)[1], b: Object.assign({}, b.b), u: snapU(G.defUnits(b)), a: snapU(G.awayUnits(S, b.id)), r: b.res.map(Math.floor), loy: Math.floor(b.loy), pts: G.basePts(b) })),
+      bases: G.myBases(S).map(b => ({ id: b.id, n: str(b.name, 24), x: r2(b.xy)[0], y: r2(b.xy)[1], b: Object.assign({}, b.b), u: snapU(G.defUnits(b)), a: snapU(G.awayUnits(S, b.id)), r: b.res.map(Math.floor), loy: Math.round(b.loy * 100) / 100, pts: G.basePts(b) })),
       cvs: S.moves.filter(m => m.kind === 'trade' && m.phase !== 'done').map(cvPub),
       rs: rankStats(S),
       ev: (S.wev || []).filter(e => tsNow() - num(e.t, 0) < 86400).slice(-10).map(e => ({ t: num(e.t, 0), k: e.k === 'capt' ? 'capt' : 'raid', x: num(e.x, 0), y: num(e.y, 0), vic: str(e.vic, 30), pl: !!e.pl, city: D.CITIES[e.city] ? e.city : null }))
     };
   }
+  K.buildPub = buildPub;
+  // the parts of the copies of other players worth keeping when a state is saved or sent without them
+  K.keepOf = S => {
+    const b = {}, c = {};
+    for (const x of S.bases) if (x.owner === 'pl' && x.intel) b[x.id] = x.intel;
+    for (const x of S.cvs) if (x.remote) c[x.id] = { loy: x.loy, rev: x.rev, sl: x.sl || null, t0: x.t0, t1: x.t1 };
+    return Object.keys(b).length || Object.keys(c).length ? { b, c } : null;
+  };
   const sigOf = d => JSON.stringify([d.n, d.pts, d.adm, d.prot, d.ah, d.news ? d.news.id : 0, d.av, d.bio, d.ach, d.days, d.bases.map(b => [b.id, b.n, b.x, b.y, b.b, b.u, b.a]), d.cvs.map(c => [c.id, c.t0, c.t1, c.u, c.c, c.rc]), d.rs, d.ev.length, d.ev.length ? d.ev[d.ev.length - 1].t : 0]);
   let lastSig = '', lastPub = 0, pubBusy = false;
   K.publish = async (S, force) => {
@@ -4677,6 +4910,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     const T = S.t, me = K.uid, mine = G.myBases(S), mineIds = new Set(mine.map(b => b.id));
     const oldB = {}; for (const b of S.bases) if (b.owner === 'pl') oldB[b.id] = b;
     const oldC = {}; for (const c of S.cvs) if (c.remote) oldC[c.id] = c;
+    // what this player learned about others (spy reports, spooked or revealed caravans), kept while the copies were away
+    if (S.plKeep) { for (const id in S.plKeep.b || {}) if (!oldB[id]) oldB[id] = { intel: S.plKeep.b[id] }; for (const id in S.plKeep.c || {}) if (!oldC[id]) oldC[id] = S.plKeep.c[id]; delete S.plKeep; }
     S.bases = S.bases.filter(b => b.owner !== 'pl');
     S.cvs = S.cvs.filter(c => !c.remote);
     const occupied = [];
@@ -4728,7 +4963,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         }
         if (gone) continue;
         const city = D.CITIES[c.city] ? c.city : null, o = oldC[id];
-        const size = Object.keys(units).reduce((a, u) => a + D.U[u].pts * units[u], 0);
+        const size = num(c.z, 0) || Object.keys(units).reduce((a, u) => a + D.U[u].pts * units[u], 0);
         let h = 7; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
         const dng = Math.max(0, Math.min(3, Math.floor(num(c.d, 1))));
         const cv = { id, remote: true, uid, mid: c.id, a: c.back ? city : null, b: c.back ? null : city, back: !!c.back, homeN: '', pts, L, spd, t0, t1, units, cargo, spies: Math.floor(units.spy || 0), dng, loy: o ? o.loy : 100, rev: o ? o.rev : 0, jx: ((h % 100) / 100 - 0.5) * 8, jy: (((h >> 8) % 100) / 100 - 0.5) * 8, tier: Math.max(1, Math.min(5, Math.ceil(size / 40))), name: pname };
@@ -4789,8 +5024,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   const nowMs = () => Date.now() + K.off;
   K.PERM = 4102444800000; // muted "for good" (year 2100)
   K.mutedUntil = uid => { const b = K.bans[uid]; const u = b ? num(b.until, 0) : 0; return u > nowMs() ? u : 0; };
-  const sentAt = [];
+  const sentBy = {};
   K.sendDM = async (S, to, txt) => {
+    const sentAt = sentBy[K.uid] || (sentBy[K.uid] = []);
     if (K.st !== 'on' || !S || !S.pname) return { ok: false, err: 'offline' };
     txt = str(txt, 400).trim();
     if (!txt) return { ok: false, err: 'empty' };
@@ -4808,7 +5044,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     return { ok: true };
   };
   // clan circular: the leader writes once, every member gets it in their own mailbox
-  let circAt = 0;
+  const circBy = {};
   K.sendCircular = async (S, txt) => {
     if (K.st !== 'on' || !S || !S.pname) return { ok: false, err: 'offline' };
     const cid = K.myClan();
@@ -4816,7 +5052,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     txt = str(txt, 400).trim();
     if (!txt) return { ok: false, err: 'empty' };
     if (K.mutedUntil(K.uid)) return { ok: false, err: 'muted' };
-    if (Date.now() - circAt < 60000) return { ok: false, err: 'slow' };
+    if (Date.now() - (circBy[K.uid] || 0) < 60000) return { ok: false, err: 'slow' };
     if (root.KSOC) txt = root.KSOC.clean(txt);
     const id = rid(), base = { from: K.uid, fn: str(S.pname, 20), txt, t: tsNow(), c: str(K.C[cid].tag, 6) };
     let n = 0;
@@ -4826,7 +5062,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     }
     const mine = Object.assign({ to: 'clan:' + cid }, base);
     try { await K.db.doc('mail/' + K.uid + '/m/' + id).set(mine); } catch (e) { handleErr(e); }
-    circAt = Date.now();
+    circBy[K.uid] = Date.now();
     if (!K.mail.some(x => x.id === id)) { K.mail.push(Object.assign({ id }, mine)); emit('mail'); }
     return { ok: true, n };
   };
@@ -5033,6 +5269,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   K.myCastle = () => { const c = K.myClan(); return c ? K.castles[c] || null : null; };
   K.perkLvl = (cs, k) => (cs ? Math.min(Math.max(0, Math.floor(num(cs.perk && cs.perk[k], 0))), Math.floor(num(cs.lvl, 0))) : 0);
   function applyPerks() { const cs = K.myCastle(); for (const k of K.PERKS) G.PERK[k] = K.perkLvl(cs, k) * 0.01; }
+  K.applyPerks = applyPerks;
   const gEnough = (store, cost) => Object.keys(cost).every(g => num(store && store[g], 0) >= cost[g]);
   const gMinus = (store, cost) => { const o = cleanG(store || {}); for (const g in cost) o[g] = Math.max(0, num(o[g], 0) - cost[g]); return cleanG(o); };
   const gAdd = (a, b) => { const o = Object.assign({}, a); for (const k in b) o[k] = (o[k] || 0) + b[k]; return o; };
@@ -5062,13 +5299,15 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   K.ccvList = () => Object.keys(K.ccvs).map(id => Object.assign({ id }, K.ccvs[id]));
   K.ccvActive = cid => K.ccvList().filter(d => d.cid === cid && (d.st === 'gather' || d.st === 'road')).sort((a, b) => num(b.t0, 0) - num(a.t0, 0))[0] || null;
   // the caravan's state worked out from its document and the clock, the same on every phone
+  // a clan caravan is a big, heavy column: it never crosses a field faster than this (minutes), so horsemen (15) can chase it down
+  K.CCV_SLOW = 18; K.CCV_FLOOR = 16;   // the castle's caravan-speed bonus can bring 18 down, but never below 16
   K.ccvState = (d, T) => {
     let units = {}, cargo = {};
     if (d.units) { units = cleanU(d.units); cargo = cleanG(d.cargo); }
     else for (const u in d.contrib || {}) { const c = d.contrib[u] || {}; units = gAdd(units, cleanU(c.u)); cargo = gAdd(cargo, cleanG(c.g)); }
     const tg = num(d.tg, 0), L = num(d.L, 0), cs = K.castles[d.cid];
     const animals = (units.mule || 0) + (units.camel || 0);
-    const spd = num(d.spd, 0) || (G.speed(units) * G.TRADE_SPD * (1 - K.perkLvl(cs, 'cvspd') * 0.01));
+    const spd = num(d.spd, 0) || Math.max(Math.max(G.speed(units) * G.TRADE_SPD, K.CCV_SLOW) * (1 - K.perkLvl(cs, 'cvspd') * 0.01), K.CCV_FLOOR);
     const t1 = num(d.t1, 0) || tg + L * spd;
     let st = d.st;
     if (st === 'gather' && T >= tg) st = animals > 0 ? 'road' : 'cancel';
@@ -5227,6 +5466,50 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     K.flush(S);
     return { ok: true, at };
   };
+
+  // ---------- game server mode: the server keeps the world and runs every action; this phone only asks
+  const NET = root.KNET;
+  if (NET) {
+    K.net = true;
+    K.CMDS = ['join', 'sendDM', 'sendCircular', 'delMsg', 'delChat', 'setBlocked', 'report', 'mute', 'unmute', 'delReport', 'createClan', 'joinClan', 'cancelReq', 'accept', 'reject', 'invite', 'cancelInvite', 'acceptInvite', 'declineInvite', 'kick', 'leave', 'setClan', 'setDip', 'declareWar', 'say', 'castleFound', 'castleUp', 'perkUp', 'convoyStart', 'ccvStart', 'ccvJoin', 'postOffer', 'cancelOffer', 'acceptOffer'];
+    const enc = x => (x && typeof x === 'object' && x.v === 2 && Array.isArray(x.bases) ? '$S'
+      : x && typeof x === 'object' && Array.isArray(x.xy) && Array.isArray(x.res) && x.id != null && x.owner ? { $b: x.id } : x);
+    for (const name of K.CMDS) K[name] = (...args) => NET.rpc('K.' + name, args.map(enc));
+    K.loadCloud = async () => (NET.welcome ? NET.welcome.S : null);
+    K.saveCloud = async () => {};
+    K.publish = async () => {};
+    K.flush = async S => { if (S) S.outbox = []; };
+    K.process = () => 0;
+    K.ccvTick = () => false;
+    K.keepDom = async () => {};
+    K.deliveries = () => [];
+    K.watchReports = () => {};
+    const feedTo = { players: 'P', clans: 'C', members: 'M', clanreq: 'Q', claninv: 'I', castle: 'castles', ccv: 'ccvs', offers: 'offers', bans: 'bans' };
+    const lists = { marches: 'marches', mail: 'mail', chat: 'chat', reports: 'reports' };
+    K.init = async function () {
+      K.st = 'wait'; emit('state');
+      clockSync();
+      const w = await NET.ready();
+      K.uid = w.uid; K.off = w.off || 0; K.synced = true;
+      K.user = { id: async () => w.uid, isOwner: async () => !!w.owner, can: async () => true };
+      NET.onFeed = (f, docs) => {
+        if (feedTo[f]) { K[feedTo[f]] = docs; K.loaded[f === 'clanreq' ? 'reqs' : f === 'claninv' ? 'invs' : f] = true; if (f === 'clans' || f === 'members' || f === 'castle') applyPerks(); emit(f === 'clanreq' ? 'reqs' : f === 'claninv' ? 'invs' : f); }
+        else if (lists[f]) { K[lists[f]] = Object.keys(docs).map(id => Object.assign({ id }, docs[id])).sort((a, b) => num(a.t, 0) - num(b.t, 0)); K.loaded[f] = true; emit(f); }
+        else if (f === 'blocks') { const d = docs.me; K.blocks = d && Array.isArray(d.u) ? d.u.map(String) : []; K.loaded.blocks = true; emit('blocks'); }
+        else if (f === 'me') { K.me = docs.me || {}; emit('state'); }
+      };
+      NET.onConn = on => { const st = on ? 'on' : 'wait'; if (K.st !== st) { K.st = st; emit('state'); } };
+      for (const f in w.feeds) NET.onFeed(f, w.feeds[f]);
+      K.loaded.hits = true;
+      K.st = NET.connected() ? 'on' : 'wait';
+      emit('state');
+      return true;
+    };
+    K.me = {};
+    K.sameIp = uid => !!(K.me && Array.isArray(K.me.ipm) && K.me.ipm.includes(uid));
+    const baseHit = K.canHit;
+    K.canHit = uid => baseHit(uid) || (K.sameIp(uid) ? 'sameip' : null);
+  }
 
   root.KON = K;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -7576,6 +7859,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   const SAVE = 'tarihKervani.save.v2', PREF = 'tarihKervani.pref.v1';
   const PACK = ['mule', 'camel'], ATK = [...D.MIL, ...D.SIEGE, 'leader', 'gov'];
   const ui = { view: 'home', sheet: null, form: {}, lang: 'tr', scale: 3, names: true, pending: false, centered: false, rtab: 'r', confirmReset: false };
+  // admin panel: a player's villages (from the public map data) and the ones picked for a gift (all by default)
+  const agVils = u => ((K && K.P && K.P[u] && K.P[u].bases) || []).filter(v => v && v.id);
+  const agSel = u => { const vils = agVils(u); if (!ui.ag || ui.ag.u !== u) ui.ag = { u, ids: vils.map(v => v.id) }; ui.ag.ids = ui.ag.ids.filter(id => vils.some(v => v.id === id)); return ui.ag.ids.slice(); };
   let S = null, lastSave = 0;
 
   const K = window.KON || null;
@@ -7763,6 +8049,75 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     S.upd = Date.now();
     try { localStorage.setItem(SAVE, JSON.stringify(S)); } catch (e) { /* storage unavailable */ }
     lastSave = now();
+    if (K && K.net) prefsSoon();
+  }
+
+  // ---------- game server: it keeps the real state; this phone shows a copy, does actions on it at once and sends them
+  const NET = window.KNET || null;
+  let lastPrefs = null, prefT = 0;
+  const PREF_KEYS = ['cur', 'chatSeen', 'clSeen', 'newsSeen', 'guideOff', 'rulesOk', 'mread', 'mark', 'mapF', 'itag', 'menuOrder', 'av', 'bio'];
+  const introOn = () => { try { return localStorage.getItem('kervan.intro') !== '0'; } catch (e) { return true; } };
+  function prefsOf(s) {
+    const o = {};
+    for (const k of PREF_KEYS) o[k] = s[k] === undefined ? null : JSON.parse(JSON.stringify(s[k]));
+    o.names = {}; for (const b of G.myBases(s)) o.names[b.id] = b.name;
+    o.reads = s.reports.filter(r => r.read).map(r => r.id); o.ids = s.reports.map(r => r.id);
+    o.news = s.news === undefined ? null : JSON.parse(JSON.stringify(s.news));
+    return o;
+  }
+  function prefsPatch() {
+    if (!lastPrefs || !S) return null;
+    const cur = prefsOf(S), base = lastPrefs, p = {};
+    for (const k of PREF_KEYS) if (JSON.stringify(cur[k]) !== JSON.stringify(base[k])) p[k] = cur[k];
+    const nm = {}; for (const id in cur.names) if (base.names[id] !== undefined && cur.names[id] !== base.names[id]) nm[id] = cur.names[id];
+    if (Object.keys(nm).length) p.names = nm;
+    const rr = cur.reads.filter(id => base.ids.includes(id) && !base.reads.includes(id)); if (rr.length) p.rread = rr;
+    const rd = base.ids.filter(id => !cur.ids.includes(id) && (cur.ids.length < 15 || cur.ids.some(x => x < id))); if (rd.length) p.rdel = rd;
+    if (ui.isOwner && JSON.stringify(cur.news) !== JSON.stringify(base.news)) p.news = cur.news;
+    return Object.keys(p).length ? p : null;
+  }
+  function prefsSend() { clearTimeout(prefT); const p = prefsPatch(); if (p && NET) { lastPrefs = prefsOf(S); NET.cmd('P.set', [p]); } return p; }
+  function prefsSoon() { clearTimeout(prefT); prefT = setTimeout(prefsSend, 350); }
+  function prefsLocal(s, p) {
+    if (!p) return;
+    for (const k of PREF_KEYS) if (p[k] !== undefined) { if (p[k] === null) delete s[k]; else s[k] = p[k]; }
+    if (p.names) for (const b of G.myBases(s)) if (p.names[b.id]) b.name = p.names[b.id];
+    if (p.rread) for (const r of s.reports) if (p.rread.includes(r.id)) r.read = true;
+    if (p.rdel) s.reports = s.reports.filter(r => !p.rdel.includes(r.id));
+    if (p.news !== undefined) s.news = p.news;
+  }
+  // a new state from the server replaces the copy (settings not sent yet are kept)
+  function applyServer(s2) {
+    if (!s2 || !Array.isArray(s2.bases)) return;
+    const pend = S && lastPrefs ? prefsSend() : null;
+    S = JSON.parse(JSON.stringify(s2));
+    lastPrefs = prefsOf(S);
+    prefsLocal(S, pend);
+    if (K && K.uid) K.sync(S);
+    G.advance(S, now());
+    try { localStorage.setItem(SAVE, JSON.stringify(S)); } catch (e) { /* storage unavailable */ }
+    if (!document.getElementById('top')) return;
+    updTop(); requestRender();
+    if (ui.sheet && LIVE[ui.sheet.type]) renderSheet();
+  }
+  const NET_G = ['upgrade', 'cancelBuild', 'speedBuild', 'recruit', 'cancelRecruit', 'buyPrem', 'exTrade', 'sendTrade', 'recallTrade', 'cancelMove', 'sendSpy', 'sendAttack', 'sendWaves', 'sendSup', 'sendSupBack', 'recallSup', 'sendShip', 'claimQuest', 'claimSide'];
+  function netHooks() {
+    if (!NET || netHooks.done) return; netHooks.done = true;
+    // battles with other players are settled by the server: this phone waits for its answer
+    G.hooks.hold = (m, s) => m.phase === 'out' && G.remoteMove(m, s);
+    let depth = 0;
+    for (const name of NET_G) {
+      const f = G[name];
+      G[name] = function (s, ...args) {
+        depth++; let r;
+        try { r = f.call(G, s, ...args); } finally { depth--; }
+        if (depth === 0 && s === S && r && r.ok !== false) NET.cmd('G.' + name, args);
+        return r;
+      };
+    }
+    NET.onState = s2 => applyServer(s2);
+    NET.onReject = r => { if (r && r.err) toast(t('err.' + r.err) || t('err.server'), 'bad'); };
+    lastPrefs = prefsOf(S);
   }
   function savePref() { try { localStorage.setItem(PREF, JSON.stringify({ lang: ui.lang })); } catch (e) { /* ignore */ } }
 
@@ -7945,7 +8300,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   function vAccount() {
     const row = (act, ic, l, sub, data) => `<button class="arow" data-act="${act}"${data || ''}>${KM.svg(ic, 'ari')}<span class="grow"><b>${esc(l)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span><i class="chev" aria-hidden="true">›</i></button>`;
     const uid = K && K.uid, rk = K && K.st !== 'none' && uid && K.P[uid] ? rankOf(uid) : 0, prem = G.isPrem(S);
-    const acc = window.KFB && window.KFB.uid ? (window.KFB.anon ? t('accGuest') : t('accGoogle')) : t('st.' + (K ? K.st : 'none'));
+    const acc = window.KFB && window.KFB.uid ? (window.KFB.anon ? t('accGuest') : window.KFB.prov === 'facebook' ? t('accFacebook') : t('accGoogle')) : t('st.' + (K ? K.st : 'none'));
     return `<section class="accv">
       <button class="acard" data-act="mgo" data-k="profile">${avOf(uid, 'lg')}<span class="grow"><b>${esc(S.pname || t('accNoName'))}${uid ? esc(tagTxt(uid)) : ''}</b><small>${fmt(G.points(S))} ${t('points')}${rk ? ' · ' + esc(t('accRank', { n: rk })) : ''} · ${esc(t('accVils', { n: G.myBases(S).length }))}</small></span><i class="chev" aria-hidden="true">›</i></button>
       <h4 class="ash">${t('accGemsH')}</h4><div class="agrp">
@@ -8339,7 +8694,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       const rel = relOf(b), me = rel === 'me', A = vilArt(b), mk = me ? null : markOf(b);
       const pts = ptsOf(b), txt = fmtc(pts), bw = 0.56 * txt.length + 0.7, by = A.y - 0.5, rr = A.r;
       const mkh = mk ? `<ellipse rx="${(rr * 1.12).toFixed(2)}" ry="${(rr * 0.66).toFixed(2)}" class="mkr" style="stroke:${mkCol(mk)}"/><g class="mkp" transform="translate(${(-rr * 0.8).toFixed(2)},${(A.y + 0.1).toFixed(2)}) scale(.6)"><path d="M0,0c-.55,0-.95.42-.95.95 0,.7.95,1.55.95,1.55s.95-.85.95-1.55C.95.42.55,0,0,0z" style="fill:${mkCol(mk)}"/><circle cy=".95" r=".32" fill="#fff"/></g>` : '';
-      items.push({ y: b.xy[1], h: `<g class="vil ${rel}${mk ? ' mk' : ''}" data-act="${me ? 'mybase' : 'ai'}" data-id="${esc(b.id)}" transform="translate(${b.xy[0]},${b.xy[1]})">${mkh}<ellipse rx="${(rr * 0.98).toFixed(2)}" ry="${(rr * 0.57).toFixed(2)}" class="own"/><circle r="${Math.max(1.6, rr * 0.85).toFixed(2)}" cy="-.3" class="hit"/>${artImg(A)}${mbanner(A.flag[0], A.flag[1], A.flag[2], A.flag[3], FL[rel])}${rel !== 'ai' ? '' : `<g class="ptb"><rect x="${(-bw / 2).toFixed(2)}" y="${by.toFixed(2)}" width="${bw.toFixed(2)}" height="1.2" rx=".3" class="lvb ${rel}"/><text x="0" y="${(by + 0.92).toFixed(2)}" class="lvn">${txt}</text></g>`}</g>` });
+      items.push({ y: b.xy[1], h: `<g class="vil ${rel}${mk ? ' mk' : ''}" data-act="${me ? 'myvil' : 'ai'}" data-id="${esc(b.id)}" transform="translate(${b.xy[0]},${b.xy[1]})">${mkh}<ellipse rx="${(rr * 0.98).toFixed(2)}" ry="${(rr * 0.57).toFixed(2)}" class="own"/><circle r="${Math.max(1.6, rr * 0.85).toFixed(2)}" cy="-.3" class="hit"/>${artImg(A)}${mbanner(A.flag[0], A.flag[1], A.flag[2], A.flag[3], FL[rel])}${rel !== 'ai' ? '' : `<g class="ptb"><rect x="${(-bw / 2).toFixed(2)}" y="${by.toFixed(2)}" width="${bw.toFixed(2)}" height="1.2" rx=".3" class="lvb ${rel}"/><text x="0" y="${(by + 0.92).toFixed(2)}" class="lvn">${txt}</text></g>`}</g>` });
     }
     items.sort((p, q) => p.y - q.y);
     g.innerHTML = items.map(i => i.h).join('');
@@ -8997,7 +9352,12 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     return best;
   }
   // update notes: every new version shows its notes once; Settings keeps the last 5
-  const CHANGELOG = [
+  // srv: true = only shown once the game runs on its own server
+  const CHANGELOG_ALL = [
+    { id: 44, d: '2026-12-24', srv: true, tr: ['Oyun artık kendi sunucusunda çalışıyor: bina, asker, kervan, saldırı ve ticaret gibi her işi sunucu hesaplıyor. Kimse kendi telefonunda oynayarak hile yapamaz. Dünya bu güncellemeyle sıfırdan başladı.', 'Giriş artık Google ya da Facebook ile. Misafir girişi kaldırıldı.', 'Aynı internet bağlantısından giren hesaplar birbirine saldıramaz, destek ya da takas gönderemez.', 'Hesap → Ayarlar\'da "Hesabımı sil" düğmesi var.'],
+      en: ['The game now runs on its own server: every building, unit, caravan, attack and trade is worked out there. Nobody can cheat by playing on their own phone. The world started again from scratch with this update.', 'Sign in with Google or Facebook. Guest play was removed.', 'Accounts that use the same internet connection cannot attack, support or trade with each other.', 'Account → Settings now has a "Delete my account" button.'] },
+    { id: 43, d: '2026-12-24', tr: ['Haritada kendi köyüne dokununca artık doğrudan içine girmiyor; köyün kaynakları ve birlikleri açılıyor. Oradan köye girebilir, köyü seçebilir, destek ya da kaynak gönderebilir, kervan seferi ve içtima meydanını açabilirsin.', 'Klan kervanları artık daha yavaş: bir kareyi en az 18 dakikada geçiyor (kale bonusuyla en az 16). Atlılar arkadan kovalayıp yetişebilir.', 'Yeni açılış ve kapak: eski harita açılır, kervan yolu çizilir, kırmızı mühür basılır. Ekrana dokununca geçilir; Ayarlar\'dan kapatılabilir.', 'Giriş ekranı yenilendi; yeni hesaplar Google ile açılır.', 'Düzeltme: fethedilen köy bazen iki oyuncuda birden görünüyordu.', 'Düzeltme: ordu yoldayken savunanın tek köyü kalırsa o köy alınamıyor (son köy kuralı).'],
+      en: ['Tapping your own village on the map no longer drops you straight in; it shows the village\'s resources and troops, with buttons to enter, select it, send support or resources, start a caravan and open the rally point.', 'Clan caravans are slower now: at least 18 minutes per field (16 with the castle bonus). Horsemen can chase them down.', 'New opening and cover: an old map unrolls, the caravan road is drawn, the red seal is pressed. Tap to skip; it can be turned off in Settings.', 'The sign-in screen is new; new accounts are opened with Google.', 'Fix: a conquered village sometimes showed up for both players.', 'Fix: if the defender is left with one village while an army is on its way, that village cannot be taken (last-village rule).'] },
     { id: 42, d: '2026-12-24', tr: ['Birim resimleri yenilendi: bütün birimler artık tam boy, gölgeli figürler (atlılar atlarıyla, koçbaşı ve mancınık kendi resimleriyle). Oyunda birim resmi olan her yerde yeni hali görünür.'],
       en: ['New unit pictures: every unit is now a full-body shaded figure (riders with their horses, rams and catapults with their own pictures). The new pictures show everywhere in the game.'] },
     { id: 41, d: '2026-12-24', tr: ['Kendi köylerin arasında destek: Menü → İçtima meydanı → "Köylerime destek gönder". Destek penceresinin üstünden askerin hangi köyden gideceğini seçebilirsin.'],
@@ -9037,6 +9397,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     { id: 22, d: '2026-12-23', tr: ['Klan diplomasisi (müttefik, saldırmazlık, düşman), Profil\'de sıralamalar ve klan arkadaşına destek askeri.', 'Kervanlar haritada yürüyen develer olarak görünür ve casussuz da yağmalanabilir.'],
       en: ['Clan diplomacy (ally, pact, enemy), rankings in Profile and support troops for clanmates.', 'Caravans show on the map as walking camels and can be raided without spying.'] }
   ];
+  const SRVMODE = !!(window.KFB_CONFIG && window.KFB_CONFIG.server);
+  const CHANGELOG = CHANGELOG_ALL.filter(e => !e.srv || SRVMODE);
   function checkUpd() {
     if (!S || ui.sheet || !CHANGELOG.length) return;
     const top = CHANGELOG[0].id;
@@ -9431,6 +9793,25 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         <div class="plist">${D.GORDER.map(g => { const m = G.trend(c, g); return `<div class="${m < 1 ? 'cheap' : m > 1 ? 'dear' : ''}">${bdg(g, g, 'sm')}<span>${esc(gn(g))}</span><b>${fmt1(G.price(S, c, g))}</b><small>${m < 1 ? t('sellsCheap') : m > 1 ? t('buysDear') : ''}</small></div>`; }).join('')}</div>
         <button class="btn pri wide" data-act="trade" data-id="${c}">${ico('camel')}${t('sendHere')}</button>`;
     },
+    // one of my own villages tapped on the map: what is there, and what I can do with it
+    myb(p) {
+      const tb = G.base(S, p.id);
+      if (!tb || tb.owner !== 'me') return `<p class="mut">${t('cvGone')}</p>`;
+      const bases = G.myBases(S), isCur = cur().id === tb.id, more = bases.length > 1;
+      const inc = pIncoming().filter(x => x.tb === tb.id && x.t1 > now()).length;
+      const home = {}; for (const u of D.UORDER) if ((tb.units[u] || 0) >= 1) home[u] = Math.floor(tb.units[u]);
+      const away = G.awayUnits(S, tb.id), nAway = Object.values(away).reduce((x, y) => x + y, 0);
+      const btn = (act, ic, label, extra, pri) => `<button class="btn${pri ? ' pri' : ''}" data-act="${act}" data-id="${esc(tb.id)}"${extra || ''}>${ico(ic)}${label}</button>`;
+      return `<div class="sh-h">${bdg('home', 'eco', 'lg')}<div><h2>${esc(baseName(tb))}${isCur ? ` <em class="ptag">${t('mybCur')}</em>` : ''}</h2><small>${Math.round(tb.xy[0])}|${Math.round(tb.xy[1])} · ${fmt(G.basePts(tb))} ${t('points')}</small></div></div>
+        ${inc ? `<p class="warnp">${ico('atk')}${t('mybInc', { n: inc })}</p>` : ''}
+        <div class="kv"><span>${t('resources')}</span>${costHTML(tb.res.map(Math.floor))}</div>
+        ${tb.loy < 100 ? `<div class="kv"><span>${t('loyalty')}</span><b>${Math.floor(tb.loy)}</b></div>` : ''}
+        <h4>${t('ovUnits')}</h4>${Object.keys(home).length ? unitList(home) : `<p class="mut sm">${t('none')}</p>`}
+        ${nAway ? `<p class="mut sm">${t('mybAway', { n: fmt(nAway) })}</p>` : ''}
+        <div class="acts">${btn('mybase', 'home', t('mybEnter'), '', true)}${isCur ? '' : btn('mybsel', 'pin', t('mybSel'))}</div>
+        <div class="acts">${more ? btn('supsend', 'def', t('supSendT')) + btn('mybgo', 'mule', t('massRes'), ' data-go="ship"') : ''}${btn('mybgo', 'camel', t('mn.trade'), ' data-go="trade"')}${btn('mybgo', 'flag', t('mn.rally'), ' data-go="rally"')}</div>
+        ${more ? `<p class="mut sm">${t('mybHint')}</p>` : `<p class="mut sm">${t('mybOne')}</p>`}`;
+    },
     ai(p) {
       const tb = G.base(S, p.id), b = cur();
       if (!tb) return '';
@@ -9578,7 +9959,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
           ${powHTML(r)}
           <h4>${t('attackers')} · ${esc(r.from)}</h4>${unitList(r.att || {}, r.attLoss)}<h4>${t('yourCaravan')}</h4>${unitList(r.mine || {}, r.mineLoss)}
           ${Object.keys(r.lootG || {}).length ? `<h4>${t('lost')}</h4>${goodsList(r.lootG)}` : ''}`;
-      } else if (r.type === 'grant') { body = `<p>${t('grantText.' + r.g, { n: fmt(r.n || 0), from: r.from })}</p><p class="mut sm">${t('grantNote')}</p>`;
+      } else if (r.type === 'grant') { body = `<p>${t('grantText.' + r.g, { n: fmt(r.n || 0), from: r.from })}</p>${r.units ? unitList(r.units) : ''}${r.vn > 1 ? `<p class="sm">${t('grantVils', { n: r.vn, v: (r.vs || []).map(esc).join(', ') + (r.vn > (r.vs || []).length ? ' …' : '') })}</p>` : ''}<p class="mut sm">${t('grantNote')}</p>`;
       } else if (r.type === 'pspy') body = `<p>${t('pspyText', { from: r.from, n: r.n })}</p>`;
       else if (r.type === 'sup' || r.type === 'supin' || r.type === 'supleft' || r.type === 'supret') body = `<p>${t('rpb.' + r.type + (r.type === 'sup' && !r.ok ? 'No' : ''), { n: r.pname || r.name || r.bname || '', from: r.from || '' })}</p>${unitList(r.units || {})}`;
       else if (r.type === 'war') body = `<p>${t('warText', { n: r.cn + (r.tag ? ' [' + r.tag + ']' : ''), by: r.from || '?' })}</p><button class="btn wide" data-act="nav" data-v="clan">${ico('flag')}${t('dipTab')}</button>`;
@@ -9631,7 +10012,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         <h4>${t('onlineStatus')}</h4><p><i class="odot ${st}"></i> ${t('st.' + st)}</p>
         ${S.pname ? `<div class="kv"><span>${t('pnameL')}</span><b>${esc(S.pname)}</b></div><button class="btn wide" data-act="pname">${t('renameP')}</button>` : ''}
         ${on.length ? `<h4>${t('onlineNowN', { n: on.length })}</h4><div class="list">${on.map(u => `<button class="li" data-act="player" data-u="${esc(u)}">${onDot(u)}<span class="grow"><b>${esc(K.nameOf(u))}${esc(tagTxt(u))}</b></span><b>${fmt(K.P[u].pts || 0)}</b></button>`).join('')}</div>` : ''}
-        ${window.KFB && window.KFB.uid ? `<h4>${t('account')}</h4><div class="kv"><span>${window.KFB.anon ? t('accGuest') : t('accGoogle')}</span><b>${esc(window.KFB.email || '')}</b></div>
+        ${window.KFB && window.KFB.uid ? `<h4>${t('account')}</h4><div class="kv"><span>${window.KFB.anon ? t('accGuest') : window.KFB.prov === 'facebook' ? t('accFacebook') : t('accGoogle')}</span><b>${esc(window.KFB.email || '')}</b></div>
           ${window.KFB.anon ? `<p class="mut sm">${t('accGuestNote')}</p><button class="btn pri wide" data-act="fblink">${t('accLink')}</button>` : ''}
           <div class="kv"><span>${t('accId')}</span><b class="uid">${esc(window.KFB.uid)}</b></div><button class="btn wide" data-act="fbcopy">${t('accCopy')}</button>
           <button class="btn wide" data-act="fbout">${t('accOut')}</button>` : ''}
@@ -9835,11 +10216,13 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       return `<div class="sh-h">${ico('gear', 'big')}<div><h2>${t('settings')}</h2></div></div>
         <h4>${t('language')}</h4><div class="langs">${L.LANGS.map(x => `<button class="btn${x.c === ui.lang ? ' pri' : ''}" data-act="lang" data-c="${x.c}" ${x.on ? '' : 'aria-disabled="true"'}>${esc(x.n)}${x.on ? '' : ` <small>${t('soon')}</small>`}</button>`).join('')}</div>
         ${latestNews() ? `<h4>${t('newsT')}</h4><button class="btn wide" data-act="news">${ico('scroll')}${esc(String(latestNews().title || t('newsT')))}</button>` : ''}
+        <h4>${t('introSet')}</h4><button class="btn wide" data-act="introset">${ico('scroll')}${t('introSet')}: <b>${introOn() ? t('introOn') : t('introOff')}</b></button>
         <h4>${t('guideSet')}</h4><button class="btn wide" data-act="guideset">${ico('target')}${t('guideSet')}: <b>${S.guideOff ? t('guideOffL') : t('guideOn')}</b></button>
         <h4>${t('help')}</h4><button class="btn wide" data-act="updates">${ico('up')}${t('updsT')}</button><button class="btn wide" data-act="book">${ico('book')}${t('howTo')} · ${t('bookT')}</button><button class="btn wide" data-act="bug">${ico('warn')}${t('bugT')}</button>
         <button class="btn wide" data-act="shop">${ico('mkt')}${t('shop')}</button>
         ${ui.isOwner ? `<h4>${t('admin')}</h4><button class="btn wide" data-act="admin">${ico('gear')}${t('adminOpen')}</button>` : ''}
         <h4>${t('newGame')}</h4>${ui.confirmReset ? `<p class="warnp">${t('resetSure')}</p><div class="acts"><button class="btn" data-act="reset0">${t('cancel')}</button><button class="btn danger" data-act="reset2">${t('resetYes')}</button></div>` : `<button class="btn wide" data-act="reset">${t('resetGame')}</button>`}
+        ${K && K.net && window.KFB && window.KFB.uid ? `<h4>${t('accDel')}</h4>${ui.confirmDel ? `<div class="warnbox"><p class="sm">${t('accDelQ')}</p><button class="btn danger wide" data-act="accdel2">${t('accDelYes')}</button><button class="btn wide" data-act="accdel0">${t('cancel')}</button></div>` : `<button class="btn wide danger" data-act="accdel">${t('accDel')}</button>`}` : ''}
         <p class="mut sm">${t('version')}</p>`;
     },
     cvlist() {
@@ -9908,11 +10291,22 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     },
     adminp(p) {
       const all = p.u === '*', name = all ? t('adminAll') : K.nameOf(p.u);
-      const G2 = [['max', 'up', 'aMax'], ['res', 'r1', 'aRes'], ['army', 'atk', 'aArmy'], ['queue', 'clock', 'aQueue'], ['prot', 'def', 'aProtO']];
+      const G2 = [['max', 'up', 'aMax'], ['res', 'r1', 'aRes'], ['queue', 'clock', 'aQueue'], ['prot', 'def', 'aProtO']];
+      const GU = [['army', 'atk', 'aArmy'], ['udef', 'def', 'aUdef'], ['uoff', 'atk', 'aUoff'], ['uspy', 'spy', 'aUspy'], ['ugov', 'gov', 'aUgov'], ['ulead', 'leader', 'aUlead'], ['upack', 'mule', 'aUpack']];
+      const uline = g => Object.keys(G.GRANT_U[g]).map(u => fmt(G.GRANT_U[g][u]) + ' ' + un(u)).join(', ');
+      const sw = (on, act, extra, title, sub) => `<button class="mfs${on ? ' on' : ''}" data-act="${act}" ${extra} aria-pressed="${on}"><span class="grow"><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}</span><i class="tg"></i></button>`;
+      let vb;
+      if (all) { const m = ui.agM === 'cur' ? 'cur' : 'all'; vb = `<div class="list">${['all', 'cur'].map(k => sw(m === k, 'agm', `data-m="${k}"`, t('agM.' + k), t('agMH.' + k))).join('')}</div>`; }
+      else {
+        const vils = agVils(p.u), sel = agSel(p.u);
+        vb = vils.length ? `<div class="list">${vils.length > 1 ? sw(sel.length === vils.length, 'agva', '', t('agAllV'), t('agPicked', { n: sel.length, m: vils.length })) : ''}${vils.map(v => sw(sel.includes(v.id), 'agv', `data-id="${esc(v.id)}"`, esc(v.n || '?'), `${v.x}|${v.y} · ${fmt(v.pts || 0)} ${t('points')}`)).join('')}</div>` : `<p class="mut sm">${t('agNoVils')}</p>`;
+      }
       return `<div class="sh-h"><span class="bdg lg c-mil">${ico('gear')}</span><div><h2>${esc(name)}</h2><small>${t('admin')}</small></div></div>
         <p class="mut sm">${t('grantHow')}</p>
+        <h4>${t('agVils')}</h4>${vb}
         <h4>${t('gems')}</h4><div class="acts">${[500, 1000, 5000].map(n => `<button class="btn" data-act="ag" data-u="${esc(p.u)}" data-g="gems" data-n="${n}">${ico('gem')}+${fmt(n)}</button>`).join('')}</div>
-        <div class="list">${G2.map(([g, i, k]) => `<button class="li" data-act="ag" data-u="${esc(p.u)}" data-g="${g}">${ico(i)}<span class="grow"><b>${t(k)}</b><small>${t(k + 'D')}</small></span></button>`).join('')}</div>
+        <div class="list">${G2.map(([g, i, k]) => `<button class="li" data-act="ag" data-u="${esc(p.u)}" data-g="${g}">${ico(i)}<span class="grow"><b>${t(k)}</b><small>${t((k === 'aMax' ? 'aMaxO' : k) + 'D')}</small></span></button>`).join('')}</div>
+        <h4>${t('aUnitsH')}</h4><div class="list">${GU.map(([g, i, k]) => `<button class="li" data-act="ag" data-u="${esc(p.u)}" data-g="${g}">${ico(i)}<span class="grow"><b>${t(k)}</b><small>${g === 'army' ? t('aArmyD') : esc(t('aUeach', { u: uline(g) }))}</small></span></button>`).join('')}</div>
         <button class="btn wide" data-act="admin">${t('back')}</button>`;
     },
     gems() {
@@ -9994,7 +10388,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         <p class="mut sm">${t('renHint')}</p>`;
     },
     book(p) {
-      const B = (window.KBOOK && (window.KBOOK[ui.lang] || window.KBOOK.tr)) || [];
+      const B = ((window.KBOOK && (window.KBOOK[ui.lang] || window.KBOOK.tr)) || []).filter(c => !c.srv || SRVMODE);
       const fx = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
       if (p.ch == null || !B[p.ch]) return `<div class="sh-h">${bdg('book', 'trade', 'lg')}<div><h2>${t('bookT')}</h2><small>${t('bookSub')}</small></div></div>
         <div class="list bookl">${B.map((c, i) => `<button class="li" data-act="bookch" data-i="${i}">${bdg(c.ic, i < 6 ? 'trade' : 'infra', 'sm')}<span class="grow"><b>${i + 1}. ${esc(c.t)}</b><small>${esc(c.s)}</small></span></button>`).join('')}</div>`;
@@ -10439,6 +10833,16 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'city': openSheet('city', { id: d.id }); break;
       case 'ai': openSheet('ai', { id: d.id }); break;
       case 'mybase': S.cur = d.id; ui.view = 'home'; closeSheet(); render(); break;
+      case 'myvil': if (G.base(S, d.id) && G.base(S, d.id).owner === 'me') openSheet('myb', { id: d.id }); break;
+      case 'mybsel': if (G.base(S, d.id) && G.base(S, d.id).owner === 'me') { S.cur = d.id; save(); renderTop(); renderSheet(); requestRender(); toast(t('mybSelDone', { n: baseName(G.base(S, d.id)) }), 'ok'); } break;
+      case 'mybgo': {
+        const tb = G.base(S, d.id); if (!tb || tb.owner !== 'me') break;
+        if (d.go === 'ship') { ui.massTab = 'res'; ui.form.ms_to = tb.id; openSheet('mass'); break; }
+        // a caravan or the rally point work from the current village: this one becomes current first
+        S.cur = tb.id; save(); renderTop(); requestRender();
+        if (d.go === 'rally') openSheet('rally'); else if (d.go === 'trade') act('trade', { dataset: {}, getAttribute: () => null });
+        break;
+      }
       case 'ovu': ui.ovU = ui.ovU === d.u ? null : d.u; renderSheet(); break;
       case 'uinfo': openSheet('uinfo', { u: d.u }); break;
       case 'cv': openSheet('cv', { id: cvid(d.id) }); break;
@@ -10580,17 +10984,29 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       }
       case 'simmode': ui.form.sim_mode = d.m; renderSheet(); break;
       case 'shop': openSheet('shop'); break;
-      case 'adminp': if (ui.isOwner) openSheet('adminp', { u: d.u }); break;
+      case 'adminp': if (ui.isOwner) { ui.ag = null; openSheet('adminp', { u: d.u }); } break;
+      case 'agv': { const sh = ui.sheet; if (!sh || !sh.u) break; const sel = agSel(sh.u), i = sel.indexOf(d.id); if (i >= 0) sel.splice(i, 1); else sel.push(d.id); ui.ag.ids = sel; renderSheet(); break; }
+      case 'agva': { const sh = ui.sheet; if (!sh || !sh.u) break; const vils = agVils(sh.u); ui.ag = { u: sh.u, ids: agSel(sh.u).length === vils.length ? [] : vils.map(v => v.id) }; renderSheet(); break; }
+      case 'agm': ui.agM = d.m === 'cur' ? 'cur' : 'all'; renderSheet(); break;
       case 'ag': {
         if (!ui.isOwner || !K || K.st !== 'on') { toast(t('err.offline'), 'bad'); break; }
+        // village gifts go to the villages picked in the sheet; gems and protection belong to the account
+        let v = null, nv = 0;
+        if (['max', 'res', 'queue'].includes(d.g) || G.GRANT_U[d.g]) {
+          if (d.u === '*') v = ui.agM === 'cur' ? 'cur' : '*';
+          else { const vils = agVils(d.u), ids = agSel(d.u); if (!ids.length) { toast(t('agNone'), 'bad'); break; } v = ids.length === vils.length ? '*' : ids; nv = ids.length; }
+        }
+        const who = d.u === '*' ? t('adminAll') : K.nameOf(d.u), msg = nv ? t('grantSentV', { n: who, v: nv }) : t('grantSent', { n: who });
+        if (K.net) { NET.rpc('A.grant', [d.g, +d.n || 0, d.u, v]).then(r => toast(r.ok ? msg : t('err.' + (r.err || 'net')), r.ok ? 'ok' : 'bad')); break; }
         const us = d.u === '*' ? Object.keys(K.P).filter(u => u !== K.uid) : [d.u];
-        for (const u of us) (S.outbox = S.outbox || []).push({ type: 'hit', to: u, at: now(), k: 'grant', g: d.g, n: +d.n || 0, from: cur().id });
+        for (const u of us) (S.outbox = S.outbox || []).push({ type: 'hit', to: u, at: now(), k: 'grant', g: d.g, n: +d.n || 0, v, from: cur().id });
         K.flush(S); save();
-        toast(t('grantSent', { n: d.u === '*' ? t('adminAll') : K.nameOf(d.u) }), 'ok'); break;
+        toast(msg, 'ok'); break;
       }
       case 'admin': if (ui.isOwner) openSheet('admin'); break;
       case 'amax': case 'ares': case 'agems': case 'aarmy': case 'aqueue': case 'aprot': {
         if (!ui.isOwner) break;
+        if (K && K.net) { NET.rpc('A.self', [a]).then(r => toast(r.ok ? t('aDone') : t('err.' + (r.err || 'net')), r.ok ? 'ok' : 'bad')); break; }
         const b = cur(); S.admin = true;
         if (a === 'amax') { for (const k of D.BORDER) b.b[k] = D.B[k].max; b.bq = []; }
         else if (a === 'ares') { const cap = G.cap(b); b.res = [cap, cap, cap]; for (const g of D.GORDER) b.goods[g] = Math.floor(cap / D.GORDER.length); }
@@ -10631,6 +11047,20 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'online': openSheet('online'); break;
       case 'fblink': if (window.KFB) window.KFB.link().then(() => { toast(t('accLinked'), 'ok'); renderSheet(); }).catch(e => toast(e && e.code === 'auth/credential-already-in-use' ? t('accInUse') : t('err.net'), 'bad')); break;
       case 'fbcopy': if (window.KFB && navigator.clipboard) navigator.clipboard.writeText(window.KFB.uid).then(() => toast(t('accCopied'), 'ok'), () => toast(window.KFB.uid, '')); break;
+      case 'introset': { const on = !introOn(); try { localStorage.setItem('kervan.intro', on ? '1' : '0'); } catch (e) { /* storage unavailable */ } renderSheet(); toast(t('introSet') + ': ' + (on ? t('introOn') : t('introOff')), 'ok'); break; }
+      case 'accdel': ui.confirmDel = true; renderSheet(); break;
+      case 'accdel0': ui.confirmDel = false; renderSheet(); break;
+      case 'accdel2': {
+        ui.confirmDel = false;
+        if (!(K && K.net)) break;
+        NET.rpc('S.delete', []).then(r => {
+          if (!r.ok) { toast(t('err.' + (r.err || 'net')), 'bad'); return; }
+          try { localStorage.removeItem(SAVE); } catch (e) { /* ignore */ }
+          toast(t('accDeleted'), 'ok');
+          setTimeout(() => { if (window.KFB && window.KFB.deleteUser) window.KFB.deleteUser(); else location.reload(); }, 900);
+        });
+        break;
+      }
       case 'fbout': if (window.KFB) { save(); if (K) K.saveCloud(S); setTimeout(() => window.KFB.signOut(), 400); } break;
       case 'player': openSheet('player', { u: d.u }); break;
       case 'goto': closeSheet(); ui.view = 'map'; render(); setTimeout(() => centerOn([+d.x, +d.y], Math.max(ui.mz.s, 1.8)), 30); break;
@@ -10678,7 +11108,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'bookch': { ui.sheet.ch = d.i === '' ? null : +d.i; renderSheet(); const pn = $('#sheet .panel'); if (pn) pn.scrollTop = 0; break; }
       case 'reset': ui.confirmReset = true; renderSheet(); break;
       case 'reset0': ui.confirmReset = false; renderSheet(); break;
-      case 'reset2': { ui.confirmReset = false; const keep = { pname: S.pname, chatSeen: S.chatSeen }; S = G.newGame(now(), K && K.uid ? { xy: K.findSpot(null, null) } : {}); if (keep.pname) { S.pname = keep.pname; S.prot = now() + K.PROT; } S.chatSeen = keep.chatSeen; if (K && K.uid) { K.sync(S); K.publish(S, true); } } ui.form = {}; ui.view = 'home'; ui.centered = false; save(); closeSheet(); render(); setTimeout(() => openSheet('help'), 250); break;
+      case 'reset2': if (K && K.net) { ui.confirmReset = false; NET.rpc('S.reset', []).then(r => { if (!r.ok) { toast(t('err.' + (r.err || 'net')), 'bad'); return; } ui.form = {}; ui.view = 'home'; ui.centered = false; closeSheet(); render(); setTimeout(() => openSheet('help'), 250); }); break; } else { ui.confirmReset = false; const keep = { pname: S.pname, chatSeen: S.chatSeen }; S = G.newGame(now(), K && K.uid ? { xy: K.findSpot(null, null) } : {}); if (keep.pname) { S.pname = keep.pname; S.prot = now() + K.PROT; } S.chatSeen = keep.chatSeen; if (K && K.uid) { K.sync(S); K.publish(S, true); } } ui.form = {}; ui.view = 'home'; ui.centered = false; save(); closeSheet(); render(); setTimeout(() => openSheet('help'), 250); break;
       case 'switch': S.cur = d.id; closeSheet(); ui.centered = false; render(); break;
       case 'gear': ui.confirmReset = false; openSheet('settings'); break;
       case 'bases': ui.renId = null; delete ui.form.ren_name; openSheet('bases'); break;
@@ -10765,7 +11195,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     const go = x => { if (!begun) { begun = true; begin(data, x); } };
     const timer = setTimeout(() => go(st), window.KFB ? 600000 : 9000);
     G.hooks.canHit = K.canHit;
-    G.hooks.canSup = uid => K.st === 'on' && K.rel(uid) === 'clan';
+    G.hooks.canSup = uid => K.st === 'on' && K.rel(uid) === 'clan' && !(K.sameIp && K.sameIp(uid));
+    if (K.net) G.hooks.hold = (m, s) => m.phase === 'out' && G.remoteMove(m, s);
     K.onChange = what => {
       if (what === 'chat' && ui.view === 'clan' && ui.ctab === 'c') updChat();
       if (what === 'state' && begun) updTop();
@@ -10779,12 +11210,13 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     K.init().then(async ok => {
       if (!ok) { clearTimeout(timer); go(st); return; }
       const cloud = await K.loadCloud();
-      const newer = cloud && cloud.v === 2 && cloud.bases && (!st || (cloud.upd || 0) > (st.upd || 0) + 2000);
+      const newer = cloud && cloud.v === 2 && cloud.bases && (K.net || !st || (cloud.upd || 0) > (st.upd || 0) + 2000);
       if (!begun) {
         await new Promise(r => { const t0 = Date.now(); const w = () => (K.loaded.hits && K.loaded.players) || Date.now() - t0 > 3000 ? r() : setTimeout(w, 100); w(); });
         clearTimeout(timer); go(newer ? cloud : st);
       } else if (newer) {
-        S = cloud; G.advance(S, now()); K.sync(S); save(); render(); toast(t('cloudLoaded'), 'ok');
+        if (K.net) { netHooks(); applyServer(cloud); }
+        else { S = cloud; G.advance(S, now()); K.sync(S); save(); render(); toast(t('cloudLoaded'), 'ok'); }
       }
     });
   }
@@ -10815,6 +11247,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         if (gain.some(x => x >= 1) || built.length || Object.keys(trained).length || full.length || nrep) away = { dt, gain, built, trained, full: full.map(b => b.id), nrep };
       }
     } else { S = G.newGame(now(), K && K.uid && K.loaded.players ? { xy: K.findSpot(null, null) } : {}); fresh = true; if (K && K.uid) K.sync(S); }
+    if (K && K.net) { netHooks(); if (NET.welcome && NET.welcome.fresh) fresh = true; }
     buildTop();
     render();
     if (K && K.user && typeof K.user.isOwner === 'function') K.user.isOwner().then(v => { ui.isOwner = !!v; if (ui.isOwner && K.watchReports) K.watchReports(); }).catch(() => {});
@@ -10872,13 +11305,15 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
 /* Kervan Savaşları — Firebase connection for the stand-alone web version.
    It gives the game the same small database / user interface it uses inside Claude, backed by Firestore and Firebase Auth. */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js';
-import { getAuth, onAuthStateChanged, signInAnonymously, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, linkWithPopup, signOut } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
+import { getAuth, onAuthStateChanged, GoogleAuthProvider, FacebookAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, reauthenticateWithPopup, signOut } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
 import { initializeFirestore, collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, onSnapshot, query, where, orderBy, limit } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
 
 const CFG = window.KFB_CONFIG;
 const app = initializeApp(CFG.firebase);
 const auth = getAuth(app);
-const fs = initializeFirestore(app, { ignoreUndefinedProperties: true });
+// with the game server (Cloudflare) the world lives there; the old shared database is only used without one
+const SRV = CFG.server || '';
+const fs = SRV ? null : initializeFirestore(app, { ignoreUndefinedProperties: true });
 
 // ---- errors in the shape the game expects
 const mapE = e => ({ code: e && e.code === 'permission-denied' ? 'denied' : e && e.code === 'not-found' ? 'not_found' : e && e.code === 'resource-exhausted' ? 'resource_exhausted' : e && e.code === 'invalid-argument' ? 'invalid_argument' : 'unavailable', message: (e && e.message) || '' });
@@ -10920,138 +11355,164 @@ const db = { doc: docRef, collection: colRef };
 // ---- sign-in screen
 const TR = (navigator.language || 'en').slice(0, 2).toLowerCase() === 'tr';
 const T = TR ? {
-  t1: 'KERVAN', t2: 'SAVAŞLARI', sub: 'Arkadaşlarınla aynı haritada kervan kur, ticaret yap, savaş.', google: 'Google ile giriş yap', guest: 'Misafir olarak oyna',
-  note: 'Google ile girersen ilerlemen her cihazda seninle olur. Misafir girişinde ilerleme bu tarayıcıda kalır; sonra Google hesabına bağlayabilirsin.', wait: 'Giriş yapılıyor…', err: 'Giriş olmadı, tekrar dene.', or: 'ya da', ver: 'TEST SÜRÜMÜ'
+  t1: 'KERVAN', t2: 'SAVAŞLARI', sub: 'Arkadaşlarınla aynı haritada kervan kur, ticaret yap, savaş.', google: 'Google ile giriş yap', facebook: 'Facebook ile giriş yap',
+  note: 'Hesabınla girersin, ilerlemen her cihazda seninle olur.', wait: 'Giriş yapılıyor…', err: 'Giriş olmadı, tekrar dene.', errOther: 'Bu e-posta başka bir yolla kayıtlı. Önce o yolla gir.', errSrv: 'Oyun sunucusu girişini kabul etmedi. Çıkış yapıp tekrar dene.', or: 'ya da', ver: 'TEST SÜRÜMÜ', privacy: 'Gizlilik'
 } : {
-  t1: 'CARAVAN', t2: 'WARS', sub: 'Build caravans, trade and fight on the same map as your friends.', google: 'Sign in with Google', guest: 'Play as guest',
-  note: 'Sign in with Google to keep your progress on every device. As a guest, progress stays in this browser; you can link Google later.', wait: 'Signing in…', err: 'Sign-in failed, try again.', or: 'or', ver: 'TEST VERSION'
+  t1: 'CARAVAN', t2: 'WARS', sub: 'Build caravans, trade and fight on the same map as your friends.', google: 'Sign in with Google', facebook: 'Sign in with Facebook',
+  note: 'Sign in with your account and your progress follows you to every device.', wait: 'Signing in…', err: 'Sign-in failed, try again.', errOther: 'This e-mail is registered another way. Sign in that way first.', errSrv: 'The game server did not accept your sign-in. Sign out and try again.', or: 'or', ver: 'TEST VERSION', privacy: 'Privacy'
 };
 const GICON = '<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
-const UICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="currentColor"/></svg>';
+const FICON = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fff"/><path fill="#1877f2" d="M13.4 24v-8.4h2.8l.45-3.3H13.4v-2.1c0-.95.27-1.6 1.63-1.6h1.73V5.66A23 23 0 0 0 14.24 5.5c-2.5 0-4.2 1.52-4.2 4.32v2.48H7.2v3.3h2.84V24z"/></svg>';
 
-function loginScene() {
+// ---- opening: an old map unrolls, the caravan road is inked in, the red seal is pressed (the chosen intro, 24 Dec 2026)
+const INTRO_KEY = 'kervan.intro';
+const introOn = () => { try { return localStorage.getItem(INTRO_KEY) !== '0'; } catch (e) { return true; } };
+const BODY = 'M8 27 C9 19 15 12 22 12 C28 12 31 18 34 20 C37 21.5 40 20 42 16 C44 11 46 7 50 6.5 L55 7.5 C57 8 57 10.5 55 10.8 L51.5 11.2 C49.5 13 47.5 18 46.5 22 C45.5 26 43.5 30 39 31 C32 32.5 20 32.5 13 31 C10 30.5 8 29.5 8 27 Z';
+const PLACES = [['Kuzgun Limanı', 72, 118], ['Bozkır', 206, 64], ['Mermer Kıyı', 60, 214], ['Tuz Yolu', 150, 262], ['İpek Diyarı', 292, 148], ['Baharat Kıyısı', 232, 322]];
+const ROUTE = 'M60 214 C92 242 116 268 150 262 C196 254 204 214 236 196 C260 182 272 160 292 148';
+const placeName = n => {
+  if (TR || !window.KD) return n;
+  const all = [...Object.values(window.KD.REGIONS || {}), ...Object.values(window.KD.CITIES || {})];
+  const x = all.find(v => v && v.n && v.n.tr === n);
+  return x ? x.n.en : n;
+};
+function mapSVG() {
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  let stars = '';
-  for (let i = 0; i < 90; i++) {
-    const x = (rnd() * 1200).toFixed(0), y = (rnd() * 330).toFixed(0), r = (0.4 + rnd() * 1.1).toFixed(2), o = (0.35 + rnd() * 0.6).toFixed(2);
-    stars += `<circle cx="${x}" cy="${y}" r="${r}" opacity="${o}"${i % 4 === 0 ? ` class="tw" style="animation-delay:-${(rnd() * 4).toFixed(1)}s"` : ''}/>`;
-  }
-  const leg = (x, cls, d) => `<g transform="translate(${x} 29)"><path class="lg ${cls}" style="animation-delay:${d}s" d="M0 0 L-.6 10.5 L.4 20"/></g>`;
-  const camel = (x, kind, d) => {
-    let top = '';
-    if (kind === 'rider') top = '<path d="M18.6 13 C19 8.5 20.3 5.6 22.2 4.6 C24.2 5.6 25.2 8.5 25.6 13 Z"/><circle cx="22.2" cy="2" r="2.5"/><path d="M20.4 1.2 C21 -1.6 23.6 -1.6 24.2 1.2 Z"/><path d="M26.5 -9 L24.6 14" stroke-width=".9" fill="none" class="st"/><path d="M24.5 12 L26.6 18.5" stroke-width="1.6" fill="none" class="st"/>';
-    else if (kind === 'load') top = '<rect x="14.5" y="7.5" width="15.5" height="6.5" rx="2.2"/><ellipse cx="22" cy="6.6" rx="5.6" ry="3.1"/><ellipse cx="15.2" cy="17" rx="3" ry="4.2"/><ellipse cx="29.4" cy="16.4" rx="2.6" ry="3.8"/>';
-    else top = '<path d="M15.5 12.5 C16.5 6 27.5 6 28.5 12.5 Z"/><path d="M17 9.5 L13 4 M27 9.5 L31 4" stroke-width="1" fill="none" class="st"/><path d="M12 4.2 C16 2 28 2 32 4.2 L31 6 C27 4.6 17 4.6 13 6 Z"/>';
-    return `<g transform="translate(${x} 0)"><g class="bob" style="animation-delay:${d}s">
-      <path d="M8 27 C9 19 15 12 22 12 C28 12 31 18 34 20 C37 21.5 40 20 42 16 C44 11 46 7 50 6.5 L55 7.5 C57 8 57 10.5 55 10.8 L51.5 11.2 C49.5 13 47.5 18 46.5 22 C45.5 26 43.5 30 39 31 C32 32.5 20 32.5 13 31 C10 30.5 8 29.5 8 27 Z"/>
-      <path d="M8.6 24 C6.4 26 5.8 29 6.2 32.5" stroke-width="1.3" fill="none" class="st"/>${top}</g>
-      ${leg(13.5, 'a', d)}${leg(17.5, 'b', d)}${leg(37.5, 'b', d)}${leg(41.5, 'a', d)}</g>`;
-  };
-  const kinds = ['rider', 'load', 'load', 'rider', 'load'];
-  let cv = '', ropes = '';
-  kinds.forEach((k, i) => {
-    const x = -i * 64;
-    cv += camel(x, k, -(i * 0.37).toFixed(2));
-    if (i > 0) ropes += `<path d="M${x + 55} 9.5 Q ${x + 60} 18 ${x + 64 + 8.5} 24"/>`;
-  });
-  const man = `<g transform="translate(76 0)"><g class="bob" style="animation-delay:-.2s"><circle cx="0" cy="22" r="2.6"/><path d="M-2.6 21.4 C-2 18.6 2 18.6 2.6 21.4 Z"/><path d="M-3.4 25 C-1.8 24 1.8 24 3.4 25 L5.2 41 L-5.2 41 Z"/><path d="M5.5 15 L6.8 49" stroke-width="1.1" fill="none" class="st"/><path d="M-3 28 L-8 30" stroke-width="1.6" fill="none" class="st"/></g>
-    ${'<g transform="translate(-1.6 40)"><path class="lg a" style="animation-delay:-.2s" d="M0 0 L0 9"/></g><g transform="translate(1.6 40)"><path class="lg b" style="animation-delay:-.2s" d="M0 0 L0 9"/></g>'}</g>`;
-  const city = `<g class="city">
-    <rect x="606" y="470" width="188" height="30"/>
-    ${[606, 622, 638, 654, 670, 686, 702, 718, 734, 750, 766, 782].map(x => `<rect x="${x}" y="465" width="8" height="6"/>`).join('')}
-    <rect x="612" y="452" width="22" height="22"/><rect x="770" y="448" width="24" height="26"/>
-    <path d="M672 470 L672 438 L728 438 L728 470 Z"/><path d="M676 440 C676 405 724 405 724 440 Z"/><path d="M700 404 L700 393" stroke-width="2" class="st"/><circle cx="700" cy="391" r="2.2"/>
-    <path d="M736 470 L736 450 L762 450 L762 470 Z"/><path d="M738 452 C738 436 760 436 760 452 Z"/>
-    <path d="M640 470 L640 455 L662 455 L662 470 Z"/><path d="M642 457 C642 443 660 443 660 457 Z"/>
-    <rect x="662" y="402" width="6" height="68"/><rect x="660" y="414" width="10" height="3"/><path d="M662 402 L665 386 L668 402 Z"/>
-    <rect x="732" y="408" width="6" height="62"/><rect x="730" y="420" width="10" height="3"/><path d="M732 408 L735 392 L738 408 Z"/>
-  </g>`;
-  return `<svg class="fbl-bg" viewBox="0 0 1200 860" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <defs>
-    <linearGradient id="fbSky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#070b24"/><stop offset=".3" stop-color="#1d1846"/><stop offset=".46" stop-color="#4b2457"/>
-      <stop offset=".54" stop-color="#93385a"/><stop offset=".6" stop-color="#d35f43"/><stop offset=".64" stop-color="#f39b4f"/><stop offset=".7" stop-color="#f7c46d"/>
-    </linearGradient>
-    <radialGradient id="fbGlow" cx="510" cy="470" r="340" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ffe3a0" stop-opacity=".95"/><stop offset=".18" stop-color="#ffb35e" stop-opacity=".55"/><stop offset=".5" stop-color="#ff7a45" stop-opacity=".18"/><stop offset="1" stop-color="#ff7a45" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="fbSun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4c8"/><stop offset="1" stop-color="#ffb04f"/></linearGradient>
-    <linearGradient id="fbD1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9824e"/><stop offset="1" stop-color="#8e3d35"/></linearGradient>
-    <linearGradient id="fbD2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c3530"/><stop offset=".5" stop-color="#4f2129"/><stop offset="1" stop-color="#2d1220"/></linearGradient>
-    <linearGradient id="fbD3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1120"/><stop offset="1" stop-color="#0e0712"/></linearGradient>
+  const mt = [[136, 140], [154, 132], [172, 142], [190, 128], [208, 138], [226, 130], [162, 156], [198, 152]].map(([x, y]) => `<path d="M${x - 11} ${y + 9} L${x} ${y - 9} L${x + 11} ${y + 9}" fill="#e9d3a0" stroke="#4a3020" stroke-width="1.3" stroke-linejoin="round"/><path d="M${x} ${y - 9} L${x + 4} ${y + 9} M${x + 2} ${y - 5} L${x + 7} ${y + 9}" stroke="#4a3020" stroke-width=".6" opacity=".7"/>`).join('');
+  const trees = [[46, 276], [58, 284], [72, 272], [84, 288], [98, 276], [64, 298], [90, 302], [110, 290]].map(([x, y]) => `<path d="M${x} ${y + 6} L${x} ${y + 1}" stroke="#4a3020" stroke-width=".9"/><circle cx="${x}" cy="${y - 1}" r="4" fill="#9aa77a" stroke="#4a3020" stroke-width=".9"/>`).join('');
+  let dots = ''; for (let i = 0; i < 70; i++) dots += `<circle cx="${(180 + rnd() * 110).toFixed(1)}" cy="${(220 + rnd() * 70).toFixed(1)}" r=".7"/>`;
+  const waves = [[24, 40], [60, 24], [30, 84], [96, 30], [300, 300], [320, 340], [286, 344], [330, 276]].map(([x, y]) => `<path d="M${x} ${y} q3 -3 6 0 t6 0" fill="none" stroke="#4a6a6a" stroke-width=".9"/>`).join('');
+  const places = PLACES.map(([n, x, y], i) => `<g class="i2-pl" style="animation-delay:${(0.9 + i * 0.12).toFixed(2)}s"><circle cx="${x}" cy="${y}" r="5" fill="#f4e4bd" stroke="#4a2a14" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="2" fill="#7a2318"/><text x="${x + (x > 220 ? -8 : 8)}" y="${y + (n === 'Tuz Yolu' || n === 'İpek Diyarı' ? 17 : -7)}" text-anchor="${x > 220 ? 'end' : 'start'}" font-family="Alegreya,Georgia,serif" font-style="italic" font-size="11" fill="#3b2412">${placeName(n)}</text></g>`).join('');
+  const star = (r1, r2, n) => { let d = ''; for (let i = 0; i < n * 2; i++) { const r = i % 2 ? r2 : r1, a = i * Math.PI / n - Math.PI / 2; d += (i ? 'L' : 'M') + (Math.cos(a) * r).toFixed(1) + ' ' + (Math.sin(a) * r).toFixed(1); } return d + 'Z'; };
+  return `<defs>
+    <linearGradient id="i2pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e7c2"/><stop offset=".6" stop-color="#ebd3a1"/><stop offset="1" stop-color="#dcbf86"/></linearGradient>
+    <radialGradient id="i2pv" cx=".5" cy=".5" r=".72"><stop offset=".55" stop-color="#7a4a1e" stop-opacity="0"/><stop offset="1" stop-color="#7a4a1e" stop-opacity=".55"/></radialGradient>
+    <clipPath id="i2pc"><path id="i2pp" d="M3 5 Q90 0 174 4 T345 4 L347 180 Q344 270 346 355 Q260 360 174 356 T2 356 Q6 270 1 180 Z"/></clipPath>
   </defs>
-  <rect width="1200" height="860" fill="url(#fbSky)"/>
-  <g fill="#fff" class="stars">${stars}</g>
-  <rect width="1200" height="860" fill="url(#fbGlow)"/>
-  <circle cx="510" cy="476" r="54" fill="url(#fbSun)"/>
-  <g class="birds" fill="none" stroke="#3a1a2e" stroke-width="1.4" stroke-linecap="round"><path d="M430 360 q5 -5 10 0 q5 -5 10 0"/><path d="M462 344 q4 -4 8 0 q4 -4 8 0"/><path d="M446 326 q3 -3 6 0 q3 -3 6 0"/></g>
-  <path d="M0 486 C70 470 120 458 190 466 C250 472 300 452 360 470 C392 480 414 492 446 508 L446 540 L0 540 Z M812 514 C852 490 900 470 1010 468 C1070 470 1120 456 1200 470 L1200 540 L812 540 Z" fill="#5a2a4a" opacity=".75"/>
-  ${city}
-  <path d="M0 520 C160 482 330 504 500 496 C690 487 820 508 1000 492 C1100 484 1160 494 1200 500 L1200 860 L0 860 Z" fill="url(#fbD1)"/>
-  <path d="M0 524 C160 486 330 508 500 500 C690 491 820 512 1000 496 C1100 488 1160 498 1200 504" fill="none" stroke="#ffcf8a" stroke-opacity=".45" stroke-width="1.5"/>
-  <path d="M0 612 C120 584 230 566 400 565 C560 564 700 569 860 566 C1000 563 1100 580 1200 606 L1200 860 L0 860 Z" fill="url(#fbD2)"/>
-  <path d="M0 612 C120 584 230 566 400 565 C560 564 700 569 860 566 C1000 563 1100 580 1200 606" fill="none" stroke="#ff9a5c" stroke-opacity=".5" stroke-width="1.6"/>
-  <g class="cv"><g class="walk"><g transform="translate(0 509.5) scale(1.15)">
-    <g fill="#170a14" stroke="#170a14" stroke-linecap="round" stroke-linejoin="round" stroke-width="0">${cv}${man}</g>
-    <g fill="none" stroke="#170a14" stroke-width=".8" opacity=".8">${ropes}<path d="M55 9.5 Q 64 22 72 30"/></g>
-  </g></g></g>
-  <path d="M0 700 C150 660 300 650 460 668 C620 686 760 650 920 640 C1060 632 1140 650 1200 662 L1200 860 L0 860 Z" fill="url(#fbD3)"/>
-  </svg>`;
+  <g clip-path="url(#i2pc)">
+    <rect width="348" height="360" fill="url(#i2pg)"/>
+    <path d="M0 150 C30 142 48 122 58 100 C74 70 108 62 120 40 C130 20 148 10 158 0 L0 0 Z" fill="#9fb8ad" opacity=".6"/>
+    <path d="M348 246 C320 258 302 286 292 318 C286 338 272 352 262 360 L348 360 Z" fill="#9fb8ad" opacity=".6"/>
+    <path d="M0 150 C30 142 48 122 58 100 C74 70 108 62 120 40 C130 20 148 10 158 0" fill="none" stroke="#4a3020" stroke-width="1.6"/>
+    <path d="M0 158 C34 150 54 128 64 106 C80 76 114 68 126 46 C136 26 154 14 164 2" fill="none" stroke="#4a3020" stroke-width=".6" stroke-dasharray="2 2"/>
+    <path d="M348 246 C320 258 302 286 292 318 C286 338 272 352 262 360" fill="none" stroke="#4a3020" stroke-width="1.6"/>
+    <path d="M196 158 C190 190 210 210 200 236 C192 258 214 290 246 300 C270 308 280 330 288 352" fill="none" stroke="#6e8f9a" stroke-width="1.3"/>
+    ${waves}${mt}${trees}<g fill="#7a5a32" opacity=".7">${dots}</g>
+    ${places}
+    <path id="i2rt" d="${ROUTE}" pathLength="1" fill="none" stroke="#8e2318" stroke-width="2.6" stroke-linecap="round" style="stroke-dasharray:1;stroke-dashoffset:1"/>
+    <g id="i2mk" opacity="0"><g transform="translate(-11 -14) scale(.42)" fill="#2a140a"><path d="${BODY}"/><rect x="14.5" y="7.5" width="15.5" height="6.5" rx="2.2"/><path d="M13 29 L12 48 M18 29 L18 48 M38 29 L38 48 M42 29 L43 48" stroke="#2a140a" stroke-width="2.6"/></g></g>
+    <g id="i2flag" opacity="0" transform="translate(292 148)"><path d="M0 0 L0 -24" stroke="#3b2412" stroke-width="1.4"/><path d="M0 -24 L14 -20 L0 -15 Z" fill="#8e2318"/></g>
+    <g transform="translate(316 316)"><g class="i2-cmp"><circle r="22" fill="#f4e4bd" stroke="#4a3020" stroke-width="1.2"/><circle r="17" fill="none" stroke="#4a3020" stroke-width=".6"/><path d="${star(20, 4, 4)}" fill="#8e2318" stroke="#4a3020" stroke-width=".7"/><path d="${star(13, 3, 4)}" transform="rotate(45)" fill="#e9d3a0" stroke="#4a3020" stroke-width=".6"/><text y="-24.5" text-anchor="middle" font-family="Cinzel,serif" font-size="8" font-weight="800" fill="#4a3020">${TR ? 'K' : 'N'}</text></g></g>
+    <rect width="348" height="360" fill="url(#i2pv)"/>
+  </g>
+  <use href="#i2pp" fill="none" stroke="#6b4421" stroke-width="2" opacity=".6"/>`;
+}
+function sealSVG() {
+  let blob = '';
+  for (let i = 0; i <= 72; i++) { const a = i / 72 * Math.PI * 2, r = 42 + Math.sin(a * 7) * 2.6 + Math.sin(a * 13 + 1) * 1.6; blob += (i ? 'L' : 'M') + (Math.cos(a) * r).toFixed(1) + ' ' + (Math.sin(a) * r).toFixed(1); }
+  return `<defs><radialGradient id="i2wx" cx="-.25" cy="-.3" r="1.2"><stop offset="0" stop-color="#e2574a"/><stop offset=".45" stop-color="#a71e17"/><stop offset="1" stop-color="#5a0b08"/></radialGradient>
+    <path id="i2ring" d="M-24 0 A24 24 0 1 1 24 0 A24 24 0 1 1 -24 0"/></defs>
+  <path d="${blob}Z" fill="url(#i2wx)"/>
+  <circle r="32" fill="none" stroke="#5a0b08" stroke-width="2.4" opacity=".7"/><circle r="31" fill="none" stroke="#ff9a8a" stroke-width=".8" opacity=".35" transform="translate(-.8 -.8)"/>
+  <text font-family="Cinzel,serif" font-weight="800" font-size="7" fill="#f6b1a6" opacity=".75" letter-spacing="1.2"><textPath href="#i2ring">${TR ? 'KERVAN ✦ SAVAŞLARI ✦ KERVAN ✦' : 'CARAVAN ✦ WARS ✦ CARAVAN ✦ WARS ✦'}</textPath></text>
+  <g transform="translate(-17 -16) scale(.62)"><path d="${BODY}" fill="#6a100c"/><path d="${BODY}" fill="none" stroke="#ff9f90" stroke-width="1" opacity=".4" transform="translate(-.8 -.8)"/><path d="M13 29 L12 47 M18 29 L18 47 M38 29 L38 47 M42 29 L43 47" stroke="#6a100c" stroke-width="2.6"/></g>`;
 }
 
-let box = null;
-function showLogin() {
-  if (box) return;
+let box = null, introT0 = 0, raf = 0, hideT = 0;
+const INTRO_MS = 7000;   // a returning player sees the map, the road, the seal and the name, then the game
+function route(p) {
+  if (!box) return;
+  const rt = box.querySelector('#i2rt'), mk = box.querySelector('#i2mk'), fl = box.querySelector('#i2flag');
+  if (!rt) return;
+  const e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2, L = rt.getTotalLength ? rt.getTotalLength() : 0;
+  rt.style.strokeDashoffset = String(1 - e);
+  if (L) { const pt = rt.getPointAtLength(e * L); mk.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`); }
+  mk.setAttribute('opacity', p > 0 ? 1 : 0); fl.setAttribute('opacity', p >= 1 ? 1 : 0);
+}
+function runRoute() {
+  cancelAnimationFrame(raf);
+  const a = 2100, b = 4600;
+  const tick = () => { if (!box) return; const t = performance.now() - introT0, p = Math.min(1, Math.max(0, (t - a) / (b - a))); route(t < a - 200 ? 0 : Math.max(p, 0.0001)); if (p < 1 && box && box.classList.contains('play')) raf = requestAnimationFrame(tick); };
+  raf = requestAnimationFrame(tick);
+}
+function makeBox(anim) {
   box = document.createElement('div');
-  box.className = 'fblogin';
-  box.innerHTML = `${loginScene()}
-  <header class="fbl-top">
-    <div class="fbl-orn"><i></i><b></b><i></i></div>
-    <h1 class="fbl-title"><span>${T.t1}</span><span>${T.t2}</span></h1>
-    <div class="fbl-orn"><i></i><b></b><i></i></div>
-    <p class="fbl-sub">${T.sub}</p>
-  </header>
-  <section class="fbl-panel">
-    <button class="fbl-btn g" id="fbG">${GICON}<span>${T.google}</span></button>
-    <div class="fbl-or"><i></i><span>${T.or}</span><i></i></div>
-    <button class="fbl-btn a" id="fbA">${UICON}<span>${T.guest}</span></button>
-    <p class="fbl-note" id="fbN">${T.note}</p>
-    <p class="fbl-ver">${T.ver}</p>
-  </section>`;
+  box.className = 'fblogin i2 ' + (anim ? 'play' : 'skip');
+  box.innerHTML = `<div class="i2-table"></div>
+  <div class="i2-stage">
+    <div class="i2-shk">
+      <div class="i2-map"><svg viewBox="0 0 348 360" aria-hidden="true">${mapSVG()}</svg></div>
+      <div class="i2-roll l"></div><div class="i2-roll r"></div>
+      <div class="i2-seal"><svg viewBox="-50 -50 100 100" aria-hidden="true">${sealSVG()}</svg></div>
+    </div>
+    <header class="i2-top">
+      <h1 class="i2-ttl"><span class="t1">${T.t1}</span><span class="t2">${T.t2}</span></h1>
+      <div class="i2-orn"><i></i><b></b><i></i></div>
+    </header>
+    <section class="fbl-panel i2-panel">
+      <button class="fbl-btn g" id="fbG">${GICON}<span>${T.google}</span></button>
+      ${CFG.facebook ? `<button class="fbl-btn f" id="fbF">${FICON}<span>${T.facebook}</span></button>` : ''}
+      <p class="fbl-note" id="fbN">${T.note}</p>
+      <p class="fbl-ver">${T.ver} · <a href="privacy.html" target="_blank" rel="noopener">${T.privacy}</a></p>
+    </section>
+  </div>`;
   document.body.appendChild(box);
-  const svg = box.querySelector('.fbl-bg'), panel = box.querySelector('.fbl-panel');
-  const fit = () => {
-    if (!box) return removeEventListener('resize', fit);
-    const W = box.clientWidth, c = panel.getBoundingClientRect().top - box.getBoundingClientRect().top - 6, VH = 860, CR = 566;
-    let H = c * VH / CR;
-    if (H / VH < W / 1200) H = c + (VH - CR) * W / 1200;
-    svg.style.height = Math.max(H, 200) + 'px';
-  };
-  fit(); addEventListener('resize', fit); setTimeout(fit, 300); if (document.fonts) document.fonts.ready.then(fit);
+  introT0 = performance.now();
+  if (anim && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) runRoute();
+  else { box.classList.remove('play'); box.classList.add('skip'); route(1); }
+  // a tap shows the end at once (and goes on into the game if already signed in)
+  box.addEventListener('click', e => { if (e.target.closest('button, a')) return; skipIntro(); });
+  wireButtons();
+}
+function skipIntro() {
+  if (!box || box.classList.contains('skip')) { if (box && current) hideLogin(); return; }
+  box.classList.remove('play'); box.classList.add('skip'); cancelAnimationFrame(raf); route(1);
+  if (current) { clearTimeout(hideT); hideT = setTimeout(hideLogin, 250); }
+}
+function wireButtons() {
   const note = box.querySelector('#fbN');
   const busy = (on, btn) => {
-    box.querySelectorAll('button').forEach(b => { b.disabled = on; b.classList.remove('busy'); });
+    box.querySelectorAll('.i2-panel button').forEach(b => { b.disabled = on; b.classList.remove('busy'); });
     if (on) { btn.classList.add('busy'); note.textContent = T.wait; note.classList.remove('err'); }
   };
-  const fail = () => { busy(false); note.textContent = T.err; note.classList.add('err'); };
-  const gb = box.querySelector('#fbG'), ab = box.querySelector('#fbA');
-  gb.onclick = () => {
-    busy(true, gb);
-    const pr = new GoogleAuthProvider();
+  const fail = e => { busy(false); note.textContent = e && e.code === 'auth/account-exists-with-different-credential' ? T.errOther : T.err; note.classList.add('err'); };
+  const go = (btn, pr) => {
+    busy(true, btn);
     signInWithPopup(auth, pr).catch(e => {
       if (e && (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment')) return signInWithRedirect(auth, pr);
-      fail();
+      if (e && (e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request')) { busy(false); note.textContent = T.note; note.classList.remove('err'); return; }
+      fail(e);
     });
   };
-  ab.onclick = () => { busy(true, ab); signInAnonymously(auth).catch(fail); };
+  const gb = box.querySelector('#fbG'), fbb = box.querySelector('#fbF');
+  gb.onclick = () => go(gb, new GoogleAuthProvider());
+  if (fbb) fbb.onclick = () => go(fbb, new FacebookAuthProvider());
+  if (loginErr) { note.textContent = loginErr; note.classList.add('err'); loginErr = ''; }
 }
-function hideLogin() { if (box) { const b = box; box = null; b.classList.add('out'); setTimeout(() => b.remove(), 450); } }
+let loginErr = '';
+// signed out: the map with the sign-in buttons (the animation once, then it stays as the cover)
+function showLogin() {
+  if (!box) makeBox(introOn());
+  box.classList.add('login'); box.classList.remove('auth');
+}
+// signed in: let the opening finish (or skip it), then into the game
+function hideLogin() {
+  if (!box) return;
+  clearTimeout(hideT);
+  if (box.classList.contains('play') && !box.classList.contains('login')) {
+    const left = INTRO_MS - (performance.now() - introT0);
+    if (left > 30) { box.classList.add('auth'); hideT = setTimeout(hideLogin, left); return; }
+  }
+  const b = box; box = null; cancelAnimationFrame(raf); b.classList.add('out'); setTimeout(() => b.remove(), 450);
+}
+if (introOn()) makeBox(true);   // the opening starts at once, while the sign-in is checked
 
 let current = null;
 const ready = new Promise(resolve => {
   getRedirectResult(auth).catch(() => {});
   onAuthStateChanged(auth, u => {
-    if (u) { current = u; hideLogin(); resolve(u); }
+    if (u && u.isAnonymous && SRV) { signOut(auth); return; }   // no guest play on the game server
+    if (u) { current = u; if (box && box.classList.contains('login')) { box.classList.remove('play'); box.classList.add('skip'); } hideLogin(); resolve(u); if (SRV && window.KNET) window.KNET.start(SRV, () => u.getIdToken()); }
     else { current = null; showLogin(); }
   });
 });
@@ -11066,11 +11527,24 @@ const user = {
 };
 
 window.claude = { use: async name => (name === 'db' ? (await ready, db) : name === 'user' ? (await ready, user) : null) };
+if (SRV && window.KNET) window.KNET.onAuthFail = () => { loginErr = T.errSrv; if (window.KNET.stop) window.KNET.stop(); signOut(auth).then(() => location.reload()); };
 window.KFB = {
   get uid() { return current ? current.uid : null; },
   get anon() { return !!(current && current.isAnonymous); },
   get email() { return current && current.email ? current.email : ''; },
-  link: () => linkWithPopup(current, new GoogleAuthProvider()),
+  get prov() { const p = current && current.providerData && current.providerData[0]; return p && /facebook/.test(p.providerId) ? 'facebook' : 'google'; },
+  // the account itself (Firebase): asks to sign in once more if the last sign-in was long ago
+  deleteUser: async () => {
+    if (!current) return location.reload();
+    try { await current.delete(); }
+    catch (e) {
+      if (e && e.code === 'auth/requires-recent-login') {
+        try { await reauthenticateWithPopup(current, window.KFB.prov === 'facebook' ? new FacebookAuthProvider() : new GoogleAuthProvider()); await current.delete(); } catch (e2) { /* stays signed in; the game data is gone already */ }
+      }
+    }
+    try { await signOut(auth); } catch (e) { /* ignore */ }
+    location.reload();
+  },
   signOut: () => signOut(auth).then(() => location.reload())
 };
 window.KFB_PENDING = false;

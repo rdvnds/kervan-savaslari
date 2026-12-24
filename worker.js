@@ -1,5 +1,5 @@
-// Kervan Savaşları game server, built 20261224-160902 from i18n.js, data.js, engine.js, social.js, online.js and server/srv.js
-globalThis.KV_BUILD = "20261224-160902";
+// Kervan Savaşları game server, built 20261224-174214 from i18n.js, data.js, engine.js, social.js, online.js and server/srv.js
+globalThis.KV_BUILD = "20261224-174214";
 /* Kervan Savaşları — translations. Add fr, de, es, ru, nl, pt as new objects with the same keys and set on:true in LANGS. */
 (function (root) {
   const LANGS = [
@@ -263,14 +263,15 @@ globalThis.KV_BUILD = "20261224-160902";
 
   Object.assign(tr, {
     'nav.clan': 'Klan', account: 'Hesap', accGuest: 'Misafir hesap', accGoogle: 'Google hesabı', accGuestNote: 'Misafir ilerlemen sadece bu tarayıcıda. Google hesabına bağlarsan her cihazdan devam edersin.', accLink: 'Google hesabına bağla', accId: 'Oyuncu kimliğin', accCopy: 'Kimliği kopyala', accOut: 'Çıkış yap', accLinked: 'Google hesabına bağlandı!', accInUse: 'Bu Google hesabı başka bir oyuncuya bağlı.', accCopied: 'Kopyalandı.', adminMe: 'Kendi kervansarayım', aProtO: 'Korumasını kaldır', aProtOD: 'Yeni oyuncu korumasını bitirir; ona saldırılabilir.', adminOthers: 'Diğer oyuncular', adminOthersD: 'Test için arkadaşlarının kervansaraylarını güçlendir. Onlar oyunu açınca uygulanır.', adminAll: 'Tüm oyuncular', playersN: 'oyuncu', noPlayers: 'Henüz başka oyuncu yok.', back: 'Geri',
-    grantHow: 'Seçtiğin şey bu oyuncunun şu anki kervansarayına uygulanır; oyunu açık değilse açtığında uygulanır. Adının yanında "test" etiketi çıkar.', grantSent: '{n} için gönderildi.',
-    'rp.grant': 'Yönetici hediyesi · {from}', 'grantText.max': '{from} kervansarayındaki tüm binaları en üst seviyeye çıkardı.', 'grantText.res': '{from} ambarlarını doldurdu.', 'grantText.gems': '{from} sana {n} mücevher gönderdi.',
-    'grantText.army': '{from} kervansarayına bir ordu gönderdi.', 'grantText.queue': '{from} inşaat ve asker sıralarını anında bitirdi.', 'grantText.prot': '{from} yeni oyuncu korumanı kaldırdı.', grantNote: 'Bu bir test hediyesi; sıralamada adının yanında "test" etiketi görünür.', shop: 'Mağaza', shopSoon: 'Satın alma, oyun App Store ve Google Play\'e çıkınca açılacak. Şimdilik vitrin; fiyatlar örnek.', starter: 'Başlangıç paketi', starterD: '500 mücevher + her kaynaktan 5.000 + 10 deve · tek seferlik',
+    grantHow: 'Binalar, ambar, ordu ve sıra aşağıda seçtiğin kervansaraylara uygulanır; mücevher ve koruma hesaba uygulanır. Oyunu açık değilse açtığında uygulanır. Adının yanında "test" etiketi çıkar.', grantSent: '{n} için gönderildi.', grantSentV: '{n} · {v} kervansaray için gönderildi.',
+    agVils: 'Kervansaraylar', agAllV: 'Hepsi', agPicked: '{n} / {m} seçili', agNone: 'Önce en az bir kervansaray seç.', agNoVils: 'Bu oyuncunun kervansarayı görünmüyor.', 'agM.all': 'Her oyuncunun bütün kervansarayları', 'agMH.all': 'Hediye her oyuncunun tüm kervansaraylarına uygulanır.', 'agM.cur': 'Sadece açık olan kervansaray', 'agMH.cur': 'Her oyuncuda o an seçili olan kervansaraya uygulanır.', grantVils: '{n} kervansarayına uygulandı: {v}',
+    'rp.grant': 'Padişahtan hediye', 'grantText.max': 'Padişah kervansarayındaki tüm binaları en üst seviyeye çıkardı.', 'grantText.res': 'Padişah ambarlarını doldurdu.', 'grantText.gems': 'Padişah sana {n} mücevher gönderdi.',
+    'grantText.army': 'Padişah kervansarayına bir ordu gönderdi.', 'grantText.udef': 'Padişah kervansarayına savunma birlikleri gönderdi.', 'grantText.uoff': 'Padişah kervansarayına saldırı birlikleri gönderdi.', 'grantText.uspy': 'Padişah kervansarayına casus gönderdi.', 'grantText.ugov': 'Padişah kervansarayına bir Vali gönderdi.', 'grantText.ulead': 'Padişah kervansarayına bir Kervanbaşı gönderdi.', 'grantText.upack': 'Padişah kervansarayına katır ve deve gönderdi.', 'grantText.queue': 'Padişah inşaat ve asker sıralarını anında bitirdi.', 'grantText.prot': 'Padişah yeni oyuncu korumanı kaldırdı.', grantNote: 'Bu bir test hediyesi; sıralamada adının yanında "test" etiketi görünür.', shop: 'Mağaza', shopSoon: 'Satın alma, oyun App Store ve Google Play\'e çıkınca açılacak. Şimdilik vitrin; fiyatlar örnek.', starter: 'Başlangıç paketi', starterD: '500 mücevher + her kaynaktan 5.000 + 10 deve · tek seferlik',
     gemPacks: 'Mücevher paketleri', firstBuy: 'İlk alışverişte paketteki mücevher iki katı.', guild: 'Üyelik', guildT: 'Tüccar Loncası', guild1: 'Aynı anda 3 bina inşa et (+1 sıra)', guild2: '+1 ticaret yeri', guild3: 'Her gün 20 mücevher', guild4: 'Adının yanında altın sancak', month: 'ay',
     looks: 'Görünümler', 'look.l1': 'Lâl kırmızısı kervan', 'look.l2': 'Firuze sancak', 'look.l3': 'Altın işlemeli bayrak', 'look.l4': 'Mermer kervansaray', shopFair: 'Mağaza asker ya da kaynak satmaz: savaşları parası olan değil, iyi oynayan kazanır.', pricesEx: 'Fiyatlar örnektir; mağazaya çıkarken birlikte belirleriz.',
     admin: 'Yönetici paneli', adminOpen: 'Yönetici panelini aç', adminSub: 'Sadece oyunun sahibi görür', adminWarn: 'Bunları kullanınca sıralamada adının yanında "test" etiketi çıkar; arkadaşların bilsin diye.',
-    aMax: 'Binaları fulle', aMaxD: 'Bu kervansaraydaki tüm binalar en üst seviyeye çıkar.', aRes: 'Ambarları doldur', aResD: 'Erzak, malzeme, altın ve mallar ambar kapasitesine kadar dolar.', aGems: '+1.000 mücevher', aGemsD: 'Hızlandırmaları denemek için.',
-    aArmy: 'Ordu ekle', aArmyD: 'Her birimden asker, casus, Kervanbaşı, Vali, katır ve deve gelir.', aQueue: 'Sırayı bitir', aQueueD: 'İnşaat ve asker sıraları anında tamamlanır.', aProt: 'Korumamı kaldır', aProtD: 'Yeni oyuncu korumanı bitirir; sana saldırılabilir.',
+    aMax: 'Binaları fulle', aMaxD: 'Bu kervansaraydaki tüm binalar en üst seviyeye çıkar.', aMaxOD: 'Seçili kervansaraylardaki tüm binalar en üst seviyeye çıkar.', aRes: 'Ambarları doldur', aResD: 'Erzak, malzeme, altın ve mallar ambar kapasitesine kadar dolar.', aGems: '+1.000 mücevher', aGemsD: 'Hızlandırmaları denemek için.',
+    aArmy: 'Ordu ekle', aArmyD: 'Her birimden asker, casus, Kervanbaşı, Vali, katır ve deve gelir.', aUnitsH: 'Asker ekle', aUeach: 'Her seçili kervansaraya: {u}', aUdef: 'Savunma birlikleri', aUoff: 'Saldırı birlikleri', aUspy: 'Casus', aUgov: 'Vali', aUlead: 'Kervanbaşı', aUpack: 'Katır ve deve', aQueue: 'Sırayı bitir', aQueueD: 'İnşaat ve asker sıraları anında tamamlanır.', aProt: 'Korumamı kaldır', aProtD: 'Yeni oyuncu korumanı bitirir; sana saldırılabilir.',
     aDone: 'Tamam!', testTag: 'test', bSkip: 'Atla', bReplay: 'Tekrar izle', bVictory: 'ZAFER!', bDefeat: 'YENİLGİ', bAttWon: '{n} kazandı', bDefWon: '{n} dayandı', bAria: 'Savaş sahnesi', sim: 'Savaş simülatörü', simSub: 'İki orduyu gir, sonucu gör', simNoIntel: 'Bu hedefin casus raporu yok: savunmayı tahmin edip kendin gir ya da önce casus gönder.', simOpen: 'Simülatör', simCard: 'Saldırmadan önce kimin kazanacağını, kayıpları ve ganimeti gör.', simBase: 'Kervansaraya', simCv: 'Kervana', simHome: 'Evdeki askerlerim', simIntel: 'Casus raporundan', simClear: 'Temizle', simGo: 'Bu orduyla saldır', simNote: 'Simülatör ortalamayı gösterir; gerçek savaşta kayıplar ±1 asker oynayabilir. Savunanların bilgisi casus raporu kadar günceldir.', simEmpty: 'Saldıran tarafa asker gir.', simWin: 'Saldıran kazanır', simLose: 'Savunan kazanır', simCarry: 'Taşınabilecek ganimet', simNeed: 'Kazanmak için en az', simWhich: 'Savunanlar {k} saldırısına karşı savunma değerleriyle sayıldı.', 'cls.i': 'piyade', 'cls.c': 'atlı', 'cls.a': 'okçu', you: 'Sen', attPow: 'Saldırı', defPow: 'Savunma', whyAtt: 'Saldırı gücü ({a}) savunmadan ({d}) büyüktü, saldıran kazandı. Savunanların hepsi düştü; saldıranlar güçler birbirine ne kadar yakınsa o kadar kayıp verdi ve taşıyabildikleri kadar ganimet aldı.', whyDef: 'Savunma gücü ({d}) saldırıdan ({a}) büyüktü, savunan kazandı. Saldıran birliklerin hepsi düştü; savunanlar güçler birbirine ne kadar yakınsa o kadar kayıp verdi. Ganimet yok.', wallNote: 'Sur seviyesi {n}: savunmaya %{p} ekledi.', renameP: 'Adını değiştir', today: 'Bugün', yesterday: 'Dün', pBase: '{n} kervansarayı', playerTag: 'oyuncu', arrAt: 'varış {t}', cvTo: '{c} kervanın',
     pIncoming: '{from} saldırıyor → {base}', pCvIncoming: '{from} kervanına saldırıyor → {base}', 'mv.pinc': '{from} saldırıyor',
     connecting: 'Dünyaya bağlanılıyor…', roTitle: 'Sadece izleyebiliyorsun', roText: 'Oyunu online oynamak için oyunun sahibi seni e-postanla "Düzenleyici" olarak davet etmeli. O zamana kadar tek başına oynarsın.',
@@ -317,14 +318,15 @@ globalThis.KV_BUILD = "20261224-160902";
 
   Object.assign(en, {
     'nav.clan': 'Clan', account: 'Account', accGuest: 'Guest account', accGoogle: 'Google account', accGuestNote: 'As a guest your progress lives only in this browser. Link Google to continue on any device.', accLink: 'Link Google account', accId: 'Your player ID', accCopy: 'Copy ID', accOut: 'Sign out', accLinked: 'Linked to Google!', accInUse: 'That Google account belongs to another player.', accCopied: 'Copied.', adminMe: 'My caravanserai', aProtO: 'Remove their protection', aProtOD: 'Ends their new-player protection; they can be attacked.', adminOthers: 'Other players', adminOthersD: "Boost your friends' caravanserais for testing. It applies when they open the game.", adminAll: 'All players', playersN: 'players', noPlayers: 'No other players yet.', back: 'Back',
-    grantHow: "What you pick applies to this player's current caravanserai; if they are not playing, it applies when they open the game. A \"test\" tag shows next to their name.", grantSent: 'Sent to {n}.',
-    'rp.grant': 'Admin gift · {from}', 'grantText.max': '{from} raised every building in your caravanserai to its top level.', 'grantText.res': '{from} filled your stores.', 'grantText.gems': '{from} sent you {n} gems.',
-    'grantText.army': '{from} sent an army to your caravanserai.', 'grantText.queue': '{from} finished your building and training queues.', 'grantText.prot': '{from} removed your new-player protection.', grantNote: 'This is a test gift; a "test" tag shows next to your name in the ranking.', shop: 'Shop', shopSoon: 'Purchases open once the game is on the App Store and Google Play. For now this is a preview; prices are examples.', starter: 'Starter pack', starterD: '500 gems + 5,000 of each resource + 10 camels · one time only',
+    grantHow: "Buildings, stores, army and queues go to the caravanserais you pick below; gems and protection go to the account. If they are not playing, it applies when they open the game. A \"test\" tag shows next to their name.", grantSent: 'Sent to {n}.', grantSentV: 'Sent to {n} · {v} caravanserais.',
+    agVils: 'Caravanserais', agAllV: 'All', agPicked: '{n} / {m} picked', agNone: 'Pick at least one caravanserai first.', agNoVils: "This player's caravanserais are not visible.", 'agM.all': "Every player's caravanserais", 'agMH.all': "The gift goes to all of each player's caravanserais.", 'agM.cur': 'Only the open caravanserai', 'agMH.cur': 'It goes to the caravanserai each player has open at the time.', grantVils: 'Given to {n} caravanserais: {v}',
+    'rp.grant': 'A gift from the Sultan', 'grantText.max': 'The Sultan raised every building in your caravanserai to its top level.', 'grantText.res': 'The Sultan filled your stores.', 'grantText.gems': 'The Sultan sent you {n} gems.',
+    'grantText.army': 'The Sultan sent an army to your caravanserai.', 'grantText.udef': 'The Sultan sent defensive troops to your caravanserai.', 'grantText.uoff': 'The Sultan sent attack troops to your caravanserai.', 'grantText.uspy': 'The Sultan sent spies to your caravanserai.', 'grantText.ugov': 'The Sultan sent a Governor to your caravanserai.', 'grantText.ulead': 'The Sultan sent a Caravan Master to your caravanserai.', 'grantText.upack': 'The Sultan sent mules and camels to your caravanserai.', 'grantText.queue': 'The Sultan finished your building and training queues.', 'grantText.prot': 'The Sultan removed your new-player protection.', grantNote: 'This is a test gift; a "test" tag shows next to your name in the ranking.', shop: 'Shop', shopSoon: 'Purchases open once the game is on the App Store and Google Play. For now this is a preview; prices are examples.', starter: 'Starter pack', starterD: '500 gems + 5,000 of each resource + 10 camels · one time only',
     gemPacks: 'Gem packs', firstBuy: 'Your first purchase gives double gems.', guild: 'Membership', guildT: "Merchants' Guild", guild1: 'Build 3 buildings at once (+1 queue)', guild2: '+1 trade slot', guild3: '20 gems every day', guild4: 'Gold banner next to your name', month: 'month',
     looks: 'Looks', 'look.l1': 'Ruby-red caravan', 'look.l2': 'Turquoise banner', 'look.l3': 'Gold-embroidered flag', 'look.l4': 'Marble caravanserai', shopFair: 'The shop sells no troops or resources: battles are won by good play, not money.', pricesEx: 'Prices are examples; we will set them together before launch.',
     admin: 'Admin panel', adminOpen: 'Open admin panel', adminSub: 'Only the game owner sees this', adminWarn: 'Using these puts a "test" tag next to your name in the ranking, so your friends know.',
-    aMax: 'Max all buildings', aMaxD: 'Every building in this caravanserai goes to its top level.', aRes: 'Fill the stores', aResD: 'Provisions, materials, gold and goods fill up to capacity.', aGems: '+1,000 gems', aGemsD: 'To try speed-ups.',
-    aArmy: 'Add an army', aArmyD: 'Troops of every kind, spies, a Caravan Master, a Governor, mules and camels.', aQueue: 'Finish queues', aQueueD: 'Building and training queues complete at once.', aProt: 'Remove my protection', aProtD: 'Ends your new-player protection; you can be attacked.',
+    aMax: 'Max all buildings', aMaxD: 'Every building in this caravanserai goes to its top level.', aMaxOD: 'Every building in the picked caravanserais goes to its top level.', aRes: 'Fill the stores', aResD: 'Provisions, materials, gold and goods fill up to capacity.', aGems: '+1,000 gems', aGemsD: 'To try speed-ups.',
+    aArmy: 'Add an army', aArmyD: 'Troops of every kind, spies, a Caravan Master, a Governor, mules and camels.', aUnitsH: 'Add troops', aUeach: 'To each picked caravanserai: {u}', aUdef: 'Defensive troops', aUoff: 'Attack troops', aUspy: 'Spies', aUgov: 'Governor', aUlead: 'Caravan Master', aUpack: 'Mules and camels', aQueue: 'Finish queues', aQueueD: 'Building and training queues complete at once.', aProt: 'Remove my protection', aProtD: 'Ends your new-player protection; you can be attacked.',
     aDone: 'Done!', testTag: 'test', bSkip: 'Skip', bReplay: 'Replay', bVictory: 'VICTORY!', bDefeat: 'DEFEAT', bAttWon: '{n} won', bDefWon: '{n} held', bAria: 'Battle scene', sim: 'Battle simulator', simSub: 'Enter both armies, see the result', simNoIntel: 'No spy report for this target: guess the defence yourself or send spies first.', simOpen: 'Simulator', simCard: 'See who wins, the losses and the loot before you attack.', simBase: 'Caravanserai', simCv: 'Caravan', simHome: 'My troops at home', simIntel: 'From spy report', simClear: 'Clear', simGo: 'Attack with this army', simNote: 'The simulator shows the average; in a real battle losses can differ by ±1 unit. Defender data is only as fresh as your spy report.', simEmpty: 'Enter troops for the attacker.', simWin: 'Attacker wins', simLose: 'Defender wins', simCarry: 'Loot it can carry', simNeed: 'To win you need at least', simWhich: 'Defenders counted with their defence against {k} attacks.', 'cls.i': 'infantry', 'cls.c': 'cavalry', 'cls.a': 'archer', you: 'You', attPow: 'Attack', defPow: 'Defence', whyAtt: 'Attack power ({a}) beat defence ({d}), so the attacker won. All defenders fell; the attackers lost more the closer the two powers were, and carried off as much loot as they could.', whyDef: 'Defence power ({d}) beat attack ({a}), so the defender won. All attacking units fell; the defenders lost more the closer the two powers were. No loot.', wallNote: 'Wall level {n}: added {p}% to the defence.', renameP: 'Change name', today: 'Today', yesterday: 'Yesterday', pBase: "{n}'s caravanserai", playerTag: 'player', arrAt: 'arrives {t}', cvTo: 'your caravan to {c}',
     pIncoming: '{from} is attacking → {base}', pCvIncoming: '{from} is attacking your caravan → {base}', 'mv.pinc': '{from} is attacking',
     connecting: 'Connecting to the world…', roTitle: 'You can only watch', roText: 'To play online, the game owner must invite you by email as an "Editor". Until then you play on your own.',
@@ -1947,6 +1949,16 @@ globalThis.KV_BUILD = "20261224-160902";
   }
 
   // ---------- incoming player actions (applied on the defender's side)
+  // admin gifts of troops, per village: everything at once, or one kind
+  G.GRANT_U = {
+    army: { spear: 100, sword: 100, axe: 100, archer: 50, raider: 50, harcher: 20, ram: 20, cat: 10, spy: 20, leader: 2, gov: 1, mule: 50, camel: 30 },
+    udef: { spear: 300, sword: 300, archer: 200 },
+    uoff: { axe: 300, raider: 150, harcher: 50, ram: 30, cat: 15 },
+    uspy: { spy: 50 },
+    ugov: { gov: 1 },
+    ulead: { leader: 1 },
+    upack: { mule: 100, camel: 50 }
+  };
   G.applyHit = (s, h) => {
     s.ah = s.ah || [];
     if (s.ah.includes(h.id)) return false;
@@ -2028,17 +2040,23 @@ globalThis.KV_BUILD = "20261224-160902";
       return true;
     }
     if (h.k === 'grant') {
-      const b = G.base(s, s.cur) && G.base(s, s.cur).owner === 'me' ? G.base(s, s.cur) : G.myBases(s)[0];
+      const cb = G.base(s, s.cur) && G.base(s, s.cur).owner === 'me' ? G.base(s, s.cur) : G.myBases(s)[0];
+      // the admin picks the villages: all of them ('*'), a list of ids, or (old gifts, 'cur') the one open now
+      let bs = h.v === '*' ? G.myBases(s) : Array.isArray(h.v) ? G.myBases(s).filter(x => h.v.includes(x.id)) : [cb];
+      if (!bs.length) bs = [cb];
       const n = Math.max(0, Math.min(100000, Math.floor(h.n || 0)));
-      if (h.g === 'max') { for (const k of D.BORDER) b.b[k] = D.B[k].max; b.bq = []; }
-      else if (h.g === 'res') { const cap = G.cap(b); b.res = [cap, cap, cap]; for (const g of D.GORDER) b.goods[g] = Math.floor(cap / D.GORDER.length); }
-      else if (h.g === 'gems') s.gems = (s.gems || 0) + n;
-      else if (h.g === 'army') { const add = { spear: 100, sword: 100, axe: 100, archer: 50, raider: 50, harcher: 20, ram: 20, cat: 10, spy: 20, leader: 2, gov: 1, mule: 50, camel: 30 }; for (const u in add) b.units[u] = (b.units[u] || 0) + add[u]; }
-      else if (h.g === 'queue') { let e = s.t; for (const q of b.bq) { q.end = e; e += 0.01; } for (const k in b.rq) for (const it of b.rq[k]) it.start = s.t - it.per * it.n - 1; }
+      const add = G.GRANT_U[h.g] || null, vil = !!add || ['max', 'res', 'queue'].includes(h.g);
+      for (const b of vil ? bs : []) {
+        if (h.g === 'max') { for (const k of D.BORDER) b.b[k] = D.B[k].max; b.bq = []; }
+        else if (h.g === 'res') { const cap = G.cap(b); b.res = [cap, cap, cap]; for (const g of D.GORDER) b.goods[g] = Math.floor(cap / D.GORDER.length); }
+        else if (add) { for (const u in add) b.units[u] = (b.units[u] || 0) + add[u]; }
+        else if (h.g === 'queue') { let e = s.t; for (const q of b.bq) { q.end = e; e += 0.01; } for (const k in b.rq) for (const it of b.rq[k]) it.start = s.t - it.per * it.n - 1; }
+      }
+      if (h.g === 'gems') s.gems = (s.gems || 0) + n;
       else if (h.g === 'prot') s.prot = 0;
-      else return true;
+      else if (!vil) return true;
       s.admin = true;
-      report(s, { type: 'grant', home: b.id, from: fromN, g: h.g, n });
+      report(s, { type: 'grant', home: vil ? bs[0].id : cb.id, from: fromN, g: h.g, n, vn: vil ? bs.length : 0, vs: vil ? bs.slice(0, 8).map(x => x.name) : null, units: add ? Object.assign({}, add) : null });
       return true;
     }
     if (h.k === 'cvslow') {
@@ -2445,6 +2463,7 @@ globalThis.KV_BUILD = "20261224-160902";
     reqNone: 'Henüz başvuru yok. Biri başvurunca burada görünür; kabul ya da ret edersin.', rkOld: 'oyunu güncelleyince görünecek',
     cvyT: 'Klan konvoyu', cvyIntro: 'Klanından biri bir şehre konvoy açar; toplanma süresi boyunca herkes katır, deve, muhafız ve mal ekler. Konvoy tek büyük kervan olarak yola çıkar, muhafızlar hep birlikte savunur. Şehirde herkes kendi malını kendi fiyatıyla satar, altın ve hayvanlar sahiplerine döner.', cvyGather: 'Toplanma süresi', cvyStart: 'Konvoy başlat',
     cvyBy: 'Açan', cvyLeaves: 'Yola çıkış', cvyLoad: 'Yük / taşıma', cvyMembers: 'Katılanlar', cvyNobody: 'Henüz kimse katılmadı.', cvyJoin: 'Konvoya katıl', cvyAddMore: 'Daha fazla ekle', cvyJoinBtn: 'Ekle', cvyRule: 'Eklediğin hayvan, asker ve mallar hemen köyünden çıkar. Konvoya saldırı olursa kayıplar herkese oranla dağılır. Yükü taşıyacak kadar katır ya da deve gerekir.', cvyRoad: 'Konvoy yolda. Vardığında herkes kendi payını satar ve geri alır.',
+    mybCur: 'seçili', mybEnter: 'Köye gir', mybSel: 'Bu köyü seç', mybSelDone: 'Seçili köy: {n}', mybInc: '{n} saldırı geliyor', mybAway: '{n} asker şu an dışarıda.', mybHint: 'Destek ve kaynak başka köylerinden buraya gönderilir. Kervan seferi ve içtima meydanı bu köyden açılır.', mybOne: 'Kervan seferi ve içtima meydanı bu köyden açılır. İkinci bir köyün olunca buraya destek ve kaynak da gönderebilirsin.',
     cvyStarted: 'Konvoy açıldı. Klan arkadaşların katılabilir.', cvyJoined: 'Kervana eklendi.', 'err.ccvBusy': 'Klanının zaten açık bir konvoyu var.', 'err.ccvClosed': 'Konvoy yola çıktı; artık katılamazsın.', 'err.ccvPop': 'Konvoya bu kadar asker sığmıyor.', 'err.ccvCarry': 'Bu yükü taşıyacak kadar katır ya da deve yok.', 'err.ccvCargo': 'Konvoy dolu.', 'err.noclan': 'Önce bir klana katıl.',
     'rp.cvyDone': 'Klan konvoyu {c} şehrine vardı', 'rp.cvyCancel': 'Klan konvoyu yola çıkmadı', 'rp.cvyShare': '[{tag}] konvoyundan yağma payı', cvyDoneText: 'Konvoy {c} şehrine vardı. Malından sağ kalanlar senin fiyatınla satıldı.', cvyCancelText: 'Konvoyda yeterli katır ya da deve olmadığı için yola çıkmadı; eklediklerin geri geldi.', cvyBack: 'Geri dönenler', cvyShareText: 'Klanın [{tag}] konvoyunu soydu; yağma {n} kişi arasında eşit paylaşıldı.',
     repTab: 'Raporlar', newsTab: 'Dünya', wNewsT: 'Dünya haberleri', newsHint: 'Son 24 saatte soyulan kervanlar. Haberin üstüne basınca haritada yerini gösterir; soyulan yer 2 saat boyunca haritada işaretli kalır.', newsNone: 'Son 24 saatte soyulan kervan yok.',
@@ -2587,6 +2606,7 @@ globalThis.KV_BUILD = "20261224-160902";
     reqNone: 'No applications yet. When someone applies they show here; accept or reject them.', rkOld: 'shows once they update the game',
     cvyT: 'Clan convoy', cvyIntro: 'Someone in your clan opens a convoy to a city; while it gathers everyone adds mules, camels, guards and goods. It travels as one big caravan and the guards defend it together. At the city everyone sells their own goods at their own prices, and the gold and animals go back to their owners.', cvyGather: 'Gathering time', cvyStart: 'Open a convoy',
     cvyBy: 'Opened by', cvyLeaves: 'Leaves in', cvyLoad: 'Load / capacity', cvyMembers: 'Members', cvyNobody: 'Nobody has joined yet.', cvyJoin: 'Join the convoy', cvyAddMore: 'Add more', cvyJoinBtn: 'Add', cvyRule: 'What you add leaves your village at once. If the convoy is attacked, losses are shared in proportion. It needs enough mules or camels to carry the load.', cvyRoad: 'The convoy is on the road. When it arrives everyone sells and gets back their share.',
+    mybCur: 'current', mybEnter: 'Enter village', mybSel: 'Select this village', mybSelDone: 'Current village: {n}', mybInc: '{n} attacks incoming', mybAway: '{n} troops are out right now.', mybHint: 'Support and resources are sent here from your other villages. A caravan and the rally point open from this village.', mybOne: 'A caravan and the rally point open from this village. Once you have a second village you can also send support and resources here.',
     cvyStarted: 'Convoy opened. Your clanmates can join.', cvyJoined: 'Added to the caravan.', 'err.ccvBusy': 'Your clan already has an open convoy.', 'err.ccvClosed': 'The convoy has left; you can no longer join.', 'err.ccvPop': 'That many troops do not fit in the convoy.', 'err.ccvCarry': 'Not enough mules or camels to carry this load.', 'err.ccvCargo': 'The convoy is full.', 'err.noclan': 'Join a clan first.',
     'rp.cvyDone': 'The clan convoy reached {c}', 'rp.cvyCancel': 'The clan convoy did not leave', 'rp.cvyShare': 'Your share of the loot from the [{tag}] convoy', cvyDoneText: 'The convoy reached {c}. Your goods that survived were sold at your prices.', cvyCancelText: 'The convoy did not leave because it had too few mules or camels; what you added came back.', cvyBack: 'Came back', cvyShareText: 'Your clan robbed the [{tag}] convoy; the loot was shared equally among {n}.',
     repTab: 'Reports', newsTab: 'World', wNewsT: 'World news', newsHint: 'Caravans robbed in the last 24 hours. Tap one to see where on the map; the spot stays marked on the map for 2 hours.', newsNone: 'No caravan was robbed in the last 24 hours.',
@@ -4250,7 +4270,7 @@ class World {
       else if (fn === 'S.reset') res = this.reset(uid, S, T);
       else if (fn === 'S.delete') res = await this.deleteAccount(uid);
       else if (fn === 'A.self') res = this.adminSelf(uid, S, args[0], T);
-      else if (fn === 'A.grant') res = this.adminGrant(uid, S, args[0], args[1], args[2], T);
+      else if (fn === 'A.grant') res = this.adminGrant(uid, S, args[0], args[1], args[2], args[3]);
       else throw { bad: true };
       if (this.ps[uid]) this.flushOutbox(uid, this.ps[uid]);
     } catch (e) {
@@ -4327,11 +4347,13 @@ class World {
     else return { ok: false };
     return { ok: true };
   }
-  adminGrant(uid, S, g, n, who) {
+  adminGrant(uid, S, g, n, who, v) {
     if (!this.isOwner(uid)) return { ok: false, err: 'bad' };
-    if (!['max', 'res', 'gems', 'army', 'queue', 'prot'].includes(g)) return { ok: false };
+    if (!['max', 'res', 'gems', 'queue', 'prot'].includes(g) && !(G.GRANT_U && G.GRANT_U[g])) return { ok: false };
     const us = who === '*' ? Object.keys(this.pubs).filter(u => u !== uid) : (typeof who === 'string' && this.ps[who] ? [who] : []);
-    for (const u of us) (S.outbox = S.outbox || []).push({ type: 'hit', to: u, at: S.t, k: 'grant', g, n: int(n, 100000), from: S.cur });
+    // which villages: '*' all of them, 'cur' the one the player has open, or a list of village ids (one player)
+    const vs = v === '*' || v === 'cur' ? v : Array.isArray(v) && who !== '*' ? v.slice(0, 300).map(x => str(x, 40)).filter(Boolean) : null;
+    for (const u of us) (S.outbox = S.outbox || []).push({ type: 'hit', to: u, at: S.t, k: 'grant', g, n: int(n, 100000), v: vs, from: S.cur });
     return { ok: true, n: us.length };
   }
 }
