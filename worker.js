@@ -1,5 +1,5 @@
-// Kervan Savaşları game server, built 20261224-124754 from i18n.js, data.js, engine.js, social.js, online.js and server/srv.js
-globalThis.KV_BUILD = "20261224-124754";
+// Kervan Savaşları game server, built 20261224-160902 from i18n.js, data.js, engine.js, social.js, online.js and server/srv.js
+globalThis.KV_BUILD = "20261224-160902";
 /* Kervan Savaşları — translations. Add fr, de, es, ru, nl, pt as new objects with the same keys and set on:true in LANGS. */
 (function (root) {
   const LANGS = [
@@ -1903,7 +1903,8 @@ globalThis.KV_BUILD = "20261224-124754";
           // Tribal Wars rule: one attack lowers loyalty once (25–35), however many Governors ride in it
           const drop = G.govDrop(rnd(s));
           obj.loy -= drop; rep.loyFrom = Math.round(obj.loy + drop); rep.loyTo = Math.max(0, Math.round(obj.loy));
-          if (obj.loy <= 0) {
+          if (obj.loy <= 0 && pvp && obj.lastBase) { obj.loy = 1; rep.loyTo = 1; }   // a player's last village cannot be taken
+          else if (obj.loy <= 0) {
             obj.owner = 'me'; obj.loy = 25; obj.units = {}; obj.sup = []; obj.gmax = null; obj.bq = []; obj.rq = EMPTYRQ(); obj.intel = null;
             if (pvp) { delete obj.uid; delete obj.bid; delete obj.pname; delete obj.lastBase; obj.goods = {}; }
             m.units.gov -= 1; clean(m.units);
@@ -1965,7 +1966,8 @@ globalThis.KV_BUILD = "20261224-124754";
       let lost = false;
       if (h.loyDrop > 0) {
         b.loy = Math.max(0, b.loy - h.loyDrop);
-        if (h.conq && b.loy <= 0 && G.myBases(s).length > 1) {
+        if (h.conq && G.myBases(s).length > 1) {   // the attacker took it: the village goes, whatever this side's loyalty rounding says
+          b.loy = 0;
           lost = true;
           supEvict(s, b);
           s.bases.splice(s.bases.indexOf(b), 1);
@@ -2919,7 +2921,7 @@ globalThis.KV_BUILD = "20261224-124754";
       v: 1, n: S.pname, pts: G.points(S), adm: !!S.admin, rt: S.t, seen: tsNow(), prot: S.prot || 0, ah: (S.ah || []).slice(-40),
       news: S.news && S.news.id ? { id: num(S.news.id, 0), t: num(S.news.t, 0), title: str(S.news.title, 80), text: String(S.news.text || '').replace(/[\u0000-\u0009\u000b-\u001f]/g, '').slice(0, 2400) } : null,
       av: str(S.av || '', 20), bio: root.KSOC ? root.KSOC.clean(str(S.bio || '', 160)) : str(S.bio || '', 160), ach: root.KSOC ? root.KSOC.achPub(S, G) : {}, days: S.days || 1,
-      bases: G.myBases(S).map(b => ({ id: b.id, n: str(b.name, 24), x: r2(b.xy)[0], y: r2(b.xy)[1], b: Object.assign({}, b.b), u: snapU(G.defUnits(b)), a: snapU(G.awayUnits(S, b.id)), r: b.res.map(Math.floor), loy: Math.floor(b.loy), pts: G.basePts(b) })),
+      bases: G.myBases(S).map(b => ({ id: b.id, n: str(b.name, 24), x: r2(b.xy)[0], y: r2(b.xy)[1], b: Object.assign({}, b.b), u: snapU(G.defUnits(b)), a: snapU(G.awayUnits(S, b.id)), r: b.res.map(Math.floor), loy: Math.round(b.loy * 100) / 100, pts: G.basePts(b) })),
       cvs: S.moves.filter(m => m.kind === 'trade' && m.phase !== 'done').map(cvPub),
       rs: rankStats(S),
       ev: (S.wev || []).filter(e => tsNow() - num(e.t, 0) < 86400).slice(-10).map(e => ({ t: num(e.t, 0), k: e.k === 'capt' ? 'capt' : 'raid', x: num(e.x, 0), y: num(e.y, 0), vic: str(e.vic, 30), pl: !!e.pl, city: D.CITIES[e.city] ? e.city : null }))
@@ -3375,6 +3377,7 @@ globalThis.KV_BUILD = "20261224-124754";
   K.myCastle = () => { const c = K.myClan(); return c ? K.castles[c] || null : null; };
   K.perkLvl = (cs, k) => (cs ? Math.min(Math.max(0, Math.floor(num(cs.perk && cs.perk[k], 0))), Math.floor(num(cs.lvl, 0))) : 0);
   function applyPerks() { const cs = K.myCastle(); for (const k of K.PERKS) G.PERK[k] = K.perkLvl(cs, k) * 0.01; }
+  K.applyPerks = applyPerks;
   const gEnough = (store, cost) => Object.keys(cost).every(g => num(store && store[g], 0) >= cost[g]);
   const gMinus = (store, cost) => { const o = cleanG(store || {}); for (const g in cost) o[g] = Math.max(0, num(o[g], 0) - cost[g]); return cleanG(o); };
   const gAdd = (a, b) => { const o = Object.assign({}, a); for (const k in b) o[k] = (o[k] || 0) + b[k]; return o; };
@@ -3404,13 +3407,15 @@ globalThis.KV_BUILD = "20261224-124754";
   K.ccvList = () => Object.keys(K.ccvs).map(id => Object.assign({ id }, K.ccvs[id]));
   K.ccvActive = cid => K.ccvList().filter(d => d.cid === cid && (d.st === 'gather' || d.st === 'road')).sort((a, b) => num(b.t0, 0) - num(a.t0, 0))[0] || null;
   // the caravan's state worked out from its document and the clock, the same on every phone
+  // a clan caravan is a big, heavy column: it never crosses a field faster than this (minutes), so horsemen (15) can chase it down
+  K.CCV_SLOW = 18; K.CCV_FLOOR = 16;   // the castle's caravan-speed bonus can bring 18 down, but never below 16
   K.ccvState = (d, T) => {
     let units = {}, cargo = {};
     if (d.units) { units = cleanU(d.units); cargo = cleanG(d.cargo); }
     else for (const u in d.contrib || {}) { const c = d.contrib[u] || {}; units = gAdd(units, cleanU(c.u)); cargo = gAdd(cargo, cleanG(c.g)); }
     const tg = num(d.tg, 0), L = num(d.L, 0), cs = K.castles[d.cid];
     const animals = (units.mule || 0) + (units.camel || 0);
-    const spd = num(d.spd, 0) || (G.speed(units) * G.TRADE_SPD * (1 - K.perkLvl(cs, 'cvspd') * 0.01));
+    const spd = num(d.spd, 0) || Math.max(Math.max(G.speed(units) * G.TRADE_SPD, K.CCV_SLOW) * (1 - K.perkLvl(cs, 'cvspd') * 0.01), K.CCV_FLOOR);
     const t1 = num(d.t1, 0) || tg + L * spd;
     let st = d.st;
     if (st === 'gather' && T >= tg) st = animals > 0 ? 'road' : 'cancel';
@@ -3783,7 +3788,7 @@ class Store {
   }
 }
 // the same small database calls online.js uses (doc / collection / get / set / update / delete), answered at once
-function makeDb(store) {
+function makeDb(store, guard) {
   const setPath = (o, key, v) => { const ks = key.split('.'); let cur = o; for (let i = 0; i < ks.length - 1; i++) { if (!isObj(cur[ks[i]])) cur[ks[i]] = {}; cur = cur[ks[i]]; } cur[ks[ks.length - 1]] = v; };
   const snapOf = (id, v) => ({ id, exists: v != null, data: () => (v == null ? undefined : clone(v)), metadata: { fromCache: false } });
   const docRef = path => {
@@ -3791,7 +3796,7 @@ function makeDb(store) {
     return {
       id, path,
       get: async () => snapOf(id, store.get(path)),
-      set: async v => { store.set(path, clone(v)); },
+      set: async v => { if (guard) guard(path, v); store.set(path, clone(v)); },
       update: async patch => { const cur = store.get(path); if (cur == null) throw { code: 'not_found' }; const o = clone(cur); for (const k in patch) setPath(o, k, clone(patch[k])); store.set(path, o); },
       delete: async () => { store.del(path); },
       onSnapshot: () => () => {},
@@ -3856,7 +3861,7 @@ class World {
     const kv = {}; for (const r of sql.exec('SELECT k, v FROM kv').toArray()) kv[r.k] = r.v;
     this.lastMaint = num(+kv.maint, 0);
     // online.js runs here for every player in turn
-    K.st = 'on'; K.off = 0; K.synced = true; K.db = makeDb(this.store); K.user = null;
+    K.st = 'on'; K.off = 0; K.synced = true; K.db = makeDb(this.store, (path, v) => this.guard(path, v)); K.user = null;
     K.P = this.pubs;
     K.C = this.store.col('clans'); K.M = this.store.col('members'); K.Q = this.store.col('clanreq'); K.I = this.store.col('claninv');
     K.castles = this.store.col('castle'); K.ccvs = this.store.col('ccv'); K.offers = this.store.col('offers'); K.bans = this.store.col('bans');
@@ -3868,6 +3873,23 @@ class World {
     G.hooks.myClan = () => K.myClan();
     for (const uid in this.ps) this.refreshPub(uid, this.ps[uid], true);
     this.loaded = true;
+  }
+
+  // the checks the old database rules did and the online code relied on
+  guard(path, v) {
+    const m = /^mail\/([^/]+)\/m\/[^/]+$/.exec(path);
+    if (m) {
+      const owner = m[1];
+      if (!v || v.from !== K.uid) throw { code: 'denied' };
+      if (owner !== K.uid) {
+        if (v.to !== owner) throw { code: 'denied' };
+        const bl = this.store.get('blocks/' + owner);
+        if (bl && Array.isArray(bl.u) && bl.u.map(String).includes(K.uid)) throw { code: 'denied' };   // they blocked this player
+      }
+      if (K.mutedUntil(K.uid)) throw { code: 'denied' };
+    }
+    const c = /^clanchat\/([^/]+)\/m\/[^/]+$/.exec(path);
+    if (c && (this.clanOf(K.uid) !== c[1] || K.mutedUntil(K.uid) || !v || v.uid !== K.uid)) throw { code: 'denied' };
   }
 
   // ---------- helpers
@@ -3889,6 +3911,7 @@ class World {
     const cid = this.clanOf(uid), ch = cid ? this.store.col('clanchat/' + cid + '/m') : {};
     K.chat = Object.keys(ch).map(id => Object.assign({ id }, ch[id])).sort((a, b) => num(a.t, 0) - num(b.t, 0)).slice(-60);
     G.hooks.hold = null;
+    K.applyPerks();   // clan castle bonuses are the acting player's own
     return fn();
   }
 
