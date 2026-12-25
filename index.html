@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261226-015131">
+<meta name="kv-build" content="20261226-023101">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1457,6 +1457,14 @@ a.fbl-btn{text-decoration:none;box-sizing:border-box}.fbl-btn.a{margin-top:10px}
 .tprh{margin-top:18px}
 .qfold{width:100%;text-align:left;background:none;border:0;cursor:pointer;font:inherit;color:inherit}
 .qfold small{color:var(--mut);font-weight:700}
+.frad{display:flex;gap:8px;margin:6px 0 4px}.frad input{flex:1;min-width:0}
+.frp{display:flex;align-items:center;gap:10px;flex:1;min-width:0;background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.frp .grow{min-width:0}.frp small{display:flex;align-items:center;gap:5px}
+.li .frp + .btn{flex:none}
+.frrow{margin:8px 0;gap:8px}
+.frrow > span{display:flex;align-items:center;gap:6px}
+.uhn small{font-size:10.5px;font-weight:700;opacity:.8;margin-left:1px}
+.uhn.tot{min-width:44px}
 
 </style>
 </head>
@@ -4069,7 +4077,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     // new layout: tabs, menu and account
     'nav.menu': 'Menü', 'nav.home': 'Köy', 'nav.account': 'Hesap', 'nav.profile': 'Profil', menuT: 'Menü', mEdit: 'Düzenle', mEditDone: 'Bitti', mEditHint: 'Yerlerini değiştirmek istediğin iki simgeye sırayla dokun. Bitince "Bitti"ye bas.', mReset: 'İlk sıraya dön', mResetDone: 'Menü ilk sırasına döndü',
     'mn.main': 'Ana Han', 'mn.recruit': 'Asker topla', 'mn.rally': 'İçtima meydanı', 'mn.mail': 'Mesajlar', 'mn.reports': 'Raporlar', 'mn.clan': 'Klan', 'mn.chat': 'Klan sohbeti', 'mn.inc': 'Gelen saldırılar', 'mn.rank': 'Sıralama', 'mn.profile': 'Profil', 'mn.overview': 'Genel bakış', 'mn.market': 'Pazar',
-    'mn.trade': 'Kervan seferi', 'mn.ledger': 'Kervan defteri', 'mn.gemx': 'Sarraf', 'mn.mass': 'Toplu işlemler', 'mn.sim': 'Simülatör', 'mn.marks': 'Harita işaretleri', 'mn.castle': 'Klan kalesi', 'mn.dip': 'Diplomasi', 'mn.book': 'Kitapçık', 'mn.bug': 'Hata bildir', 'mn.settings': 'Ayarlar', 'mn.world': 'Dünya haberleri', supOwnT: 'Köylerime destek gönder', supFrom: 'Hangi köyden gitsin?', supFromOne: 'Gönderen köy: {n}', renB: '{n} adını değiştir', renHint: 'Köyün adını değiştirmek için yanındaki kaleme dokun. Ad en fazla 24 harf olur ve haritada herkese görünür.', uHomeT: 'Bu köyde',
+    'mn.trade': 'Kervan seferi', 'mn.ledger': 'Kervan defteri', 'mn.gemx': 'Sarraf', 'mn.mass': 'Toplu işlemler', 'mn.sim': 'Simülatör', 'mn.marks': 'Harita işaretleri', 'mn.castle': 'Klan kalesi', 'mn.dip': 'Diplomasi', 'mn.book': 'Kitapçık', 'mn.bug': 'Hata bildir', 'mn.settings': 'Ayarlar', 'mn.world': 'Dünya haberleri', supOwnT: 'Köylerime destek gönder', supFrom: 'Hangi köyden gitsin?', supFromOne: 'Gönderen köy: {n}', renB: '{n} adını değiştir', renHint: 'Köyün adını değiştirmek için yanındaki kaleme dokun. Ad en fazla 24 harf olur ve haritada herkese görünür.', uHomeT: 'Bu köyde', uHomeTot: 'Köyde {h} · dışarıdakilerle toplam {n}',
     recS: 'bütün eğitim binaları', recNo: 'Henüz kurulmadı: {b}', rallyS: 'askerler ve seferler', rallyMap: 'Haritadan hedef seç', rallyHint: 'Saldırı ve destek göndermek için haritada bir köye ya da kervana dokun.',
     accNoName: 'İsimsiz oyuncu', accRank: '{n}. sırada', accVils: '{n} köy', accGemsH: 'Mücevher ve Premium', accGemsL: 'Mücevherler', accBal: 'Bakiye: {n}', accShopS: 'Mücevher paketleri', accPasif: 'Pasif', accGemxS: 'Hammaddeyi mücevhere çevir',
     accAccH: 'Hesap', accLogin: 'Hesap ve giriş', accClock: 'saat ve bağlantı', accSetH: 'Ayarlar', accSetS: 'Dil, rehber, duyuru, yeni oyun', accUpdS: 'Son 5 güncelleme', accHelpH: 'Yardım', accBugS: 'Yöneticiye yaz', accLegalH: 'Yasal', lgPriv: 'Gizlilik politikası', lgPrivS: 'Hangi bilgiler tutulur, nasıl silinir', lgTerms: 'Kullanım şartları', lgTermsS: 'Oyunun kuralları, sanal eşyalar ve reklamlar', lgDel: 'Hesap silme', lgDelS: 'Hesabını ve bilgilerini silmenin yolları', lgMail: 'Destek e-postası',
@@ -4112,7 +4120,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     cvyT: 'Klan konvoyu', cvyIntro: 'Klanından biri bir şehre konvoy açar; toplanma süresi boyunca herkes katır, deve, muhafız ve mal ekler. Konvoy tek büyük kervan olarak yola çıkar, muhafızlar hep birlikte savunur. Şehirde herkes kendi malını kendi fiyatıyla satar, altın ve hayvanlar sahiplerine döner.', cvyGather: 'Toplanma süresi', cvyStart: 'Konvoy başlat',
     cvyBy: 'Açan', cvyLeaves: 'Yola çıkış', cvyLoad: 'Yük / taşıma', cvyMembers: 'Katılanlar', cvyNobody: 'Henüz kimse katılmadı.', cvyJoin: 'Konvoya katıl', cvyAddMore: 'Daha fazla ekle', cvyJoinBtn: 'Ekle', cvyRule: 'Eklediğin hayvan, asker ve mallar hemen köyünden çıkar. Konvoya saldırı olursa kayıplar herkese oranla dağılır. Yükü taşıyacak kadar katır ya da deve gerekir.', cvyRoad: 'Konvoy yolda. Vardığında herkes kendi payını satar ve geri alır.',
     mybCur: 'seçili', mybEnter: 'Köye gir', mybSel: 'Bu köyü seç', mybSelDone: 'Seçili köy: {n}', mybInc: '{n} saldırı geliyor', mybAway: '{n} asker şu an dışarıda.', mybHint: 'Destek ve kaynak başka köylerinden buraya gönderilir. Kervan seferi ve içtima meydanı bu köyden açılır.', mybOne: 'Kervan seferi ve içtima meydanı bu köyden açılır. İkinci bir köyün olunca buraya destek ve kaynak da gönderebilirsin.',
-    'mn.notif': 'Bildirimler', 'nt.sub': 'Oyun kapalıyken telefonuna haber gelsin', 'nt.kinds': 'Hangi haberler gelsin?', 'nt.atk': 'Gelen saldırı', 'nt.atkD': 'Köyüne ya da kervanına saldırı yola çıkınca, haydut baskınında ve saldırının sonucunda', 'nt.bld': 'İnşaat ve asker', 'nt.bldD': 'Bina bitince ve asker eğitimi tamamlanınca', 'nt.cv': 'Kervan haberleri', 'nt.cvD': 'Kervanın şehre vardı, eve döndü, soyuldu ya da gözetlendi', 'nt.msg': 'Mesaj ve klan', 'nt.msgD': 'Yeni özel mesaj, klan sohbeti (en fazla 10 dakikada bir) ve savaş ilanı', 'nt.turnOn': 'Bu telefonda bildirimleri aç', 'nt.onDev': 'Bu telefonda bildirimler açık.', 'nt.offDev': 'Bu telefonda kapat', 'nt.test': 'Deneme bildirimi', 'nt.testSent': 'Deneme bildirimi gönderildi; birkaç saniye içinde gelmeli.', 'nt.lastOk': 'Son bildirim {t}: telefonuna gönderildi.', 'nt.lastBad': 'Son bildirim {t}: gönderilemedi ({c}).', 'nt.onDone': 'Bildirimler açıldı.', 'nt.offDone': 'Bu telefonda bildirimler kapatıldı.', 'nt.fail': 'Bildirimler açılamadı. Biraz sonra tekrar dene.', 'nt.noSup': 'Bu tarayıcı bildirim desteklemiyor. Chrome, Edge ya da Firefox kullan; iPhone\'da oyunu ana ekrana ekle.', 'nt.denied': 'Bildirim izni kapalı. Tarayıcı ayarlarından bu siteye bildirim izni ver, sonra tekrar dene.', 'nt.deniedIos': 'Bildirim izni kapalı. iPhone\'da Ayarlar → Bildirimler → Kervan Savaşları\'ndan izni aç.', 'nt.iosT': 'iPhone ve iPad kullananlar için önemli', 'nt.ios1': 'Oyunu Safari\'de aç.', 'nt.ios2': 'Alttaki Paylaş düğmesine (yukarı oklu kare) dokun ve "Ana Ekrana Ekle"yi seç.', 'nt.ios3': 'Oyunu ana ekrandaki Kervan Savaşları simgesinden aç ve buradan bildirimleri aç.', 'nt.iosWhy': 'Böyle yapmazsan bildirim alamazsın: Apple bildirimleri yalnızca ana ekrana eklenmiş oyunlara gönderiyor. iOS 16.4 ya da daha yenisi gerekir.', 'nt.iosOk': 'Oyun ana ekranında açık; bildirim alabilirsin.', 'nt.foot': 'Oyun ekranda açıkken bildirim gelmez; olanları zaten oyunda görürsün. Seçtiğin haberler hesabına kaydedilir; her telefonda bildirimleri ayrıca açman gerekir.', 
+    'mn.notif': 'Bildirimler', 'mn.friends': 'Arkadaşlar', frS: 'Arkadaş ekle, kimin oyunda olduğunu gör', frAddL: 'Oyuncu adı', frAddB: 'İstek gönder', frIn: 'Gelen istekler', frOut: 'Gönderdiğin istekler', frList: 'Arkadaşların ({n})', frOnN: '{n} çevrimiçi', frNone: 'Henüz arkadaşın yok. Yukarıya bir oyuncunun adını yaz ya da onun profilinden istek gönder.', frOk: 'Kabul et', frNo: 'Reddet', frCancel: 'İptal', frAdd: 'Arkadaş ekle', frSentT: 'Arkadaşlık isteği gönderildi.', frPend: 'İstek gönderildi', frIsF: 'Arkadaşın', frDel: 'Arkadaşlıktan çıkar', frDelQ: 'Emin misin? Tekrar bas', frAccepted: 'Artık arkadaşsınız!', frWants: 'Seni arkadaş olarak eklemek istiyor', frHint: 'Arkadaşlar birbirinin oyunda olup olmadığını ve en son ne zaman girdiğini görür. Arkadaş olmak için karşı tarafın isteği kabul etmesi gerekir. En fazla 100 arkadaş.', 'err.frNone': 'Bu adda bir oyuncu bulunamadı.', 'err.frAlready': 'Zaten arkadaşsınız.', 'err.frBlocked': 'Bu oyuncuyla arkadaş olamazsın (engel var).', 'err.frSent': 'İsteğin zaten gönderildi.', 'err.frFull': 'Arkadaş listesi dolu (en fazla 100).', 'nt.sub': 'Oyun kapalıyken telefonuna haber gelsin', 'nt.kinds': 'Hangi haberler gelsin?', 'nt.atk': 'Gelen saldırı', 'nt.atkD': 'Köyüne ya da kervanına saldırı yola çıkınca, haydut baskınında ve saldırının sonucunda', 'nt.bld': 'İnşaat ve asker', 'nt.bldD': 'Bina bitince ve asker eğitimi tamamlanınca', 'nt.cv': 'Kervan haberleri', 'nt.cvD': 'Kervanın şehre vardı, eve döndü, soyuldu ya da gözetlendi', 'nt.msg': 'Mesaj ve klan', 'nt.msgD': 'Yeni özel mesaj, klan sohbeti (en fazla 10 dakikada bir) ve savaş ilanı', 'nt.turnOn': 'Bu telefonda bildirimleri aç', 'nt.onDev': 'Bu telefonda bildirimler açık.', 'nt.offDev': 'Bu telefonda kapat', 'nt.test': 'Deneme bildirimi', 'nt.testSent': 'Deneme bildirimi gönderildi; birkaç saniye içinde gelmeli.', 'nt.lastOk': 'Son bildirim {t}: telefonuna gönderildi.', 'nt.lastBad': 'Son bildirim {t}: gönderilemedi ({c}).', 'nt.onDone': 'Bildirimler açıldı.', 'nt.offDone': 'Bu telefonda bildirimler kapatıldı.', 'nt.fail': 'Bildirimler açılamadı. Biraz sonra tekrar dene.', 'nt.noSup': 'Bu tarayıcı bildirim desteklemiyor. Chrome, Edge ya da Firefox kullan; iPhone\'da oyunu ana ekrana ekle.', 'nt.denied': 'Bildirim izni kapalı. Tarayıcı ayarlarından bu siteye bildirim izni ver, sonra tekrar dene.', 'nt.deniedIos': 'Bildirim izni kapalı. iPhone\'da Ayarlar → Bildirimler → Kervan Savaşları\'ndan izni aç.', 'nt.iosT': 'iPhone ve iPad kullananlar için önemli', 'nt.ios1': 'Oyunu Safari\'de aç.', 'nt.ios2': 'Alttaki Paylaş düğmesine (yukarı oklu kare) dokun ve "Ana Ekrana Ekle"yi seç.', 'nt.ios3': 'Oyunu ana ekrandaki Kervan Savaşları simgesinden aç ve buradan bildirimleri aç.', 'nt.iosWhy': 'Böyle yapmazsan bildirim alamazsın: Apple bildirimleri yalnızca ana ekrana eklenmiş oyunlara gönderiyor. iOS 16.4 ya da daha yenisi gerekir.', 'nt.iosOk': 'Oyun ana ekranında açık; bildirim alabilirsin.', 'nt.foot': 'Oyun ekranda açıkken bildirim gelmez; olanları zaten oyunda görürsün. Seçtiğin haberler hesabına kaydedilir; her telefonda bildirimleri ayrıca açman gerekir.', 
     'mn.sancak': 'Sancaklar', sancakS: 'Köylerine güç katan sancaklar',
     'mn.heybe': 'Heybe', heybeS: 'Eşyaların ve sancakların', heyItems: 'Eşyalar', heybeShop: 'Mağazadan sandık ya da ışınlanma al', shopHeybe: 'Heybe için',
     teleT: 'Işınlanma', teleD: 'Köyünü yeni bir yere taşır. Sadece tek köyün varken, dışarıda askerin ya da kervanın yokken ve sana saldırı gelmiyorken kullanılır.', teleShopD: 'Heybene 1 ışınlanma konur.', teleHave: 'Heybende {n} ışınlanma var', teleUse: 'Işınlan', teleBuy: '{n} mücevherle al', teleBought: 'Heybene bir ışınlanma kondu.',
@@ -4236,7 +4244,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     introSet: 'Opening animation', introOn: 'On', introOff: 'Off', accFacebook: 'Facebook account', accDel: 'Delete my account', accDelS: 'Your account is deleted for good, your villages become bandit villages', accDelQ: 'Your account, resources, troops, reports and inbox are deleted for good. Your villages lose the names you gave them and become bandit villages. This cannot be undone. Are you sure?', accDelYes: 'Yes, delete my account', accDeleted: 'Your account was deleted.',
     'nav.menu': 'Menu', 'nav.home': 'Village', 'nav.account': 'Account', 'nav.profile': 'Profile', menuT: 'Menu', mEdit: 'Edit', mEditDone: 'Done', mEditHint: 'Tap two icons one after the other to swap them. Tap "Done" when you are finished.', mReset: 'Back to the first order', mResetDone: 'The menu is back in its first order',
     'mn.main': 'Main Hall', 'mn.recruit': 'Recruit', 'mn.rally': 'Rally point', 'mn.mail': 'Messages', 'mn.reports': 'Reports', 'mn.clan': 'Clan', 'mn.chat': 'Clan chat', 'mn.inc': 'Incoming', 'mn.rank': 'Rankings', 'mn.profile': 'Profile', 'mn.overview': 'Overview', 'mn.market': 'Market',
-    'mn.trade': 'New caravan', 'mn.ledger': 'Caravan ledger', 'mn.gemx': 'Money Changer', 'mn.mass': 'Mass actions', 'mn.sim': 'Simulator', 'mn.marks': 'Map marks', 'mn.castle': 'Clan castle', 'mn.dip': 'Diplomacy', 'mn.book': 'Guidebook', 'mn.bug': 'Report a bug', 'mn.settings': 'Settings', 'mn.world': 'World news', supOwnT: 'Send support to my villages', supFrom: 'Which village sends it?', supFromOne: 'Sent from: {n}', renB: 'Rename {n}', renHint: 'Tap the pencil next to a village to rename it. Names are up to 24 letters and everyone sees them on the map.', uHomeT: 'In this village',
+    'mn.trade': 'New caravan', 'mn.ledger': 'Caravan ledger', 'mn.gemx': 'Money Changer', 'mn.mass': 'Mass actions', 'mn.sim': 'Simulator', 'mn.marks': 'Map marks', 'mn.castle': 'Clan castle', 'mn.dip': 'Diplomacy', 'mn.book': 'Guidebook', 'mn.bug': 'Report a bug', 'mn.settings': 'Settings', 'mn.world': 'World news', supOwnT: 'Send support to my villages', supFrom: 'Which village sends it?', supFromOne: 'Sent from: {n}', renB: 'Rename {n}', renHint: 'Tap the pencil next to a village to rename it. Names are up to 24 letters and everyone sees them on the map.', uHomeT: 'In this village', uHomeTot: 'At home {h} · {n} with those out',
     recS: 'all training buildings', recNo: 'Not built yet: {b}', rallyS: 'troops and marches', rallyMap: 'Pick a target on the map', rallyHint: 'To send an attack or support, tap a village or a caravan on the map.',
     accNoName: 'Unnamed player', accRank: 'rank {n}', accVils: '{n} villages', accGemsH: 'Gems and Premium', accGemsL: 'Gems', accBal: 'Balance: {n}', accShopS: 'Gem packs', accPasif: 'Inactive', accGemxS: 'Turn resources into gems',
     accAccH: 'Account', accLogin: 'Account and sign-in', accClock: 'clock and connection', accSetH: 'Settings', accSetS: 'Language, guide, announcements, new game', accUpdS: 'The last 5 updates', accHelpH: 'Help', accBugS: 'Write to the admin', accLegalH: 'Legal', lgPriv: 'Privacy policy', lgPrivS: 'What is kept and how to delete it', lgTerms: 'Terms of use', lgTermsS: 'Game rules, virtual items and ads', lgDel: 'Account deletion', lgDelS: 'Ways to delete your account and data', lgMail: 'Support e-mail',
@@ -4278,7 +4286,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     cvyT: 'Clan convoy', cvyIntro: 'Someone in your clan opens a convoy to a city; while it gathers everyone adds mules, camels, guards and goods. It travels as one big caravan and the guards defend it together. At the city everyone sells their own goods at their own prices, and the gold and animals go back to their owners.', cvyGather: 'Gathering time', cvyStart: 'Open a convoy',
     cvyBy: 'Opened by', cvyLeaves: 'Leaves in', cvyLoad: 'Load / capacity', cvyMembers: 'Members', cvyNobody: 'Nobody has joined yet.', cvyJoin: 'Join the convoy', cvyAddMore: 'Add more', cvyJoinBtn: 'Add', cvyRule: 'What you add leaves your village at once. If the convoy is attacked, losses are shared in proportion. It needs enough mules or camels to carry the load.', cvyRoad: 'The convoy is on the road. When it arrives everyone sells and gets back their share.',
     mybCur: 'current', mybEnter: 'Enter village', mybSel: 'Select this village', mybSelDone: 'Current village: {n}', mybInc: '{n} attacks incoming', mybAway: '{n} troops are out right now.', mybHint: 'Support and resources are sent here from your other villages. A caravan and the rally point open from this village.', mybOne: 'A caravan and the rally point open from this village. Once you have a second village you can also send support and resources here.',
-    'mn.notif': 'Notifications', 'nt.sub': 'News on your phone while the game is closed', 'nt.kinds': 'Which news?', 'nt.atk': 'Incoming attacks', 'nt.atkD': 'When an attack sets off for your village or caravan, on bandit raids and when an attack lands', 'nt.bld': 'Buildings and troops', 'nt.bldD': 'When a building is finished and when training is done', 'nt.cv': 'Caravan news', 'nt.cvD': 'Your caravan reached a city, came home, was robbed or spied on', 'nt.msg': 'Messages and clan', 'nt.msgD': 'New private messages, clan chat (at most once every 10 minutes) and declarations of war', 'nt.turnOn': 'Turn on notifications on this phone', 'nt.onDev': 'Notifications are on on this phone.', 'nt.offDev': 'Turn off on this phone', 'nt.test': 'Test notification', 'nt.testSent': 'Test notification sent; it should arrive in a few seconds.', 'nt.lastOk': 'Last notification {t}: sent to your phone.', 'nt.lastBad': 'Last notification {t}: could not be sent ({c}).', 'nt.onDone': 'Notifications are on.', 'nt.offDone': 'Notifications are off on this phone.', 'nt.fail': 'Notifications could not be turned on. Try again in a little while.', 'nt.noSup': 'This browser does not support notifications. Use Chrome, Edge or Firefox; on an iPhone, add the game to the Home Screen.', 'nt.denied': 'Notification permission is off. Allow notifications for this site in the browser settings, then try again.', 'nt.deniedIos': 'Notification permission is off. On the iPhone, turn it on in Settings → Notifications → Caravan Wars.', 'nt.iosT': 'Important for iPhone and iPad', 'nt.ios1': 'Open the game in Safari.', 'nt.ios2': 'Tap the Share button at the bottom (the square with an arrow) and choose "Add to Home Screen".', 'nt.ios3': 'Open the game from its icon on the Home Screen and turn notifications on here.', 'nt.iosWhy': 'Without this you get no notifications: Apple sends them only to games added to the Home Screen. iOS 16.4 or newer is needed.', 'nt.iosOk': 'The game is open from your Home Screen; you can get notifications.', 'nt.foot': 'No notifications come while the game is on the screen; you see the news in the game. Your choice of news is saved to your account; turn notifications on separately on each phone.', 
+    'mn.notif': 'Notifications', 'mn.friends': 'Friends', frS: 'Add friends and see who is in the game', frAddL: 'Player name', frAddB: 'Send request', frIn: 'Requests for you', frOut: 'Requests you sent', frList: 'Your friends ({n})', frOnN: '{n} online', frNone: 'No friends yet. Type a player\'s name above or send a request from their profile.', frOk: 'Accept', frNo: 'Decline', frCancel: 'Cancel', frAdd: 'Add friend', frSentT: 'Friend request sent.', frPend: 'Request sent', frIsF: 'Your friend', frDel: 'Remove friend', frDelQ: 'Sure? Tap again', frAccepted: 'You are friends now!', frWants: 'Wants to be your friend', frHint: 'Friends see whether the other is in the game and when they were last on. The other player has to accept your request. Up to 100 friends.', 'err.frNone': 'No player with that name.', 'err.frAlready': 'You are already friends.', 'err.frBlocked': 'You cannot be friends with this player (blocked).', 'err.frSent': 'Your request is already sent.', 'err.frFull': 'The friend list is full (100 at most).', 'nt.sub': 'News on your phone while the game is closed', 'nt.kinds': 'Which news?', 'nt.atk': 'Incoming attacks', 'nt.atkD': 'When an attack sets off for your village or caravan, on bandit raids and when an attack lands', 'nt.bld': 'Buildings and troops', 'nt.bldD': 'When a building is finished and when training is done', 'nt.cv': 'Caravan news', 'nt.cvD': 'Your caravan reached a city, came home, was robbed or spied on', 'nt.msg': 'Messages and clan', 'nt.msgD': 'New private messages, clan chat (at most once every 10 minutes) and declarations of war', 'nt.turnOn': 'Turn on notifications on this phone', 'nt.onDev': 'Notifications are on on this phone.', 'nt.offDev': 'Turn off on this phone', 'nt.test': 'Test notification', 'nt.testSent': 'Test notification sent; it should arrive in a few seconds.', 'nt.lastOk': 'Last notification {t}: sent to your phone.', 'nt.lastBad': 'Last notification {t}: could not be sent ({c}).', 'nt.onDone': 'Notifications are on.', 'nt.offDone': 'Notifications are off on this phone.', 'nt.fail': 'Notifications could not be turned on. Try again in a little while.', 'nt.noSup': 'This browser does not support notifications. Use Chrome, Edge or Firefox; on an iPhone, add the game to the Home Screen.', 'nt.denied': 'Notification permission is off. Allow notifications for this site in the browser settings, then try again.', 'nt.deniedIos': 'Notification permission is off. On the iPhone, turn it on in Settings → Notifications → Caravan Wars.', 'nt.iosT': 'Important for iPhone and iPad', 'nt.ios1': 'Open the game in Safari.', 'nt.ios2': 'Tap the Share button at the bottom (the square with an arrow) and choose "Add to Home Screen".', 'nt.ios3': 'Open the game from its icon on the Home Screen and turn notifications on here.', 'nt.iosWhy': 'Without this you get no notifications: Apple sends them only to games added to the Home Screen. iOS 16.4 or newer is needed.', 'nt.iosOk': 'The game is open from your Home Screen; you can get notifications.', 'nt.foot': 'No notifications come while the game is on the screen; you see the news in the game. Your choice of news is saved to your account; turn notifications on separately on each phone.', 
     'mn.sancak': 'Banners', sancakS: 'Banners that strengthen your villages',
     'mn.heybe': 'Saddlebag', heybeS: 'Your items and banners', heyItems: 'Items', heybeShop: 'Buy chests or teleports in the shop', shopHeybe: 'For your Saddlebag',
     teleT: 'Teleport', teleD: 'Moves your village to a new place. Only while you have one village, nothing of yours is out and no attack is coming.', teleShopD: 'Puts 1 teleport in your Saddlebag.', teleHave: '{n} teleports in your Saddlebag', teleUse: 'Teleport', teleBuy: 'Buy for {n} gems', teleBought: 'A teleport went into your Saddlebag.',
@@ -4414,7 +4422,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Alttaki **Görevler** sekmesindeki görev kartını takip et. "Göster"e basınca parmak hangi binaya dokunacağını gösterir. Görevler kaynak ödülü verir; hazır görev olunca sekmede sayı çıkar.',
         '**Ana görevler** oyunu dengeli bir sırayla öğretir: önce kaynak binaları ve ilk kervan, sonra Ahır, Kışla ve ilk yağma, Koğuş, Sur ve casuslar, ardından binaları ve orduyu birlikte büyütmek, en sonda Pazar 10, Ana Han 20, Atölye 20, Ambar 20, **Divanhane**, **bir Vali** ve **Vali ile bir köy fethi**. Ödüller adımın maliyetine göre büyür. Görevler ekranında önce ana görevler, altında yan görevler durur; biten ana görevler tek satırda toplanır (**Göster** ile açılır).',
         'Köydeki **Ana Han** binasına dokununca **genel bakış** açılır: köylerinin kaynakları, ambarı, birlikleri, İçtima meydanı ve hareketler. Ana Han\'ı yükseltmek için genel bakışın en üstündeki düğmeye bas.',
-        'Asker ve hayvan eğitimi binanın kendi ekranındadır: **Kışla, Ahır, Atölye, Casus Loncası** ya da **Divanhane**\'ye dokun, eğitmek istediğin sayıyı yaz. Hepsi birden Menü → **Asker topla** ekranında da durur.',
+        'Asker ve hayvan eğitimi binanın kendi ekranındadır: **Kışla, Ahır, Atölye, Casus Loncası** ya da **Divanhane**\'ye dokun, eğitmek istediğin sayıyı yaz. Hepsi birden Menü → **Asker topla** ekranında da durur. Birimin resmindeki sayı köydeki askerlerdir; bir kısmı dışarıdaysa (saldırıda, kervanda, destekte) yanında köyün toplamı yazar, örneğin **40/50**.',
         'Önce kaynak binalarını (**Tarlalar, Atölye, Han Odaları**) ve **Ambar**\'ı yükselt.',
         '**Ahır** kur, katır eğit, **Pazar**\'ı yükselt ve ilk kervanını gönder.',
         '**Ana Han**\'ı yükselt: her seviye bütün inşaatları %4 hızlandırır.',
@@ -4547,6 +4555,12 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Haritada her köy puanına göre büyür: **kamp → mezra → köy → kasaba → kale → büyük kale**. Bir köyün resmine bakıp ne kadar geliştiğini anlarsın.',
         'Haydutlar **köylere saldırmaz, kervanlara da pusu kurmaz**. Kervan savaşları yalnızca oyuncular arasında geçer.']
     ] },
+    { ic: 'user', t: 'Arkadaşlar', s: 'Kim oyunda?', b: [
+      ['**Menü → Arkadaşlar**\'da bir oyuncunun adını yazıp **İstek gönder**\'e bas ya da oyuncunun profilindeki **Arkadaş ekle**\'ye dokun.',
+        'Karşı taraf isteği **kabul edince** arkadaş olursunuz. Gelen istek olunca Arkadaşlar simgesinde sayı çıkar; bildirimleri açıksa telefonuna da haber gelir.',
+        'Arkadaş listesinde kimin **çevrimiçi** olduğu (yeşil nokta) ve çevrimdışı olanların **en son ne zaman** girdiği yazar. Arkadaşın profilinde de görünür. Bunu yalnızca arkadaşlar birbirinde görür.',
+        'Listedeki zarf düğmesiyle arkadaşına mesaj atarsın. Arkadaşlıktan çıkarmak için profilindeki **Arkadaşlıktan çıkar**\'a iki kez bas. En fazla 100 arkadaş olabilir; Yeniden başla arkadaşlarını silmez.']
+    ] },
     { ic: 'flag', t: 'Klan', s: 'Birlikte daha güçlüsünüz', b: [
       ['Menü → **Klan**\'dan klan kur ya da bir klana katıl.',
         'Lider oyuncuları **davet edebilir**. Davet edilen oyuncu kabul ederse klan kapalı olsa bile girer.',
@@ -4558,7 +4572,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         '**Sıralamalar** Menü → Sıralama\'da: puan, klanlar, tüccar, yağmacı, kervan avcısı, casus ve fatih.',
         '**Klan konvoyu** (Menü → Pazar): klandan biri bir şehre konvoy açar, toplanma süresinde herkes katır, deve, muhafız ve mal ekler. Konvoy tek büyük kervan olarak gider, muhafızlar birlikte savunur. Şehirde herkes kendi malını kendi fiyatıyla satar; altın ve sağ kalan hayvanlar sahiplerine döner. Başka bir klan konvoyu soyarsa ganimet o klanın saldıranları arasında eşit bölünür.',
         '**Dünya hakimiyeti**: bir klan bütün oyuncu köylerinin **%70**\'ini **14 gün** elinde tutarsa dünyayı kazanır. Durum Menü → Sıralama\'nın üstünde yazar. Yarış dünyada 20 oyuncu köyü olunca başlar.',
-        '**Klan kalesi** (Menü → Klan → Kale sekmesi): lider kaleyi kurar. Kale 20 seviyedir ve 6 geliştirmesi vardır: üretim, inşaat hızı, eğitim hızı, kervan hızı, yağma ve fetih. Her geliştirme seviyesi bütün üyelere +%1 verir, kalenin seviyesini geçemez. Kale ve geliştirmeler kale ambarındaki mallarla ödenir.',
+        '**Klan kalesi** (Menü → Klan → Kale sekmesi): lider kaleyi kurar. Kale 20 seviyedir ve 6 geliştirmesi vardır: üretim, inşaat hızı, eğitim hızı, kervan hızı, yağma ve fetih. Her geliştirme seviyesi bütün üyelere +%1 verir, kalenin seviyesini geçemez. Kale ve geliştirmeler kale ambarındaki mallarla ödenir; maliyetteki bir malın simgesine dokununca adı yazar.',
         '**Kale kervanı**: lider açar, toplanma süresinde üyeler katır, deve, muhafız ve mal ekler. Vardığında mallar kale ambarına girer, hayvanlar ve askerler sahiplerine döner. Yolda soyulabilir; soyan klanın ganimeti üyeleri arasında bölünür. Aynı anda klanın tek kervanı (konvoy ya da kale kervanı) olabilir.',
         'Klan kervanları (konvoy ve kale kervanı) ağır yürür: bir kareyi en az **48 saniyede** geçer. Kalenin kervan hızı bonusu bunu en fazla **43 saniyeye** indirir. En hızlı atlılar bir kareyi 40 saniyede geçtiği için klan kervanını arkadan kovalayıp yakalayabilirler.',
         '**Başvurular**: klanı başvuruyla alıma açarsan (kapalı klan), Klan ekranında **Başvurular** paneli görünür; gelen başvuruları kabul ya da ret edersin.',
@@ -4654,7 +4668,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Follow the quest card in the **Quests** tab at the bottom. "Show" points at the building to tap. Quests give resource rewards; the tab shows a number when one is ready.',
         'The **main quests** teach the game in a balanced order: first the resource buildings and your first caravan, then the Stable, Barracks and a first plunder, the Lodgings, Walls and spies, then growing buildings and army together, and at the end Market 10, Main Hall 20, Workshop 20, Storehouse 20, the **Council Hall**, **one Governor** and **conquering a village with it**. Rewards grow with what each step costs. The Quests screen shows the main quests first and the side quests below; finished main quests fold into one line (**Show** opens them).',
         'Tap the **Main Hall** in your village to open the **overview**: resources, storehouse, troops, Rally point and movements of all your villages. To upgrade the Main Hall, use the button at the top of the overview.',
-        'Units are trained in their building\'s own screen: tap the **Barracks, Stable, Workshop, Spy Guild** or **Council Hall** and type how many to train. All of them are also together in Menu → **Recruit**.',
+        'Units are trained in their building\'s own screen: tap the **Barracks, Stable, Workshop, Spy Guild** or **Council Hall** and type how many to train. All of them are also together in Menu → **Recruit**. The number on a unit\'s picture is how many are at home; if some are out (attacking, with a caravan, supporting), the village\'s total follows, for example **40/50**.',
         'Upgrade the resource buildings (**Fields, Workshop, Guest Rooms**) and the **Storehouse** first.',
         'Build a **Stable**, train mules, upgrade the **Market** and send your first caravan.',
         'Upgrade the **Main Hall**: each level makes all building 4% faster.',
@@ -4787,6 +4801,12 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Every village on the map grows with its points: **camp → hamlet → village → town → castle → great castle**. One look at a village tells you how far it has grown.',
         'Bandits **do not attack villages and do not ambush caravans**. Caravan wars are fought only between players.']
     ] },
+    { ic: 'user', t: 'Friends', s: 'Who is in the game?', b: [
+      ['In **Menu → Friends** type a player\'s name and tap **Send request**, or tap **Add friend** on the player\'s profile.',
+        'You become friends once the other player **accepts**. A request for you shows as a number on the Friends icon, and as a notification if notifications are on.',
+        'The friend list shows who is **online** (green dot) and **when** the others were last on. A friend\'s profile shows it too. Only friends see this about each other.',
+        'The envelope button in the list writes to a friend. To remove a friend, tap **Remove friend** on their profile twice. Up to 100 friends; starting again keeps them.']
+    ] },
     { ic: 'flag', t: 'Clan', s: 'Stronger together', b: [
       ['Found or join a clan in Menu → **Clan**.',
         'The leader can **invite players**. An invited player joins even if the clan is closed.',
@@ -4798,7 +4818,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         '**Rankings** are in Menu → Rankings: points, clans, trader, plunderer, caravan hunter, spy and conqueror.',
         '**Clan convoy** (Menu → Market): someone opens a convoy to a city; while it gathers everyone adds mules, camels, guards and goods. It travels as one big caravan and the guards defend it together. At the city everyone sells their own goods at their own prices; the gold and the animals that survived go back to their owners. If another clan robs the convoy, the loot is shared equally among that clan\'s attackers.',
         '**World domination**: a clan that holds **70%** of all player villages for **14 days** wins the world. The standing shows at the top of Menu → Rankings. The race starts once the world has 20 player villages.',
-        '**Clan castle** (Menu → Clan → Castle tab): the leader founds it. It has 20 levels and 6 upgrades: production, building speed, training speed, caravan speed, plunder and conquest. Each upgrade level gives every member +1% and cannot pass the castle level. The castle and its upgrades are paid with goods from the castle store.',
+        '**Clan castle** (Menu → Clan → Castle tab): the leader founds it. It has 20 levels and 6 upgrades: production, building speed, training speed, caravan speed, plunder and conquest. Each upgrade level gives every member +1% and cannot pass the castle level. The castle and its upgrades are paid with goods from the castle store; tap a good in a cost to see its name.',
         '**Castle caravan**: the leader opens it; while it gathers members add mules, camels, guards and goods. When it arrives the goods go into the castle store and the animals and troops go back to their owners. It can be robbed on the way; the robbing clan shares the loot among its members. A clan has one caravan out at a time (convoy or castle caravan).',
         'Clan caravans (convoys and castle caravans) move slowly: they take at least **48 seconds** per field. The castle\'s caravan-speed bonus brings that down to **43 seconds** at most. The fastest horsemen take 40 seconds per field, so they can chase a clan caravan down from behind.',
         '**Applications**: if your clan takes applications (closed clan), the Clan screen shows an **Applications** panel where you accept or reject them.',
@@ -5197,7 +5217,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // and the gems that were paid for stay
   K.restartState = (S, dir, T) => {
     const N = G.newGame(T, {});
-    for (const k of ['pname', 'nameCh', 'np', 'chatSeen', 'clSeen', 'newsSeen', 'rulesOk', 'menuOrder', 'av', 'bio', 'mapF', 'mread', 'rread', 'rdel']) if (S[k] !== undefined) N[k] = clone0(S[k]);
+    for (const k of ['pname', 'nameCh', 'np', 'chatSeen', 'clSeen', 'newsSeen', 'rulesOk', 'menuOrder', 'av', 'bio', 'mapF', 'mread', 'rread', 'rdel', 'fr']) if (S[k] !== undefined) N[k] = clone0(S[k]);
     const paid = Math.max(0, Math.min(Math.floor(S.gems || 0), Math.floor(S.gemsPaid || 0)));
     N.gems = G.START_GEMS + paid; N.gemsPaid = paid;
     const b = G.myBases(N)[0];
@@ -8285,6 +8305,20 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       <path d="M8 44v6q1 3 4 3h10q3 0 4-3v-6M38 44v6q1 3 4 3h10q3 0 4-3v-6" fill="none" stroke="#f0c48a" stroke-width=".9" stroke-dasharray="1.6 1.6"/>
       <rect x="27" y="20" width="10" height="6" rx="2" fill="url(#maDark)" ${o}/>
       <ellipse cx="12" cy="30" rx="3" ry="8" fill="url(#maShine)" opacity=".4"/>`,
+    // Arkadaşlar: two travellers side by side, one in a gold turban and one in a white one, with a small red heart between them
+    friends: `${shadow(32, 60, 27)}
+      <path d="M31 57v-8q0-11 11-12h4q11 1 11 12v8z" fill="url(#maTeal)" ${O}/>
+      <path d="M38 38l6 6 6-6" fill="none" stroke="url(#maGold)" stroke-width="1.6"/>
+      <circle cx="44" cy="26" r="8" fill="#f1c596" ${O}/>
+      <path d="M35.6 24.5q.6-10 8.4-10t8.4 10q-3.6-3.2-8.4-3.2t-8.4 3.2z" fill="url(#maCloth)" ${O}/><circle cx="44" cy="15.6" r="1.6" fill="url(#maGold)" ${o}/>
+      <circle cx="41.3" cy="27" r=".95" fill="#3b2412"/><circle cx="46.7" cy="27" r=".95" fill="#3b2412"/><path d="M42 30.6q2 1.4 4 0" fill="none" stroke="#3b2412" stroke-width="1" stroke-linecap="round"/>
+      <path d="M6 59v-9q0-12 12-13h5q12 1 12 13v9z" fill="url(#maRed)" ${O}/>
+      <path d="M13 38l7.5 7.5 7.5-7.5" fill="none" stroke="url(#maGold)" stroke-width="1.6"/>
+      <circle cx="20.5" cy="27" r="9" fill="#f1c596" ${O}/>
+      <path d="M11 25q.8-11 9.5-11t9.5 11q-4-3.6-9.5-3.6T11 25z" fill="url(#maGold)" ${O}/><path d="M14 19.5q6.5-3 13 0" fill="none" stroke="#a36c0c" stroke-width="1"/>
+      <circle cx="17.6" cy="28" r="1" fill="#3b2412"/><circle cx="23.4" cy="28" r="1" fill="#3b2412"/><path d="M18.2 31.8q2.3 1.6 4.6 0" fill="none" stroke="#3b2412" stroke-width="1" stroke-linecap="round"/>
+      <path d="M32 9.6c-1.5-2.6-5.4-1.8-5.4 1.3 0 2.3 2.9 4.1 5.4 6.1 2.5-2 5.4-3.8 5.4-6.1 0-3.1-3.9-3.9-5.4-1.3z" fill="url(#maRed)" ${o}/>
+      <ellipse cx="17" cy="45" rx="4" ry="6" fill="url(#maShine)" opacity=".35"/>`,
     // Bildirimler: a bronze town-crier's bell with a red ribbon, ringing
     notif: `${shadow(32, 60, 24)}
       <path d="M9 21q-4 7 0 15M55 21q4 7 0 15M4 17q-6 11 0 23M60 17q6 11 0 23" fill="none" stroke="url(#maGold)" stroke-width="2" stroke-linecap="round" opacity=".85"/>
@@ -8841,8 +8875,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   const SUBV = ['market', 'clan', 'reports', 'profile'];
   // the default order (the owner's own layout); each player can still rearrange it with Edit. Main Hall (tap it in the
   // village), clan chat, castle and diplomacy (tabs of the Clan screen) and map marks (button on the map) are not here.
-  const MENU = ['overview', 'recruit', 'rally', 'rank', 'mail', 'reports', 'sancak', 'clan', 'market', 'inc', 'trade', 'heybe', 'gemx', 'mass', 'notif', 'loot', 'ledger', 'world', 'sim', 'book', 'bug'];
-  if (!(window.KFB_CONFIG && window.KFB_CONFIG.server)) MENU.splice(MENU.indexOf('notif'), 1);   // phone notifications need the game server
+  const MENU = ['overview', 'recruit', 'rally', 'rank', 'mail', 'reports', 'sancak', 'clan', 'market', 'inc', 'trade', 'heybe', 'gemx', 'mass', 'notif', 'loot', 'ledger', 'world', 'friends', 'sim', 'book', 'bug'];
+  if (!(window.KFB_CONFIG && window.KFB_CONFIG.server)) for (const k of ['notif', 'friends']) MENU.splice(MENU.indexOf(k), 1);   // phone notifications and friends need the game server
   const menuOrder = () => { const o = Array.isArray(S.menuOrder) ? S.menuOrder.filter((k, i, a) => MENU.includes(k) && a.indexOf(k) === i) : []; for (const k of MENU) if (!o.includes(k)) o.push(k); return o; };
   function menuBadge(k) {
     switch (k) {
@@ -8850,6 +8884,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'reports': return S.reports.filter(r => !r.read).length;
       case 'clan': return clanReqN() + chatUnreadN();   // clan chat is a tab of the Clan screen, so its unread count shows here
       case 'inc': return pIncoming().filter(x => x.t1 > now()).length;
+      case 'friends': return frIn().length;
     }
     return 0;
   }
@@ -8905,6 +8940,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'sancak': openSheet('sancak'); break;
       case 'loot': openSheet('loot'); break;
       case 'notif': openSheet('notif'); pushCheck(); break;
+      case 'friends': openSheet('friends'); frLoad(); break;
       case 'mail': go('profile', { ptab: 'm' }); break;
       case 'reports': go('reports', { rtab: 'r' }); break;
       case 'world': go('reports', { rtab: 'w' }); break;
@@ -9596,14 +9632,16 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   }
   function recruitGroup(b, k) {
     const us = D.UORDER.filter(u => D.U[u].bld === k);
+    // the count on the picture: at home, and with those out (marching, on caravans, supporting) the village's total
+    const away = G.awayUnits(S, b.id), uCnt = u => { const h = Math.floor(b.units[u] || 0), n = h + (away[u] || 0); return `<b class="uhn${n > h ? ' tot' : ''}" title="${esc(n > h ? t('uHomeTot', { h: fmt(h), n: fmt(n) }) : t('uHomeT'))}">${fmt(h)}${n > h ? `<small>/${fmt(n)}</small>` : ''}</b>`; };
     const lvl = b.b[k], q = b.rq[k];
     const qhtml = q.map((it, i) => { const end = it.start + it.per * it.n, nx = it.start + it.per * (it.done + 1); return `<div class="qi">${pu(it.u, 'sm')}<div class="grow"><b>${it.n - it.done} × ${esc(un(it.u))}</b><small>${t('nextUnit')} <span data-end="${nx}"></span></small></div><span class="cd" data-end="${end}"></span>${i === q.length - 1 ? `<button class="ib" data-act="crec" data-k="${k}" aria-label="${esc(t('cancel'))}">${ico('x')}</button>` : ''}</div>`; }).join('');
     const rows = us.map(u => {
       const U = D.U[u], av = G.uAvail(b, u);
       const inf = `<button class="uinf" data-act="uinfo" data-u="${u}">${ico('help')}${t('uInfo')}</button>`;
-      if (!av) return `<div class="ur lock"><div class="uh"><button class="upt" data-act="uinfo" data-u="${u}" aria-label="${esc(un(u))}">${pu(u)}${b.units[u] >= 1 ? `<b class="uhn">${fmt(b.units[u])}</b>` : ''}</button><span class="grow"><b>${esc(un(u))}</b> ${inf}<small>${esc(t('ud.' + u))}</small></span></div><div class="req">${ico('lock')}${esc(reqText(U.req))}</div></div>`;
+      if (!av) return `<div class="ur lock"><div class="uh"><button class="upt" data-act="uinfo" data-u="${u}" aria-label="${esc(un(u))}">${pu(u)}${b.units[u] >= 1 || away[u] ? uCnt(u) : ''}</button><span class="grow"><b>${esc(un(u))}</b> ${inf}<small>${esc(t('ud.' + u))}</small></span></div><div class="req">${ico('lock')}${esc(reqText(U.req))}</div></div>`;
       const mx = G.maxRecruit(S, b, u), key = 'r_' + u;
-      return `<div class="ur"><div class="uh"><button class="upt" data-act="uinfo" data-u="${u}" aria-label="${esc(un(u))}">${pu(u)}<b class="uhn" title="${esc(t('uHomeT'))}">${fmt(b.units[u] || 0)}</b></button><span class="grow"><b>${esc(un(u))}</b> ${inf}<small>${esc(t('ud.' + u))}</small></span>${statsHTML(u)}</div>
+      return `<div class="ur"><div class="uh"><button class="upt" data-act="uinfo" data-u="${u}" aria-label="${esc(un(u))}">${pu(u)}${uCnt(u)}</button><span class="grow"><b>${esc(un(u))}</b> ${inf}<small>${esc(t('ud.' + u))}</small></span>${statsHTML(u)}</div>
         <div class="uc" id="uc-${u}">${ucHTML(b, u)}</div>
         <div class="ua"><input type="number" inputmode="numeric" min="0" id="${key}" data-f="${key}" value="${esc(ui.form[key] || '')}" placeholder="0" aria-label="${esc(un(u))}"><button class="btn sm" data-act="rmax" data-u="${u}">${t('max')} ${fmt(mx)}</button><button class="btn pri" data-act="rec" data-u="${u}">${t('train')}</button></div></div>`;
     }).join('');
@@ -9813,9 +9851,28 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (atEnd) cl.scrollTop = cl.scrollHeight;
     if (K.chat.length) S.chatSeen = K.chat[K.chat.length - 1].t;
   }
-  const seeOn = () => !!ui.isOwner;
-  const onDot = uid => (seeOn() ? `<i class="odot ${K.online(uid) ? 'on' : 'none'}"></i>` : '');
-  const onText = (uid, seen) => (seeOn() ? (K.online(uid) ? t('onlineNow') : t('lastSeen', { t: when(seen || 0) })) : '');
+  // friends (and the owner) see whether a player is in the game; for friends the server's own answer is used
+  const isFr = u => !!(S && S.fr && Array.isArray(S.fr.f) && S.fr.f.includes(u));
+  const frIn = () => (S && S.fr && Array.isArray(S.fr.i) ? S.fr.i : []);
+  const frRow = u => (ui.frL && Date.now() - (ui.frT || 0) < 90000 ? (ui.frL.f || []).find(r => r.u === u) : null);
+  const isOnline = u => { const r = frRow(u); return r ? !!r.on : K.online(u); };
+  const seeOn = u => !!ui.isOwner || (u != null && isFr(u));
+  const onDot = uid => (seeOn(uid) ? `<i class="odot ${isOnline(uid) ? 'on' : 'none'}"></i>` : '');
+  const onText = (uid, seen) => (seeOn(uid) ? (isOnline(uid) ? t('onlineNow') : t('lastSeen', { t: when((frRow(uid) || {}).seen || seen || 0) })) : '');
+  // the friend buttons on another player's profile
+  function frBtns(u) {
+    const fr = (S && S.fr) || {}, has = k => Array.isArray(fr[k]) && fr[k].includes(u);
+    if (has('f')) return `<div class="row frrow"><span class="grow mut sm">${ico('check')} ${t('frIsF')}</span><button class="btn sm${ui.frAsk === u ? ' danger' : ''}" data-act="frdel" data-u="${esc(u)}">${t(ui.frAsk === u ? 'frDelQ' : 'frDel')}</button></div>`;
+    if (has('i')) return `<div class="row frrow"><span class="grow sm">${esc(t('frWants'))}</span><button class="btn sm pri" data-act="frok" data-u="${esc(u)}">${t('frOk')}</button><button class="btn sm" data-act="frno" data-u="${esc(u)}">${t('frNo')}</button></div>`;
+    if (has('o')) return `<div class="row frrow"><span class="grow mut sm">${ico('clock')} ${t('frPend')}</span><button class="btn sm" data-act="frno" data-u="${esc(u)}">${t('frCancel')}</button></div>`;
+    return `<button class="btn wide" data-act="frreq" data-u="${esc(u)}">${ico('plus')}${t('frAdd')}</button>`;
+  }
+  // the friend list with who is online, from the server (asked when the Friends window opens and every 20 seconds while it is open)
+  function frLoad() {
+    if (!window.KNET || !KNET.rpc) return;
+    KNET.rpc('F.do', ['list']).then(r => { if (r && r.ok) { ui.frL = r; ui.frT = Date.now(); if (ui.sheet && (ui.sheet.type === 'friends' || ui.sheet.type === 'player')) renderSheet(); } });
+  }
+  setInterval(() => { if (ui.sheet && ui.sheet.type === 'friends' && !document.hidden) frLoad(); }, 20000);
   // ---------- PROFILE, MESSAGES, ACHIEVEMENTS
   const KS = window.KSOC;
   const avOf = (u, cls) => KS.avatar(u === (K && K.uid) ? S.av : (K && K.P[u] && K.P[u].av), u || 'me', cls);
@@ -10069,6 +10126,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // update notes: every new version shows its notes once; Settings keeps the last 5
   // srv: true = only shown once the game runs on its own server (that note gets the next free id and its date on release day)
   const CHANGELOG_ALL = [
+    { id: 73, d: '2026-12-26', srv: 1, tr: ['Yeni: Arkadaşlar (Menü → Arkadaşlar). Oyuncunun adını yaz ya da profilindeki Arkadaş ekle\'ye dokun; karşı taraf kabul edince arkadaş olursunuz. Arkadaşlar birbirinin çevrimiçi olup olmadığını ve en son ne zaman girdiğini görür. Gelen istek Arkadaşlar simgesinde sayı olarak ve bildirim olarak gelir.', 'Klan kalesinde maliyetteki bir malın simgesine dokununca adı yazar.', 'Eğitim ekranlarında birimin resmindeki sayı köydeki askerleri gösterir; bir kısmı dışarıdaysa yanında köyün toplamı yazar (örneğin 40/50).'],
+      en: ['New: Friends (Menu → Friends). Type a player\'s name or tap Add friend on their profile; you become friends once they accept. Friends see whether the other is online and when they were last on. A request for you shows as a number on the Friends icon and as a notification.', 'In the clan castle, tap a good in a cost to see its name.', 'On the training screens the number on a unit\'s picture shows those at home; if some are out, the village\'s total follows (for example 40/50).'] },
     { id: 72, d: '2026-12-26', srv: 1, tr: ['Bildirimler düzeltildi: oyundan çıkıp ana ekrana dönünce telefon bunu sunucuya her zaman haber veremiyordu ve sunucu oyunu hâlâ açık sanıp bildirim göndermiyordu. Artık çıkınca hemen, haber gidemezse en geç 2,5 dakika sonra bildirimler gelir.', 'Bildirimler ekranında, Deneme bildirimi\'nden birkaç saniye sonra son bildirimin telefonuna gönderilip gönderilemediği yazar.'],
       en: ['Notifications fixed: when you left the game for the Home Screen, the phone could not always tell the server, which still thought the game was open and sent no notifications. Now they come as soon as you leave, or at the latest 2.5 minutes later if the phone cannot say so.', 'On the Notifications screen, a few seconds after a Test notification, you can see whether the last notification reached your phone.'] },
     { id: 71, d: '2026-12-26', tr: ['Menü yeniden düzenlendi: Genel bakış en başta. Ana Han menüden kalktı (köydeki Ana Han binasına dokunarak açılır). Klan sohbeti, Klan kalesi ve Diplomasi Klan ekranının sekmelerinde, harita işaretleri haritadaki süzgeç düğmesinde. Kendi düzenini kurduysan senin sıran kalır; Düzenle ile istediğin gibi değiştirebilirsin.', 'Ana görevler baştan yazıldı: oyunu dengeli bir sırayla öğreten 32 görev. Ekonomi ve kervandan başlar, asker, sur ve casuslarla devam eder, binaları ve orduyu birlikte büyütür, Divanhane, bir Vali ve Vali ile bir köy fethiyle biter. Ödüller adımın maliyetine göre büyür. Hangi görevdeysen orada kalırsın; kaldırılan bir görevdeysen sıradakine geçersin.', 'Görevler ekranında ana görevler artık yan görevlerin üstünde. Biten ana görevler tek satırda toplanır, Göster ile açılır.', 'İlk kervan görevinde rehber artık Menü → Kervan seferi\'ni gösterir. Pencerenin aşağısında kalan düğmelere rehber kendiliğinden kaydırır.'],
@@ -10197,7 +10256,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (!cs) return `<section class="card hero"><h3>${bdg('wall', 'mil')}${t('csT')}</h3><p class="sm">${t('csIntro')}</p>${lead ? `<button class="btn pri wide" data-act="csfound">${ico('flag')}${t('csFound')}</button>` : `<p class="mut sm">${t('csOnlyLead')}</p>`}</section>`;
     const L = Math.floor(+cs.lvl || 1), store = cs.store || {}, next = L < K.CASTLE_MAX ? K.castleCost(L + 1) : null;
     const have = c => Object.keys(c).every(g => (store[g] || 0) >= c[g]);
-    const need = c => Object.keys(c).map(g => `<span class="${(store[g] || 0) >= c[g] ? '' : 'lack'}">${bdg(g, g, 'xs')}${fmt(c[g])}</span>`).join('');
+    const need = c => Object.keys(c).map(g => `<span class="${(store[g] || 0) >= c[g] ? '' : 'lack'}" data-tip="${esc(gn(g))}" title="${esc(gn(g))}">${bdg(g, g, 'xs')}${fmt(c[g])}</span>`).join('');   // tap a good to see its name, like in the overview
     const perks = K.PERKS.map(k => { const P = K.perkLvl(cs, k), cost = K.perkCost(k, P + 1), can = P < L;
       return `<div class="li csp">${bdg(PERK_IC[k] || 'up', 'trade', 'sm')}<span class="grow"><b>${t('pk.' + k)} <em class="ldst ok">+%${P}</em></b><small>${t('pkd.' + k)}</small>${can ? `<small class="cost">${need(cost)}</small>` : `<small class="mut">${t('csPerkCap')}</small>`}</span>${lead ? `<button class="btn sm${can && have(cost) ? ' pri' : ''}" data-act="csperk" data-k="${k}" ${can ? '' : 'aria-disabled="true"'}>${ico('up')}</button>` : ''}</div>`; }).join('');
     const d = K.ccvActive(cid);
@@ -10961,14 +11020,27 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
           <button class="btn wide" data-act="fbout">${t('accOut')}</button>` : ''}
         <h4>${t('inviteTitle')}</h4><p class="sm">${t('inviteText')}</p>`;
     },
+    friends() {
+      const L = ui.frL || {}, f = (L.f || []).slice().sort((a, b) => (b.on - a.on) || (b.seen - a.seen)), inc = L.i || [], out = L.o || [];
+      const nOn = f.filter(r => r.on).length, name = r => esc(r.n || K.nameOf(r.u));
+      const fRow = r => `<div class="li frr"><button class="frp" data-act="player" data-u="${esc(r.u)}">${avOf(r.u, 'sm')}<span class="grow"><b>${name(r)}</b><small><i class="odot ${r.on ? 'on' : 'none'}"></i>${r.on ? t('onlineNow') : esc(t('lastSeen', { t: when(r.seen || 0) }))}</small></span></button><button class="btn sm" data-act="dm" data-u="${esc(r.u)}" aria-label="${esc(t('msgSend'))}">${ico('mail')}</button></div>`;
+      return `<div class="heyh">${KM.svg('friends', 'heyi')}<div><h2>${t('mn.friends')}</h2><small>${t('frS')}</small></div></div>
+        <div class="frad"><input id="fr_name" data-f="fr_name" value="${esc(ui.form.fr_name || '')}" placeholder="${esc(t('frAddL'))}" autocomplete="off" autocapitalize="off" maxlength="16"><button class="btn pri" data-act="frreq">${ico('plus')}${t('frAddB')}</button></div>
+        ${inc.length ? `<h4>${t('frIn')}</h4><div class="list">${inc.map(r => `<div class="li"><button class="frp" data-act="player" data-u="${esc(r.u)}">${avOf(r.u, 'sm')}<span class="grow"><b>${name(r)}</b><small>${esc(t('frWants'))}</small></span></button><button class="btn sm pri" data-act="frok" data-u="${esc(r.u)}">${t('frOk')}</button><button class="btn sm" data-act="frno" data-u="${esc(r.u)}">${t('frNo')}</button></div>`).join('')}</div>` : ''}
+        <h4>${t('frList', { n: f.length })}${f.length ? ` <small class="mut">${esc(t('frOnN', { n: nOn }))}</small>` : ''}</h4>
+        ${f.length ? `<div class="list">${f.map(fRow).join('')}</div>` : ui.frL ? `<p class="mut">${t('frNone')}</p>` : `<p class="mut">${t('connecting')}</p>`}
+        ${out.length ? `<h4>${t('frOut')}</h4><div class="list">${out.map(r => `<div class="li"><button class="frp" data-act="player" data-u="${esc(r.u)}">${avOf(r.u, 'sm')}<span class="grow"><b>${name(r)}</b><small>${t('frPend')}</small></span></button><button class="btn sm" data-act="frno" data-u="${esc(r.u)}">${t('frCancel')}</button></div>`).join('')}</div>` : ''}
+        <p class="mut sm">${t('frHint')}</p>`;
+    },
     player(p) {
       const u = p.u, P = K && K.P[u]; if (!P) return `<p class="mut">${t('none')}</p>`;
       const cid = K.clanOf(u), me = u === K.uid, mu = K.mutedUntil(u), blk = K.blocks.includes(u);
       const bio = mu ? '' : KS.clean(String(P.bio || '').slice(0, 160)), ach = pubAch(P);
-      return `<div class="sh-h phead">${avOf(u, 'lg')}<div><h2>${esc(K.nameOf(u))}${mu ? ` <em class="mtag">${t('mutedTag')}</em>` : ''}</h2><small>${cid ? esc(K.C[cid].n) + ' [' + esc(K.C[cid].tag) + ']' : t('noClan')}${seeOn() ? ' · ' + onDot(u) + onText(u, P.seen) : ''}</small></div></div>
+      return `<div class="sh-h phead">${avOf(u, 'lg')}<div><h2>${esc(K.nameOf(u))}${mu ? ` <em class="mtag">${t('mutedTag')}</em>` : ''}</h2><small>${cid ? esc(K.C[cid].n) + ' [' + esc(K.C[cid].tag) + ']' : t('noClan')}${seeOn(u) ? ' · ' + onDot(u) + onText(u, P.seen) : ''}</small></div></div>
         <div class="pstats"><span>${ico('pw')}<b>${fmt(P.pts || 0)}</b> ${t('points')}</span><span>${ico('rank')}${t('rankN', { n: rankOf(u) })}</span><span>${ico('clock')}${t('daysN', { n: Math.max(1, Math.floor(+P.days || 1)) })}</span></div>
         ${K.prot(u) > 0 ? `<p class="mut sm">${ico('def')} ${t('protLeft', { t: dur(K.prot(u)) })}</p>` : ''}
         ${me ? '' : `<button class="btn pri wide" data-act="dm" data-u="${esc(u)}" ${blk ? 'aria-disabled="true" data-why="youBlocked"' : ''}>${ico('mail')}${t('msgSend')}</button>`}
+        ${me || !(window.KFB_CONFIG && window.KFB_CONFIG.server) ? '' : frBtns(u)}
         ${!me && K.isLead() && cid !== K.myClan() ? (K.invited(u) ? `<div class="row"><span class="grow mut sm">${ico('flag')} ${t('invDone')}</span><button class="btn sm" data-act="cinvx" data-u="${esc(u)}">${t('invUndo')}</button></div>` : `<button class="btn wide" data-act="cinv" data-u="${esc(u)}">${ico('flag')}${t('invBtn')}</button>`) : ''}
         <h4>${t('about')}</h4>${bio ? `<p class="bio">${esc(bio)}</p>` : `<p class="mut">${t('bioNone')}</p>`}
         <h4>${t('achs')} <small class="mut">${t('achN', { a: ach.filter(a => a.tier).length, b: ach.length })}</small></h4>${achItems(ach, false, u)}
@@ -11890,6 +11962,21 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'protno': ui.protAsk = false; renderSheet(); break;
       case 'protinfo': toast(t('protShort'), '', 3000); break;
       case 'qdone': ui.qDone = !ui.qDone; render(); break;
+      case 'friends': openSheet('friends'); frLoad(); break;
+      case 'frreq': case 'frok': case 'frno': case 'frdel': {
+        if (a === 'frdel' && ui.frAsk !== d.u) { ui.frAsk = d.u; renderSheet(); break; }   // ending a friendship takes a second tap
+        ui.frAsk = null;
+        const op = a === 'frreq' ? 'req' : a === 'frok' ? 'ok' : 'no', who = d.u || String(ui.form.fr_name || '').trim();
+        if (!who) { toast(t('err.frNone'), 'bad'); break; }
+        if (!window.KNET) break;
+        KNET.rpc('F.do', [op, who]).then(r => {
+          if (!r || !r.ok) { toast(errMsg(r || {}), 'bad'); return; }
+          if (a === 'frreq') { delete ui.form.fr_name; toast(t(r.op === 'ok' ? 'frAccepted' : 'frSentT'), 'ok'); }
+          else if (a === 'frok') toast(t('frAccepted'), 'ok');
+          frLoad();
+        });
+        break;
+      }
       case 'vmv': openSheet('vmv', { k: d.k === 'ar' ? 'ar' : 'cv' }); break;   // the explanation shows for 3 seconds, then goes
       case 'send': {
         const sh = ui.sheet, b = cur(), tgt = { t: sh.tt, id: sh.tt === 'cv' ? cvid(sh.id) : sh.id };
