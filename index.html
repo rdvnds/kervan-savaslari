@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261225-073830">
+<meta name="kv-build" content="20261225-112327">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -11,6 +11,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Philosopher:wght@700&family=Cinzel:wght@700;800&family=Alegreya:wght@400;500;700;800&display=swap">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kervan Savaşları">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
 <style>
 :root{color-scheme:light dark;
@@ -4296,6 +4303,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         '**Ahır** kur, katır eğit, **Pazar**\'ı yükselt ve ilk kervanını gönder.',
         '**Ana Han**\'ı yükselt: her seviye bütün inşaatları %4 hızlandırır.',
         'İlk **3 gün korumadasın**: oyuncular sana saldıramaz. Sen bir **oyuncu köyüne** saldırırsan ya da **casus** gönderirsen koruman biter; oyun göndermeden önce sorar. Haydut köylerine ve kervanlara (oyuncu kervanları dahil) saldırmak ya da casus göndermek korumanı bitirmez.'],
+      '**Telefonunun ana ekranına ekle**: oyun uygulama gibi kendi simgesiyle tam ekran açılır. iPhone\'da Safari\'de **Paylaş** düğmesi → **Ana Ekrana Ekle**; Android\'de Chrome menüsü (⋮) → **Ana ekrana ekle**.',
       'Takıldığın yerde birimlerin "Bilgi" sayfasına ve bu kitapçığa bak.'
     ] },
     { ic: 'r0', t: 'Kaynaklar ve mallar', s: 'Erzak, malzeme, altın, nüfus, mallar', b: [
@@ -4520,6 +4528,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Build a **Stable**, train mules, upgrade the **Market** and send your first caravan.',
         'Upgrade the **Main Hall**: each level makes all building 4% faster.',
         'You are **protected for the first 3 days**: players cannot attack you. Attacking or **spying on** a **player\'s village** ends your protection; the game asks before sending. Attacking or spying on bandit villages and caravans (players\' caravans too) does not end it.'],
+      '**Add the game to your home screen**: it then opens full screen with its own icon, like an app. On an iPhone, in Safari tap **Share** → **Add to Home Screen**; on Android, in the Chrome menu (⋮) tap **Add to Home screen**.',
       'When stuck, check a unit\'s "Info" page and this guidebook.'
     ] },
     { ic: 'r0', t: 'Resources and goods', s: 'Provisions, materials, gold, population, goods', b: [
@@ -9787,6 +9796,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   const CHANGELOG_ALL = [
     { id: 99, d: '2026-12-24', srv: true, tr: ['Oyun artık kendi sunucusunda çalışıyor: bina, asker, kervan, saldırı ve ticaret gibi her işi sunucu hesaplıyor. Kimse kendi telefonunda oynayarak hile yapamaz. Dünya bu güncellemeyle sıfırdan başladı.', 'Giriş artık Google ya da Facebook ile. Misafir girişi kaldırıldı.', 'Aynı internet bağlantısından giren hesaplar birbirine saldıramaz, destek ya da takas gönderemez.', 'Hesap → Ayarlar\'da "Hesabımı sil" düğmesi var.', 'Telefon bildirimleri geldi (Menü → Bildirimler): oyun kapalıyken gelen saldırı, inşaat ve asker, kervan haberleri, mesaj ve klan bildirimleri. Her türü ayrı açıp kapatabilirsin. iPhone\'da önce oyunu Safari\'den "Ana Ekrana Ekle" ile eklemen gerekir.'],
       en: ['The game now runs on its own server: every building, unit, caravan, attack and trade is worked out there. Nobody can cheat by playing on their own phone. The world started again from scratch with this update.', 'Sign in with Google or Facebook. Guest play was removed.', 'Accounts that use the same internet connection cannot attack, support or trade with each other.', 'Account → Settings now has a "Delete my account" button.', 'Phone notifications (Menu → Notifications): incoming attacks, buildings and troops, caravan news, messages and clan, while the game is closed. Each kind can be turned on or off. On an iPhone, first add the game to the Home Screen from Safari.'] },
+    { id: 50, d: '2026-12-25', tr: ['Oyunun yeni bir simgesi var. Oyunu telefonunun ana ekranına ekleyip uygulama gibi tam ekran açabilirsin: iPhone\'da Safari\'de Paylaş düğmesi → "Ana Ekrana Ekle", Android\'de Chrome menüsü (⋮) → "Ana ekrana ekle".'],
+      en: ['The game has a new icon. You can add it to your phone\'s home screen and open it full screen like an app: on an iPhone, in Safari tap Share → "Add to Home Screen"; on Android, in the Chrome menu (⋮) tap "Add to Home screen".'] },
     { id: 49, d: '2026-12-25', tr: ['Hata düzeltildi: bir şehre çok büyük yük (örneğin 70.000 tuz) satınca neredeyse hiç para gelmiyordu; 8.000 adetten fazlası sattıkça daha az altın getiriyordu. Artık fazla satmak hep daha çok altın getirir. Dev bir yük bir şehirde o malın o anki fiyatının en fazla 4.000 katı eder; yükü birkaç şehre bölmek daha kârlıdır.', 'Şehirden çok büyük miktarda mal ya da kaynak almak da artık doğru hesaplanıyor: aldıkça fiyat yükselir.'],
       en: ['Bug fixed: selling a huge load in one city (say 70,000 salt) brought almost no gold; above about 8,000 units, selling more brought less. Now selling more always brings more gold. A huge load is worth at most 4,000 times the good\'s current price in one city, so it pays to split it between cities.', 'Buying a very large amount of goods or resources in a city is now worked out correctly too: the price rises as you buy.'] },
     { id: 48, d: '2026-12-25', tr: ['Oyunun temposu dengelendi: binalar, asker eğitimi ve yürüyüşler artık daha ağır. Ana Han 2 yaklaşık 4 dakika, 10 yaklaşık 36 dakika, 20 yaklaşık 4 saat; mızrakçı 2,5, akıncı 7 dakikada eğitilir; 10 kareyi akıncılar yaklaşık 20 dakikada, mızrakçılar 36 dakikada yürür.', 'Vali artık en ağır birim: 10 kareyi yaklaşık 1,5 saatte yürür.', 'Kervanlar da aynı oranda yavaşladı ki askerler kervan yakalayabilsin: yakın bir şehre yaklaşık 15 dakika, orta uzaklıktakine 1 saat.', 'Köy kartındaki "akıncılarla / mızrakçılarla" yol süresi artık ordunun gerçek yürüyüş süresini gösteriyor (önceden olduğundan kısa görünüyordu).', 'Şehir kartında ve yeni kervan ekranındaki şehir listesinde yazan kervan yol süresi artık gerçek süre (önceden olduğundan uzun görünüyordu).'],

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261225-012635">
+<meta name="kv-build" content="20261225-112327">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -11,6 +11,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Philosopher:wght@700&family=Cinzel:wght@700;800&family=Alegreya:wght@400;500;700;800&display=swap">
+<link rel="manifest" href="manifest-test.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kervan Savaşları">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
 <style>
 :root{color-scheme:light dark;
@@ -1378,6 +1385,19 @@ html.vlock body{position:fixed;left:0;right:0;top:0;width:100%}
 .sclock{display:block;color:#7a5520;font-weight:700}
 .scpopw{display:block;color:#a5211a;font-weight:700}
 .sclock svg,.scpopw svg{width:14px;height:14px;vertical-align:-2px}
+/* phone notifications (Menu → Bildirimler) */
+.ntios{background:light-dark(#fff4dc,#3a2a12);border:1px solid light-dark(#e0b25a,#8a6a2a);border-radius:12px;padding:10px 12px;margin:6px 0 12px;color:var(--ink)}
+.ntios b{display:flex;align-items:center;gap:6px;color:light-dark(#9a3412,#f6ad55)}
+.ntios ol{margin:6px 0 4px;padding-left:22px}.ntios li{margin:3px 0}
+.ntios p{margin:4px 0 0;font-size:13.5px;color:var(--mut)}
+.ntnote{display:flex;gap:8px;align-items:flex-start;background:light-dark(#fdecea,#3b1717);border-radius:10px;padding:8px 10px;margin:6px 0}
+.ntok{display:flex;gap:6px;align-items:center;color:light-dark(#166534,#86efac);font-weight:700;margin:6px 0}.ntok.sm{font-size:13.5px;font-weight:600}
+.ntrows{display:flex;flex-direction:column;gap:8px}
+.ntrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);font:inherit;cursor:pointer}
+.ntrow small{display:block;color:var(--mut);font-size:13px;margin-top:2px;line-height:1.35}
+.ntrow .sw{flex:none;width:44px;height:26px;border-radius:13px;background:light-dark(#cdbd9c,#465070);position:relative;transition:background .2s}
+.ntrow .sw::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .2s}
+.ntrow.on .sw{background:#0f766e}.ntrow.on .sw::after{left:21px}
 
 </style>
 </head>
@@ -1672,13 +1692,13 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
 
   Object.assign(tr, {
     'nav.clan': 'Klan', account: 'Hesap', accGuest: 'Misafir hesap', accGoogle: 'Google hesabı', accGuestNote: 'Misafir ilerlemen sadece bu tarayıcıda. Google hesabına bağlarsan her cihazdan devam edersin.', accLink: 'Google hesabına bağla', accId: 'Oyuncu kimliğin', accCopy: 'Kimliği kopyala', accOut: 'Çıkış yap', accLinked: 'Google hesabına bağlandı!', accInUse: 'Bu Google hesabı başka bir oyuncuya bağlı.', accCopied: 'Kopyalandı.', adminMe: 'Kendi kervansarayım', aProtO: 'Korumasını kaldır', aProtOD: 'Yeni oyuncu korumasını bitirir; ona saldırılabilir.', adminOthers: 'Diğer oyuncular', adminOthersD: 'Test için arkadaşlarının kervansaraylarını güçlendir. Onlar oyunu açınca uygulanır.', adminAll: 'Tüm oyuncular', playersN: 'oyuncu', noPlayers: 'Henüz başka oyuncu yok.', back: 'Geri',
-    grantHow: 'Binalar, ambar, ordu ve sıra aşağıda seçtiğin kervansaraylara uygulanır; mücevher ve koruma hesaba uygulanır. Oyunu açık değilse açtığında uygulanır. Adının yanında "test" etiketi çıkar.', grantSent: '{n} için gönderildi.', grantSentV: '{n} · {v} kervansaray için gönderildi.',
+    grantHow: 'Binalar, ambar, ordu ve sıra aşağıda seçtiğin kervansaraylara uygulanır; mücevher ve koruma hesaba uygulanır. Oyunu açık değilse açtığında uygulanır.', grantSent: '{n} için gönderildi.', grantSentV: '{n} · {v} kervansaray için gönderildi.',
     agVils: 'Kervansaraylar', agAllV: 'Hepsi', agPicked: '{n} / {m} seçili', agNone: 'Önce en az bir kervansaray seç.', agNoVils: 'Bu oyuncunun kervansarayı görünmüyor.', 'agM.all': 'Her oyuncunun bütün kervansarayları', 'agMH.all': 'Hediye her oyuncunun tüm kervansaraylarına uygulanır.', 'agM.cur': 'Sadece açık olan kervansaray', 'agMH.cur': 'Her oyuncuda o an seçili olan kervansaraya uygulanır.', grantVils: '{n} kervansarayına uygulandı: {v}',
     'rp.grant': 'Padişahtan hediye', 'grantText.max': 'Padişah kervansarayındaki tüm binaları en üst seviyeye çıkardı.', 'grantText.res': 'Padişah ambarlarını doldurdu.', 'grantText.gems': 'Padişah sana {n} mücevher gönderdi.',
-    'grantText.army': 'Padişah kervansarayına bir ordu gönderdi.', 'grantText.udef': 'Padişah kervansarayına savunma birlikleri gönderdi.', 'grantText.uoff': 'Padişah kervansarayına saldırı birlikleri gönderdi.', 'grantText.uspy': 'Padişah kervansarayına casus gönderdi.', 'grantText.ugov': 'Padişah kervansarayına bir Vali gönderdi.', 'grantText.ulead': 'Padişah kervansarayına bir Kervanbaşı gönderdi.', 'grantText.upack': 'Padişah kervansarayına katır ve deve gönderdi.', 'grantText.queue': 'Padişah inşaat ve asker sıralarını anında bitirdi.', 'grantText.prot': 'Padişah yeni oyuncu korumanı kaldırdı.', grantNote: 'Bu bir test hediyesi; sıralamada adının yanında "test" etiketi görünür.', shop: 'Mağaza', shopSoon: 'Satın alma, oyun App Store ve Google Play\'e çıkınca açılacak. Şimdilik vitrin; fiyatlar örnek.', starter: 'Başlangıç paketi', starterD: '500 mücevher + her kaynaktan 5.000 + 10 deve · tek seferlik',
+    'grantText.army': 'Padişah kervansarayına bir ordu gönderdi.', 'grantText.udef': 'Padişah kervansarayına savunma birlikleri gönderdi.', 'grantText.uoff': 'Padişah kervansarayına saldırı birlikleri gönderdi.', 'grantText.uspy': 'Padişah kervansarayına casus gönderdi.', 'grantText.ugov': 'Padişah kervansarayına bir Vali gönderdi.', 'grantText.ulead': 'Padişah kervansarayına bir Kervanbaşı gönderdi.', 'grantText.upack': 'Padişah kervansarayına katır ve deve gönderdi.', 'grantText.queue': 'Padişah inşaat ve asker sıralarını anında bitirdi.', 'grantText.prot': 'Padişah yeni oyuncu korumanı kaldırdı.', shop: 'Mağaza', shopSoon: 'Satın alma, oyun App Store ve Google Play\'e çıkınca açılacak. Şimdilik vitrin; fiyatlar örnek.', starter: 'Başlangıç paketi', starterD: '500 mücevher + her kaynaktan 5.000 + 10 deve · tek seferlik',
     gemPacks: 'Mücevher paketleri', firstBuy: 'İlk alışverişte paketteki mücevher iki katı.', guild: 'Üyelik', guildT: 'Tüccar Loncası', guild1: 'Aynı anda 3 bina inşa et (+1 sıra)', guild2: '+1 ticaret yeri', guild3: 'Her gün 20 mücevher', guild4: 'Adının yanında altın sancak', month: 'ay',
     looks: 'Görünümler', 'look.l1': 'Lâl kırmızısı kervan', 'look.l2': 'Firuze sancak', 'look.l3': 'Altın işlemeli bayrak', 'look.l4': 'Mermer kervansaray', shopFair: 'Mağaza asker ya da kaynak satmaz: savaşları parası olan değil, iyi oynayan kazanır.', pricesEx: 'Fiyatlar örnektir; mağazaya çıkarken birlikte belirleriz.',
-    admin: 'Yönetici paneli', adminOpen: 'Yönetici panelini aç', adminSub: 'Sadece oyunun sahibi görür', adminWarn: 'Bunları kullanınca sıralamada adının yanında "test" etiketi çıkar; arkadaşların bilsin diye.',
+    admin: 'Yönetici paneli', adminOpen: 'Yönetici panelini aç', adminSub: 'Sadece oyunun sahibi görür',
     aMax: 'Binaları fulle', aMaxD: 'Bu kervansaraydaki tüm binalar en üst seviyeye çıkar.', aMaxOD: 'Seçili kervansaraylardaki tüm binalar en üst seviyeye çıkar.', aRes: 'Ambarları doldur', aResD: 'Erzak, malzeme, altın ve mallar ambar kapasitesine kadar dolar.', aGems: '+1.000 mücevher', aGemsD: 'Hızlandırmaları denemek için.',
     aArmy: 'Ordu ekle', aArmyD: 'Her birimden asker, casus, Kervanbaşı, Vali, katır ve deve gelir.', aUnitsH: 'Asker ekle', aUeach: 'Her seçili kervansaraya: {u}', aUdef: 'Savunma birlikleri', aUoff: 'Saldırı birlikleri', aUspy: 'Casus', aUgov: 'Vali', aUlead: 'Kervanbaşı', aUpack: 'Katır ve deve', aQueue: 'Sırayı bitir', aQueueD: 'İnşaat ve asker sıraları anında tamamlanır.', aProt: 'Korumamı kaldır', aProtD: 'Yeni oyuncu korumanı bitirir; sana saldırılabilir.',
     aDone: 'Tamam!', testTag: 'test', bSkip: 'Atla', bReplay: 'Tekrar izle', bVictory: 'ZAFER!', bDefeat: 'YENİLGİ', bAttWon: '{n} kazandı', bDefWon: '{n} dayandı', bAria: 'Savaş sahnesi', sim: 'Savaş simülatörü', simSub: 'İki orduyu gir, sonucu gör', simNoIntel: 'Bu hedefin casus raporu yok: savunmayı tahmin edip kendin gir ya da önce casus gönder.', simOpen: 'Simülatör', simCard: 'Saldırmadan önce kimin kazanacağını, kayıpları ve ganimeti gör.', simBase: 'Kervansaraya', simCv: 'Kervana', simHome: 'Evdeki askerlerim', simIntel: 'Casus raporundan', simClear: 'Temizle', simGo: 'Bu orduyla saldır', simNote: 'Simülatör ortalamayı gösterir; gerçek savaşta kayıplar ±1 asker oynayabilir. Savunanların bilgisi casus raporu kadar günceldir.', simEmpty: 'Saldıran tarafa asker gir.', simWin: 'Saldıran kazanır', simLose: 'Savunan kazanır', simCarry: 'Taşınabilecek ganimet', simNeed: 'Kazanmak için en az', simWhich: 'Savunanlar {k} saldırısına karşı savunma değerleriyle sayıldı.', 'cls.i': 'piyade', 'cls.c': 'atlı', 'cls.a': 'okçu', you: 'Sen', attPow: 'Saldırı', defPow: 'Savunma', whyAtt: 'Saldırı gücü ({a}) savunmadan ({d}) büyüktü, saldıran kazandı. Savunanların hepsi düştü; saldıranlar güçler birbirine ne kadar yakınsa o kadar kayıp verdi ve taşıyabildikleri kadar ganimet aldı.', whyDef: 'Savunma gücü ({d}) saldırıdan ({a}) büyüktü, savunan kazandı. Saldıran birliklerin hepsi düştü; savunanlar güçler birbirine ne kadar yakınsa o kadar kayıp verdi. Ganimet yok.', wallNote: 'Sur seviyesi {n}: savunmaya %{p} ekledi.', renameP: 'Adını değiştir', today: 'Bugün', yesterday: 'Dün', pBase: '{n} kervansarayı', playerTag: 'oyuncu', arrAt: 'varış {t}', cvTo: '{c} kervanın',
@@ -1727,13 +1747,13 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
 
   Object.assign(en, {
     'nav.clan': 'Clan', account: 'Account', accGuest: 'Guest account', accGoogle: 'Google account', accGuestNote: 'As a guest your progress lives only in this browser. Link Google to continue on any device.', accLink: 'Link Google account', accId: 'Your player ID', accCopy: 'Copy ID', accOut: 'Sign out', accLinked: 'Linked to Google!', accInUse: 'That Google account belongs to another player.', accCopied: 'Copied.', adminMe: 'My caravanserai', aProtO: 'Remove their protection', aProtOD: 'Ends their new-player protection; they can be attacked.', adminOthers: 'Other players', adminOthersD: "Boost your friends' caravanserais for testing. It applies when they open the game.", adminAll: 'All players', playersN: 'players', noPlayers: 'No other players yet.', back: 'Back',
-    grantHow: "Buildings, stores, army and queues go to the caravanserais you pick below; gems and protection go to the account. If they are not playing, it applies when they open the game. A \"test\" tag shows next to their name.", grantSent: 'Sent to {n}.', grantSentV: 'Sent to {n} · {v} caravanserais.',
+    grantHow: "Buildings, stores, army and queues go to the caravanserais you pick below; gems and protection go to the account. If they are not playing, it applies when they open the game.", grantSent: 'Sent to {n}.', grantSentV: 'Sent to {n} · {v} caravanserais.',
     agVils: 'Caravanserais', agAllV: 'All', agPicked: '{n} / {m} picked', agNone: 'Pick at least one caravanserai first.', agNoVils: "This player's caravanserais are not visible.", 'agM.all': "Every player's caravanserais", 'agMH.all': "The gift goes to all of each player's caravanserais.", 'agM.cur': 'Only the open caravanserai', 'agMH.cur': 'It goes to the caravanserai each player has open at the time.', grantVils: 'Given to {n} caravanserais: {v}',
     'rp.grant': 'A gift from the Sultan', 'grantText.max': 'The Sultan raised every building in your caravanserai to its top level.', 'grantText.res': 'The Sultan filled your stores.', 'grantText.gems': 'The Sultan sent you {n} gems.',
-    'grantText.army': 'The Sultan sent an army to your caravanserai.', 'grantText.udef': 'The Sultan sent defensive troops to your caravanserai.', 'grantText.uoff': 'The Sultan sent attack troops to your caravanserai.', 'grantText.uspy': 'The Sultan sent spies to your caravanserai.', 'grantText.ugov': 'The Sultan sent a Governor to your caravanserai.', 'grantText.ulead': 'The Sultan sent a Caravan Master to your caravanserai.', 'grantText.upack': 'The Sultan sent mules and camels to your caravanserai.', 'grantText.queue': 'The Sultan finished your building and training queues.', 'grantText.prot': 'The Sultan removed your new-player protection.', grantNote: 'This is a test gift; a "test" tag shows next to your name in the ranking.', shop: 'Shop', shopSoon: 'Purchases open once the game is on the App Store and Google Play. For now this is a preview; prices are examples.', starter: 'Starter pack', starterD: '500 gems + 5,000 of each resource + 10 camels · one time only',
+    'grantText.army': 'The Sultan sent an army to your caravanserai.', 'grantText.udef': 'The Sultan sent defensive troops to your caravanserai.', 'grantText.uoff': 'The Sultan sent attack troops to your caravanserai.', 'grantText.uspy': 'The Sultan sent spies to your caravanserai.', 'grantText.ugov': 'The Sultan sent a Governor to your caravanserai.', 'grantText.ulead': 'The Sultan sent a Caravan Master to your caravanserai.', 'grantText.upack': 'The Sultan sent mules and camels to your caravanserai.', 'grantText.queue': 'The Sultan finished your building and training queues.', 'grantText.prot': 'The Sultan removed your new-player protection.', shop: 'Shop', shopSoon: 'Purchases open once the game is on the App Store and Google Play. For now this is a preview; prices are examples.', starter: 'Starter pack', starterD: '500 gems + 5,000 of each resource + 10 camels · one time only',
     gemPacks: 'Gem packs', firstBuy: 'Your first purchase gives double gems.', guild: 'Membership', guildT: "Merchants' Guild", guild1: 'Build 3 buildings at once (+1 queue)', guild2: '+1 trade slot', guild3: '20 gems every day', guild4: 'Gold banner next to your name', month: 'month',
     looks: 'Looks', 'look.l1': 'Ruby-red caravan', 'look.l2': 'Turquoise banner', 'look.l3': 'Gold-embroidered flag', 'look.l4': 'Marble caravanserai', shopFair: 'The shop sells no troops or resources: battles are won by good play, not money.', pricesEx: 'Prices are examples; we will set them together before launch.',
-    admin: 'Admin panel', adminOpen: 'Open admin panel', adminSub: 'Only the game owner sees this', adminWarn: 'Using these puts a "test" tag next to your name in the ranking, so your friends know.',
+    admin: 'Admin panel', adminOpen: 'Open admin panel', adminSub: 'Only the game owner sees this',
     aMax: 'Max all buildings', aMaxD: 'Every building in this caravanserai goes to its top level.', aMaxOD: 'Every building in the picked caravanserais goes to its top level.', aRes: 'Fill the stores', aResD: 'Provisions, materials, gold and goods fill up to capacity.', aGems: '+1,000 gems', aGemsD: 'To try speed-ups.',
     aArmy: 'Add an army', aArmyD: 'Troops of every kind, spies, a Caravan Master, a Governor, mules and camels.', aUnitsH: 'Add troops', aUeach: 'To each picked caravanserai: {u}', aUdef: 'Defensive troops', aUoff: 'Attack troops', aUspy: 'Spies', aUgov: 'Governor', aUlead: 'Caravan Master', aUpack: 'Mules and camels', aQueue: 'Finish queues', aQueueD: 'Building and training queues complete at once.', aProt: 'Remove my protection', aProtD: 'Ends your new-player protection; you can be attacked.',
     aDone: 'Done!', testTag: 'test', bSkip: 'Skip', bReplay: 'Replay', bVictory: 'VICTORY!', bDefeat: 'DEFEAT', bAttWon: '{n} won', bDefWon: '{n} held', bAria: 'Battle scene', sim: 'Battle simulator', simSub: 'Enter both armies, see the result', simNoIntel: 'No spy report for this target: guess the defence yourself or send spies first.', simOpen: 'Simulator', simCard: 'See who wins, the losses and the loot before you attack.', simBase: 'Caravanserai', simCv: 'Caravan', simHome: 'My troops at home', simIntel: 'From spy report', simClear: 'Clear', simGo: 'Attack with this army', simNote: 'The simulator shows the average; in a real battle losses can differ by ±1 unit. Defender data is only as fresh as your spy report.', simEmpty: 'Enter troops for the attacker.', simWin: 'Attacker wins', simLose: 'Defender wins', simCarry: 'Loot it can carry', simNeed: 'To win you need at least', simWhich: 'Defenders counted with their defence against {k} attacks.', 'cls.i': 'infantry', 'cls.c': 'cavalry', 'cls.a': 'archer', you: 'You', attPow: 'Attack', defPow: 'Defence', whyAtt: 'Attack power ({a}) beat defence ({d}), so the attacker won. All defenders fell; the attackers lost more the closer the two powers were, and carried off as much loot as they could.', whyDef: 'Defence power ({d}) beat attack ({a}), so the defender won. All attacking units fell; the defenders lost more the closer the two powers were. No loot.', wallNote: 'Wall level {n}: added {p}% to the defence.', renameP: 'Change name', today: 'Today', yesterday: 'Yesterday', pBase: "{n}'s caravanserai", playerTag: 'player', arrAt: 'arrives {t}', cvTo: 'your caravan to {c}',
@@ -2387,8 +2407,11 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   const drift = (c, g, t) => 1 + 0.12 * Math.sin(t / 21600 * 2 * Math.PI + (hash(c + g) % 1000) / 1000 * 2 * Math.PI);
   const priceAt = (s, c, g, p) => D.GOODS[g] * mult(c, g) * drift(c, g, s.t) * Math.exp(-p / 4000);
   G.price = (s, c, g) => priceAt(s, c, g, s.press[c][g]);
-  G.sellValue = (s, c, g, q) => priceAt(s, c, g, s.press[c][g] + q / 2) * q;
-  const buyCost = (s, c, g, q) => priceAt(s, c, g, s.press[c][g] - q / 2) * q;
+  // what a whole load sells for / costs: every unit moves the price a little (the exact sum, so selling more never brings less
+  // gold: a huge load brings at most 4,000 × today's price, and buying a huge load costs more and more)
+  const sumDown = q => 4000 * (1 - Math.exp(-q / 4000)), sumUp = q => 4000 * (Math.exp(Math.min(q, 200000) / 4000) - 1);
+  G.sellValue = (s, c, g, q) => (q > 0 ? priceAt(s, c, g, s.press[c][g]) * sumDown(q) : 0);
+  const buyCost = (s, c, g, q) => (q > 0 ? priceAt(s, c, g, s.press[c][g]) * sumUp(q) : 0);
   G.trend = (c, g) => mult(c, g);
 
   // ---------- city reputation: trading with a city earns standing, standing gives better prices
@@ -2403,7 +2426,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   const rpressOf = (s, c) => { s.rpress = s.rpress || {}; return (s.rpress[c] = s.rpress[c] || [0, 0]); };
   const rprAt = (s, c, i, p) => (RMULT[D.CITIES[c].r] || [1, 1])[i] * drift(c, 'res' + i, s.t) * Math.exp(-p / 4000);
   G.rprice = (s, c, i) => rprAt(s, c, i, rpressOf(s, c)[i]) * G.repBuy(s, c);
-  const rbuyCost = (s, c, i, q) => rprAt(s, c, i, rpressOf(s, c)[i] - q / 2) * q * G.repBuy(s, c);
+  const rbuyCost = (s, c, i, q) => (q > 0 ? rprAt(s, c, i, rpressOf(s, c)[i]) * sumUp(q) * G.repBuy(s, c) : 0);
   G.isRes = k => k === 'r0' || k === 'r1';
   G.buyPrice = (s, c, k) => (G.isRes(k) ? G.rprice(s, c, +k[1]) : G.price(s, c, k) * G.repBuy(s, c));
 
@@ -3981,6 +4004,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     cvyT: 'Klan konvoyu', cvyIntro: 'Klanından biri bir şehre konvoy açar; toplanma süresi boyunca herkes katır, deve, muhafız ve mal ekler. Konvoy tek büyük kervan olarak yola çıkar, muhafızlar hep birlikte savunur. Şehirde herkes kendi malını kendi fiyatıyla satar, altın ve hayvanlar sahiplerine döner.', cvyGather: 'Toplanma süresi', cvyStart: 'Konvoy başlat',
     cvyBy: 'Açan', cvyLeaves: 'Yola çıkış', cvyLoad: 'Yük / taşıma', cvyMembers: 'Katılanlar', cvyNobody: 'Henüz kimse katılmadı.', cvyJoin: 'Konvoya katıl', cvyAddMore: 'Daha fazla ekle', cvyJoinBtn: 'Ekle', cvyRule: 'Eklediğin hayvan, asker ve mallar hemen köyünden çıkar. Konvoya saldırı olursa kayıplar herkese oranla dağılır. Yükü taşıyacak kadar katır ya da deve gerekir.', cvyRoad: 'Konvoy yolda. Vardığında herkes kendi payını satar ve geri alır.',
     mybCur: 'seçili', mybEnter: 'Köye gir', mybSel: 'Bu köyü seç', mybSelDone: 'Seçili köy: {n}', mybInc: '{n} saldırı geliyor', mybAway: '{n} asker şu an dışarıda.', mybHint: 'Destek ve kaynak başka köylerinden buraya gönderilir. Kervan seferi ve içtima meydanı bu köyden açılır.', mybOne: 'Kervan seferi ve içtima meydanı bu köyden açılır. İkinci bir köyün olunca buraya destek ve kaynak da gönderebilirsin.',
+    'mn.notif': 'Bildirimler', 'nt.sub': 'Oyun kapalıyken telefonuna haber gelsin', 'nt.kinds': 'Hangi haberler gelsin?', 'nt.atk': 'Gelen saldırı', 'nt.atkD': 'Köyüne ya da kervanına saldırı yola çıkınca, haydut baskınında ve saldırının sonucunda', 'nt.bld': 'İnşaat ve asker', 'nt.bldD': 'Bina bitince ve asker eğitimi tamamlanınca', 'nt.cv': 'Kervan haberleri', 'nt.cvD': 'Kervanın şehre vardı, eve döndü, soyuldu ya da gözetlendi', 'nt.msg': 'Mesaj ve klan', 'nt.msgD': 'Yeni özel mesaj, klan sohbeti (en fazla 10 dakikada bir) ve savaş ilanı', 'nt.turnOn': 'Bu telefonda bildirimleri aç', 'nt.onDev': 'Bu telefonda bildirimler açık.', 'nt.offDev': 'Bu telefonda kapat', 'nt.test': 'Deneme bildirimi', 'nt.testSent': 'Deneme bildirimi gönderildi; birkaç saniye içinde gelmeli.', 'nt.onDone': 'Bildirimler açıldı.', 'nt.offDone': 'Bu telefonda bildirimler kapatıldı.', 'nt.fail': 'Bildirimler açılamadı. Biraz sonra tekrar dene.', 'nt.noSup': 'Bu tarayıcı bildirim desteklemiyor. Chrome, Edge ya da Firefox kullan; iPhone\'da oyunu ana ekrana ekle.', 'nt.denied': 'Bildirim izni kapalı. Tarayıcı ayarlarından bu siteye bildirim izni ver, sonra tekrar dene.', 'nt.deniedIos': 'Bildirim izni kapalı. iPhone\'da Ayarlar → Bildirimler → Kervan Savaşları\'ndan izni aç.', 'nt.iosT': 'iPhone ve iPad kullananlar için önemli', 'nt.ios1': 'Oyunu Safari\'de aç.', 'nt.ios2': 'Alttaki Paylaş düğmesine (yukarı oklu kare) dokun ve "Ana Ekrana Ekle"yi seç.', 'nt.ios3': 'Oyunu ana ekrandaki Kervan Savaşları simgesinden aç ve buradan bildirimleri aç.', 'nt.iosWhy': 'Böyle yapmazsan bildirim alamazsın: Apple bildirimleri yalnızca ana ekrana eklenmiş oyunlara gönderiyor. iOS 16.4 ya da daha yenisi gerekir.', 'nt.iosOk': 'Oyun ana ekranında açık; bildirim alabilirsin.', 'nt.foot': 'Oyun ekranda açıkken bildirim gelmez; olanları zaten oyunda görürsün. Seçtiğin haberler hesabına kaydedilir; her telefonda bildirimleri ayrıca açman gerekir.', 
     'mn.heybe': 'Heybe', heybeS: 'Eşyaların ve sancakların', heyItems: 'Eşyalar', heybeShop: 'Mağazadan sandık ya da ışınlanma al', shopHeybe: 'Heybe için',
     teleT: 'Işınlanma', teleD: 'Köyünü yeni bir yere taşır. Sadece tek köyün varken, dışarıda askerin ya da kervanın yokken ve sana saldırı gelmiyorken kullanılır.', teleShopD: 'Heybene 1 ışınlanma konur.', teleHave: 'Heybende {n} ışınlanma var', teleUse: 'Işınlan', teleBuy: '{n} mücevherle al', teleBought: 'Heybene bir ışınlanma kondu.',
     'teleMode.dir': 'Yön seç', 'teleMode.near': 'Arkadaşının yanına', 'teleMode.clan': 'Klanının yakınına',
@@ -4143,6 +4167,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     cvyT: 'Clan convoy', cvyIntro: 'Someone in your clan opens a convoy to a city; while it gathers everyone adds mules, camels, guards and goods. It travels as one big caravan and the guards defend it together. At the city everyone sells their own goods at their own prices, and the gold and animals go back to their owners.', cvyGather: 'Gathering time', cvyStart: 'Open a convoy',
     cvyBy: 'Opened by', cvyLeaves: 'Leaves in', cvyLoad: 'Load / capacity', cvyMembers: 'Members', cvyNobody: 'Nobody has joined yet.', cvyJoin: 'Join the convoy', cvyAddMore: 'Add more', cvyJoinBtn: 'Add', cvyRule: 'What you add leaves your village at once. If the convoy is attacked, losses are shared in proportion. It needs enough mules or camels to carry the load.', cvyRoad: 'The convoy is on the road. When it arrives everyone sells and gets back their share.',
     mybCur: 'current', mybEnter: 'Enter village', mybSel: 'Select this village', mybSelDone: 'Current village: {n}', mybInc: '{n} attacks incoming', mybAway: '{n} troops are out right now.', mybHint: 'Support and resources are sent here from your other villages. A caravan and the rally point open from this village.', mybOne: 'A caravan and the rally point open from this village. Once you have a second village you can also send support and resources here.',
+    'mn.notif': 'Notifications', 'nt.sub': 'News on your phone while the game is closed', 'nt.kinds': 'Which news?', 'nt.atk': 'Incoming attacks', 'nt.atkD': 'When an attack sets off for your village or caravan, on bandit raids and when an attack lands', 'nt.bld': 'Buildings and troops', 'nt.bldD': 'When a building is finished and when training is done', 'nt.cv': 'Caravan news', 'nt.cvD': 'Your caravan reached a city, came home, was robbed or spied on', 'nt.msg': 'Messages and clan', 'nt.msgD': 'New private messages, clan chat (at most once every 10 minutes) and declarations of war', 'nt.turnOn': 'Turn on notifications on this phone', 'nt.onDev': 'Notifications are on on this phone.', 'nt.offDev': 'Turn off on this phone', 'nt.test': 'Test notification', 'nt.testSent': 'Test notification sent; it should arrive in a few seconds.', 'nt.onDone': 'Notifications are on.', 'nt.offDone': 'Notifications are off on this phone.', 'nt.fail': 'Notifications could not be turned on. Try again in a little while.', 'nt.noSup': 'This browser does not support notifications. Use Chrome, Edge or Firefox; on an iPhone, add the game to the Home Screen.', 'nt.denied': 'Notification permission is off. Allow notifications for this site in the browser settings, then try again.', 'nt.deniedIos': 'Notification permission is off. On the iPhone, turn it on in Settings → Notifications → Caravan Wars.', 'nt.iosT': 'Important for iPhone and iPad', 'nt.ios1': 'Open the game in Safari.', 'nt.ios2': 'Tap the Share button at the bottom (the square with an arrow) and choose "Add to Home Screen".', 'nt.ios3': 'Open the game from its icon on the Home Screen and turn notifications on here.', 'nt.iosWhy': 'Without this you get no notifications: Apple sends them only to games added to the Home Screen. iOS 16.4 or newer is needed.', 'nt.iosOk': 'The game is open from your Home Screen; you can get notifications.', 'nt.foot': 'No notifications come while the game is on the screen; you see the news in the game. Your choice of news is saved to your account; turn notifications on separately on each phone.', 
     'mn.heybe': 'Saddlebag', heybeS: 'Your items and banners', heyItems: 'Items', heybeShop: 'Buy chests or teleports in the shop', shopHeybe: 'For your Saddlebag',
     teleT: 'Teleport', teleD: 'Moves your village to a new place. Only while you have one village, nothing of yours is out and no attack is coming.', teleShopD: 'Puts 1 teleport in your Saddlebag.', teleHave: '{n} teleports in your Saddlebag', teleUse: 'Teleport', teleBuy: 'Buy for {n} gems', teleBought: 'A teleport went into your Saddlebag.',
     'teleMode.dir': 'Pick a direction', 'teleMode.near': 'Next to a friend', 'teleMode.clan': 'Near your clan',
@@ -4278,6 +4303,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         '**Ahır** kur, katır eğit, **Pazar**\'ı yükselt ve ilk kervanını gönder.',
         '**Ana Han**\'ı yükselt: her seviye bütün inşaatları %4 hızlandırır.',
         'İlk **3 gün korumadasın**: oyuncular sana saldıramaz. Sen bir **oyuncu köyüne** saldırırsan ya da **casus** gönderirsen koruman biter; oyun göndermeden önce sorar. Haydut köylerine ve kervanlara (oyuncu kervanları dahil) saldırmak ya da casus göndermek korumanı bitirmez.'],
+      '**Telefonunun ana ekranına ekle**: oyun uygulama gibi kendi simgesiyle tam ekran açılır. iPhone\'da Safari\'de **Paylaş** düğmesi → **Ana Ekrana Ekle**; Android\'de Chrome menüsü (⋮) → **Ana ekrana ekle**.',
       'Takıldığın yerde birimlerin "Bilgi" sayfasına ve bu kitapçığa bak.'
     ] },
     { ic: 'r0', t: 'Kaynaklar ve mallar', s: 'Erzak, malzeme, altın, nüfus, mallar', b: [
@@ -4304,7 +4330,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         '**Kervan defteri** (Menü → Kervan defteri): son 40 seferin yazar: nereye gitti, ne sattı, ne aldı, eve ne getirdi, yolda saldırı yedi mi.',
         '**Geri çağırma**: yoldaki kervanı Hareketler listesinden **Geri çağır** ile olduğu yerden eve döndürebilirsin (iki kez basarak onaylarsın). Mallar satılmadan geri gelir. Geri dönen kervana daha önce gönderilmiş saldırılar onu bulamaz.',
         '**İtibar**: aynı şehirle ticaret yaptıkça itibarın artar (Yabancı → Tanıdık → Dost → Saygın → Onurlu). Her seviye satışta +%3, alışta −%3, siparişte +%10 kazandırır.',
-        '**Büyük kervan** daha kârlıdır: çok mal satınca fiyat yavaş düşer. Katır 50, deve 150 yük taşır.',
+        'Her satılan mal o şehirde fiyatı biraz düşürür (yarım saat içinde eski haline döner). Çok mal satmak yine de **hep daha çok altın** getirir, ama bir şehre bir seferde dökülen dev yük, o malın o anki fiyatının en fazla 4.000 katını getirir. Bu yüzden büyük yükü **birkaç şehre bölmek** ya da araya zaman koymak daha kârlıdır. Malı **üretildiği şehirde satma**: orada en ucuzdur. Katır 50, deve 150 yük taşır.',
         'Kervanla **erzak ve malzeme** de alabilirsin: ormanlık kuzeyde malzeme, bozkırda ve baharat kıyısında erzak ucuzdur.',
         'Aynı anda yolda olabilecek kervan sayısı **Pazar seviyen** kadardır.',
         'Kervanlar normal hızdan %40 hızlı gider. Gönderdikten sonraki 2 dakika içinde Hareketler listesinden iptal edebilirsin.'],
@@ -4452,7 +4478,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       '## Yeniden başla',
       'Hesap → Ayarlar → **Yeniden başla** ile dünyada sıfırdan başlarsın. Başlamak istediğin **yönü** seçersin (ya da Rastgele). **Mücevherlerin dışında her şey sıfırlanır**: köylerin, binaların, askerlerin, kaynakların, Heyben ve sancakların, raporların, görevlerin, başarımların ve klan üyeliğin. Adın aynı kalır; satın aldığın mücevherler kalır. Yeni oyuncu gibi başlangıç mücevherlerini, 1 ışınlanmayı ve yeni oyuncu korumasını alırsın.'
     ] },
-    { ic: 'def', srv: true, t: 'Hesap ve adil oyun', s: 'Giriş, sunucu, aynı internet kuralı, hesap silme', b: [
+    { ic: 'def', srv: true, t: 'Hesap ve adil oyun', s: 'Giriş, sunucu, aynı internet kuralı, hesap silme, bildirimler', b: [
       'Oyuna **Google** ya da **Facebook** hesabınla girersin. Misafir girişi yoktur: her oyuncunun bir hesabı olur ve ilerlemen her cihazda seninle gelir.',
       'Oyun **sunucuda** çalışır. Bina, asker, kervan, saldırı ve ticaret gibi her işi sunucu hesaplar; telefonun sadece ne yapmak istediğini söyler ve sonucu gösterir. Bu yüzden kimse kendi telefonunda oynayarak hile yapamaz.',
       'İnternet bağlantın koparsa oyun kendiliğinden yeniden bağlanır. Bağlantı yokken yaptığın işler sunucuya ulaşmaz; bağlantı gelince oyun sunucudaki son hâline döner.',
@@ -4461,7 +4487,12 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Aynı evde ya da aynı ağda oynayan arkadaşlar da bu kurala girer.',
         'Böyle bir oyuncuya bir şey göndermeye çalışırsan oyun seni uyarır. Mesajlaşmak ve aynı klanda olmak serbesttir.'],
       '## Hesabını silmek',
-      'Hesap sekmesinde **Ayarlar**\'ı aç, en alttaki **Hesabımı sil** düğmesine bas. Hesabın, köylerin ve mesajların kalıcı olarak silinir. Bu geri alınamaz.'
+      'Hesap sekmesinde **Ayarlar**\'ı aç, en alttaki **Hesabımı sil** düğmesine bas. Hesabın, köylerin ve mesajların kalıcı olarak silinir. Bu geri alınamaz.',
+      '## Telefon bildirimleri',
+      ['**Menü → Bildirimler**\'den bu telefonda bildirimleri aç. Oyun kapalıyken telefonuna haber gelir: **gelen saldırı** (saldırı yola çıkınca, haydut baskını ve saldırının sonucu), **inşaat ve asker** (bina bitince, eğitim tamamlanınca), **kervan haberleri** (şehre vardı, eve döndü, soyuldu, gözetlendi) ve **mesaj ve klan** (özel mesaj, klan sohbeti en fazla 10 dakikada bir, savaş ilanı).',
+        'Her türü ayrı açıp kapatabilirsin; seçimin hesabına kaydedilir. Bildirimleri her telefonda ayrıca açman gerekir. **Deneme bildirimi** ile çalıştığını görebilirsin.',
+        'Oyun ekranda açıkken bildirim gelmez; olanları zaten oyunda görürsün.',
+        '**iPhone ve iPad**: önce oyunu Safari\'de aç, Paylaş düğmesine dokun ve **Ana Ekrana Ekle**\'yi seç. Sonra oyunu ana ekrandaki simgesinden aç ve bildirimleri oradan aç. Böyle yapmazsan bildirim alamazsın (iOS 16.4 ya da daha yenisi gerekir).']
     ] },
     { ic: 'crown', t: 'İpuçları', s: 'Avantaj sağlayan alışkanlıklar', b: [
       ['Ambarını taşırma; kaynaklarını sürekli harca.',
@@ -4497,6 +4528,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Build a **Stable**, train mules, upgrade the **Market** and send your first caravan.',
         'Upgrade the **Main Hall**: each level makes all building 4% faster.',
         'You are **protected for the first 3 days**: players cannot attack you. Attacking or **spying on** a **player\'s village** ends your protection; the game asks before sending. Attacking or spying on bandit villages and caravans (players\' caravans too) does not end it.'],
+      '**Add the game to your home screen**: it then opens full screen with its own icon, like an app. On an iPhone, in Safari tap **Share** → **Add to Home Screen**; on Android, in the Chrome menu (⋮) tap **Add to Home screen**.',
       'When stuck, check a unit\'s "Info" page and this guidebook.'
     ] },
     { ic: 'r0', t: 'Resources and goods', s: 'Provisions, materials, gold, population, goods', b: [
@@ -4523,7 +4555,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         '**Caravan ledger**: the Market lists your last 40 trips: where they went, what they sold and bought, what came home, and whether they were attacked.',
         '**Calling back**: use **Call back** in the movements list to turn a caravan around where it is (tap twice to confirm). The goods come home unsold. Attacks sent before it turned cannot find it.',
         '**Reputation**: trading with the same city raises your standing (Stranger → Known → Friend → Respected → Honoured). Each level gives +3% selling, −3% buying, +10% on orders.',
-        '**Big caravans** pay more: prices fall slowly when you sell a lot. A mule carries 50, a camel 150.',
+        'Every unit you sell lowers the price in that city a little (it comes back within half an hour). Selling more still **always brings more gold**, but a huge load dumped on one city at once brings at most 4,000 times that good\'s current price. So it pays to **split a big load between cities** or to space the sales out. Do not sell a good **in the city that makes it**: it is cheapest there. A mule carries 50, a camel 150.',
         'Caravans can also buy **provisions and materials**: materials are cheap in the northern woods, provisions on the steppe and the spice coast.',
         'You can run as many caravans at once as your **Market level**.',
         'Caravans travel 40% faster than the base pace. You can cancel within 2 minutes from the Movements list.'],
@@ -4671,7 +4703,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       '## Start again',
       'Account → Settings → **Start again** starts you from scratch in the world. You pick the **direction** to start from (or Random). **Everything except your gems is reset**: your villages, buildings, troops, resources, Saddlebag and banners, reports, quests, achievements and clan membership. Your name stays, and gems you paid for stay. Like a new player you get the starting gems, 1 teleport and new-player protection.'
     ] },
-    { ic: 'def', srv: true, t: 'Account and fair play', s: 'Sign-in, the server, the same-connection rule, deleting your account', b: [
+    { ic: 'def', srv: true, t: 'Account and fair play', s: 'Sign-in, the server, the same-connection rule, notifications, deleting your account', b: [
       'You sign in with your **Google** or **Facebook** account. There is no guest play: every player has one account and your progress follows you to every device.',
       'The game runs on a **server**. Every building, unit, caravan, attack and trade is worked out there; your phone only says what you want to do and shows the result. So nobody can cheat by playing on their own phone.',
       'If your connection drops, the game reconnects by itself. What you do while offline does not reach the server; when the connection is back, the game returns to the server\'s latest state.',
@@ -4680,7 +4712,12 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Friends who play from the same home or the same network are covered by this rule too.',
         'If you try to send something to such a player, the game tells you. Messaging and being in the same clan are allowed.'],
       '## Deleting your account',
-      'In the Account tab open **Settings** and press **Delete my account** at the bottom. Your account, villages and messages are deleted for good. This cannot be undone.'
+      'In the Account tab open **Settings** and press **Delete my account** at the bottom. Your account, villages and messages are deleted for good. This cannot be undone.',
+      '## Phone notifications',
+      ['Turn notifications on for this phone in **Menu → Notifications**. While the game is closed your phone gets news of **incoming attacks** (when an attack sets off, bandit raids and how an attack ended), **buildings and troops** (a building finished, training done), **caravan news** (reached a city, came home, robbed, spied on) and **messages and clan** (private messages, clan chat at most once every 10 minutes, declarations of war).',
+        'Each kind can be turned on or off; your choice is saved to your account. Turn notifications on separately on each phone. A **test notification** shows that it works.',
+        'No notifications come while the game is on the screen; you see the news in the game.',
+        '**iPhone and iPad**: first open the game in Safari, tap Share and choose **Add to Home Screen**. Then open the game from its Home Screen icon and turn notifications on there. Without this you get no notifications (iOS 16.4 or newer is needed).']
     ] },
     { ic: 'crown', t: 'Tips', s: 'Habits that give you an edge', b: [
       ['Do not let storage overflow; keep spending.',
@@ -4765,6 +4802,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         if (N.onFeed) for (const f in feeds) N.onFeed(f, feeds[f]);
       }
       if (N.onConn) N.onConn(true);
+      vis();
     } else if (m.t === 'auth') {
       if (m.retry) return;              // the server could not check the sign-in just now; it tries again on reconnect
       if (N.onAuthFail) N.onAuthFail();
@@ -4784,6 +4822,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       if (p) { pend.delete(m.id); p(m.res || { ok: true }); }
     }
   }
+  // tell the server whether the game is on the screen: notifications go out only while it is not
+  function vis() { if (open && ws && root.document) { try { ws.send(JSON.stringify({ t: 'vis', h: root.document.hidden ? 1 : 0 })); } catch (e) { /* closed */ } } }
   function send(fn, a, done) {
     if (!open || !ws) { done({ ok: false, err: 'offline' }); return; }
     const id = ++seq;
@@ -4798,6 +4838,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // keep the line open (answered by Cloudflare without waking the server), and come back quickly after the phone sleeps
   setInterval(() => { if (open && ws) { try { ws.send('ping'); } catch (e) { /* closed */ } } }, 30000);
   if (root.document) root.document.addEventListener('visibilitychange', () => {
+    vis();
     if (!root.document.hidden && started && !open && (!ws || ws.readyState > 1)) { tries = 0; connect(); }
   });
   root.KNET = N;
@@ -5001,7 +5042,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // and the gems that were paid for stay
   K.restartState = (S, dir, T) => {
     const N = G.newGame(T, {});
-    for (const k of ['pname', 'nameCh', 'chatSeen', 'clSeen', 'newsSeen', 'rulesOk', 'menuOrder', 'av', 'bio', 'mapF', 'mread', 'rread', 'rdel']) if (S[k] !== undefined) N[k] = clone0(S[k]);
+    for (const k of ['pname', 'nameCh', 'np', 'chatSeen', 'clSeen', 'newsSeen', 'rulesOk', 'menuOrder', 'av', 'bio', 'mapF', 'mread', 'rread', 'rdel']) if (S[k] !== undefined) N[k] = clone0(S[k]);
     const paid = Math.max(0, Math.min(Math.floor(S.gems || 0), Math.floor(S.gemsPaid || 0)));
     N.gems = G.START_GEMS + paid; N.gemsPaid = paid;
     const b = G.myBases(N)[0];
@@ -5143,7 +5184,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   }
   function buildPub(S) {
     return {
-      v: 1, n: S.pname, pts: G.points(S), adm: !!S.admin, rt: S.t, seen: tsNow(), prot: S.prot || 0, ah: (S.ah || []).slice(-40),
+      v: 1, n: S.pname, pts: G.points(S), rt: S.t, seen: tsNow(), prot: S.prot || 0, ah: (S.ah || []).slice(-40),
       news: S.news && S.news.id ? { id: num(S.news.id, 0), t: num(S.news.t, 0), title: str(S.news.title, 80), text: String(S.news.text || '').replace(/[\u0000-\u0009\u000b-\u001f]/g, '').slice(0, 2400) } : null,
       av: str(S.av || '', 20), bio: root.KSOC ? root.KSOC.clean(str(S.bio || '', 160)) : str(S.bio || '', 160), ach: root.KSOC ? root.KSOC.achPub(S, G) : {}, days: S.days || 1,
       bases: G.myBases(S).map(b => ({ id: b.id, n: str(b.name, 24), x: r2(b.xy)[0], y: r2(b.xy)[1], b: Object.assign({}, b.b), u: snapU(G.defUnits(b)), a: snapU(G.awayUnits(S, b.id)), r: b.res.map(Math.floor), loy: Math.round(b.loy * 100) / 100, pts: G.basePts(b), sc: b.sc ? { k: str(b.sc.k, 12), l: Math.floor(num(b.sc.l, 0)) } : null })),
@@ -5160,7 +5201,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     for (const x of S.cvs) if (x.remote) c[x.id] = { loy: x.loy, rev: x.rev, sl: x.sl || null, t0: x.t0, t1: x.t1 };
     return Object.keys(b).length || Object.keys(c).length ? { b, c } : null;
   };
-  const sigOf = d => JSON.stringify([d.n, d.pts, d.adm, d.prot, d.ah, d.news ? d.news.id : 0, d.av, d.bio, d.ach, d.days, d.bases.map(b => [b.id, b.n, b.x, b.y, b.b, b.u, b.a, b.sc]), d.cvs.map(c => [c.id, c.t0, c.t1, c.u, c.c, c.rc]), d.rs, d.ev.length, d.ev.length ? d.ev[d.ev.length - 1].t : 0]);
+  const sigOf = d => JSON.stringify([d.n, d.pts, d.prot, d.ah, d.news ? d.news.id : 0, d.av, d.bio, d.ach, d.days, d.bases.map(b => [b.id, b.n, b.x, b.y, b.b, b.u, b.a, b.sc]), d.cvs.map(c => [c.id, c.t0, c.t1, c.u, c.c, c.rc]), d.rs, d.ev.length, d.ev.length ? d.ev[d.ev.length - 1].t : 0]);
   let lastSig = '', lastPub = 0, pubBusy = false;
   K.publish = async (S, force) => {
     if (K.st !== 'on' || !S || !S.pname || pubBusy) return;
@@ -8074,6 +8115,15 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       <path d="M8 44v6q1 3 4 3h10q3 0 4-3v-6M38 44v6q1 3 4 3h10q3 0 4-3v-6" fill="none" stroke="#f0c48a" stroke-width=".9" stroke-dasharray="1.6 1.6"/>
       <rect x="27" y="20" width="10" height="6" rx="2" fill="url(#maDark)" ${o}/>
       <ellipse cx="12" cy="30" rx="3" ry="8" fill="url(#maShine)" opacity=".4"/>`,
+    // Bildirimler: a bronze town-crier's bell with a red ribbon, ringing
+    notif: `${shadow(32, 60, 24)}
+      <path d="M9 21q-4 7 0 15M55 21q4 7 0 15M4 17q-6 11 0 23M60 17q6 11 0 23" fill="none" stroke="url(#maGold)" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+      <circle cx="32" cy="8.5" r="3.6" fill="none" stroke="url(#maDark)" stroke-width="2.4"/>
+      <path d="M32 11.5c-10 0-14 8-14 18v9q0 4-6 7h40q-6-3-6-7v-9c0-10-4-18-14-18z" fill="url(#maGold)" ${O}/>
+      <path d="M18.5 35q13.5 4.5 27 0v4.5q-13.5 4.5-27 0z" fill="url(#maRed)" ${o}/>
+      <rect x="9" y="44" width="46" height="6" rx="3" fill="url(#maSand)" ${O}/>
+      <circle cx="32" cy="54.5" r="4" fill="url(#maDark)" ${O}/>
+      <ellipse cx="25.5" cy="24" rx="2.8" ry="8" fill="url(#maShine)" opacity=".55"/>`,
     nacc: `${shadow(32, 60, 20)}
       <circle cx="21" cy="21" r="13" fill="url(#maGold)" ${O}/><circle cx="21" cy="21" r="6" fill="url(#maDark)" ${O}/>
       <path d="M30 30l22 22" stroke="#6b4200" stroke-width="7" stroke-linecap="round"/><path d="M30 30l22 22" stroke="url(#maGold)" stroke-width="4.6" stroke-linecap="round"/>
@@ -8335,6 +8385,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     crown: '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',
     rank: '<path d="M4 20V12h4v8M10 20V5h4v15M16 20v-6h4v6"/>',
     check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
+    bell: '<path d="M12 3.5a5.5 5.5 0 0 0-5.5 5.5v3.8L4.8 16h14.4l-1.7-3.2V9A5.5 5.5 0 0 0 12 3.5z"/><path d="M10 19a2 2 0 0 0 4 0"/>',
     globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
     send: '<path d="M3 11.5L21 4l-7.5 18-2.5-7.5z"/><path d="M11 14.5L21 4"/>',
     swap: '<path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/>',
@@ -8602,7 +8653,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // ---------- the menu (a grid of our own drawn icons, two pages, order kept per player)
   const KM = window.KMENU;
   const SUBV = ['market', 'clan', 'reports', 'profile'];
-  const MENU = ['main', 'recruit', 'rally', 'mail', 'reports', 'world', 'clan', 'chat', 'inc', 'rank', 'profile', 'heybe', 'market', 'overview', 'trade', 'ledger', 'gemx', 'mass', 'sim', 'marks', 'castle', 'dip', 'book', 'bug', 'settings'];
+  const MENU = ['main', 'recruit', 'rally', 'mail', 'reports', 'world', 'clan', 'chat', 'inc', 'rank', 'profile', 'heybe', 'notif', 'market', 'overview', 'trade', 'ledger', 'gemx', 'mass', 'sim', 'marks', 'castle', 'dip', 'book', 'bug', 'settings'];
+  if (!(window.KFB_CONFIG && window.KFB_CONFIG.server)) MENU.splice(MENU.indexOf('notif'), 1);   // phone notifications need the game server
   const menuOrder = () => { const o = Array.isArray(S.menuOrder) ? S.menuOrder.filter((k, i, a) => MENU.includes(k) && a.indexOf(k) === i) : []; for (const k of MENU) if (!o.includes(k)) o.push(k); return o; };
   function menuBadge(k) {
     switch (k) {
@@ -8660,6 +8712,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'recruit': openSheet('recruit'); break;
       case 'rally': openSheet('rally'); break;
       case 'heybe': openSheet('heybe'); break;
+      case 'notif': openSheet('notif'); pushCheck(); break;
       case 'mail': go('profile', { ptab: 'm' }); break;
       case 'reports': go('reports', { rtab: 'r' }); break;
       case 'world': go('reports', { rtab: 'w' }); break;
@@ -9741,8 +9794,12 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // update notes: every new version shows its notes once; Settings keeps the last 5
   // srv: true = only shown once the game runs on its own server (that note gets the next free id and its date on release day)
   const CHANGELOG_ALL = [
-    { id: 99, d: '2026-12-24', srv: true, tr: ['Oyun artık kendi sunucusunda çalışıyor: bina, asker, kervan, saldırı ve ticaret gibi her işi sunucu hesaplıyor. Kimse kendi telefonunda oynayarak hile yapamaz. Dünya bu güncellemeyle sıfırdan başladı.', 'Giriş artık Google ya da Facebook ile. Misafir girişi kaldırıldı.', 'Aynı internet bağlantısından giren hesaplar birbirine saldıramaz, destek ya da takas gönderemez.', 'Hesap → Ayarlar\'da "Hesabımı sil" düğmesi var.'],
-      en: ['The game now runs on its own server: every building, unit, caravan, attack and trade is worked out there. Nobody can cheat by playing on their own phone. The world started again from scratch with this update.', 'Sign in with Google or Facebook. Guest play was removed.', 'Accounts that use the same internet connection cannot attack, support or trade with each other.', 'Account → Settings now has a "Delete my account" button.'] },
+    { id: 99, d: '2026-12-24', srv: true, tr: ['Oyun artık kendi sunucusunda çalışıyor: bina, asker, kervan, saldırı ve ticaret gibi her işi sunucu hesaplıyor. Kimse kendi telefonunda oynayarak hile yapamaz. Dünya bu güncellemeyle sıfırdan başladı.', 'Giriş artık Google ya da Facebook ile. Misafir girişi kaldırıldı.', 'Aynı internet bağlantısından giren hesaplar birbirine saldıramaz, destek ya da takas gönderemez.', 'Hesap → Ayarlar\'da "Hesabımı sil" düğmesi var.', 'Telefon bildirimleri geldi (Menü → Bildirimler): oyun kapalıyken gelen saldırı, inşaat ve asker, kervan haberleri, mesaj ve klan bildirimleri. Her türü ayrı açıp kapatabilirsin. iPhone\'da önce oyunu Safari\'den "Ana Ekrana Ekle" ile eklemen gerekir.'],
+      en: ['The game now runs on its own server: every building, unit, caravan, attack and trade is worked out there. Nobody can cheat by playing on their own phone. The world started again from scratch with this update.', 'Sign in with Google or Facebook. Guest play was removed.', 'Accounts that use the same internet connection cannot attack, support or trade with each other.', 'Account → Settings now has a "Delete my account" button.', 'Phone notifications (Menu → Notifications): incoming attacks, buildings and troops, caravan news, messages and clan, while the game is closed. Each kind can be turned on or off. On an iPhone, first add the game to the Home Screen from Safari.'] },
+    { id: 50, d: '2026-12-25', tr: ['Oyunun yeni bir simgesi var. Oyunu telefonunun ana ekranına ekleyip uygulama gibi tam ekran açabilirsin: iPhone\'da Safari\'de Paylaş düğmesi → "Ana Ekrana Ekle", Android\'de Chrome menüsü (⋮) → "Ana ekrana ekle".'],
+      en: ['The game has a new icon. You can add it to your phone\'s home screen and open it full screen like an app: on an iPhone, in Safari tap Share → "Add to Home Screen"; on Android, in the Chrome menu (⋮) tap "Add to Home screen".'] },
+    { id: 49, d: '2026-12-25', tr: ['Hata düzeltildi: bir şehre çok büyük yük (örneğin 70.000 tuz) satınca neredeyse hiç para gelmiyordu; 8.000 adetten fazlası sattıkça daha az altın getiriyordu. Artık fazla satmak hep daha çok altın getirir. Dev bir yük bir şehirde o malın o anki fiyatının en fazla 4.000 katı eder; yükü birkaç şehre bölmek daha kârlıdır.', 'Şehirden çok büyük miktarda mal ya da kaynak almak da artık doğru hesaplanıyor: aldıkça fiyat yükselir.'],
+      en: ['Bug fixed: selling a huge load in one city (say 70,000 salt) brought almost no gold; above about 8,000 units, selling more brought less. Now selling more always brings more gold. A huge load is worth at most 4,000 times the good\'s current price in one city, so it pays to split it between cities.', 'Buying a very large amount of goods or resources in a city is now worked out correctly too: the price rises as you buy.'] },
     { id: 48, d: '2026-12-25', tr: ['Oyunun temposu dengelendi: binalar, asker eğitimi ve yürüyüşler artık daha ağır. Ana Han 2 yaklaşık 4 dakika, 10 yaklaşık 36 dakika, 20 yaklaşık 4 saat; mızrakçı 2,5, akıncı 7 dakikada eğitilir; 10 kareyi akıncılar yaklaşık 20 dakikada, mızrakçılar 36 dakikada yürür.', 'Vali artık en ağır birim: 10 kareyi yaklaşık 1,5 saatte yürür.', 'Kervanlar da aynı oranda yavaşladı ki askerler kervan yakalayabilsin: yakın bir şehre yaklaşık 15 dakika, orta uzaklıktakine 1 saat.', 'Köy kartındaki "akıncılarla / mızrakçılarla" yol süresi artık ordunun gerçek yürüyüş süresini gösteriyor (önceden olduğundan kısa görünüyordu).', 'Şehir kartında ve yeni kervan ekranındaki şehir listesinde yazan kervan yol süresi artık gerçek süre (önceden olduğundan uzun görünüyordu).'],
       en: ['The game\'s pace is balanced: buildings, training and marches now take longer. Main Hall 2 takes about 4 minutes, 10 about 36 minutes, 20 about 4 hours; a spearman trains in 2.5 minutes, a raider in 7; raiders march 10 fields in about 20 minutes, spearmen in 36.', 'The Governor is now the heaviest unit: about 1.5 hours for 10 fields.', 'Caravans slowed down by the same amount so armies can still catch them: about 15 minutes to a nearby city, 1 hour to one at medium distance.', 'The "with raiders / with spearmen" travel time on a village card now shows the army\'s real marching time (it used to look shorter).', 'The caravan travel time on a city card and in the city list of the new caravan screen is now the real time (it used to look longer).'] },
     { id: 47, d: '2026-12-25', tr: ['Heybede bir sancağa dokununca kartı artık Heybenin üstünde açılıyor; kapatınca Heybe kaldığın yerde duruyor.', 'Takılan sancak 24 saat dolmadan çıkarılamaz ve değiştirilemez; kalan süre sancağın altında yazıyor.', 'Yurt (nüfus) sancağı, çıkarılınca köyün nüfusu sınırı aşacaksa çıkarılamaz; oyun nedenini ve rakamları gösteriyor.'],
@@ -10092,6 +10149,49 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   function openSub(type, p) { ui.sub = Object.assign({ type }, p || {}); renderSub(); const el = $('#sub'); el.hidden = false; requestAnimationFrame(() => el.classList.add('open')); }
   function renderSub() { if (!ui.sub) return; const f = SH[ui.sub.type]; $('#subBody').innerHTML = `<button class="ib close" data-act="subclose" aria-label="${esc(t('close'))}">${ico('x')}</button>` + (f ? f(ui.sub) : ''); }
   function closeSub() { ui.sub = null; const el = $('#sub'); if (el) { el.classList.remove('open'); el.hidden = true; } }
+  // ---------- phone notifications: the browser's push subscription, kept on the game server
+  const pushSup = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isStandalone = () => navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  const pageName = () => { const f = location.pathname.split('/').pop() || ''; return /\.html$/.test(f) && f !== 'index.html' ? f : ''; };
+  const b64uBytes = s => { s = String(s).replace(/-/g, '+').replace(/_/g, '/'); const b = atob(s + '==='.slice((s.length + 3) % 4)); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+  async function pushReg() { if (!pushSup()) return null; try { return (await navigator.serviceWorker.getRegistration()) || null; } catch (e) { return null; } }
+  async function pushCheck() {
+    const reg = await pushReg(); let sub = null;
+    try { sub = reg ? await reg.pushManager.getSubscription() : null; } catch (e) { sub = null; }
+    const P = window.KNET && KNET.welcome && KNET.welcome.push, mine = !!(sub && P && (P.eps || []).includes(sub.endpoint.slice(-24)));
+    ui.pushDev = mine ? 'on' : 'off'; ui.pushEp = mine ? sub.endpoint : null;
+    if (ui.sheet && ui.sheet.type === 'notif') renderSheet();
+  }
+  async function pushOn() {
+    if (!pushSup() || !window.KNET) { toast(t('nt.noSup'), 'err'); return; }
+    let perm = 'default';
+    try { perm = await Notification.requestPermission(); } catch (e) { perm = 'denied'; }
+    if (perm !== 'granted') { renderSheet(); toast(t('nt.denied'), 'err'); return; }
+    try {
+      const key = KNET.welcome && KNET.welcome.vapid; if (!key) throw new Error('nokey');
+      const reg = await navigator.serviceWorker.register('sw.js');
+      await navigator.serviceWorker.ready;
+      let sub = await reg.pushManager.getSubscription();
+      const kb = b64uBytes(key);
+      if (sub && sub.options && sub.options.applicationServerKey) {
+        const ok = new Uint8Array(sub.options.applicationServerKey);
+        if (ok.length !== kb.length || ok.some((x, i) => x !== kb[i])) { await sub.unsubscribe(); sub = null; }   // made for an older server key
+      }
+      if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: kb });
+      const r = await KNET.rpc('N.set', [{ sub: sub.toJSON(), lang: ui.lang, page: pageName() }]);
+      if (!r || !r.ok) throw new Error('server');
+      KNET.welcome.push = r;
+      ui.pushDev = 'on'; ui.pushEp = sub.endpoint;
+      toast(t('nt.onDone'), 'ok');
+    } catch (e) { toast(t('nt.fail'), 'err'); }
+    renderSheet();
+  }
+  async function pushOff() {
+    const reg = await pushReg();
+    try { const sub = reg ? await reg.pushManager.getSubscription() : null; if (sub) { const r = await KNET.rpc('N.set', [{ off: sub.endpoint }]); if (r && r.ok) KNET.welcome.push = r; await sub.unsubscribe(); } } catch (e) { /* already gone */ }
+    ui.pushDev = 'off'; ui.pushEp = null; toast(t('nt.offDone'), 'ok'); renderSheet();
+  }
   function openSheet(type, p) { closeSub(); ui.protAsk = false; ui.protOk = false; ui.sheet = Object.assign({ type }, p || {}); renderSheet(); const sh = $('#sheet'); sh.hidden = false; lockPage(); dmBottom(); requestAnimationFrame(() => { sh.classList.add('open'); dmBottom(); }); setTimeout(dmBottom, 260); }
   function closeSheet() { closeSub(); if (window.KBATTLE) window.KBATTLE.stop(); const sh = $('#sheet'); const was = ui.sheet; sh.classList.remove('open'); ui.sheet = null; unlockPage(); if (was && was.type === 'report' && ui.view === 'reports') render(); setTimeout(() => { if (!ui.sheet) sh.hidden = true; }, 200); }
   function renderSheet() {
@@ -10163,6 +10263,21 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   };
   const TRAIN_B = ['stable', 'barracks', 'lumber', 'spies', 'divan', 'market'];
   const SH = {
+    notif() {
+      const sup = pushSup(), perm = sup ? Notification.permission : 'default', ios = isIOS(), sa = isStandalone(), np = S.np || {};
+      let dev;
+      if (ios && !sa) dev = '';
+      else if (!sup) dev = `<p class="ntnote">${ico('warn')}${t('nt.noSup')}</p>`;
+      else if (perm === 'denied') dev = `<p class="ntnote">${ico('warn')}${t(ios ? 'nt.deniedIos' : 'nt.denied')}</p>`;
+      else if (ui.pushDev === 'on') dev = `<p class="ntok">${ico('check')}${t('nt.onDev')}</p><div class="acts"><button class="btn" data-act="ntest">${ico('bell')}${t('nt.test')}</button><button class="btn" data-act="noff">${ico('x')}${t('nt.offDev')}</button></div>`;
+      else dev = `<button class="btn wide pri" data-act="non">${ico('bell')}${t('nt.turnOn')}</button>`;
+      const ap = ios ? (sa ? `<p class="ntok sm">${ico('check')}${t('nt.iosOk')}</p>` : `<div class="ntios"><b>${ico('warn')}${t('nt.iosT')}</b><ol><li>${t('nt.ios1')}</li><li>${t('nt.ios2')}</li><li>${t('nt.ios3')}</li></ol><p>${t('nt.iosWhy')}</p></div>`) : '';
+      const row = k => `<button class="ntrow${np[k] === 0 ? '' : ' on'}" data-act="ntog" data-k="${k}" aria-pressed="${np[k] === 0 ? 'false' : 'true'}"><span class="grow"><b>${t('nt.' + k)}</b><small>${t('nt.' + k + 'D')}</small></span><i class="sw" aria-hidden="true"></i></button>`;
+      return `<div class="heyh">${KM.svg('notif', 'heyi')}<div><h2>${t('mn.notif')}</h2><small>${t('nt.sub')}</small></div></div>
+        ${ap}${dev}
+        <h4>${t('nt.kinds')}</h4><div class="ntrows">${['atk', 'bld', 'cv', 'msg'].map(row).join('')}</div>
+        <p class="mut sm">${t('nt.foot')}</p>`;
+    },
     b(p) {
       const b = cur(), k = p.k, l = b.b[k], r = G.canUpgrade(S, b, k), B = D.B[k];
       const busy = b.bq.filter(q => q.k === k);
@@ -10429,7 +10544,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         body = `<p>${t(r.why === 'ach' ? 'scWhy.ach' : 'scWhy.gov')}</p><div class="scgrid">${L.filter(x => x.sc && G.scOk(x.sc)).map(x => `<div class="sccard">${scImg(x.sc)}<b>${esc(scName(x.sc))}</b><small>${esc(scLvTxt(x.sc))}</small>${x.k ? `<small class="mut">${esc(t('ach.' + x.k))} · ${t('tier' + x.t)}</small>` : ''}</div>`).join('')}</div><button class="btn wide" data-act="heybe">${KM.svg('heybe', 'mi sm')}${t('mn.heybe')}</button>`;
       } else if (r.type === 'tele') {
         body = `<p>${t('teleRep', { a: (r.from || []).join('|'), b: (r.to || []).join('|') })}</p>${r.to ? `<button class="btn wide" data-act="goto" data-x="${r.to[0]}" data-y="${r.to[1]}">${ico('map')}${t('srepGo', { x: r.to[0], y: r.to[1] })}</button>` : ''}`;
-      } else if (r.type === 'grant') { body = `<p>${t('grantText.' + r.g, { n: fmt(r.n || 0), from: r.from })}</p>${r.units ? unitList(r.units) : ''}${r.vn > 1 ? `<p class="sm">${t('grantVils', { n: r.vn, v: (r.vs || []).map(esc).join(', ') + (r.vn > (r.vs || []).length ? ' …' : '') })}</p>` : ''}<p class="mut sm">${t('grantNote')}</p>`;
+      } else if (r.type === 'grant') { body = `<p>${t('grantText.' + r.g, { n: fmt(r.n || 0), from: r.from })}</p>${r.units ? unitList(r.units) : ''}${r.vn > 1 ? `<p class="sm">${t('grantVils', { n: r.vn, v: (r.vs || []).map(esc).join(', ') + (r.vn > (r.vs || []).length ? ' …' : '') })}</p>` : ''}`;
       } else if (r.type === 'pspy') body = `<p>${t('pspyText', { from: r.from, n: r.n })}</p>`;
       else if (r.type === 'sup' || r.type === 'supin' || r.type === 'supleft' || r.type === 'supret') body = `<p>${t('rpb.' + r.type + (r.type === 'sup' && !r.ok ? 'No' : ''), { n: r.pname || r.name || r.bname || '', from: r.from || '' })}</p>${unitList(r.units || {})}`;
       else if (r.type === 'war') body = `<p>${t('warText', { n: r.cn + (r.tag ? ' [' + r.tag + ']' : ''), by: r.from || '?' })}</p><button class="btn wide" data-act="nav" data-v="clan">${ico('flag')}${t('dipTab')}</button>`;
@@ -10753,7 +10868,6 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     },
     admin() {
       return `<div class="sh-h"><span class="bdg lg c-mil">${ico('gear')}</span><div><h2>${t('admin')}</h2><small>${t('adminSub')}</small></div></div>
-        <p class="warnp">${t('adminWarn')}</p>
         ${K && K.st === 'on' ? (() => { const T2 = Date.now() + (K.off || 0), mus = Object.keys(K.bans).filter(u => K.mutedUntil(u)); return `<h4>${t('adminReports')} <small class="mut">${K.reports.length}</small></h4>${K.reports.length ? K.reports.map(r => r.reason === 'bug' ? `<div class="repc"><div class="row"><b class="grow">${ico('warn')} ${esc(t('rep.bug'))}</b><small class="mut">${esc(when(r.t || 0))}</small></div><small class="mut">${esc(t('repBy', { a: String(r.fn || '?') }))}</small>${r.txt ? `<pre class="reptxt">${esc(String(r.txt))}</pre>` : ''}${r.note ? `<p class="sm mut">${esc(String(r.note))}</p>` : ''}<div class="acts sm2"><button class="btn sm" data-act="adelrep" data-id="${esc(r.id)}">${ico('x')}${t('dismiss')}</button></div></div>` : `<div class="repc"><div class="row"><b class="grow">${esc(String(r.tn || '?'))}</b><small class="mut">${esc(t('rep.' + r.reason))}</small></div><small class="mut">${esc(t('repBy', { a: String(r.fn || '?') }))} · ${esc(when(r.t || 0))}</small>${r.txt ? `<pre class="reptxt">${esc(String(r.txt))}</pre>` : ''}${r.note ? `<p class="sm">${esc(String(r.note))}</p>` : ''}<div class="acts sm2">${K.mutedUntil(r.target) ? `<button class="btn sm" data-act="aunmute" data-u="${esc(String(r.target))}">${t('unmute')}</button>` : `<button class="btn sm" data-act="amute" data-u="${esc(String(r.target))}" data-s="86400">${t('mute1')}</button><button class="btn sm" data-act="amute" data-u="${esc(String(r.target))}" data-s="604800">${t('mute7')}</button><button class="btn sm danger" data-act="amute" data-u="${esc(String(r.target))}" data-s="0">${t('muteP')}</button>`}<button class="btn sm" data-act="adelrep" data-id="${esc(r.id)}">${ico('x')}${t('dismiss')}</button></div></div>`).join('') : `<p class="mut sm">${t('noCompl')}</p>`}
           ${mus.length ? `<h4>${t('mutedList')}</h4><div class="list">${mus.map(u => `<div class="li">${ico('ban')}<span class="grow"><b>${esc(String((K.bans[u] && K.bans[u].n) || K.nameOf(u)))}</b><small>${esc(muteTxt(K.mutedUntil(u)))}</small></span><button class="btn sm" data-act="aunmute" data-u="${esc(u)}">${t('unmute')}</button></div>`).join('')}</div>` : ''}`; })() : ''}
         ${K && K.st === 'on' ? `<h4>${t('newsAdmin')}</h4><p class="mut sm">${t('newsAdminD')}</p>
@@ -11471,7 +11585,12 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'simmode': ui.form.sim_mode = d.m; renderSheet(); break;
       case 'shop': openSheet('shop'); break;
       case 'heybe': openSheet('heybe'); break;
+      case 'notif': openSheet('notif'); pushCheck(); break;
       case 'scard': openSub('scard', { k: d.k }); break;
+      case 'non': pushOn(); break;
+      case 'noff': pushOff(); break;
+      case 'ntest': if (window.KNET) KNET.rpc('N.set', [{ test: true }]).then(r => toast(r && r.ok ? t('nt.testSent') : t('nt.fail'), r && r.ok ? 'ok' : 'err')); break;
+      case 'ntog': { const np = Object.assign({}, S.np || {}); np[d.k] = np[d.k] === 0 ? 1 : 0; S.np = np; renderSheet(); if (window.KNET) KNET.cmd('N.set', [{ np: { [d.k]: np[d.k] } }]); break; }
       case 'scput': {
         const to = ui.form.sc_to && G.base(S, ui.form.sc_to) ? ui.form.sc_to : cur().id;
         const r = G.scPut(S, to, d.k, T);
@@ -11649,7 +11768,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'oacc': K.acceptOffer(S, d.id, cur()).then(r => { if (r.ok) toast(t('offerDone', { t: clk(r.at) }), 'ok'); else toast(t('err.' + (r.err || 'net')), 'bad'); save(); render(); }); break;
       case 'readall': S.reports.forEach(r => { r.read = true; }); render(); save(); break;
       case 'rtab': ui.rtab = d.t; render(); break;
-      case 'lang': { const x = L.LANGS.find(l => l.c === d.c); if (!x || !x.on) { toast(t('soonText'), ''); return; } ui.lang = d.c; savePref(); buildTop(); render(); renderSheet(); break; }
+      case 'lang': { const x = L.LANGS.find(l => l.c === d.c); if (!x || !x.on) { toast(t('soonText'), ''); return; } ui.lang = d.c; savePref(); buildTop(); render(); renderSheet(); if (ui.pushEp && window.KNET) KNET.cmd('N.set', [{ ep: ui.pushEp, lang: ui.lang }]); break; }
       case 'rename': cur().name = (ui.form.s_name || '').trim().slice(0, 24); delete ui.form.s_name; toast(t('saved'), 'ok'); render(); renderSheet(); save(); break;
       case 'help': openSheet('help'); break;
       case 'book': openSheet('book', { ch: null }); break;
