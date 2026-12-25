@@ -1,5 +1,5 @@
-// Kervan Savaşları game server, built 20261225-132059 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
-globalThis.KV_BUILD = "20261225-132059";
+// Kervan Savaşları game server, built 20261225-142219 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
+globalThis.KV_BUILD = "20261225-142219";
 /* Kervan Savaşları — translations. Add fr, de, es, ru, nl, pt as new objects with the same keys and set on:true in LANGS. */
 (function (root) {
   const LANGS = [
@@ -38,7 +38,7 @@ globalThis.KV_BUILD = "20261225-132059";
     build: 'İnşa et', lvl: 'Seviye {n}', notBuilt: 'İnşa edilmedi', buildings: 'Binalar', foot: 'Kervan Savaşları · ilk sürüm',
     'map.home': 'Kervansarayım', 'map.cvs': 'Yoldaki kervanlar', 'map.cvsHint': 'Haritada yürüyen develer kervanlardır. Ne taşıdıklarını görmek için casus gönder.',
     rumor: 'Söylenti: bir kervan', caravan: 'Kervan',
-    'st.att': 'Saldırı', 'st.def': 'Savunma (piyade/süvari/okçu)', 'st.carry': 'Taşıma', 'st.spd': 'Yavaşlık (sn/alan)',
+    'st.att': 'Saldırı', 'st.def': 'Savunma (piyade/süvari/okçu)', 'st.carry': 'Taşıma', 'st.spd': 'Bir kareyi geçme süresi (dk:sn)',
     'mv.incoming': 'Baskın geliyor: {from}', 'mv.back': 'Dönüyor', 'mv.trade': 'Ticaret', 'mv.spy': 'Casuslar', 'mv.raid': 'Yağma', 'mv.hijack': 'Kaçırma', 'mv.conquer': 'Fetih',
     nextUnit: 'Sıradaki:', max: 'En çok', train: 'Eğit', atHome: 'Kervansaraydaki birlikler',
     armyHint: 'Katır ve develer yük taşır; muhafızlar kervanı ve kervansarayı korur; akıncılar yağmalar.',
@@ -162,7 +162,7 @@ globalThis.KV_BUILD = "20261225-132059";
     build: 'Build', lvl: 'Level {n}', notBuilt: 'Not built', buildings: 'Buildings', foot: 'Caravan Wars · first version',
     'map.home': 'My caravanserai', 'map.cvs': 'Caravans on the road', 'map.cvsHint': 'The walking camels on the map are caravans. Send spies to see what they carry.',
     rumor: 'Rumour: a caravan', caravan: 'Caravan',
-    'st.att': 'Attack', 'st.def': 'Defence (infantry/cavalry/archer)', 'st.carry': 'Carry', 'st.spd': 'Slowness (s/field)',
+    'st.att': 'Attack', 'st.def': 'Defence (infantry/cavalry/archer)', 'st.carry': 'Carry', 'st.spd': 'Time to cross one field (min:s)',
     'mv.incoming': 'Raid incoming: {from}', 'mv.back': 'Returning', 'mv.trade': 'Trade', 'mv.spy': 'Spies', 'mv.raid': 'Plunder', 'mv.hijack': 'Hijack', 'mv.conquer': 'Conquest',
     nextUnit: 'Next:', max: 'Max', train: 'Train', atHome: 'Units at the caravanserai',
     armyHint: 'Mules and camels carry goods; guards protect your caravan and caravanserai; raiders plunder.',
@@ -4918,7 +4918,7 @@ const worker = {
       if ((req.headers.get('Upgrade') || '').toLowerCase() !== 'websocket') return new Response('expected websocket', { status: 426 });
       if (!allowedOrigin(req.headers.get('Origin') || '', env)) return new Response('forbidden', { status: 403 });
       const h = new Headers(req.headers); h.set('x-ip', req.headers.get('CF-Connecting-IP') || '');
-      const stub = env.WORLD.get(env.WORLD.idFromName('world1'));
+      const stub = env.WORLD.get(env.WORLD.idFromName(env.WORLD_NAME || 'world1'));
       return stub.fetch(new Request(req.url, { headers: h }));
     }
     if (url.pathname === '/' || url.pathname === '/health') {

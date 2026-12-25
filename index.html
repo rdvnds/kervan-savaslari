@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261225-132059">
+<meta name="kv-build" content="20261225-142219">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1499,7 +1499,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     build: 'İnşa et', lvl: 'Seviye {n}', notBuilt: 'İnşa edilmedi', buildings: 'Binalar', foot: 'Kervan Savaşları · ilk sürüm',
     'map.home': 'Kervansarayım', 'map.cvs': 'Yoldaki kervanlar', 'map.cvsHint': 'Haritada yürüyen develer kervanlardır. Ne taşıdıklarını görmek için casus gönder.',
     rumor: 'Söylenti: bir kervan', caravan: 'Kervan',
-    'st.att': 'Saldırı', 'st.def': 'Savunma (piyade/süvari/okçu)', 'st.carry': 'Taşıma', 'st.spd': 'Yavaşlık (sn/alan)',
+    'st.att': 'Saldırı', 'st.def': 'Savunma (piyade/süvari/okçu)', 'st.carry': 'Taşıma', 'st.spd': 'Bir kareyi geçme süresi (dk:sn)',
     'mv.incoming': 'Baskın geliyor: {from}', 'mv.back': 'Dönüyor', 'mv.trade': 'Ticaret', 'mv.spy': 'Casuslar', 'mv.raid': 'Yağma', 'mv.hijack': 'Kaçırma', 'mv.conquer': 'Fetih',
     nextUnit: 'Sıradaki:', max: 'En çok', train: 'Eğit', atHome: 'Kervansaraydaki birlikler',
     armyHint: 'Katır ve develer yük taşır; muhafızlar kervanı ve kervansarayı korur; akıncılar yağmalar.',
@@ -1623,7 +1623,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     build: 'Build', lvl: 'Level {n}', notBuilt: 'Not built', buildings: 'Buildings', foot: 'Caravan Wars · first version',
     'map.home': 'My caravanserai', 'map.cvs': 'Caravans on the road', 'map.cvsHint': 'The walking camels on the map are caravans. Send spies to see what they carry.',
     rumor: 'Rumour: a caravan', caravan: 'Caravan',
-    'st.att': 'Attack', 'st.def': 'Defence (infantry/cavalry/archer)', 'st.carry': 'Carry', 'st.spd': 'Slowness (s/field)',
+    'st.att': 'Attack', 'st.def': 'Defence (infantry/cavalry/archer)', 'st.carry': 'Carry', 'st.spd': 'Time to cross one field (min:s)',
     'mv.incoming': 'Raid incoming: {from}', 'mv.back': 'Returning', 'mv.trade': 'Trade', 'mv.spy': 'Spies', 'mv.raid': 'Plunder', 'mv.hijack': 'Hijack', 'mv.conquer': 'Conquest',
     nextUnit: 'Next:', max: 'Max', train: 'Train', atHome: 'Units at the caravanserai',
     armyHint: 'Mules and camels carry goods; guards protect your caravan and caravanserai; raiders plunder.',
@@ -9405,7 +9405,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   }
 
   // ARMY
-  const statsHTML = u => { const U = D.U[u]; return `<span class="stats">${U.att ? `<span title="${esc(t('st.att'))}">${ico('atk')}${U.att}</span>` : ''}<span title="${esc(t('st.def'))}">${ico('def')}${U.def.join('/')}</span>${U.carry ? `<span title="${esc(t('st.carry'))}">${ico('bag')}${U.carry}</span>` : ''}<span title="${esc(t('st.spd'))}">${ico('spd')}${U.spd}</span></span>`; };
+  const statsHTML = u => { const U = D.U[u]; return `<span class="stats">${U.att ? `<span title="${esc(t('st.att'))}">${ico('atk')}${U.att}</span>` : ''}<span title="${esc(t('st.def'))}">${ico('def')}${U.def.join('/')}</span>${U.carry ? `<span title="${esc(t('st.carry'))}">${ico('bag')}${U.carry}</span>` : ''}<span title="${esc(t('st.spd'))}">${ico('spd')}${dur(U.spd * (U.pack ? G.TRADE_SPD : U.att > 0 ? G.ATK_SPD : 1))}</span></span>`; };
   // extra waves as a compact table: one column per unit type, one row per wave
   function wavesHTML(avail) {
     const n = nWaves();
@@ -9859,6 +9859,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   const CHANGELOG_ALL = [
     { id: 99, d: '2026-12-24', srv: true, tr: ['Oyun artık kendi sunucusunda çalışıyor: bina, asker, kervan, saldırı ve ticaret gibi her işi sunucu hesaplıyor. Kimse kendi telefonunda oynayarak hile yapamaz. Dünya bu güncellemeyle sıfırdan başladı.', 'Giriş artık Google ya da Facebook ile. Misafir girişi kaldırıldı.', 'Aynı internet bağlantısından giren hesaplar birbirine saldıramaz, destek ya da takas gönderemez.', 'Hesap sekmesinde "Hesabımı sil" satırı var.', 'Telefon bildirimleri geldi (Menü → Bildirimler): oyun kapalıyken gelen saldırı, inşaat ve asker, kervan haberleri, mesaj ve klan bildirimleri. Her türü ayrı açıp kapatabilirsin. iPhone\'da önce oyunu Safari\'den "Ana Ekrana Ekle" ile eklemen gerekir.'],
       en: ['The game now runs on its own server: every building, unit, caravan, attack and trade is worked out there. Nobody can cheat by playing on their own phone. The world started again from scratch with this update.', 'Sign in with Google or Facebook. Guest play was removed.', 'Accounts that use the same internet connection cannot attack, support or trade with each other.', 'The Account tab now has a "Delete my account" row.', 'Phone notifications (Menu → Notifications): incoming attacks, buildings and troops, caravan news, messages and clan, while the game is closed. Each kind can be turned on or off. On an iPhone, first add the game to the Home Screen from Safari.'] },
+    { id: 55, d: '2026-12-25', tr: ['Asker kartlarındaki hız artık bir kareyi kaç dakikada geçtiğini gösteriyor (örneğin mızraklı 1:12). Yürüyüşler hızlanınca bazı askerlerde uzun küsuratlı bir sayı görünüyordu, düzeldi.'],
+      en: ['The speed on unit cards now shows how long the unit takes to cross one field (spearmen 1:12, for example). Since marches sped up some units showed a long decimal number; that is fixed.'] },
     { id: 54, d: '2026-12-25', tr: ['Premium güçlendi: Premium varken bütün köylerde üretim +%10.', 'Yeni Premium ekranı Yağma asistanı (Menü → Yağma asistanı): iki asker şablonu kaydedersin; yakındaki haydut köyleri mesafeye göre sıralanır, son yağmanın sonucu görünür, A ya da B\'ye basınca şablon yağmaya gider.', 'Yeni Premium ekranı Tüm köyler (Genel bakış → Tüm köyler): bütün köylerinin kaynakları, ambarı, nüfusu, askerleri, inşaatı ve eğitimi tek tabloda.'],
       en: ['Premium got stronger: while it is on, all villages produce 10% more.', 'New Premium screen, the Loot assistant (Menu → Loot assistant): save two troop templates; nearby bandit villages are listed by distance with how your last raid went, and A or B sends a template to raid.', 'New Premium screen, All villages (Overview → All villages): every village\'s resources, storehouse, population, troops, building and training in one table.'] },
     { id: 53, d: '2026-12-25', tr: ['Bir binanın sonraki seviyesi artık önceki seviye bitmeden sıraya eklenebilir: Ambar 11 inşaattayken Ambar 12\'yi de sıraya koyabilirsin. Her seviye sırada bir yer tutar.'],

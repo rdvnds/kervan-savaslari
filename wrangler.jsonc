@@ -25,6 +25,7 @@
   "vars": {
     "PROJECT_ID": "kervan-savaslari",
     "OWNERS": "0PqAFEJWXthQ0Li7p6dvs34LOuF3",
-    "ORIGINS": "https://rdvnds.github.io"
+    "ORIGINS": "https://rdvnds.github.io",
+    "WORLD_NAME": "world1"
   }
 }
