@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261225-205735">
+<meta name="kv-build" content="20261225-223608">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1299,6 +1299,9 @@ html.vlock body{position:fixed;left:0;right:0;top:0;width:100%}
 .i2-panel .fbl-note{margin:2.6cqw 1cqw 1.4cqw;font-size:3.2cqw}
 .i2-panel .fbl-ver{font-size:2.7cqw}
 .i2-panel .fbl-legal{font-size:3cqw}
+.fbl-ia{text-align:center;color:#ffe9cf;margin:0 0 12px}.fbl-ia b{display:block;font-size:16px;line-height:1.3;color:#ffd98c}.fbl-ia p{margin:6px 0 0;font-size:13.5px;line-height:1.45;color:rgba(255,233,207,.82)}
+a.fbl-btn{text-decoration:none;box-sizing:border-box}.fbl-btn.a{margin-top:10px}
+.i2-panel .fbl-ia{margin-bottom:3cqw}.i2-panel .fbl-ia b{font-size:4.2cqw}.i2-panel .fbl-ia p{font-size:3.4cqw;margin-top:1.4cqw}.i2-panel .fbl-btn.a{margin-top:2.6cqw}
 .fblogin.i2:not(.login) .i2-panel{visibility:hidden}
 /* the timeline (only while it plays; a tap or "skip" shows the end at once) */
 @keyframes i2unroll{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0 0 0 0)}}
@@ -4531,6 +4534,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     ] },
     { ic: 'def', srv: true, t: 'Hesap ve adil oyun', s: 'Giriş, sunucu, aynı internet kuralı, hesap silme, bildirimler', b: [
       'Oyuna **Google** hesabınla girersin. Misafir girişi yoktur: her oyuncunun bir hesabı olur ve ilerlemen her cihazda seninle gelir. Oyunun adresi **kervansavaslari.com**.',
+      'Bağlantıyı **Instagram, TikTok ya da Facebook** içinden açtıysan Google girişi o uygulamanın kendi tarayıcısında çalışmaz. Android\'de oyun kendiliğinden Chrome\'da açılır. iPhone\'da **Safari\'de aç** düğmesine bas ya da sağ üstteki ⋯ menüsünden tarayıcıda aç.',
       'Oyun **sunucuda** çalışır. Bina, asker, kervan, saldırı ve ticaret gibi her işi sunucu hesaplar; telefonun sadece ne yapmak istediğini söyler ve sonucu gösterir. Bu yüzden kimse kendi telefonunda oynayarak hile yapamaz.',
       'İnternet bağlantın koparsa oyun kendiliğinden yeniden bağlanır. Bağlantı yokken yaptığın işler sunucuya ulaşmaz; bağlantı gelince oyun sunucudaki son hâline döner.',
       '## Aynı internet kuralı',
@@ -4763,6 +4767,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     ] },
     { ic: 'def', srv: true, t: 'Account and fair play', s: 'Sign-in, the server, the same-connection rule, notifications, deleting your account', b: [
       'You sign in with your **Google** account. There is no guest play: every player has one account and your progress follows you to every device. The game\'s address is **kervansavaslari.com**.',
+      'If you opened the link inside **Instagram, TikTok or Facebook**, Google sign-in does not work in that app\'s own browser. On Android the game opens in Chrome by itself. On iPhone tap **Open in Safari**, or use the ⋯ menu at the top right to open it in your browser.',
       'The game runs on a **server**. Every building, unit, caravan, attack and trade is worked out there; your phone only says what you want to do and shows the result. So nobody can cheat by playing on their own phone.',
       'If your connection drops, the game reconnects by itself. What you do while offline does not reach the server; when the connection is back, the game returns to the server\'s latest state.',
       '## Same-connection rule',
@@ -9935,6 +9940,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // update notes: every new version shows its notes once; Settings keeps the last 5
   // srv: true = only shown once the game runs on its own server (that note gets the next free id and its date on release day)
   const CHANGELOG_ALL = [
+    { id: 61, d: '2026-12-25', tr: ['Oyunu Instagram, TikTok ya da Facebook içinden açanlar artık ne yapacağını görüyor: bu uygulamaların kendi tarayıcısında Google girişi çalışmıyor. Android\'de oyun kendiliğinden Chrome\'da açılıyor; iPhone\'da Safari\'de açma ve bağlantıyı kopyalama düğmeleri çıkıyor.'],
+      en: ['Players who open the game from Instagram, TikTok or Facebook now see what to do: Google sign-in does not work in those apps\' built-in browsers. On Android the game opens in Chrome by itself; on iPhone there are buttons to open it in Safari or copy the link.'] },
     { id: 60, d: '2026-12-25', srv: true, tr: ['Yan görevler düzeldi: tamamladığın inşaatlar, ticaret seferleri ve diğer işler artık görevde sayılıyor ve ödülü alınabiliyor. Yeni dünyada şimdiye kadar yaptıkların da sayıldı.'],
       en: ['Side quests fixed: the buildings, trade trips and other things you finish now count towards them and their rewards can be claimed. What you did in the new world so far counts too.'] },
     { id: 59, d: '2026-12-25', srv: true, tr: ['Oyun artık kendi sunucusunda çalışıyor: bina, asker, kervan, saldırı ve ticaret gibi her işi sunucu hesaplıyor. Kimse kendi telefonunda oynayarak hile yapamaz. Dünya bu güncellemeyle sıfırdan başladı.', 'Giriş artık Google ile. Misafir girişi kaldırıldı.', 'Aynı internet bağlantısından giren hesaplar birbirine saldıramaz, destek ya da takas gönderemez.', 'Hesap sekmesinde "Hesabımı sil" satırı var. Silinen hesabın köyleri haritadan kaybolmaz, verdiği isimler silinip haydut köyü olur.', 'Oyunun yeni adresi kervansavaslari.com. Oyunu telefonunun ana ekranına eklediysen eski simgeyi sil, yeni adresi Safari\'de açıp yeniden ekle; bildirimler yeni adreste çalışır.', 'Yeniden başlayan oyuncunun eski köyleri haritadan kaybolmuyor, haydut köyü oluyor: binaları ve ambarındaki kaynaklar kalıyor, içinde asker olmuyor. Herkes yağmalayabilir ya da Vali ile fethedebilir.', 'Telefon bildirimleri geldi (Menü → Bildirimler): oyun kapalıyken gelen saldırı, inşaat ve asker, kervan haberleri, mesaj ve klan bildirimleri. Her türü ayrı açıp kapatabilirsin. iPhone\'da önce oyunu Safari\'den "Ana Ekrana Ekle" ile eklemen gerekir.'],
@@ -12299,11 +12306,22 @@ const db = { doc: docRef, collection: colRef };
 const TR = (navigator.language || 'en').slice(0, 2).toLowerCase() === 'tr';
 const T = TR ? {
   t1: 'KERVAN', t2: 'SAVAŞLARI', sub: 'Arkadaşlarınla aynı haritada kervan kur, ticaret yap, savaş.', google: 'Google ile giriş yap', facebook: 'Facebook ile giriş yap',
-  note: 'Hesabınla girersin, ilerlemen her cihazda seninle olur.', wait: 'Giriş yapılıyor…', err: 'Giriş olmadı, tekrar dene.', errOther: 'Bu e-posta başka bir yolla kayıtlı. Önce o yolla gir.', errSrv: 'Oyun sunucusu girişini kabul etmedi. Çıkış yapıp tekrar dene.', or: 'ya da', agree: 'Giriş yaparak {t} kabul edersin', terms: 'Kullanım şartlarını', privacy: 'Gizlilik'
+  note: 'Hesabınla girersin, ilerlemen her cihazda seninle olur.', wait: 'Giriş yapılıyor…', err: 'Giriş olmadı, tekrar dene.', errOther: 'Bu e-posta başka bir yolla kayıtlı. Önce o yolla gir.', errSrv: 'Oyun sunucusu girişini kabul etmedi. Çıkış yapıp tekrar dene.', or: 'ya da', agree: 'Giriş yaparak {t} kabul edersin', terms: 'Kullanım şartlarını', privacy: 'Gizlilik',
+  iaT: '{a} içinde Google girişi çalışmıyor', iaT0: 'Bu uygulamanın içinde Google girişi çalışmıyor', iaAnd: 'Oyunu Chrome\'da aç, oradan Google ile gir.', iaBtnAnd: 'Chrome\'da aç',
+  iaIos: 'Sağ üstteki ⋯ menüsüne dokun ve tarayıcıda aç seçeneğini seç. Ya da bağlantıyı kopyalayıp Safari\'nin adres çubuğuna yapıştır.', iaBtnIos: 'Safari\'de aç', iaCopy: 'Bağlantıyı kopyala', iaCopied: 'Kopyalandı. Safari\'yi aç ve adres çubuğuna yapıştır.'
 } : {
   t1: 'CARAVAN', t2: 'WARS', sub: 'Build caravans, trade and fight on the same map as your friends.', google: 'Sign in with Google', facebook: 'Sign in with Facebook',
-  note: 'Sign in with your account and your progress follows you to every device.', wait: 'Signing in…', err: 'Sign-in failed, try again.', errOther: 'This e-mail is registered another way. Sign in that way first.', errSrv: 'The game server did not accept your sign-in. Sign out and try again.', or: 'or', agree: 'By signing in you accept the {t}', terms: 'Terms of use', privacy: 'Privacy'
+  note: 'Sign in with your account and your progress follows you to every device.', wait: 'Signing in…', err: 'Sign-in failed, try again.', errOther: 'This e-mail is registered another way. Sign in that way first.', errSrv: 'The game server did not accept your sign-in. Sign out and try again.', or: 'or', agree: 'By signing in you accept the {t}', terms: 'Terms of use', privacy: 'Privacy',
+  iaT: 'Google sign-in does not work inside {a}', iaT0: 'Google sign-in does not work inside this app', iaAnd: 'Open the game in Chrome and sign in with Google there.', iaBtnAnd: 'Open in Chrome',
+  iaIos: 'Tap the ⋯ menu at the top right and choose to open in your browser. Or copy the link and paste it into Safari\'s address bar.', iaBtnIos: 'Open in Safari', iaCopy: 'Copy link', iaCopied: 'Copied. Open Safari and paste it into the address bar.'
 };
+// Instagram, TikTok, Facebook and similar apps open links in their own built-in browser, where Google refuses to sign anyone in
+const UA = navigator.userAgent || '';
+const INAPP = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|FB4A|Messenger|musical_ly|Bytedance|TikTok|Snapchat|LinkedInApp|Line\//i.test(UA) || /Android.*; wv\)/.test(UA);
+const ANDROID = /Android/i.test(UA);
+const IA_APP = /Instagram/i.test(UA) ? 'Instagram' : /musical_ly|Bytedance|TikTok/i.test(UA) ? 'TikTok' : /FBAN|FBAV|FB_IAB|FBIOS|FB4A|Messenger/i.test(UA) ? 'Facebook' : '';
+const iaChrome = () => 'intent://' + location.host + location.pathname + location.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end';
+const iaSafari = () => 'x-safari-' + location.href;
 const GICON = '<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 const FICON = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fff"/><path fill="#1877f2" d="M13.4 24v-8.4h2.8l.45-3.3H13.4v-2.1c0-.95.27-1.6 1.63-1.6h1.73V5.66A23 23 0 0 0 14.24 5.5c-2.5 0-4.2 1.52-4.2 4.32v2.48H7.2v3.3h2.84V24z"/></svg>';
 
@@ -12393,9 +12411,12 @@ function makeBox(anim) {
       <div class="i2-orn"><i></i><b></b><i></i></div>
     </header>
     <section class="fbl-panel i2-panel">
-      <button class="fbl-btn g" id="fbG">${GICON}<span>${T.google}</span></button>
+      ${INAPP ? `<div class="fbl-ia"><b>${IA_APP ? T.iaT.replace('{a}', IA_APP) : T.iaT0}</b><p>${ANDROID ? T.iaAnd : T.iaIos}</p></div>
+      <a class="fbl-btn g" id="fbIa" href="${ANDROID ? iaChrome() : iaSafari()}">${ANDROID ? T.iaBtnAnd : T.iaBtnIos}</a>
+      <button class="fbl-btn a" id="fbCp">${T.iaCopy}</button>
+      <p class="fbl-note" id="fbN">${location.host}</p>` : `<button class="fbl-btn g" id="fbG">${GICON}<span>${T.google}</span></button>
       ${CFG.facebook ? `<button class="fbl-btn f" id="fbF">${FICON}<span>${T.facebook}</span></button>` : ''}
-      <p class="fbl-note" id="fbN">${T.note}</p>
+      <p class="fbl-note" id="fbN">${T.note}</p>`}
       <p class="fbl-ver fbl-legal">${T.agree.replace('{t}', `<a href="terms.html" target="_blank" rel="noopener">${T.terms}</a>`)} · <a href="privacy.html" target="_blank" rel="noopener">${T.privacy}</a></p>
     </section>
   </div>`;
@@ -12427,6 +12448,17 @@ function wireButtons() {
       fail(e);
     });
   };
+  if (INAPP) {   // no Google button here: send the player to a real browser
+    const cp = box.querySelector('#fbCp');
+    cp.onclick = () => {
+      const url = location.href.split('#')[0], done = () => { note.textContent = T.iaCopied; note.classList.remove('err'); };
+      const old = () => { const ta = document.createElement('textarea'); ta.value = url; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) { /* not allowed */ } ta.remove(); done(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, old); else old();
+    };
+    // Android: try once to open Chrome by itself; the button stays for a second try
+    if (ANDROID) { let tried = false; try { tried = sessionStorage.getItem('kv.ia') === '1'; sessionStorage.setItem('kv.ia', '1'); } catch (e) { tried = true; } if (!tried) setTimeout(() => { location.href = iaChrome(); }, 600); }
+    return;
+  }
   const gb = box.querySelector('#fbG'), fbb = box.querySelector('#fbF');
   gb.onclick = () => go(gb, new GoogleAuthProvider());
   if (fbb) fbb.onclick = () => go(fbb, new FacebookAuthProvider());
