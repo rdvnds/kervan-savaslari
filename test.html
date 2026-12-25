@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261225-190153">
+<meta name="kv-build" content="20261225-201148">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1262,6 +1262,7 @@ html.vlock body{position:fixed;left:0;right:0;top:0;width:100%}
 /* sign-in: Facebook button, privacy link; account deletion */
 .fbl-btn.f{background:#1877f2;color:#fff;border:0;box-shadow:0 4px 0 #0e4fa8,0 8px 20px rgba(0,0,0,.3);margin-top:12px}
 .fbl-ver a{color:rgba(255,233,207,.6);text-decoration:underline}
+.fbl-legal{letter-spacing:.02em;line-height:1.5;color:rgba(255,233,207,.5)}
 .warnbox{border:1px solid #d23d2c;border-radius:10px;padding:10px;margin:10px 0;display:grid;gap:8px;background:rgba(210,61,44,.08)}
 /* opening and cover: an old map unrolls on a wooden table, the caravan road is inked in, the red seal is pressed */
 .fblogin.i2{display:block;padding:0;background:#1d0f06;cursor:default;-webkit-tap-highlight-color:transparent}
@@ -1297,6 +1298,7 @@ html.vlock body{position:fixed;left:0;right:0;top:0;width:100%}
 .i2-panel .fbl-btn.f{margin-top:2.6cqw}
 .i2-panel .fbl-note{margin:2.6cqw 1cqw 1.4cqw;font-size:3.2cqw}
 .i2-panel .fbl-ver{font-size:2.7cqw}
+.i2-panel .fbl-legal{font-size:3cqw}
 .fblogin.i2:not(.login) .i2-panel{visibility:hidden}
 /* the timeline (only while it plays; a tap or "skip" shows the end at once) */
 @keyframes i2unroll{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0 0 0 0)}}
@@ -1371,6 +1373,7 @@ html.vlock body{position:fixed;left:0;right:0;top:0;width:100%}
 .shopx{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
 .sxi{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}
 .sxi small{display:block;font-size:12.5px;color:var(--mut)}
+.sxi small.odds{color:var(--ink);opacity:.85}
 .tlps{max-height:300px;overflow:auto}
 .tlps .curq{background:var(--cheapbg)}
 /* a small window on top of an open sheet (the sancak card over the Heybe) */
@@ -1459,7 +1462,7 @@ html.vlock body{position:fixed;left:0;right:0;top:0;width:100%}
   <div id="toast" role="status" aria-live="polite"></div>
 </div>
 
-<script>window.KFB_PENDING = true; window.KFB_CONFIG = {"firebase": {"apiKey": "AIzaSyA_EXD8OPTeupkpUlbapEwMfNVyjXphvD8", "authDomain": "kervan-savaslari.firebaseapp.com", "projectId": "kervan-savaslari", "storageBucket": "kervan-savaslari.firebasestorage.app", "messagingSenderId": "492311886172", "appId": "1:492311886172:web:c88d84583f303a93256999", "measurementId": "G-F9H0TZW102"}, "owners": ["0PqAFEJWXthQ0Li7p6dvs34LOuF3"], "server": "wss://kervan-savaslari.disridvan.workers.dev/ws"};
+<script>window.KFB_PENDING = true; window.KFB_CONFIG = {"firebase": {"apiKey": "AIzaSyA_EXD8OPTeupkpUlbapEwMfNVyjXphvD8", "authDomain": "kervan-savaslari.firebaseapp.com", "projectId": "kervan-savaslari", "storageBucket": "kervan-savaslari.firebasestorage.app", "messagingSenderId": "492311886172", "appId": "1:492311886172:web:c88d84583f303a93256999", "measurementId": "G-F9H0TZW102"}, "owners": ["0PqAFEJWXthQ0Li7p6dvs34LOuF3"], "server": "wss://kervan-savaslari.disridvan.workers.dev/ws", "world": "world2", "oldWorlds": ["world1"]};
 setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; document.dispatchEvent(new Event("kfb-ready")); } }, 15000);</script>
 <script>
 /* Kervan Savaşları — translations. Add fr, de, es, ru, nl, pt as new objects with the same keys and set on:true in LANGS. */
@@ -1837,7 +1840,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
-<script>Object.assign(window.KL.tr, {"inviteText": "Oyunun linkini arkadaşlarına gönder. Linke girip Google hesabıyla ya da misafir olarak giriş yaparlar, adlarını seçip haritada yerlerini alırlar.", "offText": "Online özellikler için internet bağlantısı gerekiyor. Şu an tek başına oynuyorsun.", "roText": "Şu an oyunun sunucusuna yazılamıyor. Biraz sonra tekrar dene."}); Object.assign(window.KL.en, {"inviteText": "Send the game link to your friends. They open it, sign in with Google or as a guest, pick a name and take a spot on the map.", "offText": "Online features need an internet connection. For now you play on your own.", "roText": "The game server cannot be written to right now. Try again shortly."});</script>
+<script>Object.assign(window.KL.tr, {"inviteText": "Oyunun linkini arkadaşlarına gönder: kervansavaslari.com. Linke girip Google hesabıyla giriş yaparlar, adlarını seçip haritada yerlerini alırlar.", "offText": "Online özellikler için internet bağlantısı gerekiyor. Şu an tek başına oynuyorsun.", "roText": "Şu an oyunun sunucusuna yazılamıyor. Biraz sonra tekrar dene."}); Object.assign(window.KL.en, {"inviteText": "Send the game link to your friends: kervansavaslari.com. They open it, sign in with Google, pick a name and take a spot on the map.", "offText": "Online features need an internet connection. For now you play on your own.", "roText": "The game server cannot be written to right now. Try again shortly."});</script>
 <script>
 /* Kervan Savaşları — game data: our own world (map coordinates are in "fields") */
 (function (root) {
@@ -3996,14 +3999,14 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // ---------- texts
   Object.assign(L.tr, {
     'err.sameip': 'Bu oyuncuyla aynı internet bağlantısını kullanıyorsunuz. Birbirinize saldıramaz, destek ya da takas gönderemezsiniz.', 'err.server': 'Sunucu bunu yapamadı, tekrar dene.', 'err.bad': 'Sunucu bu isteği kabul etmedi.', 'err.noPlayer': 'Bu adla bir oyuncu yok.',
-    introSet: 'Açılış animasyonu', introOn: 'Açık', introOff: 'Kapalı', accFacebook: 'Facebook hesabı', accDel: 'Hesabımı sil', accDelS: 'Hesabın ve köylerin kalıcı olarak silinir', accDelQ: 'Hesabın, köylerin ve mesajların kalıcı olarak silinir. Bu geri alınamaz. Emin misin?', accDelYes: 'Evet, hesabımı sil', accDeleted: 'Hesabın silindi.',
+    introSet: 'Açılış animasyonu', introOn: 'Açık', introOff: 'Kapalı', accFacebook: 'Facebook hesabı', accDel: 'Hesabımı sil', accDelS: 'Hesabın kalıcı olarak silinir, köylerin haydut köyü olur', accDelQ: 'Hesabın, kaynakların, askerlerin, raporların ve mesaj kutun kalıcı olarak silinir. Köylerin, verdiğin isimler silinerek haydut köyü olur. Bu geri alınamaz. Emin misin?', accDelYes: 'Evet, hesabımı sil', accDeleted: 'Hesabın silindi.',
     // new layout: tabs, menu and account
     'nav.menu': 'Menü', 'nav.home': 'Köy', 'nav.account': 'Hesap', 'nav.profile': 'Profil', menuT: 'Menü', mEdit: 'Düzenle', mEditDone: 'Bitti', mEditHint: 'Yerlerini değiştirmek istediğin iki simgeye sırayla dokun. Bitince "Bitti"ye bas.', mReset: 'İlk sıraya dön', mResetDone: 'Menü ilk sırasına döndü',
     'mn.main': 'Ana Han', 'mn.recruit': 'Asker topla', 'mn.rally': 'İçtima meydanı', 'mn.mail': 'Mesajlar', 'mn.reports': 'Raporlar', 'mn.clan': 'Klan', 'mn.chat': 'Klan sohbeti', 'mn.inc': 'Gelen saldırılar', 'mn.rank': 'Sıralama', 'mn.profile': 'Profil', 'mn.overview': 'Genel bakış', 'mn.market': 'Pazar',
     'mn.trade': 'Kervan seferi', 'mn.ledger': 'Kervan defteri', 'mn.gemx': 'Sarraf', 'mn.mass': 'Toplu işlemler', 'mn.sim': 'Simülatör', 'mn.marks': 'Harita işaretleri', 'mn.castle': 'Klan kalesi', 'mn.dip': 'Diplomasi', 'mn.book': 'Kitapçık', 'mn.bug': 'Hata bildir', 'mn.settings': 'Ayarlar', 'mn.world': 'Dünya haberleri', supOwnT: 'Köylerime destek gönder', supFrom: 'Hangi köyden gitsin?', supFromOne: 'Gönderen köy: {n}', renB: '{n} adını değiştir', renHint: 'Köyün adını değiştirmek için yanındaki kaleme dokun. Ad en fazla 24 harf olur ve haritada herkese görünür.', uHomeT: 'Bu köyde',
     recS: 'bütün eğitim binaları', recNo: 'Henüz kurulmadı: {b}', rallyS: 'askerler ve seferler', rallyMap: 'Haritadan hedef seç', rallyHint: 'Saldırı ve destek göndermek için haritada bir köye ya da kervana dokun.',
     accNoName: 'İsimsiz oyuncu', accRank: '{n}. sırada', accVils: '{n} köy', accGemsH: 'Mücevher ve Premium', accGemsL: 'Mücevherler', accBal: 'Bakiye: {n}', accShopS: 'Mücevher paketleri', accPasif: 'Pasif', accGemxS: 'Hammaddeyi mücevhere çevir',
-    accAccH: 'Hesap', accLogin: 'Hesap ve giriş', accClock: 'saat ve bağlantı', accSetH: 'Ayarlar', accSetS: 'Dil, rehber, duyuru, yeni oyun', accUpdS: 'Son 5 güncelleme', accHelpH: 'Yardım', accBugS: 'Yöneticiye yaz',
+    accAccH: 'Hesap', accLogin: 'Hesap ve giriş', accClock: 'saat ve bağlantı', accSetH: 'Ayarlar', accSetS: 'Dil, rehber, duyuru, yeni oyun', accUpdS: 'Son 5 güncelleme', accHelpH: 'Yardım', accBugS: 'Yöneticiye yaz', accLegalH: 'Yasal', lgPriv: 'Gizlilik politikası', lgPrivS: 'Hangi bilgiler tutulur, nasıl silinir', lgTerms: 'Kullanım şartları', lgTermsS: 'Oyunun kuralları, sanal eşyalar ve reklamlar', lgDel: 'Hesap silme', lgDelS: 'Hesabını ve bilgilerini silmenin yolları', lgMail: 'Destek e-postası',
     // incoming tags, report sharing, map marks and filter, mass actions, night bonus
     itagT: 'Etiket', itagPh: 'Kendi notun (ör. 2. dalga)', itagDel: 'Etiketi kaldır', itagHint: 'Etiketler sadece senin telefonunda görünür; saldırı listesinde hangisinin ne olduğunu ayırmana yarar.', itagSaved: 'Etiket kaydedildi', itagRemoved: 'Etiket kaldırıldı',
     'itag.gov': 'Vali', 'itag.fake': 'Sahte', 'itag.clear': 'Temizlik', 'itag.spy': 'Casus', 'itag.big': 'Büyük ordu',
@@ -4060,7 +4063,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     scPutTo: 'Hangi köye?', scSwap: 'Bu köyde şu an {n} var; yerine takarsan o Heybene döner.', scPutDone: 'Sancak {n} köyüne takıldı.', scTakeDone: 'Sancak Heybene kondu.', scMergeDone: 'Birleşti: {n}',
     scFound: 'Savaş meydanında bir sancak buldun!', 'scWhy.gov': 'Yeni bir Vali yetiştirdin; Divan sana bir sancak verdi.', 'scWhy.ach': 'Başarımların için sancak kazandın:', 'rp.scGov': 'Vali sancağı kazandın', 'rp.scAch': 'Başarım sancağı kazandın',
     bdVil: 'Terk edilmiş köy', bdOwner: 'Haydut köyü', bdHint: 'Bu köyün sahibi oyunu baştan başlattı ve köy haydutlara kaldı. Binaları ve ambarındaki kaynaklar duruyor, içinde asker yok. Yağmalayabilir ya da Vali ile fethedebilirsin.',
-    chestA: 'Sıradan sancak sandığı', chestAD: 'Rastgele bir sancak · seviye 1-2 · kısa bir reklam izleyerek, günde en fazla {n} kez', chestG: 'Değerli sancak sandığı', chestGD: 'Rastgele bir sancak · seviye 3-5', chestGot: 'Sandıktan çıktı: {n}',
+    chestA: 'Sıradan sancak sandığı', chestAD: 'Rastgele bir sancak · seviye 1-2 · kısa bir reklam izleyerek, günde en fazla {n} kez', chestG: 'Değerli sancak sandığı', chestGD: 'Rastgele bir sancak · seviye 3-5', chestGot: 'Sandıktan çıktı: {n}', chestOdds: 'Çıkma ihtimali: {s}', chestPct: '%{n}',
     'err.scNone': 'Bu sancak Heybende yok.', 'err.scLock': 'Takılan sancak 24 saat dolmadan çıkarılamaz ve değiştirilemez ({t} kaldı).', 'err.scPop': 'Köyünün nüfusu yetersiz olduğu için sancak çıkarılamaz: sancaksız nüfus sınırı {cap}, köyde {used} nüfus var. Önce askerlerini azalt ya da Koğuş\'u yükselt.', scPopW: 'Nüfus yetersiz: sancaksız sınır {cap}, köyde {used} nüfus var. Bu sancak şimdilik çıkarılamaz.', scLockSwap: 'Bu köydeki sancak 24 saat dolmadan değiştirilemez ({t} kaldı).', 'err.scMerge': 'Birleştirmek için aynı türden ve seviyeden 3 sancak gerekir.', 'err.adDay': 'Bugünkü {n} reklam hakkını kullandın. Gece yarısı yenilenir.', adWatch: 'Reklam izle', adLeft: 'Bugün {n}/{m} hakkın var', adNone: 'Şu an gösterilecek reklam yok. Biraz sonra tekrar dene.', adSkip: 'Reklam bitmeden kapatıldı, sandık verilmedi.',
     ovSc: 'Sancak', ovScNone: 'Bu köyde sancak takılı değil', ovScHint: 'Heybe\'den bu köye sancak takabilirsin.', 'scn.prod': 'Bereket Sancağı', 'scn.train': 'Talim Sancağı', 'scn.att': 'Hücum Sancağı', 'scn.def': 'Müdafaa Sancağı', 'scn.pop': 'Yurt Sancağı', 'scn.carry': 'Ganimet Sancağı', 'scn.cvspd': 'Yol Sancağı', 'scn.gov': 'Divan Sancağı', 'scn.axraid': 'Akıncı Sancağı',
     'scs.prod': 'Üretim +%{p}', 'scs.train': 'Eğitim +%{p}', 'scs.att': 'Saldırı +%{p}', 'scs.def': 'Savunma +%{p}', 'scs.pop': 'Nüfus +%{p}', 'scs.carry': 'Ganimet +%{p}', 'scs.cvspd': 'Kervan +%{p}', 'scs.gov': 'Vali −%{p}', 'scs.axraid': 'Baltacı, Akıncı +%{p}',
@@ -4154,7 +4157,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     'err.muted': 'Susturuldun, şu an mesaj atamazsın. Bitiş: {t}', 'err.blocked': 'Bu oyuncu senden mesaj almıyor.', 'err.slow': 'Çok hızlı yazıyorsun, biraz bekle.', 'err.empty': 'Bir şey yaz.', 'err.pbad': 'Bu isim uygun değil, başka bir isim seç.',
     mutedTag: 'Susturuldu', mutedYou: 'Susturuldun. Bitiş: {t}', mutePerm: 'süresiz',
     ipT: 'Aynı internetten girenler', ipD: 'Bu oyuncular aynı internet bağlantısını kullanıyor; o yüzden birbirlerine saldıramaz, destek ya da takas gönderemezler. Aynı evde oturan kardeşler gibi gerçekten ayrı kişilerse izin ver, birbirleriyle normal oynasınlar.', ipAllow: 'İzin ver', ipRevoke: 'İzni kaldır', ipOkOn: 'İzin verildi: birbirleriyle oynayabilirler', ipOkOff: 'Birbirleriyle oynayamazlar', ipNone: 'Şu an aynı internetten giren oyuncu yok.', ipDone: 'İzin verildi. Artık birbirleriyle oynayabilirler.', ipUndone: 'İzin kaldırıldı.', adminNew: '{n} yeni bildirim var',
-    adminReports: 'Şikayetler', noCompl: 'Şikayet yok.', mute1: '1 gün sustur', mute7: '7 gün sustur', muteP: 'Süresiz sustur', unmute: 'Susturmayı kaldır', dismiss: 'Kapat', mutedList: 'Susturulanlar', mutedDone: 'Oyuncu susturuldu.', unmutedDone: 'Susturma kaldırıldı.', reportedTxt: 'Şikayet edilen içerik', repBy: '{a} şikayet etti',
+    adDelT: 'Hesap silme talebi', adDelD: 'destek@kervansavaslari.com adresine hesabının silinmesini isteyen biri yazarsa, e-postanın oyuncunun Google hesabından geldiğini kontrol et ve adını buraya yazıp sil. Köyleri haydut köyü olur. Sonra Firebase konsolunda Authentication → Users listesinden de o kişiyi sil. 30 gün içinde yapılmalı.', adDelBtn: 'Hesabı sil', adDelSure: 'Emin misin? Tekrar bas', adDelArm: '{n} adlı oyuncunun hesabını silmek için 10 saniye içinde tekrar bas.', adDelDone: 'Hesap silindi.', adminReports: 'Şikayetler', noCompl: 'Şikayet yok.', mute1: '1 gün sustur', mute7: '7 gün sustur', muteP: 'Süresiz sustur', unmute: 'Susturmayı kaldır', dismiss: 'Kapat', mutedList: 'Susturulanlar', mutedDone: 'Oyuncu susturuldu.', unmutedDone: 'Susturma kaldırıldı.', reportedTxt: 'Şikayet edilen içerik', repBy: '{a} şikayet etti',
     guideOff: 'Rehberi kapat', guideOffDone: 'Rehber kapatıldı. Hesap → Ayarlar\'dan yeniden açabilirsin.', guideSet: 'Görev rehberi', guideOn: 'Açık', guideOffL: 'Kapalı', guideShow: 'Göster', guideTap: 'Buraya dokun', guideWait: 'Bitmesini bekle, sonra ödülünü al',
     ovGoods: 'mal', invDepot: 'Ambar dolu: {n} mal Hazine\'de bekliyor, yer açılınca ambara geçer.',
     depotT: 'Hazine', depotEmpty: 'Boş', depotNone: 'Hazine binası yok: ambar doluyken gelenler çöpe gider. Kurmak için dokun.', depotCapS: 'sığar', prodPaused: 'durdu', depotTip: 'Ambar doluyken kervandan, yağmadan, ödüllerden ve iadelerden gelenler çöpe gitmez: Hazine binasına girer. Ambarda yer açıldıkça kendiliğinden ambara geçer. Hazine yağmalanamaz; seviyesi arttıkça daha çok alır. Üretim ise ambar dolunca durur.',
@@ -4164,13 +4167,13 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   });
   Object.assign(L.en, {
     'err.sameip': 'You and this player use the same internet connection, so you cannot attack, support or trade with each other.', 'err.server': 'The server could not do that, try again.', 'err.bad': 'The server did not accept this.', 'err.noPlayer': 'No player with that name.',
-    introSet: 'Opening animation', introOn: 'On', introOff: 'Off', accFacebook: 'Facebook account', accDel: 'Delete my account', accDelS: 'Your account and villages are deleted for good', accDelQ: 'Your account, villages and messages are deleted for good. This cannot be undone. Are you sure?', accDelYes: 'Yes, delete my account', accDeleted: 'Your account was deleted.',
+    introSet: 'Opening animation', introOn: 'On', introOff: 'Off', accFacebook: 'Facebook account', accDel: 'Delete my account', accDelS: 'Your account is deleted for good, your villages become bandit villages', accDelQ: 'Your account, resources, troops, reports and inbox are deleted for good. Your villages lose the names you gave them and become bandit villages. This cannot be undone. Are you sure?', accDelYes: 'Yes, delete my account', accDeleted: 'Your account was deleted.',
     'nav.menu': 'Menu', 'nav.home': 'Village', 'nav.account': 'Account', 'nav.profile': 'Profile', menuT: 'Menu', mEdit: 'Edit', mEditDone: 'Done', mEditHint: 'Tap two icons one after the other to swap them. Tap "Done" when you are finished.', mReset: 'Back to the first order', mResetDone: 'The menu is back in its first order',
     'mn.main': 'Main Hall', 'mn.recruit': 'Recruit', 'mn.rally': 'Rally point', 'mn.mail': 'Messages', 'mn.reports': 'Reports', 'mn.clan': 'Clan', 'mn.chat': 'Clan chat', 'mn.inc': 'Incoming', 'mn.rank': 'Rankings', 'mn.profile': 'Profile', 'mn.overview': 'Overview', 'mn.market': 'Market',
     'mn.trade': 'New caravan', 'mn.ledger': 'Caravan ledger', 'mn.gemx': 'Money Changer', 'mn.mass': 'Mass actions', 'mn.sim': 'Simulator', 'mn.marks': 'Map marks', 'mn.castle': 'Clan castle', 'mn.dip': 'Diplomacy', 'mn.book': 'Guidebook', 'mn.bug': 'Report a bug', 'mn.settings': 'Settings', 'mn.world': 'World news', supOwnT: 'Send support to my villages', supFrom: 'Which village sends it?', supFromOne: 'Sent from: {n}', renB: 'Rename {n}', renHint: 'Tap the pencil next to a village to rename it. Names are up to 24 letters and everyone sees them on the map.', uHomeT: 'In this village',
     recS: 'all training buildings', recNo: 'Not built yet: {b}', rallyS: 'troops and marches', rallyMap: 'Pick a target on the map', rallyHint: 'To send an attack or support, tap a village or a caravan on the map.',
     accNoName: 'Unnamed player', accRank: 'rank {n}', accVils: '{n} villages', accGemsH: 'Gems and Premium', accGemsL: 'Gems', accBal: 'Balance: {n}', accShopS: 'Gem packs', accPasif: 'Inactive', accGemxS: 'Turn resources into gems',
-    accAccH: 'Account', accLogin: 'Account and sign-in', accClock: 'clock and connection', accSetH: 'Settings', accSetS: 'Language, guide, announcements, new game', accUpdS: 'The last 5 updates', accHelpH: 'Help', accBugS: 'Write to the admin',
+    accAccH: 'Account', accLogin: 'Account and sign-in', accClock: 'clock and connection', accSetH: 'Settings', accSetS: 'Language, guide, announcements, new game', accUpdS: 'The last 5 updates', accHelpH: 'Help', accBugS: 'Write to the admin', accLegalH: 'Legal', lgPriv: 'Privacy policy', lgPrivS: 'What is kept and how to delete it', lgTerms: 'Terms of use', lgTermsS: 'Game rules, virtual items and ads', lgDel: 'Account deletion', lgDelS: 'Ways to delete your account and data', lgMail: 'Support e-mail',
     itagT: 'Tag', itagPh: 'Your own note (e.g. 2nd wave)', itagDel: 'Remove tag', itagHint: 'Tags are only shown on your phone; they help you tell the attacks in the list apart.', itagSaved: 'Tag saved', itagRemoved: 'Tag removed',
     'itag.gov': 'Governor', 'itag.fake': 'Fake', 'itag.clear': 'Clearing', 'itag.spy': 'Spy', 'itag.big': 'Big army',
     incShare: 'Tell my clan', incShareMsg: '⚔ Attack coming: {from} · {b} → {to} · arrives {t}', incShared: 'Posted in clan chat',
@@ -4226,7 +4229,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     scPutTo: 'Which village?', scSwap: 'This village flies {n} now; it goes back to your Saddlebag if you swap.', scPutDone: 'The banner is up in {n}.', scTakeDone: 'The banner went into your Saddlebag.', scMergeDone: 'Combined: {n}',
     scFound: 'You found a banner on the battlefield!', 'scWhy.gov': 'You trained a new Governor; the Divan gave you a banner.', 'scWhy.ach': 'Banners won for your achievements:', 'rp.scGov': 'Governor banner won', 'rp.scAch': 'Achievement banner won',
     bdVil: 'Abandoned village', bdOwner: 'Bandit village', bdHint: 'The owner of this village started again and left it to the bandits. Its buildings and stored resources are still there, with no troops inside. You can plunder it or take it with a Governor.',
-    chestA: 'Plain banner chest', chestAD: 'A random banner · level 1-2 · by watching a short ad, up to {n} times a day', chestG: 'Fine banner chest', chestGD: 'A random banner · level 3-5', chestGot: 'From the chest: {n}',
+    chestA: 'Plain banner chest', chestAD: 'A random banner · level 1-2 · by watching a short ad, up to {n} times a day', chestG: 'Fine banner chest', chestGD: 'A random banner · level 3-5', chestGot: 'From the chest: {n}', chestOdds: 'Chances: {s}', chestPct: '{n}%',
     'err.scNone': 'That banner is not in your Saddlebag.', 'err.scLock': 'A banner put up cannot come down or be swapped before 24 hours ({t} left).', 'err.scPop': 'Your village does not have enough population room, so the banner cannot come down: the limit without it is {cap} and the village has {used}. Cut your troops or upgrade the Lodgings first.', scPopW: 'Not enough population room: the limit without it is {cap}, the village has {used}. This banner cannot come down for now.', scLockSwap: 'The banner in this village cannot be swapped before 24 hours ({t} left).', 'err.scMerge': 'Combining needs 3 banners of the same kind and level.', 'err.adDay': 'You have used today\'s {n} ads. They come back at midnight.', adWatch: 'Watch ad', adLeft: '{n}/{m} left today', adNone: 'No ad to show right now. Try again shortly.', adSkip: 'The ad was closed before the end; no chest this time.',
     ovSc: 'Banner', ovScNone: 'No banner in this village', ovScHint: 'You can put up a banner here from the Saddlebag.', 'scn.prod': 'Banner of Plenty', 'scn.train': 'Banner of Drill', 'scn.att': 'Banner of Assault', 'scn.def': 'Banner of Defence', 'scn.pop': 'Banner of Hearth', 'scn.carry': 'Banner of Plunder', 'scn.cvspd': 'Banner of the Road', 'scn.gov': 'Banner of the Divan', 'scn.axraid': 'Raider Banner',
     'scs.prod': 'Production +{p}%', 'scs.train': 'Training +{p}%', 'scs.att': 'Attack +{p}%', 'scs.def': 'Defence +{p}%', 'scs.pop': 'Population +{p}%', 'scs.carry': 'Loot +{p}%', 'scs.cvspd': 'Caravans +{p}%', 'scs.gov': 'Governor −{p}%', 'scs.axraid': 'Axe, Raider +{p}%',
@@ -4320,7 +4323,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     'err.muted': 'You are muted and cannot send messages right now. Ends: {t}', 'err.blocked': 'This player does not accept your messages.', 'err.slow': 'You are typing too fast, wait a moment.', 'err.empty': 'Write something.', 'err.pbad': 'That name is not allowed, pick another.',
     mutedTag: 'Muted', mutedYou: 'You are muted. Ends: {t}', mutePerm: 'indefinitely',
     ipT: 'Same internet connection', ipD: 'These players use the same internet connection, so they cannot attack, support or trade with each other. If they really are different people, like siblings at home, allow them to play together normally.', ipAllow: 'Allow', ipRevoke: 'Take back', ipOkOn: 'Allowed: they can play with each other', ipOkOff: 'They cannot play with each other', ipNone: 'No players share an internet connection right now.', ipDone: 'Allowed. They can now play with each other.', ipUndone: 'Permission taken back.', adminNew: '{n} new to read',
-    adminReports: 'Reports', noCompl: 'No reports.', mute1: 'Mute 1 day', mute7: 'Mute 7 days', muteP: 'Mute indefinitely', unmute: 'Unmute', dismiss: 'Dismiss', mutedList: 'Muted players', mutedDone: 'Player muted.', unmutedDone: 'Player unmuted.', reportedTxt: 'Reported content', repBy: 'reported by {a}',
+    adDelT: 'Account deletion request', adDelD: 'If someone writes to destek@kervansavaslari.com asking for their account to be deleted, check that the e-mail came from the player\'s Google account, type their name here and delete it. Their villages become bandit villages. Then also delete the person under Authentication → Users in the Firebase console. Do it within 30 days.', adDelBtn: 'Delete account', adDelSure: 'Sure? Press again', adDelArm: 'Press again within 10 seconds to delete {n}\'s account.', adDelDone: 'Account deleted.', adminReports: 'Reports', noCompl: 'No reports.', mute1: 'Mute 1 day', mute7: 'Mute 7 days', muteP: 'Mute indefinitely', unmute: 'Unmute', dismiss: 'Dismiss', mutedList: 'Muted players', mutedDone: 'Player muted.', unmutedDone: 'Player unmuted.', reportedTxt: 'Reported content', repBy: 'reported by {a}',
     guideOff: 'Turn off guide', guideOffDone: 'Guide turned off. You can turn it back on in Account → Settings.', guideSet: 'Quest guide', guideOn: 'On', guideOffL: 'Off', guideShow: 'Show me', guideTap: 'Tap here', guideWait: 'Wait for it to finish, then claim',
     ovGoods: 'goods', invDepot: 'Storehouse full: {n} goods wait in the Treasury and move in as room appears.',
     depotT: 'Treasury', depotEmpty: 'Empty', depotNone: 'No Treasury yet: what arrives while the storehouse is full is lost. Tap to build it.', depotCapS: 'fits', prodPaused: 'paused', depotTip: 'While the storehouse is full, what comes from caravans, loot, rewards and refunds is not thrown away: it goes into the Treasury building and flows into the storehouse by itself as room appears. The Treasury cannot be looted and holds more at higher levels. Production stops while the storehouse is full.',
@@ -4517,7 +4520,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       ['**Bereket**: erzak, malzeme ve altın üretimi', '**Talim**: asker eğitim hızı', '**Hücum**: bu köyden çıkan saldırıların gücü', '**Müdafaa**: bu köyün savunma gücü',
         '**Yurt**: nüfus sınırı', '**Ganimet**: yağmada taşınan ganimet', '**Yol**: ticaret kervanlarının hızı', '**Divan**: Vali maliyeti (azaltır)'],
       'Sancakların **9 seviyesi** var. Ekonomi sancakları seviyeye göre %2, %4, %6, %8, %10, %12, %14, %17 ve %20; Hücum ve Müdafaa %1\'den %10\'a kadar güç verir. Aynı türden ve seviyeden **3 sancak birleşip** bir üst seviye olur.',
-      'Sancak kazanmanın yolları: savaşta düşman birliği yenmek (şansla, ne kadar çok düşman yenersen o kadar olası), **Vali yetiştirmek** (her Vali için bir sancak), **başarımlar** (her başarım seviyesi bir sancak) ve Mağazadaki **sandıklar**: sıradan sandık kısa bir reklam izleyerek, günde en fazla 5 kez (seviye 1-2); değerli sandık 150 mücevher (seviye 3-5). Sandıktan çıkan tür rastgeledir.',
+      'Sancak kazanmanın yolları: savaşta düşman birliği yenmek (şansla, ne kadar çok düşman yenersen o kadar olası), **Vali yetiştirmek** (her Vali için bir sancak), **başarımlar** (her başarım seviyesi bir sancak) ve Mağazadaki **sandıklar**: sıradan sandık kısa bir reklam izleyerek, günde en fazla 5 kez (seviye 1-2); değerli sandık 150 mücevher (seviye 3-5). Sandıktan çıkan tür rastgeledir. Seviyelerin çıkma ihtimali Mağazada her sandığın altında yazar: sıradan sandıkta seviye 1 %75, seviye 2 %25; değerli sandıkta seviye 3 %60, seviye 4 %30, seviye 5 %10.',
       '**Özel sancaklar** başarım ödülüdür ve birleşmez. **Akıncı Sancağı**: oyunculara 100 saldırı yapınca (Akıncı Beyi başarımı) kazanılır; bu köyden çıkan saldırılarda Baltacı ve Akıncı saldırı gücü +%15.',
       '## Işınlanma',
       'Işınlanma köyünü yeni bir yere taşır. Dünyaya gelen her oyuncuya **1 ışınlanma bedava** verilir; sonrası Mağazadan **300 mücevher**. Üç seçenek var: **yön seçerek** (kuzey, kuzeydoğu... dünyanın o tarafındaki kenarda boş bir yer), **arkadaşının yanına** (seçtiğin oyuncunun köyünün 3-7 kare yakını) ve **klanının yakınına** (klan arkadaşlarının köylerinin ortasına yakın).',
@@ -4527,7 +4530,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       'Eski köylerin haritadan silinmez, **haydut köyü** olur: binaları ve ambarındaki kaynaklar kalır, içinde asker kalmaz (köyündeki destek askerleri sahiplerine döner). Haritada gri görünür; herkes yağmalayabilir ya da Vali ile fethedebilir. Haydut köylerinde gece bonusu yoktur ve sonuncusu da fethedilebilir.'
     ] },
     { ic: 'def', srv: true, t: 'Hesap ve adil oyun', s: 'Giriş, sunucu, aynı internet kuralı, hesap silme, bildirimler', b: [
-      'Oyuna **Google** ya da **Facebook** hesabınla girersin. Misafir girişi yoktur: her oyuncunun bir hesabı olur ve ilerlemen her cihazda seninle gelir.',
+      'Oyuna **Google** hesabınla girersin. Misafir girişi yoktur: her oyuncunun bir hesabı olur ve ilerlemen her cihazda seninle gelir. Oyunun adresi **kervansavaslari.com**.',
       'Oyun **sunucuda** çalışır. Bina, asker, kervan, saldırı ve ticaret gibi her işi sunucu hesaplar; telefonun sadece ne yapmak istediğini söyler ve sonucu gösterir. Bu yüzden kimse kendi telefonunda oynayarak hile yapamaz.',
       'İnternet bağlantın koparsa oyun kendiliğinden yeniden bağlanır. Bağlantı yokken yaptığın işler sunucuya ulaşmaz; bağlantı gelince oyun sunucudaki son hâline döner.',
       '## Aynı internet kuralı',
@@ -4535,7 +4538,11 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Aynı evde ya da aynı ağda oynayan arkadaşlar da bu kurala girer.',
         'Böyle bir oyuncuya bir şey göndermeye çalışırsan oyun seni uyarır. Mesajlaşmak ve aynı klanda olmak serbesttir.'],
       '## Hesabını silmek',
-      'Hesap sekmesinde, Hesap başlığının altındaki **Hesabımı sil** satırına bas ve onayla. Hesabın, köylerin ve mesajların kalıcı olarak silinir. Bu geri alınamaz.',
+      'Hesap sekmesinde, Hesap başlığının altındaki **Hesabımı sil** satırına bas ve onayla. Hesabın, kaynakların, askerlerin, raporların, mesaj kutun ve internet adresi kayıtların kalıcı olarak silinir. Bu geri alınamaz.',
+      'Köylerin haritadan kaybolmaz: verdiğin isimler silinir ve **haydut köyü** olurlar, tıpkı Yeniden başla\'da olduğu gibi. Başka oyunculara gönderdiğin mesajlar onların kutusunda kalır.',
+      'Oyuna giremiyorsan **destek@kervansavaslari.com** adresine, oyuna girdiğin Google hesabının e-postasından yaz; hesabın 30 gün içinde silinir. Ayrıntılar kervansavaslari.com/hesap-sil.html sayfasında.',
+      '## Yasal sayfalar',
+      'Hesap sekmesinin en altındaki **Yasal** bölümünde Gizlilik politikası, Kullanım şartları ve Hesap silme sayfaları var. Oyuna girerek Kullanım şartlarını kabul etmiş olursun.',
       '## Telefon bildirimleri',
       ['**Menü → Bildirimler**\'den bu telefonda bildirimleri aç. Oyun kapalıyken telefonuna haber gelir: **gelen saldırı** (saldırı yola çıkınca, haydut baskını ve saldırının sonucu), **inşaat ve asker** (bina bitince, eğitim tamamlanınca), **kervan haberleri** (şehre vardı, eve döndü, soyuldu, gözetlendi) ve **mesaj ve klan** (özel mesaj, klan sohbeti en fazla 10 dakikada bir, savaş ilanı).',
         'Her türü ayrı açıp kapatabilirsin; seçimin hesabına kaydedilir. Bildirimleri her telefonda ayrıca açman gerekir. **Deneme bildirimi** ile çalıştığını görebilirsin.',
@@ -4745,7 +4752,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       ['**Plenty**: provisions, materials and gold production', '**Drill**: training speed', '**Assault**: strength of attacks from this village', '**Defence**: defence of this village',
         '**Hearth**: population limit', '**Plunder**: loot carried', '**Road**: trade caravan speed', '**Divan**: Governor price (lower)'],
       'Banners have **9 levels**. Economy banners give 2%, 4%, 6%, 8%, 10%, 12%, 14%, 17% and 20% by level; Assault and Defence give 1% up to 10%. **Three banners** of the same kind and level combine into one of the next level.',
-      'Ways to win banners: defeating enemy troops in battle (by chance; the more you defeat, the likelier), **training Governors** (a banner for each Governor), **achievements** (a banner for every achievement tier) and the **chests** in the shop: the plain chest comes from watching a short ad, up to 5 times a day (level 1-2); the fine chest costs 150 gems (level 3-5). The kind from a chest is random.',
+      'Ways to win banners: defeating enemy troops in battle (by chance; the more you defeat, the likelier), **training Governors** (a banner for each Governor), **achievements** (a banner for every achievement tier) and the **chests** in the shop: the plain chest comes from watching a short ad, up to 5 times a day (level 1-2); the fine chest costs 150 gems (level 3-5). The kind from a chest is random. The chance of each level is written under every chest in the shop: plain chest level 1 75%, level 2 25%; fine chest level 3 60%, level 4 30%, level 5 10%.',
       '**Special banners** are achievement rewards and do not combine. **Raider Banner**: won for 100 attacks on players (the Raider Lord achievement); attacks from its village get +15% Axemen and Raider attack.',
       '## Teleport',
       'A teleport moves your village to a new place. Every player who comes into the world gets **1 teleport free**; after that it costs **300 gems** in the shop. There are three choices: **a direction** (north, north-east... a free spot at the edge on that side of the world), **next to a friend** (3-7 fields from the player you pick) and **near your clan** (near the middle of your clanmates\' villages).',
@@ -4755,7 +4762,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       'Your old villages do not vanish from the map, they become **bandit villages**: their buildings and stored resources stay, their troops go (support troops in them go back to their owners). They show grey on the map; anyone may plunder them or take them with a Governor. Bandit villages get no night bonus, and even the last one can be taken.'
     ] },
     { ic: 'def', srv: true, t: 'Account and fair play', s: 'Sign-in, the server, the same-connection rule, notifications, deleting your account', b: [
-      'You sign in with your **Google** or **Facebook** account. There is no guest play: every player has one account and your progress follows you to every device.',
+      'You sign in with your **Google** account. There is no guest play: every player has one account and your progress follows you to every device. The game\'s address is **kervansavaslari.com**.',
       'The game runs on a **server**. Every building, unit, caravan, attack and trade is worked out there; your phone only says what you want to do and shows the result. So nobody can cheat by playing on their own phone.',
       'If your connection drops, the game reconnects by itself. What you do while offline does not reach the server; when the connection is back, the game returns to the server\'s latest state.',
       '## Same-connection rule',
@@ -4763,7 +4770,11 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Friends who play from the same home or the same network are covered by this rule too.',
         'If you try to send something to such a player, the game tells you. Messaging and being in the same clan are allowed.'],
       '## Deleting your account',
-      'In the Account tab, tap **Delete my account** under the Account heading and confirm. Your account, villages and messages are deleted for good. This cannot be undone.',
+      'In the Account tab, tap **Delete my account** under the Account heading and confirm. Your account, resources, troops, reports, inbox and internet address records are deleted for good. This cannot be undone.',
+      'Your villages do not vanish from the map: the names you gave them are removed and they become **bandit villages**, just as with Start again. Messages you sent to other players stay in their inboxes.',
+      'If you cannot get into the game, write to **destek@kervansavaslari.com** from the e-mail of the Google account you play with; your account is deleted within 30 days. Details at kervansavaslari.com/hesap-sil.html.',
+      '## Legal pages',
+      'The **Legal** section at the bottom of the Account tab has the Privacy policy, Terms of use and Account deletion pages. By playing you accept the Terms of use.',
       '## Phone notifications',
       ['Turn notifications on for this phone in **Menu → Notifications**. While the game is closed your phone gets news of **incoming attacks** (when an attack sets off, bandit raids and how an attack ended), **buildings and troops** (a building finished, training done), **caravan news** (reached a city, came home, robbed, spied on) and **messages and clan** (private messages, clan chat at most once every 10 minutes, declarations of war).',
         'Each kind can be turned on or off; your choice is saved to your account. Turn notifications on separately on each phone. A **test notification** shows that it works.',
@@ -4854,6 +4865,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       }
       if (N.onConn) N.onConn(true);
       vis();
+    } else if (m.t === 'deleted') {     // the admin deleted this account: stop and go back to the sign-in screen
+      started = false; clearTimeout(timer);
+      if (root.KFB && root.KFB.signOut) root.KFB.signOut();
     } else if (m.t === 'auth') {
       if (m.retry) return;              // the server could not check the sign-in just now; it tries again on reconnect
       if (N.onAuthFail) N.onAuthFail();
@@ -8850,8 +8864,15 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         ${row('book', 'book', t('mn.book'), t('bookSub'))}
         ${row('bug', 'bug', t('mn.bug'), t('accBugS'))}
         ${ui.isOwner ? row('admin', 'castle', t('admin'), adminN() ? t('adminNew', { n: adminN() }) : t('adminOpen')).replace('<i class="chev"', adminN() ? `<i class="nbi">${adminN()}</i><i class="chev"` : '<i class="chev"') : ''}</div>
+      <h4 class="ash">${t('accLegalH')}</h4><div class="agrp">
+        ${row('legal', 'reports', t('lgPriv'), t('lgPrivS'), ' data-u="privacy.html"')}
+        ${row('legal', 'ledger', t('lgTerms'), t('lgTermsS'), ' data-u="terms.html"')}
+        ${row('legal', 'nacc', t('lgDel'), t('lgDelS'), ' data-u="hesap-sil.html"')}
+        ${row('legal', 'mail', t('lgMail'), SUPPORT_MAIL, ' data-u="mailto:' + SUPPORT_MAIL + '"')}</div>
       <p class="mut sm acv">${t('version')}</p></section>`;
   }
+  const SUPPORT_MAIL = 'destek@kervansavaslari.com';
+  const LEGAL_LINKS = ['privacy.html', 'terms.html', 'hesap-sil.html', 'mailto:' + SUPPORT_MAIL];
   const profTab = () => ui.view === 'profile' && !['m', 'r'].includes(ui.ptab);   // the player's own profile is a bottom tab; messages and rankings come from the Menu
   const backBar = title => `<div class="vback"><button class="vbk" data-act="nav" data-v="menu">${ico('back')}<span>${t('menuT')}</span></button><h2>${esc(title)}</h2></div>`;
   function subTitle() {
@@ -9880,6 +9901,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   }
   // ---------- rewarded ads (Google AdSense H5 Games Ads): watch a short ad for a plain banner chest
   // The ad code is on the page only once the AdSense client id is in web/config.json; until then the shop shows "soon".
+  // the chance of each banner level a chest gives, written out for the player (taken from the engine, so it never drifts)
+  const chestOdds = k => t('chestOdds', { s: G.CHEST[k].lv.map(([l, p]) => (t('lvl', { n: l }) + ': ' + t('chestPct', { n: Math.round(p * 100) })).replace(/ /g, '\u00a0')).join(' · ') });   // each "Seviye 3: %60" stays on one line
   const adsOn = () => !!(window.KFB_CONFIG && window.KFB_CONFIG.ads && window.KFB_CONFIG.ads.client && typeof window.adBreak === 'function');
   function adPrep() {
     if (!adsOn() || ui.adAsk || ui.adFn || !S || G.adLeft(S, now()) <= 0) return;
@@ -9912,8 +9935,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // update notes: every new version shows its notes once; Settings keeps the last 5
   // srv: true = only shown once the game runs on its own server (that note gets the next free id and its date on release day)
   const CHANGELOG_ALL = [
-    { id: 99, d: '2026-12-24', srv: true, tr: ['Oyun artık kendi sunucusunda çalışıyor: bina, asker, kervan, saldırı ve ticaret gibi her işi sunucu hesaplıyor. Kimse kendi telefonunda oynayarak hile yapamaz. Dünya bu güncellemeyle sıfırdan başladı.', 'Giriş artık Google ya da Facebook ile. Misafir girişi kaldırıldı.', 'Aynı internet bağlantısından giren hesaplar birbirine saldıramaz, destek ya da takas gönderemez.', 'Hesap sekmesinde "Hesabımı sil" satırı var.', 'Yeniden başlayan oyuncunun eski köyleri haritadan kaybolmuyor, haydut köyü oluyor: binaları ve ambarındaki kaynaklar kalıyor, içinde asker olmuyor. Herkes yağmalayabilir ya da Vali ile fethedebilir.', 'Telefon bildirimleri geldi (Menü → Bildirimler): oyun kapalıyken gelen saldırı, inşaat ve asker, kervan haberleri, mesaj ve klan bildirimleri. Her türü ayrı açıp kapatabilirsin. iPhone\'da önce oyunu Safari\'den "Ana Ekrana Ekle" ile eklemen gerekir.'],
-      en: ['The game now runs on its own server: every building, unit, caravan, attack and trade is worked out there. Nobody can cheat by playing on their own phone. The world started again from scratch with this update.', 'Sign in with Google or Facebook. Guest play was removed.', 'Accounts that use the same internet connection cannot attack, support or trade with each other.', 'The Account tab now has a "Delete my account" row.', 'When a player starts again, their old villages no longer vanish from the map: they become bandit villages, keeping their buildings and stored resources but no troops. Anyone may plunder them or take them with a Governor.', 'Phone notifications (Menu → Notifications): incoming attacks, buildings and troops, caravan news, messages and clan, while the game is closed. Each kind can be turned on or off. On an iPhone, first add the game to the Home Screen from Safari.'] },
+    { id: 59, d: '2026-12-25', srv: true, tr: ['Oyun artık kendi sunucusunda çalışıyor: bina, asker, kervan, saldırı ve ticaret gibi her işi sunucu hesaplıyor. Kimse kendi telefonunda oynayarak hile yapamaz. Dünya bu güncellemeyle sıfırdan başladı.', 'Giriş artık Google ile. Misafir girişi kaldırıldı.', 'Aynı internet bağlantısından giren hesaplar birbirine saldıramaz, destek ya da takas gönderemez.', 'Hesap sekmesinde "Hesabımı sil" satırı var. Silinen hesabın köyleri haritadan kaybolmaz, verdiği isimler silinip haydut köyü olur.', 'Oyunun yeni adresi kervansavaslari.com. Oyunu telefonunun ana ekranına eklediysen eski simgeyi sil, yeni adresi Safari\'de açıp yeniden ekle; bildirimler yeni adreste çalışır.', 'Yeniden başlayan oyuncunun eski köyleri haritadan kaybolmuyor, haydut köyü oluyor: binaları ve ambarındaki kaynaklar kalıyor, içinde asker olmuyor. Herkes yağmalayabilir ya da Vali ile fethedebilir.', 'Telefon bildirimleri geldi (Menü → Bildirimler): oyun kapalıyken gelen saldırı, inşaat ve asker, kervan haberleri, mesaj ve klan bildirimleri. Her türü ayrı açıp kapatabilirsin. iPhone\'da önce oyunu Safari\'den "Ana Ekrana Ekle" ile eklemen gerekir.'],
+      en: ['The game now runs on its own server: every building, unit, caravan, attack and trade is worked out there. Nobody can cheat by playing on their own phone. The world started again from scratch with this update.', 'Sign in with Google. Guest play was removed.', 'Accounts that use the same internet connection cannot attack, support or trade with each other.', 'The Account tab now has a "Delete my account" row. A deleted account\'s villages stay on the map as bandit villages, without the names the player gave them.', 'The game\'s new address is kervansavaslari.com. If you added the game to your Home Screen, remove the old icon, open the new address in Safari and add it again; notifications work at the new address.', 'When a player starts again, their old villages no longer vanish from the map: they become bandit villages, keeping their buildings and stored resources but no troops. Anyone may plunder them or take them with a Governor.', 'Phone notifications (Menu → Notifications): incoming attacks, buildings and troops, caravan news, messages and clan, while the game is closed. Each kind can be turned on or off. On an iPhone, first add the game to the Home Screen from Safari.'] },
+    { id: 58, d: '2026-12-25', tr: ['Mağazadaki iki sancak sandığının altında artık her seviyenin çıkma ihtimali yazıyor: sıradan sandıkta seviye 1 %75, seviye 2 %25; değerli sandıkta seviye 3 %60, seviye 4 %30, seviye 5 %10.', 'Gizlilik politikası yenilendi; Kullanım şartları ve Hesap silme sayfaları eklendi. Hepsine Hesap sekmesindeki Yasal bölümünden ve giriş ekranından ulaşılır. Destek için: destek@kervansavaslari.com'],
+      en: ['Both banner chests in the shop now show the chance of each level: plain chest level 1 75%, level 2 25%; fine chest level 3 60%, level 4 30%, level 5 10%.', 'The privacy policy was renewed, and Terms of use and Account deletion pages were added. Find them under Legal in the Account tab and on the sign-in screen. Support: destek@kervansavaslari.com'] },
     { id: 57, d: '2026-12-25', tr: ['Profil artık alttaki sekmelerde: Menü, Köy, Harita, Görevler, Profil, Hesap. Menüdeki Profil simgesi kalktı; Mesajlar ve Sıralama yine Menüde.', 'Sancaklar için Menüde ayrı bir simge var: Sancaklar. Köylerindeki ve Heybendeki sancakları tek ekranda görürsün.'],
       en: ['Profile is now one of the bottom tabs: Menu, Village, Map, Quests, Profile, Account. The Profile icon left the Menu; Messages and Rankings are still there.', 'Banners have their own icon in the Menu: Banners. The ones in your villages and in your Saddlebag on one screen.'] },
     { id: 56, d: '2026-12-25', tr: ['Sıradan sancak sandığı artık altınla alınmıyor: Mağazada kısa bir reklam izleyince veriliyor, günde en fazla 5 kez. Reklamlar çok yakında açılacak, o zamana kadar sandığın yanında "yakında" yazar.'],
@@ -11054,8 +11079,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         <h4>${KM.svg('heybe', 'mi sm')}${t('shopHeybe')}</h4>
         <div class="shopx">
           <div class="sxi"><span class="tlic">${ico('globe')}</span><span class="grow"><b>${t('teleT')}</b><small>${t('teleShopD')}</small></span><button class="btn sm" data-act="buytele" ${(S.gems || 0) >= G.TELE_GEMS ? '' : 'aria-disabled="true"'}>${gemHTML(G.TELE_GEMS)}</button></div>
-          <div class="sxi">${KM.sancak('prod', 1, 'sci sm')}<span class="grow"><b>${t('chestA')}</b><small>${t('chestAD', { n: G.AD_DAY })}</small>${adsOn() ? `<small class="adleft">${t('adLeft', { n: Math.max(0, G.adLeft(S, now())), m: G.AD_DAY })}</small>` : ''}</span>${adsOn() ? `<button class="btn sm adw" data-act="adchest"${G.adLeft(S, now()) > 0 && !ui.adPlaying ? '' : ' aria-disabled="true"'}>${ico('play')} ${t('adWatch')}</button>` : soon}</div>
-          <div class="sxi">${KM.sancak('att', 4, 'sci sm')}<span class="grow"><b>${t('chestG')}</b><small>${t('chestGD')}</small></span><button class="btn sm" data-act="buychest" data-k="gem" ${(S.gems || 0) >= G.CHEST.gem.gems ? '' : 'aria-disabled="true"'}>${gemHTML(G.CHEST.gem.gems)}</button></div>
+          <div class="sxi">${KM.sancak('prod', 1, 'sci sm')}<span class="grow"><b>${t('chestA')}</b><small>${t('chestAD', { n: G.AD_DAY })}</small><small class="odds">${esc(chestOdds('ad'))}</small>${adsOn() ? `<small class="adleft">${t('adLeft', { n: Math.max(0, G.adLeft(S, now())), m: G.AD_DAY })}</small>` : ''}</span>${adsOn() ? `<button class="btn sm adw" data-act="adchest"${G.adLeft(S, now()) > 0 && !ui.adPlaying ? '' : ' aria-disabled="true"'}>${ico('play')} ${t('adWatch')}</button>` : soon}</div>
+          <div class="sxi">${KM.sancak('att', 4, 'sci sm')}<span class="grow"><b>${t('chestG')}</b><small>${t('chestGD')}</small><small class="odds">${esc(chestOdds('gem'))}</small></span><button class="btn sm" data-act="buychest" data-k="gem" ${(S.gems || 0) >= G.CHEST.gem.gems ? '' : 'aria-disabled="true"'}>${gemHTML(G.CHEST.gem.gems)}</button></div>
         </div>
         <p class="shopnote">${ico('clock')} ${t('shopSoon')}</p>
         <div class="offer1"><div><b>${t('starter')}</b><small>${t('starterD')}</small></div><span class="price">₺99,99</span>${soon}</div>
@@ -11073,6 +11098,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         ${K && K.st === 'on' ? (() => { const T2 = Date.now() + (K.off || 0), mus = Object.keys(K.bans).filter(u => K.mutedUntil(u)); return `<h4>${t('adminReports')} <small class="mut">${K.reports.length}</small></h4>${K.reports.length ? K.reports.map(r => r.reason === 'bug' ? `<div class="repc"><div class="row"><b class="grow">${ico('warn')} ${esc(t('rep.bug'))}</b><small class="mut">${esc(when(r.t || 0))}</small></div><small class="mut">${esc(t('repBy', { a: String(r.fn || '?') }))}</small>${r.txt ? `<pre class="reptxt">${esc(String(r.txt))}</pre>` : ''}${r.note ? `<p class="sm mut">${esc(String(r.note))}</p>` : ''}<div class="acts sm2"><button class="btn sm" data-act="adelrep" data-id="${esc(r.id)}">${ico('x')}${t('dismiss')}</button></div></div>` : `<div class="repc"><div class="row"><b class="grow">${esc(String(r.tn || '?'))}</b><small class="mut">${esc(t('rep.' + r.reason))}</small></div><small class="mut">${esc(t('repBy', { a: String(r.fn || '?') }))} · ${esc(when(r.t || 0))}</small>${r.txt ? `<pre class="reptxt">${esc(String(r.txt))}</pre>` : ''}${r.note ? `<p class="sm">${esc(String(r.note))}</p>` : ''}<div class="acts sm2">${K.mutedUntil(r.target) ? `<button class="btn sm" data-act="aunmute" data-u="${esc(String(r.target))}">${t('unmute')}</button>` : `<button class="btn sm" data-act="amute" data-u="${esc(String(r.target))}" data-s="86400">${t('mute1')}</button><button class="btn sm" data-act="amute" data-u="${esc(String(r.target))}" data-s="604800">${t('mute7')}</button><button class="btn sm danger" data-act="amute" data-u="${esc(String(r.target))}" data-s="0">${t('muteP')}</button>`}<button class="btn sm" data-act="adelrep" data-id="${esc(r.id)}">${ico('x')}${t('dismiss')}</button></div></div>`).join('') : `<p class="mut sm">${t('noCompl')}</p>`}
           ${SRVMODE ? (() => { const pr = (K.me && Array.isArray(K.me.ipPairs) ? K.me.ipPairs : []).filter(x => K.P[x[0]] && K.P[x[1]]); return `<h4>${t('ipT')} <small class="mut">${pr.length}</small></h4><p class="mut sm">${t('ipD')}</p>${pr.length ? `<div class="list">${pr.map(([a, b, ok]) => `<div class="li">${ico('globe')}<span class="grow"><b>${esc(K.nameOf(a))} · ${esc(K.nameOf(b))}</b><small>${ok ? t('ipOkOn') : t('ipOkOff')}</small></span><button class="btn sm${ok ? '' : ' pri'}" data-act="aipok" data-a="${esc(a)}" data-b="${esc(b)}" data-on="${ok ? 0 : 1}">${ok ? t('ipRevoke') : t('ipAllow')}</button></div>`).join('')}</div>` : `<p class="mut sm">${t('ipNone')}</p>`}`; })() : ''}
           ${mus.length ? `<h4>${t('mutedList')}</h4><div class="list">${mus.map(u => `<div class="li">${ico('ban')}<span class="grow"><b>${esc(String((K.bans[u] && K.bans[u].n) || K.nameOf(u)))}</b><small>${esc(muteTxt(K.mutedUntil(u)))}</small></span><button class="btn sm" data-act="aunmute" data-u="${esc(u)}">${t('unmute')}</button></div>`).join('')}</div>` : ''}`; })() : ''}
+        ${SRVMODE && K && K.st === 'on' ? `<h4>${t('adDelT')}</h4><p class="mut sm">${t('adDelD')}</p>
+          <input type="text" id="a_del" data-f="a_del" maxlength="40" placeholder="${esc(t('invPh'))}" value="${esc(ui.form.a_del || '')}">
+          <div class="acts sm2"><button class="btn" data-act="adelp">${ico('trash')}${t(ui.adelArm && Date.now() - ui.adelArm.t < 10000 ? 'adDelSure' : 'adDelBtn')}</button></div>` : ''}
         ${K && K.st === 'on' ? `<h4>${t('newsAdmin')}</h4><p class="mut sm">${t('newsAdminD')}</p>
           <input type="text" id="n_title" data-f="n_title" maxlength="80" value="${esc(ui.form.n_title != null ? ui.form.n_title : t('tradeGuideT'))}">
           <textarea id="n_text" data-f="n_text" maxlength="2400" rows="9">${esc(ui.form.n_text != null ? ui.form.n_text : t('tradeGuide'))}</textarea>
@@ -11881,6 +11909,15 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'agv': { const sh = ui.sheet; if (!sh || !sh.u) break; const sel = agSel(sh.u), i = sel.indexOf(d.id); if (i >= 0) sel.splice(i, 1); else sel.push(d.id); ui.ag.ids = sel; renderSheet(); break; }
       case 'agva': { const sh = ui.sheet; if (!sh || !sh.u) break; const vils = agVils(sh.u); ui.ag = { u: sh.u, ids: agSel(sh.u).length === vils.length ? [] : vils.map(v => v.id) }; renderSheet(); break; }
       case 'agm': ui.agM = d.m === 'cur' ? 'cur' : 'all'; renderSheet(); break;
+      case 'adelp': {
+        const inp = $('#a_del'), nm = (inp ? inp.value : ui.form.a_del || '').trim().toLocaleLowerCase('tr');
+        const who = nm && K.players().find(x => K.nameOf(x).toLocaleLowerCase('tr') === nm);
+        if (!who || who === K.uid) { toast(t('err.noPlayer'), 'bad'); break; }
+        if (!(ui.adelArm && ui.adelArm.u === who && Date.now() - ui.adelArm.t < 10000)) { ui.adelArm = { u: who, t: Date.now() }; toast(t('adDelArm', { n: K.nameOf(who) }), ''); renderSheet(); break; }
+        ui.adelArm = null;
+        NET.rpc('A.del', [who]).then(r => { if (r.ok) { delete ui.form.a_del; toast(t('adDelDone'), 'ok'); } else toast(t('err.' + (r.err || 'net')), 'bad'); renderSheet(); });
+        break;
+      }
       case 'aipok': {
         if (!ui.isOwner || !K.net) break;
         const on = d.on === '1';
@@ -11948,6 +11985,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'fbcopy': if (window.KFB && navigator.clipboard) navigator.clipboard.writeText(window.KFB.uid).then(() => toast(t('accCopied'), 'ok'), () => toast(window.KFB.uid, '')); break;
       case 'introset': { const on = !introOn(); try { localStorage.setItem('kervan.intro', on ? '1' : '0'); } catch (e) { /* storage unavailable */ } if (ui.view === 'account') render(); toast(t('introSet') + ': ' + (on ? t('introOn') : t('introOff')), 'ok'); break; }
       case 'accdel': openSheet('accdel'); break;
+      case 'legal': if (LEGAL_LINKS.includes(d.u)) window.open(d.u, d.u.startsWith('mailto:') ? '_self' : '_blank', 'noopener'); break;
       case 'accdel0': closeSheet(); break;
       case 'langs': openSheet('langs'); break;
       case 'accdel2': {
@@ -12259,10 +12297,10 @@ const db = { doc: docRef, collection: colRef };
 const TR = (navigator.language || 'en').slice(0, 2).toLowerCase() === 'tr';
 const T = TR ? {
   t1: 'KERVAN', t2: 'SAVAŞLARI', sub: 'Arkadaşlarınla aynı haritada kervan kur, ticaret yap, savaş.', google: 'Google ile giriş yap', facebook: 'Facebook ile giriş yap',
-  note: 'Hesabınla girersin, ilerlemen her cihazda seninle olur.', wait: 'Giriş yapılıyor…', err: 'Giriş olmadı, tekrar dene.', errOther: 'Bu e-posta başka bir yolla kayıtlı. Önce o yolla gir.', errSrv: 'Oyun sunucusu girişini kabul etmedi. Çıkış yapıp tekrar dene.', or: 'ya da', ver: 'TEST SÜRÜMÜ', privacy: 'Gizlilik'
+  note: 'Hesabınla girersin, ilerlemen her cihazda seninle olur.', wait: 'Giriş yapılıyor…', err: 'Giriş olmadı, tekrar dene.', errOther: 'Bu e-posta başka bir yolla kayıtlı. Önce o yolla gir.', errSrv: 'Oyun sunucusu girişini kabul etmedi. Çıkış yapıp tekrar dene.', or: 'ya da', agree: 'Giriş yaparak {t} kabul edersin', terms: 'Kullanım şartlarını', privacy: 'Gizlilik'
 } : {
   t1: 'CARAVAN', t2: 'WARS', sub: 'Build caravans, trade and fight on the same map as your friends.', google: 'Sign in with Google', facebook: 'Sign in with Facebook',
-  note: 'Sign in with your account and your progress follows you to every device.', wait: 'Signing in…', err: 'Sign-in failed, try again.', errOther: 'This e-mail is registered another way. Sign in that way first.', errSrv: 'The game server did not accept your sign-in. Sign out and try again.', or: 'or', ver: 'TEST VERSION', privacy: 'Privacy'
+  note: 'Sign in with your account and your progress follows you to every device.', wait: 'Signing in…', err: 'Sign-in failed, try again.', errOther: 'This e-mail is registered another way. Sign in that way first.', errSrv: 'The game server did not accept your sign-in. Sign out and try again.', or: 'or', agree: 'By signing in you accept the {t}', terms: 'Terms of use', privacy: 'Privacy'
 };
 const GICON = '<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 const FICON = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fff"/><path fill="#1877f2" d="M13.4 24v-8.4h2.8l.45-3.3H13.4v-2.1c0-.95.27-1.6 1.63-1.6h1.73V5.66A23 23 0 0 0 14.24 5.5c-2.5 0-4.2 1.52-4.2 4.32v2.48H7.2v3.3h2.84V24z"/></svg>';
@@ -12356,7 +12394,7 @@ function makeBox(anim) {
       <button class="fbl-btn g" id="fbG">${GICON}<span>${T.google}</span></button>
       ${CFG.facebook ? `<button class="fbl-btn f" id="fbF">${FICON}<span>${T.facebook}</span></button>` : ''}
       <p class="fbl-note" id="fbN">${T.note}</p>
-      <p class="fbl-ver">${T.ver} · <a href="privacy.html" target="_blank" rel="noopener">${T.privacy}</a></p>
+      <p class="fbl-ver fbl-legal">${T.agree.replace('{t}', `<a href="terms.html" target="_blank" rel="noopener">${T.terms}</a>`)} · <a href="privacy.html" target="_blank" rel="noopener">${T.privacy}</a></p>
     </section>
   </div>`;
   document.body.appendChild(box);

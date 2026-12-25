@@ -1,5 +1,5 @@
-// Kervan Savaşları game server, built 20261225-190153 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
-globalThis.KV_BUILD = "20261225-190153";
+// Kervan Savaşları game server, built 20261225-201148 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
+globalThis.KV_BUILD = "20261225-201148";
 /* Kervan Savaşları — translations. Add fr, de, es, ru, nl, pt as new objects with the same keys and set on:true in LANGS. */
 (function (root) {
   const LANGS = [
@@ -2527,14 +2527,14 @@ globalThis.KV_BUILD = "20261225-190153";
   // ---------- texts
   Object.assign(L.tr, {
     'err.sameip': 'Bu oyuncuyla aynı internet bağlantısını kullanıyorsunuz. Birbirinize saldıramaz, destek ya da takas gönderemezsiniz.', 'err.server': 'Sunucu bunu yapamadı, tekrar dene.', 'err.bad': 'Sunucu bu isteği kabul etmedi.', 'err.noPlayer': 'Bu adla bir oyuncu yok.',
-    introSet: 'Açılış animasyonu', introOn: 'Açık', introOff: 'Kapalı', accFacebook: 'Facebook hesabı', accDel: 'Hesabımı sil', accDelS: 'Hesabın ve köylerin kalıcı olarak silinir', accDelQ: 'Hesabın, köylerin ve mesajların kalıcı olarak silinir. Bu geri alınamaz. Emin misin?', accDelYes: 'Evet, hesabımı sil', accDeleted: 'Hesabın silindi.',
+    introSet: 'Açılış animasyonu', introOn: 'Açık', introOff: 'Kapalı', accFacebook: 'Facebook hesabı', accDel: 'Hesabımı sil', accDelS: 'Hesabın kalıcı olarak silinir, köylerin haydut köyü olur', accDelQ: 'Hesabın, kaynakların, askerlerin, raporların ve mesaj kutun kalıcı olarak silinir. Köylerin, verdiğin isimler silinerek haydut köyü olur. Bu geri alınamaz. Emin misin?', accDelYes: 'Evet, hesabımı sil', accDeleted: 'Hesabın silindi.',
     // new layout: tabs, menu and account
     'nav.menu': 'Menü', 'nav.home': 'Köy', 'nav.account': 'Hesap', 'nav.profile': 'Profil', menuT: 'Menü', mEdit: 'Düzenle', mEditDone: 'Bitti', mEditHint: 'Yerlerini değiştirmek istediğin iki simgeye sırayla dokun. Bitince "Bitti"ye bas.', mReset: 'İlk sıraya dön', mResetDone: 'Menü ilk sırasına döndü',
     'mn.main': 'Ana Han', 'mn.recruit': 'Asker topla', 'mn.rally': 'İçtima meydanı', 'mn.mail': 'Mesajlar', 'mn.reports': 'Raporlar', 'mn.clan': 'Klan', 'mn.chat': 'Klan sohbeti', 'mn.inc': 'Gelen saldırılar', 'mn.rank': 'Sıralama', 'mn.profile': 'Profil', 'mn.overview': 'Genel bakış', 'mn.market': 'Pazar',
     'mn.trade': 'Kervan seferi', 'mn.ledger': 'Kervan defteri', 'mn.gemx': 'Sarraf', 'mn.mass': 'Toplu işlemler', 'mn.sim': 'Simülatör', 'mn.marks': 'Harita işaretleri', 'mn.castle': 'Klan kalesi', 'mn.dip': 'Diplomasi', 'mn.book': 'Kitapçık', 'mn.bug': 'Hata bildir', 'mn.settings': 'Ayarlar', 'mn.world': 'Dünya haberleri', supOwnT: 'Köylerime destek gönder', supFrom: 'Hangi köyden gitsin?', supFromOne: 'Gönderen köy: {n}', renB: '{n} adını değiştir', renHint: 'Köyün adını değiştirmek için yanındaki kaleme dokun. Ad en fazla 24 harf olur ve haritada herkese görünür.', uHomeT: 'Bu köyde',
     recS: 'bütün eğitim binaları', recNo: 'Henüz kurulmadı: {b}', rallyS: 'askerler ve seferler', rallyMap: 'Haritadan hedef seç', rallyHint: 'Saldırı ve destek göndermek için haritada bir köye ya da kervana dokun.',
     accNoName: 'İsimsiz oyuncu', accRank: '{n}. sırada', accVils: '{n} köy', accGemsH: 'Mücevher ve Premium', accGemsL: 'Mücevherler', accBal: 'Bakiye: {n}', accShopS: 'Mücevher paketleri', accPasif: 'Pasif', accGemxS: 'Hammaddeyi mücevhere çevir',
-    accAccH: 'Hesap', accLogin: 'Hesap ve giriş', accClock: 'saat ve bağlantı', accSetH: 'Ayarlar', accSetS: 'Dil, rehber, duyuru, yeni oyun', accUpdS: 'Son 5 güncelleme', accHelpH: 'Yardım', accBugS: 'Yöneticiye yaz',
+    accAccH: 'Hesap', accLogin: 'Hesap ve giriş', accClock: 'saat ve bağlantı', accSetH: 'Ayarlar', accSetS: 'Dil, rehber, duyuru, yeni oyun', accUpdS: 'Son 5 güncelleme', accHelpH: 'Yardım', accBugS: 'Yöneticiye yaz', accLegalH: 'Yasal', lgPriv: 'Gizlilik politikası', lgPrivS: 'Hangi bilgiler tutulur, nasıl silinir', lgTerms: 'Kullanım şartları', lgTermsS: 'Oyunun kuralları, sanal eşyalar ve reklamlar', lgDel: 'Hesap silme', lgDelS: 'Hesabını ve bilgilerini silmenin yolları', lgMail: 'Destek e-postası',
     // incoming tags, report sharing, map marks and filter, mass actions, night bonus
     itagT: 'Etiket', itagPh: 'Kendi notun (ör. 2. dalga)', itagDel: 'Etiketi kaldır', itagHint: 'Etiketler sadece senin telefonunda görünür; saldırı listesinde hangisinin ne olduğunu ayırmana yarar.', itagSaved: 'Etiket kaydedildi', itagRemoved: 'Etiket kaldırıldı',
     'itag.gov': 'Vali', 'itag.fake': 'Sahte', 'itag.clear': 'Temizlik', 'itag.spy': 'Casus', 'itag.big': 'Büyük ordu',
@@ -2591,7 +2591,7 @@ globalThis.KV_BUILD = "20261225-190153";
     scPutTo: 'Hangi köye?', scSwap: 'Bu köyde şu an {n} var; yerine takarsan o Heybene döner.', scPutDone: 'Sancak {n} köyüne takıldı.', scTakeDone: 'Sancak Heybene kondu.', scMergeDone: 'Birleşti: {n}',
     scFound: 'Savaş meydanında bir sancak buldun!', 'scWhy.gov': 'Yeni bir Vali yetiştirdin; Divan sana bir sancak verdi.', 'scWhy.ach': 'Başarımların için sancak kazandın:', 'rp.scGov': 'Vali sancağı kazandın', 'rp.scAch': 'Başarım sancağı kazandın',
     bdVil: 'Terk edilmiş köy', bdOwner: 'Haydut köyü', bdHint: 'Bu köyün sahibi oyunu baştan başlattı ve köy haydutlara kaldı. Binaları ve ambarındaki kaynaklar duruyor, içinde asker yok. Yağmalayabilir ya da Vali ile fethedebilirsin.',
-    chestA: 'Sıradan sancak sandığı', chestAD: 'Rastgele bir sancak · seviye 1-2 · kısa bir reklam izleyerek, günde en fazla {n} kez', chestG: 'Değerli sancak sandığı', chestGD: 'Rastgele bir sancak · seviye 3-5', chestGot: 'Sandıktan çıktı: {n}',
+    chestA: 'Sıradan sancak sandığı', chestAD: 'Rastgele bir sancak · seviye 1-2 · kısa bir reklam izleyerek, günde en fazla {n} kez', chestG: 'Değerli sancak sandığı', chestGD: 'Rastgele bir sancak · seviye 3-5', chestGot: 'Sandıktan çıktı: {n}', chestOdds: 'Çıkma ihtimali: {s}', chestPct: '%{n}',
     'err.scNone': 'Bu sancak Heybende yok.', 'err.scLock': 'Takılan sancak 24 saat dolmadan çıkarılamaz ve değiştirilemez ({t} kaldı).', 'err.scPop': 'Köyünün nüfusu yetersiz olduğu için sancak çıkarılamaz: sancaksız nüfus sınırı {cap}, köyde {used} nüfus var. Önce askerlerini azalt ya da Koğuş\'u yükselt.', scPopW: 'Nüfus yetersiz: sancaksız sınır {cap}, köyde {used} nüfus var. Bu sancak şimdilik çıkarılamaz.', scLockSwap: 'Bu köydeki sancak 24 saat dolmadan değiştirilemez ({t} kaldı).', 'err.scMerge': 'Birleştirmek için aynı türden ve seviyeden 3 sancak gerekir.', 'err.adDay': 'Bugünkü {n} reklam hakkını kullandın. Gece yarısı yenilenir.', adWatch: 'Reklam izle', adLeft: 'Bugün {n}/{m} hakkın var', adNone: 'Şu an gösterilecek reklam yok. Biraz sonra tekrar dene.', adSkip: 'Reklam bitmeden kapatıldı, sandık verilmedi.',
     ovSc: 'Sancak', ovScNone: 'Bu köyde sancak takılı değil', ovScHint: 'Heybe\'den bu köye sancak takabilirsin.', 'scn.prod': 'Bereket Sancağı', 'scn.train': 'Talim Sancağı', 'scn.att': 'Hücum Sancağı', 'scn.def': 'Müdafaa Sancağı', 'scn.pop': 'Yurt Sancağı', 'scn.carry': 'Ganimet Sancağı', 'scn.cvspd': 'Yol Sancağı', 'scn.gov': 'Divan Sancağı', 'scn.axraid': 'Akıncı Sancağı',
     'scs.prod': 'Üretim +%{p}', 'scs.train': 'Eğitim +%{p}', 'scs.att': 'Saldırı +%{p}', 'scs.def': 'Savunma +%{p}', 'scs.pop': 'Nüfus +%{p}', 'scs.carry': 'Ganimet +%{p}', 'scs.cvspd': 'Kervan +%{p}', 'scs.gov': 'Vali −%{p}', 'scs.axraid': 'Baltacı, Akıncı +%{p}',
@@ -2685,7 +2685,7 @@ globalThis.KV_BUILD = "20261225-190153";
     'err.muted': 'Susturuldun, şu an mesaj atamazsın. Bitiş: {t}', 'err.blocked': 'Bu oyuncu senden mesaj almıyor.', 'err.slow': 'Çok hızlı yazıyorsun, biraz bekle.', 'err.empty': 'Bir şey yaz.', 'err.pbad': 'Bu isim uygun değil, başka bir isim seç.',
     mutedTag: 'Susturuldu', mutedYou: 'Susturuldun. Bitiş: {t}', mutePerm: 'süresiz',
     ipT: 'Aynı internetten girenler', ipD: 'Bu oyuncular aynı internet bağlantısını kullanıyor; o yüzden birbirlerine saldıramaz, destek ya da takas gönderemezler. Aynı evde oturan kardeşler gibi gerçekten ayrı kişilerse izin ver, birbirleriyle normal oynasınlar.', ipAllow: 'İzin ver', ipRevoke: 'İzni kaldır', ipOkOn: 'İzin verildi: birbirleriyle oynayabilirler', ipOkOff: 'Birbirleriyle oynayamazlar', ipNone: 'Şu an aynı internetten giren oyuncu yok.', ipDone: 'İzin verildi. Artık birbirleriyle oynayabilirler.', ipUndone: 'İzin kaldırıldı.', adminNew: '{n} yeni bildirim var',
-    adminReports: 'Şikayetler', noCompl: 'Şikayet yok.', mute1: '1 gün sustur', mute7: '7 gün sustur', muteP: 'Süresiz sustur', unmute: 'Susturmayı kaldır', dismiss: 'Kapat', mutedList: 'Susturulanlar', mutedDone: 'Oyuncu susturuldu.', unmutedDone: 'Susturma kaldırıldı.', reportedTxt: 'Şikayet edilen içerik', repBy: '{a} şikayet etti',
+    adDelT: 'Hesap silme talebi', adDelD: 'destek@kervansavaslari.com adresine hesabının silinmesini isteyen biri yazarsa, e-postanın oyuncunun Google hesabından geldiğini kontrol et ve adını buraya yazıp sil. Köyleri haydut köyü olur. Sonra Firebase konsolunda Authentication → Users listesinden de o kişiyi sil. 30 gün içinde yapılmalı.', adDelBtn: 'Hesabı sil', adDelSure: 'Emin misin? Tekrar bas', adDelArm: '{n} adlı oyuncunun hesabını silmek için 10 saniye içinde tekrar bas.', adDelDone: 'Hesap silindi.', adminReports: 'Şikayetler', noCompl: 'Şikayet yok.', mute1: '1 gün sustur', mute7: '7 gün sustur', muteP: 'Süresiz sustur', unmute: 'Susturmayı kaldır', dismiss: 'Kapat', mutedList: 'Susturulanlar', mutedDone: 'Oyuncu susturuldu.', unmutedDone: 'Susturma kaldırıldı.', reportedTxt: 'Şikayet edilen içerik', repBy: '{a} şikayet etti',
     guideOff: 'Rehberi kapat', guideOffDone: 'Rehber kapatıldı. Hesap → Ayarlar\'dan yeniden açabilirsin.', guideSet: 'Görev rehberi', guideOn: 'Açık', guideOffL: 'Kapalı', guideShow: 'Göster', guideTap: 'Buraya dokun', guideWait: 'Bitmesini bekle, sonra ödülünü al',
     ovGoods: 'mal', invDepot: 'Ambar dolu: {n} mal Hazine\'de bekliyor, yer açılınca ambara geçer.',
     depotT: 'Hazine', depotEmpty: 'Boş', depotNone: 'Hazine binası yok: ambar doluyken gelenler çöpe gider. Kurmak için dokun.', depotCapS: 'sığar', prodPaused: 'durdu', depotTip: 'Ambar doluyken kervandan, yağmadan, ödüllerden ve iadelerden gelenler çöpe gitmez: Hazine binasına girer. Ambarda yer açıldıkça kendiliğinden ambara geçer. Hazine yağmalanamaz; seviyesi arttıkça daha çok alır. Üretim ise ambar dolunca durur.',
@@ -2695,13 +2695,13 @@ globalThis.KV_BUILD = "20261225-190153";
   });
   Object.assign(L.en, {
     'err.sameip': 'You and this player use the same internet connection, so you cannot attack, support or trade with each other.', 'err.server': 'The server could not do that, try again.', 'err.bad': 'The server did not accept this.', 'err.noPlayer': 'No player with that name.',
-    introSet: 'Opening animation', introOn: 'On', introOff: 'Off', accFacebook: 'Facebook account', accDel: 'Delete my account', accDelS: 'Your account and villages are deleted for good', accDelQ: 'Your account, villages and messages are deleted for good. This cannot be undone. Are you sure?', accDelYes: 'Yes, delete my account', accDeleted: 'Your account was deleted.',
+    introSet: 'Opening animation', introOn: 'On', introOff: 'Off', accFacebook: 'Facebook account', accDel: 'Delete my account', accDelS: 'Your account is deleted for good, your villages become bandit villages', accDelQ: 'Your account, resources, troops, reports and inbox are deleted for good. Your villages lose the names you gave them and become bandit villages. This cannot be undone. Are you sure?', accDelYes: 'Yes, delete my account', accDeleted: 'Your account was deleted.',
     'nav.menu': 'Menu', 'nav.home': 'Village', 'nav.account': 'Account', 'nav.profile': 'Profile', menuT: 'Menu', mEdit: 'Edit', mEditDone: 'Done', mEditHint: 'Tap two icons one after the other to swap them. Tap "Done" when you are finished.', mReset: 'Back to the first order', mResetDone: 'The menu is back in its first order',
     'mn.main': 'Main Hall', 'mn.recruit': 'Recruit', 'mn.rally': 'Rally point', 'mn.mail': 'Messages', 'mn.reports': 'Reports', 'mn.clan': 'Clan', 'mn.chat': 'Clan chat', 'mn.inc': 'Incoming', 'mn.rank': 'Rankings', 'mn.profile': 'Profile', 'mn.overview': 'Overview', 'mn.market': 'Market',
     'mn.trade': 'New caravan', 'mn.ledger': 'Caravan ledger', 'mn.gemx': 'Money Changer', 'mn.mass': 'Mass actions', 'mn.sim': 'Simulator', 'mn.marks': 'Map marks', 'mn.castle': 'Clan castle', 'mn.dip': 'Diplomacy', 'mn.book': 'Guidebook', 'mn.bug': 'Report a bug', 'mn.settings': 'Settings', 'mn.world': 'World news', supOwnT: 'Send support to my villages', supFrom: 'Which village sends it?', supFromOne: 'Sent from: {n}', renB: 'Rename {n}', renHint: 'Tap the pencil next to a village to rename it. Names are up to 24 letters and everyone sees them on the map.', uHomeT: 'In this village',
     recS: 'all training buildings', recNo: 'Not built yet: {b}', rallyS: 'troops and marches', rallyMap: 'Pick a target on the map', rallyHint: 'To send an attack or support, tap a village or a caravan on the map.',
     accNoName: 'Unnamed player', accRank: 'rank {n}', accVils: '{n} villages', accGemsH: 'Gems and Premium', accGemsL: 'Gems', accBal: 'Balance: {n}', accShopS: 'Gem packs', accPasif: 'Inactive', accGemxS: 'Turn resources into gems',
-    accAccH: 'Account', accLogin: 'Account and sign-in', accClock: 'clock and connection', accSetH: 'Settings', accSetS: 'Language, guide, announcements, new game', accUpdS: 'The last 5 updates', accHelpH: 'Help', accBugS: 'Write to the admin',
+    accAccH: 'Account', accLogin: 'Account and sign-in', accClock: 'clock and connection', accSetH: 'Settings', accSetS: 'Language, guide, announcements, new game', accUpdS: 'The last 5 updates', accHelpH: 'Help', accBugS: 'Write to the admin', accLegalH: 'Legal', lgPriv: 'Privacy policy', lgPrivS: 'What is kept and how to delete it', lgTerms: 'Terms of use', lgTermsS: 'Game rules, virtual items and ads', lgDel: 'Account deletion', lgDelS: 'Ways to delete your account and data', lgMail: 'Support e-mail',
     itagT: 'Tag', itagPh: 'Your own note (e.g. 2nd wave)', itagDel: 'Remove tag', itagHint: 'Tags are only shown on your phone; they help you tell the attacks in the list apart.', itagSaved: 'Tag saved', itagRemoved: 'Tag removed',
     'itag.gov': 'Governor', 'itag.fake': 'Fake', 'itag.clear': 'Clearing', 'itag.spy': 'Spy', 'itag.big': 'Big army',
     incShare: 'Tell my clan', incShareMsg: '⚔ Attack coming: {from} · {b} → {to} · arrives {t}', incShared: 'Posted in clan chat',
@@ -2757,7 +2757,7 @@ globalThis.KV_BUILD = "20261225-190153";
     scPutTo: 'Which village?', scSwap: 'This village flies {n} now; it goes back to your Saddlebag if you swap.', scPutDone: 'The banner is up in {n}.', scTakeDone: 'The banner went into your Saddlebag.', scMergeDone: 'Combined: {n}',
     scFound: 'You found a banner on the battlefield!', 'scWhy.gov': 'You trained a new Governor; the Divan gave you a banner.', 'scWhy.ach': 'Banners won for your achievements:', 'rp.scGov': 'Governor banner won', 'rp.scAch': 'Achievement banner won',
     bdVil: 'Abandoned village', bdOwner: 'Bandit village', bdHint: 'The owner of this village started again and left it to the bandits. Its buildings and stored resources are still there, with no troops inside. You can plunder it or take it with a Governor.',
-    chestA: 'Plain banner chest', chestAD: 'A random banner · level 1-2 · by watching a short ad, up to {n} times a day', chestG: 'Fine banner chest', chestGD: 'A random banner · level 3-5', chestGot: 'From the chest: {n}',
+    chestA: 'Plain banner chest', chestAD: 'A random banner · level 1-2 · by watching a short ad, up to {n} times a day', chestG: 'Fine banner chest', chestGD: 'A random banner · level 3-5', chestGot: 'From the chest: {n}', chestOdds: 'Chances: {s}', chestPct: '{n}%',
     'err.scNone': 'That banner is not in your Saddlebag.', 'err.scLock': 'A banner put up cannot come down or be swapped before 24 hours ({t} left).', 'err.scPop': 'Your village does not have enough population room, so the banner cannot come down: the limit without it is {cap} and the village has {used}. Cut your troops or upgrade the Lodgings first.', scPopW: 'Not enough population room: the limit without it is {cap}, the village has {used}. This banner cannot come down for now.', scLockSwap: 'The banner in this village cannot be swapped before 24 hours ({t} left).', 'err.scMerge': 'Combining needs 3 banners of the same kind and level.', 'err.adDay': 'You have used today\'s {n} ads. They come back at midnight.', adWatch: 'Watch ad', adLeft: '{n}/{m} left today', adNone: 'No ad to show right now. Try again shortly.', adSkip: 'The ad was closed before the end; no chest this time.',
     ovSc: 'Banner', ovScNone: 'No banner in this village', ovScHint: 'You can put up a banner here from the Saddlebag.', 'scn.prod': 'Banner of Plenty', 'scn.train': 'Banner of Drill', 'scn.att': 'Banner of Assault', 'scn.def': 'Banner of Defence', 'scn.pop': 'Banner of Hearth', 'scn.carry': 'Banner of Plunder', 'scn.cvspd': 'Banner of the Road', 'scn.gov': 'Banner of the Divan', 'scn.axraid': 'Raider Banner',
     'scs.prod': 'Production +{p}%', 'scs.train': 'Training +{p}%', 'scs.att': 'Attack +{p}%', 'scs.def': 'Defence +{p}%', 'scs.pop': 'Population +{p}%', 'scs.carry': 'Loot +{p}%', 'scs.cvspd': 'Caravans +{p}%', 'scs.gov': 'Governor −{p}%', 'scs.axraid': 'Axe, Raider +{p}%',
@@ -2851,7 +2851,7 @@ globalThis.KV_BUILD = "20261225-190153";
     'err.muted': 'You are muted and cannot send messages right now. Ends: {t}', 'err.blocked': 'This player does not accept your messages.', 'err.slow': 'You are typing too fast, wait a moment.', 'err.empty': 'Write something.', 'err.pbad': 'That name is not allowed, pick another.',
     mutedTag: 'Muted', mutedYou: 'You are muted. Ends: {t}', mutePerm: 'indefinitely',
     ipT: 'Same internet connection', ipD: 'These players use the same internet connection, so they cannot attack, support or trade with each other. If they really are different people, like siblings at home, allow them to play together normally.', ipAllow: 'Allow', ipRevoke: 'Take back', ipOkOn: 'Allowed: they can play with each other', ipOkOff: 'They cannot play with each other', ipNone: 'No players share an internet connection right now.', ipDone: 'Allowed. They can now play with each other.', ipUndone: 'Permission taken back.', adminNew: '{n} new to read',
-    adminReports: 'Reports', noCompl: 'No reports.', mute1: 'Mute 1 day', mute7: 'Mute 7 days', muteP: 'Mute indefinitely', unmute: 'Unmute', dismiss: 'Dismiss', mutedList: 'Muted players', mutedDone: 'Player muted.', unmutedDone: 'Player unmuted.', reportedTxt: 'Reported content', repBy: 'reported by {a}',
+    adDelT: 'Account deletion request', adDelD: 'If someone writes to destek@kervansavaslari.com asking for their account to be deleted, check that the e-mail came from the player\'s Google account, type their name here and delete it. Their villages become bandit villages. Then also delete the person under Authentication → Users in the Firebase console. Do it within 30 days.', adDelBtn: 'Delete account', adDelSure: 'Sure? Press again', adDelArm: 'Press again within 10 seconds to delete {n}\'s account.', adDelDone: 'Account deleted.', adminReports: 'Reports', noCompl: 'No reports.', mute1: 'Mute 1 day', mute7: 'Mute 7 days', muteP: 'Mute indefinitely', unmute: 'Unmute', dismiss: 'Dismiss', mutedList: 'Muted players', mutedDone: 'Player muted.', unmutedDone: 'Player unmuted.', reportedTxt: 'Reported content', repBy: 'reported by {a}',
     guideOff: 'Turn off guide', guideOffDone: 'Guide turned off. You can turn it back on in Account → Settings.', guideSet: 'Quest guide', guideOn: 'On', guideOffL: 'Off', guideShow: 'Show me', guideTap: 'Tap here', guideWait: 'Wait for it to finish, then claim',
     ovGoods: 'goods', invDepot: 'Storehouse full: {n} goods wait in the Treasury and move in as room appears.',
     depotT: 'Treasury', depotEmpty: 'Empty', depotNone: 'No Treasury yet: what arrives while the storehouse is full is lost. Tap to build it.', depotCapS: 'fits', prodPaused: 'paused', depotTip: 'While the storehouse is full, what comes from caravans, loot, rewards and refunds is not thrown away: it goes into the Treasury building and flows into the storehouse by itself as room appears. The Treasury cannot be looted and holds more at higher levels. Production stops while the storehouse is full.',
@@ -4551,6 +4551,7 @@ class World {
 
   // ---------- requests
   async fetch(req) {
+    if (new URL(req.url).pathname === '/pause') return this.pause();
     if ((req.headers.get('Upgrade') || '').toLowerCase() !== 'websocket') return new Response('expected websocket', { status: 426 });
     const pair = new WebSocketPair(), client = pair[0], server = pair[1];
     this.ctx.acceptWebSocket(server);
@@ -4558,17 +4559,42 @@ class World {
     return new Response(null, { status: 101, webSocket: client });
   }
   async webSocketMessage(ws, data) {
-    if (typeof data !== 'string') return;
+    if (typeof data !== 'string' || this.paused) return;
     if (data === 'ping') { this.send(ws, 'pong'); return; }
     if (data.length > 64000) return;
     let m; try { m = JSON.parse(data); } catch (e) { return; }
     if (!isObj(m)) return;
     const a = this.att(ws);
-    if (m.t === 'hello') return this.hello(ws, a, m);
+    if (m.t === 'hello') { if (!this.pausing) this.pausing = this.pauseOld(); return this.hello(ws, a, m); }
     if (!a.uid) return;
     if (!this.rate(ws)) { if (m.t === 'c') this.send(ws, { t: 'r', id: m.id, res: { ok: false, err: 'slow' } }); return; }
     if (m.t === 'vis') { a.hid = !!m.h; ws.serializeAttachment(a); return; }
     if (m.t === 'c') return this.cmd(ws, a.uid, m);
+  }
+  // a world that a new one replaced (the owner chose to delete it): stop its clock, send its phones away and delete
+  // everything it kept, so no old player data stays stored. Only the new world calls this (the worker never forwards this path).
+  async pause() {
+    this.paused = true;
+    try { await this.ctx.storage.deleteAlarm(); } catch (e) { /* none set */ }
+    this.alarmAt = 0;
+    for (const ws of this.ctx.getWebSockets ? this.ctx.getWebSockets() : []) { try { ws.close(4003, 'moved'); } catch (e) { /* gone */ } }
+    await this.ctx.storage.deleteAll();
+    this.ps = {}; this.pubs = {}; this.subs = {}; this.hq = []; this.ips = {}; this.dirty = new Set();
+    return new Response('paused', { status: 200 });
+  }
+  // the new world asks each old one (wrangler var OLD_WORLDS) to stop and delete its data, and remembers which ones did
+  async pauseOld() {
+    const names = String(this.env.OLD_WORLDS || '').split(',').map(x => x.trim()).filter(x => x && x !== (this.env.WORLD_NAME || 'world1'));
+    if (!names.length || !this.env.WORLD) return;
+    const r = this.sql.exec("SELECT v FROM kv WHERE k = 'paused'").toArray()[0];
+    let done = []; try { done = JSON.parse(r ? r.v : '[]'); } catch (e) { /* none */ }
+    for (const n of names) {
+      if (done.includes(n)) continue;
+      try {
+        const res = await this.env.WORLD.get(this.env.WORLD.idFromName(n)).fetch('https://world/pause', { method: 'POST' });
+        if (res.status === 200) { done.push(n); this.sql.exec('INSERT OR REPLACE INTO kv (k, v) VALUES (?, ?)', 'paused', JSON.stringify(done)); }
+      } catch (e) { this.pausing = null; /* tried again next time */ }
+    }
   }
   async webSocketClose(ws) { if (this.rates) this.rates.delete(ws); try { ws.close(); } catch (e) { /* gone */ } }
   async webSocketError() {}
@@ -4581,6 +4607,8 @@ class World {
   }
   async alarm() {
     this.alarmAt = 0;
+    if (this.paused) return;
+    if (!this.pausing) this.pausing = this.pauseOld();
     const T = nowS();
     this.runUntil(T);
     await this.maint(T);
@@ -4651,6 +4679,7 @@ class World {
       else if (fn === 'A.self') res = this.adminSelf(uid, S, args[0], T);
       else if (fn === 'A.grant') res = this.adminGrant(uid, S, args[0], args[1], args[2], args[3]);
       else if (fn === 'A.ipok') res = this.adminIpOk(uid, args[0], args[1], !!args[2]);
+      else if (fn === 'A.del') res = await this.adminDelete(uid, args[0]);
       else throw { bad: true };
       if (this.ps[uid]) this.flushOutbox(uid, this.ps[uid]);
     } catch (e) {
@@ -4883,13 +4912,13 @@ class World {
   // starting again leaves the old villages on the map as bandit villages: buildings and stored resources stay, troops go
   // (support from others is sent home). A hidden holder "player" keeps them so attacks and conquests work as against
   // any village; it never plays, is not listed anywhere and disappears when its last village is taken.
-  abandon(uid, S, T) {
+  abandon(uid, S, T, anon) {
     const mine = G.myBases(S); if (!mine.length) return null;
     this.asUser(uid, () => { for (const b of mine) G.supEvict(S, b); });
     this.flushOutbox(uid, S);
     const B = G.newGame(T, {});
     Object.assign(B, { bandit: 1, pname: 'Haydutlar', prot: 0, gems: 0, inv: { tele: 0, sc: {} }, cvs: [], moves: [], reports: [], quest: 99, nextSpawn: T + 1e9, nextRaid: T + 1e9 });
-    B.bases = mine.map(b => { const c = clone(b); c.units = {}; c.sup = []; c.bq = []; c.rq = G.EMPTYRQ(); delete c.sc; c.intel = null; c.loy = 100; return c; });
+    B.bases = mine.map(b => { const c = clone(b); c.units = {}; c.sup = []; c.bq = []; c.rq = G.EMPTYRQ(); delete c.sc; c.intel = null; c.loy = 100; if (anon) c.name = ''; return c; });
     B.cur = B.bases[0].id;
     let id; do id = 'hd' + Math.floor(T).toString(36) + Math.random().toString(36).slice(2, 7); while (this.ps[id]);
     this.ps[id] = B; this.dirty.add(id);
@@ -4907,6 +4936,8 @@ class World {
     delete this.subs[uid];
     const S = this.ps[uid];
     if (S) for (const m of S.moves) if (m.pvp) this.store.del('marches/' + uid + '~' + m.id);
+    // like starting again, the villages stay on the map as bandit villages, but without the names the player gave them
+    if (S && !S.bandit) { const T = nowS(); this.runUntil(T); this.asUser(uid, () => G.advance(S, T)); this.abandon(uid, S, T, true); }
     if (this.clanOf(uid)) { await this.asUser(uid, () => K.leave()); await null; }
     for (const c of ['members', 'clanreq']) this.store.del(c + '/' + uid);
     for (const id of Object.keys(this.store.col('claninv'))) if (this.store.col('claninv')[id].u === uid) this.store.del('claninv/' + id);
@@ -4922,6 +4953,14 @@ class World {
     this.dirty.delete(uid);
     this.refreshPub(uid, null);
     return { ok: true };
+  }
+  // the admin deletes a player who asked for it by e-mail (the same as the player's own "Delete my account")
+  async adminDelete(uid, who) {
+    if (!this.isOwner(uid) || typeof who !== 'string' || who === uid || !this.ps[who] || this.ps[who].bandit) return { ok: false, err: 'bad' };
+    const r = await this.deleteAccount(who);
+    this.sendUid(who, { t: 'deleted' });   // an open game signs out instead of starting a new account
+    for (const w of this.socketsOf(who)) { try { w.close(4004, 'deleted'); } catch (e) { /* gone */ } }
+    return r;
   }
   adminSelf(uid, S, a, T) {
     if (!this.isOwner(uid)) return { ok: false, err: 'bad' };

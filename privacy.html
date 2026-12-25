@@ -3,86 +3,163 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kervan Savaşları · Gizlilik</title>
+<title>Kervan Savaşları · Gizlilik politikası</title>
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6ecd6,#1a110a);--ink:light-dark(#2a1a0c,#f1e3c6);--mut:light-dark(#6b5537,#c8b48e);--acc:light-dark(#8e2a1c,#e8b45a)}
+:root{color-scheme:light dark;--bg:light-dark(#f6ecd6,#1a110a);--ink:light-dark(#2a1a0c,#f1e3c6);--mut:light-dark(#6b5537,#c8b48e);--acc:light-dark(#8e2a1c,#e8b45a);--line:light-dark(#d9c49c,#4a3620)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
-main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
-h1{font-size:30px;line-height:1.1;margin:0 0 4px;color:var(--acc)}
-h2{font-size:21px;margin:28px 0 6px;color:var(--acc)}
+main{max-width:720px;margin:0 auto;padding:22px 18px 60px}
+h1{font-size:30px;line-height:1.15;margin:18px 0 4px;color:var(--acc)}
+h2{font-size:21px;margin:30px 0 6px;color:var(--acc)}
 p,li{max-width:68ch}
+li{margin:4px 0}
+a{color:var(--acc)}
 .mut{color:var(--mut);font-size:15px}
-nav a{color:var(--acc);margin-right:14px}
-hr{border:0;border-top:1px solid color-mix(in srgb,var(--mut) 40%,transparent);margin:36px 0}
+.top{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.top b{margin-right:auto}
+.lang{font-size:15px;margin:10px 0 0}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+@media (max-width:600px){table,tbody,tr,td{display:block;width:100%}tr:first-child{display:none}tr{border-top:1px solid var(--line);padding:10px 0}td{border:0;padding:2px 0}td[data-l]::before{content:attr(data-l) ": ";font-weight:bold;color:var(--acc)}}
 </style>
 </head>
 <body>
 <main>
-<nav><a href="#tr">Türkçe</a><a href="#en">English</a></nav>
+<nav class="top"><b><a href="./">Kervan Savaşları</a></b><a href="privacy.html">Gizlilik</a><a href="terms.html">Kullanım şartları</a><a href="hesap-sil.html">Hesap silme</a></nav>
+<p class="lang"><a href="#tr">Türkçe</a> · <a href="#en">English</a></p>
 
 <section id="tr">
-<h1>Kervan Savaşları · Gizlilik</h1>
-<p class="mut">Son güncelleme: 24 Aralık 2026</p>
-<p>Kervan Savaşları tarayıcıda oynanan bir strateji oyunudur. Bu sayfa oyunun hangi bilgileri neden tuttuğunu ve bunları nasıl silebileceğini anlatır.</p>
+<h1>Gizlilik politikası</h1>
+<p class="mut">Son güncelleme: 25 Aralık 2026</p>
+<p>Kervan Savaşları, <a href="https://kervansavaslari.com">kervansavaslari.com</a> adresinde tarayıcıda oynanan bir strateji oyunudur. Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve Avrupa Birliği Genel Veri Koruma Tüzüğü (GDPR) uyarınca, oyunun hangi kişisel verilerini neden işlediğini, nerede tuttuğunu, ne zaman sildiğini ve haklarını anlatır.</p>
 
-<h2>Tutulan bilgiler</h2>
-<ul>
-<li><b>Hesap:</b> Google ya da Facebook ile girdiğinde Firebase Authentication (Google) sana bir hesap numarası verir. Oyun bu numarayı seni tanımak için kullanır. E-posta adresin Firebase'de durur; oyunun sunucusu e-postanı saklamaz.</li>
-<li><b>Oyun bilgileri:</b> oyuncu adın, köylerin, birliklerin, kaynakların, raporların, klan ve pazar bilgilerin.</li>
-<li><b>Mesajlar:</b> özel mesajlar ve klan sohbeti. Bunları sen ve mesajın gittiği oyuncular görür.</li>
-<li><b>İnternet adresi (IP):</b> aynı bağlantıdan açılan hesapların birbirine saldırmasını ve birbirine kaynak taşımasını engellemek için, hangi hesabın hangi adresten girdiği 30 gün tutulur.</li>
-<li><b>Şikâyetler ve hata bildirimleri:</b> oyunda gönderdiğin bildirimleri yönetici görür.</li>
-</ul>
+<h2>Veri sorumlusu ve iletişim</h2>
+<p>Veri sorumlusu, Kervan Savaşları'nı geliştiren ve yöneten bireysel geliştiricidir (Türkiye). Gizlilikle ilgili her soru ve başvuru için: <a href="mailto:destek@kervansavaslari.com">destek@kervansavaslari.com</a></p>
 
-<h2>Bilgilerin durduğu yerler</h2>
+<h2>İşlenen veriler ve amaçları</h2>
+<table>
+<tr><th>Veri</th><th>Neden</th><th>Hukuki sebep</th></tr>
+<tr><td><b>Giriş bilgileri:</b> Google hesabınla girdiğinde Google'ın Firebase Authentication hizmeti sana bir hesap numarası verir; e-posta adresin, adın ve profil fotoğrafının adresi Firebase'de durur.</td><td data-l="Neden">Seni tanımak, ilerlemeni her cihazda sana getirmek. Oyunun sunucusu yalnızca hesap numaranı kullanır, e-postanı saklamaz.</td><td data-l="Hukuki sebep">Sözleşmenin kurulması ve ifası (KVKK m.5/2-c; GDPR m.6/1-b)</td></tr>
+<tr><td><b>Oyun bilgileri:</b> oyuncu adın, köylerin ve verdiğin isimler, binaların, birliklerin, kaynakların, raporların, klan, pazar, sancak, mücevher ve Premium bilgilerin, oyun ayarların ve dilin.</td><td data-l="Neden">Oyunu oynatmak.</td><td data-l="Hukuki sebep">Sözleşmenin ifası</td></tr>
+<tr><td><b>Mesajlar ve yazılar:</b> özel mesajlar, klan sohbeti ve sirkülerler, profil ve klan yazıları.</td><td data-l="Neden">Oyuncuların birbiriyle yazışması. Mesajları sen ve mesajın gittiği oyuncular görür.</td><td data-l="Hukuki sebep">Sözleşmenin ifası</td></tr>
+<tr><td><b>İnternet adresi (IP):</b> hangi hesabın hangi adresten girdiği.</td><td data-l="Neden">Aynı bağlantıdan açılan hesapların birbirine saldırmasını ve kaynak taşımasını engellemek (adil oyun), kötüye kullanımı önlemek.</td><td data-l="Hukuki sebep">Meşru menfaat (KVKK m.5/2-f; GDPR m.6/1-f)</td></tr>
+<tr><td><b>Bildirim aboneliği:</b> telefon bildirimlerini açarsan tarayıcının bildirim adresi, dilin ve seçtiğin bildirim türleri.</td><td data-l="Neden">Oyun kapalıyken saldırı, inşaat, kervan ve mesaj haberlerini göndermek.</td><td data-l="Hukuki sebep">Senin isteğin (sözleşmenin ifası); istediğin an kapatabilirsin.</td></tr>
+<tr><td><b>Şikâyetler ve hata bildirimleri:</b> gönderdiğin metin, şikâyet edilen içerik ve hata bildirimine eklenen oyun sürümü ve cihaz/tarayıcı bilgisi.</td><td data-l="Neden">Topluluk kurallarını uygulamak, hataları düzeltmek.</td><td data-l="Hukuki sebep">Meşru menfaat</td></tr>
+<tr><td><b>Reklam sayacı:</b> bugün kaç ödüllü reklam izlediğin.</td><td data-l="Neden">Günlük 5 reklam sınırını uygulamak.</td><td data-l="Hukuki sebep">Sözleşmenin ifası</td></tr>
+</table>
+<p>Cihazında, tarayıcının depolama alanında oyun ayarların ve giriş oturumun tutulur; bunlar oyunun çalışması için zorunludur.</p>
+<p>Bilgilerin satılmaz. Oyun, reklam için kendi kullanıcı profilini çıkarmaz.</p>
+
+<h2>Ödüllü reklamlar</h2>
+<p>Mağazadaki sıradan sancak sandığı, istersen kısa bir reklam izleyerek açılır. Bu reklamları Google (AdSense) gösterir. Reklam açıldığında Google ve iş ortakları çerezler ya da benzeri teknolojilerle reklamı gösterebilir, ölçebilir ve izin verdiysen ilgi alanlarına göre seçebilir. Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de bunun için önce izin sorulur. Google'ın verileri nasıl kullandığı: <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>. Kişiselleştirilmiş reklamları <a href="https://myadcenter.google.com" rel="noopener">myadcenter.google.com</a> adresinden kapatabilirsin. Reklam izlemek tamamen isteğe bağlıdır.</p>
+
+<h2>Satın almalar</h2>
+<p>Şu an oyunda gerçek parayla satış yok. Satış açıldığında ödemeyi ödeme hizmeti (örneğin Google Play) alır; kart bilgilerin oyuna gelmez. Bu bölüm o zaman güncellenir.</p>
+
+<h2>Bilgilerin durduğu yerler ve yurt dışına aktarım</h2>
 <ul>
-<li>Giriş: Google Firebase Authentication.</li>
-<li>Oyun sunucusu ve oyun bilgileri: Cloudflare.</li>
-<li>Oyunun sayfası: GitHub Pages.</li>
+<li>Giriş: Google Firebase Authentication (Google).</li>
+<li>Oyun sunucusu, oyun bilgileri ve bildirim abonelikleri: Cloudflare.</li>
+<li>Oyunun sayfası: GitHub Pages, Cloudflare üzerinden.</li>
+<li>Telefon bildirimleri, cihazının bildirim hizmeti (Apple, Google ya da Mozilla) üzerinden iletilir.</li>
+<li>Reklamlar: Google.</li>
 </ul>
-<p>Bilgilerin satılmaz, reklam için kullanılmaz ve başkasıyla paylaşılmaz.</p>
+<p>Bu hizmetlerin sunucuları Türkiye dışında (ABD, Avrupa ve başka ülkelerde) olabilir; bu nedenle bilgilerin yurt dışına aktarılır. Aktarım yalnızca yukarıdaki amaçlarla, bu hizmet sağlayıcıların koruma önlemleri ve sözleşmeleri çerçevesinde yapılır. Bilgilerin başka bir şirketle paylaşılmaz; yasal bir zorunluluk olursa yetkili makamlarla paylaşılabilir.</p>
+
+<h2>Ne kadar süre tutulur</h2>
+<ul>
+<li>Hesap ve oyun bilgileri: hesabını silene kadar. Silince hemen silinir.</li>
+<li>İnternet adresi kayıtları: 30 gün.</li>
+<li>Bildirim aboneliği: bildirimleri kapatana ya da hesabını silene kadar.</li>
+<li>Şikâyetler ve hata bildirimleri: yönetici inceleyip kapatana kadar.</li>
+<li>Dünya sıfırlandığında eski dünyanın kayıtları kullanılmaz ve en geç 30 gün içinde silinir.</li>
+<li>Firebase'deki giriş kaydın: hesabını silene kadar.</li>
+</ul>
 
 <h2 id="silme">Hesabını ve bilgilerini silmek</h2>
-<p>Oyunda <b>Hesap</b> sekmesini aç, <b>Ayarlar</b>'a gir ve en alttaki <b>Hesabımı sil</b> düğmesine bas. Hesabın, köylerin, mesajların ve internet adresi kayıtların hemen silinir. Bu geri alınamaz.</p>
-<p>Facebook ile girdiysen, Facebook'ta Ayarlar → Uygulamalar ve İnternet Siteleri bölümünden Kervan Savaşları'nın erişimini de kaldırabilirsin.</p>
-<p>Oyuna giremiyorsan, oyundaki bir arkadaşından yöneticiye mesaj atmasını iste ya da oyunun sayfasındaki "Hata bildir" düğmesini kullan.</p>
+<p>Oyunda <b>Hesap</b> sekmesini aç, Hesap başlığının altındaki <b>Hesabımı sil</b> satırına bas ve onayla. Oyuna giremiyorsan <a href="mailto:destek@kervansavaslari.com">destek@kervansavaslari.com</a> adresine yaz. Neyin silindiği ve neyin kaldığı <a href="hesap-sil.html">Hesap silme</a> sayfasında ayrıntılı yazar.</p>
+
+<h2>Hakların</h2>
+<p>KVKK'nın 11. maddesi ve GDPR uyarınca; verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, amacını ve kimlere aktarıldığını öğrenme, eksik ya da yanlışsa düzeltilmesini, silinmesini ya da yok edilmesini isteme, bu işlemlerin aktarılan kişilere bildirilmesini isteme, yalnızca otomatik işlemeyle aleyhine çıkan bir sonuca itiraz etme, verilerinin bir kopyasını alma, işlemeye itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğrarsan zararın giderilmesini isteme hakların vardır.</p>
+<p>Başvurunu oyuna girdiğin Google hesabının e-postasından <a href="mailto:destek@kervansavaslari.com">destek@kervansavaslari.com</a> adresine gönder; en geç 30 gün içinde ücretsiz yanıtlanır. Yanıttan memnun kalmazsan Kişisel Verileri Koruma Kurulu'na (Türkiye) ya da yaşadığın ülkenin veri koruma kurumuna şikâyette bulunabilirsin.</p>
+
+<h2>Güvenlik</h2>
+<p>Oyunla sunucu arasındaki bütün bağlantılar şifrelidir (HTTPS ve WSS). Oyun bilgilerine yalnızca oyunun sunucusu ve yönetici erişebilir.</p>
 
 <h2>Çocuklar</h2>
-<p>Oyun 13 yaşından küçükler için tasarlanmadı.</p>
+<p>Oyun 13 yaşından küçükler için tasarlanmadı ve onlara yönelik değildir. 13 yaşından küçük birinin hesap açtığını öğrenirsek hesabı ve bilgilerini sileriz.</p>
+
+<h2>Değişiklikler</h2>
+<p>Bu metin değişirse üstteki tarih güncellenir; önemli değişiklikler oyunda duyurulur.</p>
 </section>
 
 <hr>
 
 <section id="en" lang="en">
-<h1>Caravan Wars · Privacy</h1>
-<p class="mut">Last updated: 24 December 2026</p>
-<p>Caravan Wars (Kervan Savaşları) is a strategy game played in the browser. This page explains what the game keeps, why, and how you can delete it.</p>
+<h1>Privacy policy</h1>
+<p class="mut">Last updated: 25 December 2026</p>
+<p>Caravan Wars (Kervan Savaşları) is a strategy game played in the browser at <a href="https://kervansavaslari.com">kervansavaslari.com</a>. In line with the Turkish Personal Data Protection Law No. 6698 (KVKK) and the EU General Data Protection Regulation (GDPR), this page explains what personal data the game handles, why, where it is kept, when it is deleted and what your rights are.</p>
 
-<h2>What is kept</h2>
-<ul>
-<li><b>Account:</b> when you sign in with Google or Facebook, Firebase Authentication (Google) gives you an account number. The game uses it to know who you are. Your e-mail address stays in Firebase; the game server does not store it.</li>
-<li><b>Game data:</b> your player name, villages, units, resources, reports, clan and market data.</li>
-<li><b>Messages:</b> private messages and clan chat, seen by you and the players they are sent to.</li>
-<li><b>Internet address (IP):</b> to stop accounts on the same connection from attacking each other or moving resources between them, the address each account signs in from is kept for 30 days.</li>
-<li><b>Reports and bug reports:</b> what you send from the game is seen by the admin.</li>
-</ul>
+<h2>Controller and contact</h2>
+<p>The controller is the individual developer who makes and runs Caravan Wars (Turkey). For any privacy question or request: <a href="mailto:destek@kervansavaslari.com">destek@kervansavaslari.com</a></p>
 
-<h2>Where it is kept</h2>
+<h2>What is handled and why</h2>
+<table>
+<tr><th>Data</th><th>Why</th><th>Legal basis</th></tr>
+<tr><td><b>Sign-in:</b> when you sign in with Google, Google's Firebase Authentication gives you an account number; your e-mail address, name and profile picture address stay in Firebase.</td><td data-l="Why">To know who you are and bring your progress to every device. The game server only uses your account number and does not store your e-mail.</td><td data-l="Legal basis">Performing the contract (KVKK art. 5/2-c; GDPR art. 6(1)(b))</td></tr>
+<tr><td><b>Game data:</b> your player name, villages and the names you give them, buildings, units, resources, reports, clan, market, banner, gem and Premium data, game settings and language.</td><td data-l="Why">To run the game.</td><td data-l="Legal basis">Performing the contract</td></tr>
+<tr><td><b>Messages and texts:</b> private messages, clan chat and circulars, profile and clan texts.</td><td data-l="Why">So players can write to each other. You and the players a message goes to can see it.</td><td data-l="Legal basis">Performing the contract</td></tr>
+<tr><td><b>Internet address (IP):</b> which account signed in from which address.</td><td data-l="Why">To stop accounts on the same connection from attacking each other or moving resources between them (fair play), and to prevent abuse.</td><td data-l="Legal basis">Legitimate interest (KVKK art. 5/2-f; GDPR art. 6(1)(f))</td></tr>
+<tr><td><b>Notification subscription:</b> if you turn phone notifications on, your browser's push address, your language and the kinds of notifications you chose.</td><td data-l="Why">To send news of attacks, buildings, caravans and messages while the game is closed.</td><td data-l="Legal basis">Your request (performing the contract); you can turn it off at any time.</td></tr>
+<tr><td><b>Reports and bug reports:</b> what you write, the reported content, and the game version and device/browser details added to bug reports.</td><td data-l="Why">To enforce the community rules and fix bugs.</td><td data-l="Legal basis">Legitimate interest</td></tr>
+<tr><td><b>Ad counter:</b> how many rewarded ads you watched today.</td><td data-l="Why">To apply the limit of 5 ads a day.</td><td data-l="Legal basis">Performing the contract</td></tr>
+</table>
+<p>Your game settings and sign-in session are kept in your browser's storage on your device; they are needed for the game to work.</p>
+<p>Your data is not sold. The game does not build advertising profiles of its own.</p>
+
+<h2>Rewarded ads</h2>
+<p>The plain banner chest in the shop opens, if you choose, by watching a short ad. These ads are shown by Google (AdSense). When an ad opens, Google and its partners may use cookies or similar technologies to show and measure it and, if you allowed it, to pick it by your interests. In the European Economic Area, the United Kingdom and Switzerland you are asked for consent first. How Google uses data: <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>. You can turn off personalised ads at <a href="https://myadcenter.google.com" rel="noopener">myadcenter.google.com</a>. Watching ads is entirely optional.</p>
+
+<h2>Purchases</h2>
+<p>There is no real-money sale in the game right now. When sales open, payment is taken by the payment service (for example Google Play); your card details never reach the game. This section will be updated then.</p>
+
+<h2>Where it is kept and transfers abroad</h2>
 <ul>
-<li>Sign-in: Google Firebase Authentication.</li>
-<li>Game server and game data: Cloudflare.</li>
-<li>The game's web page: GitHub Pages.</li>
+<li>Sign-in: Google Firebase Authentication (Google).</li>
+<li>Game server, game data and notification subscriptions: Cloudflare.</li>
+<li>The game's web page: GitHub Pages, served through Cloudflare.</li>
+<li>Phone notifications travel through your device's push service (Apple, Google or Mozilla).</li>
+<li>Ads: Google.</li>
 </ul>
-<p>Your data is not sold, not used for ads and not shared with anyone else.</p>
+<p>The servers of these services may be outside Turkey (in the USA, Europe and elsewhere), so your data is transferred abroad. This happens only for the purposes above, under these providers' safeguards and agreements. Your data is not shared with any other company; it may be shared with the authorities if the law requires it.</p>
+
+<h2>How long it is kept</h2>
+<ul>
+<li>Account and game data: until you delete your account. It is deleted at once when you do.</li>
+<li>Internet address records: 30 days.</li>
+<li>Notification subscription: until you turn notifications off or delete your account.</li>
+<li>Reports and bug reports: until the admin has looked at them and closed them.</li>
+<li>When the world is reset, the old world's records are no longer used and are deleted within 30 days.</li>
+<li>Your sign-in record in Firebase: until you delete your account.</li>
+</ul>
 
 <h2 id="delete">Deleting your account and data</h2>
-<p>In the game open the <b>Account</b> tab, go to <b>Settings</b> and press <b>Delete my account</b> at the bottom. Your account, villages, messages and internet address records are deleted at once. This cannot be undone.</p>
-<p>If you signed in with Facebook, you can also remove Caravan Wars from Facebook under Settings → Apps and Websites.</p>
-<p>If you cannot get into the game, ask a friend in the game to message the admin, or use the "Report a bug" button.</p>
+<p>In the game open the <b>Account</b> tab, tap <b>Delete my account</b> under the Account heading and confirm. If you cannot get into the game, write to <a href="mailto:destek@kervansavaslari.com">destek@kervansavaslari.com</a>. What is deleted and what stays is set out on the <a href="hesap-sil.html#en">Account deletion</a> page.</p>
+
+<h2>Your rights</h2>
+<p>Under article 11 of the KVKK and the GDPR you have the right to know whether your data is processed, to ask for information about it, to learn its purpose and who it is shared with, to have it corrected if it is incomplete or wrong, to have it erased, to have these steps passed on to those it was shared with, to object to a result against you that comes only from automated processing, to receive a copy of your data, to object to processing, and to claim compensation if you are harmed by unlawful processing.</p>
+<p>Send your request from the e-mail of the Google account you play with to <a href="mailto:destek@kervansavaslari.com">destek@kervansavaslari.com</a>; it is answered free of charge within 30 days. If you are not satisfied with the answer, you can complain to the Turkish Personal Data Protection Board or to the data protection authority of the country you live in.</p>
+
+<h2>Security</h2>
+<p>All connections between the game and its server are encrypted (HTTPS and WSS). Only the game server and the admin can reach game data.</p>
 
 <h2>Children</h2>
-<p>The game is not designed for children under 13.</p>
+<p>The game is not designed for or aimed at children under 13. If we learn that someone under 13 has an account, we delete the account and its data.</p>
+
+<h2>Changes</h2>
+<p>If this page changes, the date at the top is updated; important changes are announced in the game.</p>
 </section>
 </main>
 </body>

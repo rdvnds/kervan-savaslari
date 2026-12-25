@@ -26,6 +26,7 @@
     "PROJECT_ID": "kervan-savaslari",
     "OWNERS": "0PqAFEJWXthQ0Li7p6dvs34LOuF3",
     "ORIGINS": "https://rdvnds.github.io,https://kervansavaslari.com,https://www.kervansavaslari.com",
-    "WORLD_NAME": "world1"
+    "WORLD_NAME": "world2",
+    "OLD_WORLDS": "world1"
   }
 }
