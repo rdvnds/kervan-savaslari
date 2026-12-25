@@ -1,5 +1,5 @@
-// Kervan Savaşları game server, built 20261225-224447 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
-globalThis.KV_BUILD = "20261225-224447";
+// Kervan Savaşları game server, built 20261225-235424 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
+globalThis.KV_BUILD = "20261225-235424";
 /* Kervan Savaşları — translations. Add fr, de, es, ru, nl, pt as new objects with the same keys and set on:true in LANGS. */
 (function (root) {
   const LANGS = [
@@ -25,7 +25,7 @@ globalThis.KV_BUILD = "20261225-224447";
     gameName: 'Kervan Savaşları', mapLoading: 'Harita hazırlanıyor…', sideQuests: 'Yan görevler', mainQuests: 'Ana görevler', vhint: 'Kaydır · iki parmakla yakınlaştır',
     'sq.builds': '{n} inşaat tamamla', 'sq.trained': '{n} birlik eğit', 'sq.trades': '{n} ticaret seferi yap', 'sq.profit': 'Ticaretten {n} altın kazan',
     'sq.baseRaids': '{n} haydut kervansarayı yağmala', 'sq.spies': '{n} kez casus gönder', 'sq.cvRaids': '{n} rakip kervana saldır', 'sq.looted': 'Yağmadan {n} kaynak topla',
-    names: 'Adlar', realHistory: 'Gerçek tarihte', 'lg.me': 'Sen', 'lg.ai': 'Haydut', 'lg.city': 'Şehir', 'lg.cv': 'Kervan',
+    names: 'Adlar', realHistory: 'Gerçek tarihte', 'lg.me': 'Sen', 'lg.ai': 'Haydut', 'lg.city': 'Şehir', 'lg.cv': 'Kervan', 'lg.prot': 'Korumada',
     'sea.north': 'Kuzey Denizi', 'sea.mid': 'Orta Deniz', 'sea.south': 'Güney Denizi',
     deals: 'Fırsatlar', dealsHint: 'Şu an en kârlı al-sat yolları. Fiyatlar zamanla değişir.', buyAt: 'Al', sellAt: 'Sat', perUnit: '/adet',
     'g.amber': 'Kehribar', 'g.glass': 'Cam', 'g.fur': 'Kürk',
@@ -149,7 +149,7 @@ globalThis.KV_BUILD = "20261225-224447";
     gameName: 'Caravan Wars', mapLoading: 'Preparing the map…', sideQuests: 'Side quests', mainQuests: 'Main quests', vhint: 'Drag to move · pinch to zoom',
     'sq.builds': 'Complete {n} constructions', 'sq.trained': 'Train {n} units', 'sq.trades': 'Make {n} trade runs', 'sq.profit': 'Earn {n} gold from trade',
     'sq.baseRaids': 'Plunder {n} bandit caravanserais', 'sq.spies': 'Send spies {n} times', 'sq.cvRaids': 'Attack {n} rival caravans', 'sq.looted': 'Loot {n} resources',
-    names: 'Names', realHistory: 'In real history', 'lg.me': 'You', 'lg.ai': 'Bandits', 'lg.city': 'City', 'lg.cv': 'Caravan',
+    names: 'Names', realHistory: 'In real history', 'lg.me': 'You', 'lg.ai': 'Bandits', 'lg.city': 'City', 'lg.cv': 'Caravan', 'lg.prot': 'Shielded',
     'sea.north': 'Northern Sea', 'sea.mid': 'Middle Sea', 'sea.south': 'Southern Sea',
     deals: 'Best deals', dealsHint: 'The most profitable buy-and-sell runs right now. Prices change over time.', buyAt: 'Buy', sellAt: 'Sell', perUnit: '/unit',
     'g.amber': 'Amber', 'g.glass': 'Glass', 'g.fur': 'Fur',
@@ -277,7 +277,7 @@ globalThis.KV_BUILD = "20261225-224447";
     connecting: 'Dünyaya bağlanılıyor…', roTitle: 'Sadece izleyebiliyorsun', roText: 'Oyunu online oynamak için oyunun sahibi seni e-postanla "Düzenleyici" olarak davet etmeli. O zamana kadar tek başına oynarsın.',
     joinTitle: 'Online dünyaya katıl', joinText: 'Arkadaşlarınla aynı haritada oyna: kervanlar, saldırılar, takas ve klanlar.', joinBtn: 'Dünyaya katıl',
     incTitle: '{n} saldırı geliyor!', incTip: 'Kervansarayında asker tut, surunu yükselt ya da kaynaklarını harca ki yağmalanmasın.',
-    protTitle: 'Yeni oyuncu koruması', protText: 'Koruma bitene kadar sana saldırılamaz. Bir oyuncu köyüne saldırırsan ya da casus gönderirsen koruman hemen biter; haydut köylerine ve kervanlara saldırmak korumanı bitirmez.', protAskT: 'Emin misin? Koruma kalkanın kalkacak.', protAskD: 'Bu bir oyuncu köyü. Saldırırsan yeni oyuncu koruman hemen biter (kalan süre: {t}) ve artık sana da saldırılabilir. Haydut köylerine ve kervanlara saldırmak korumanı bitirmez.', protYes: 'Evet, saldır', protNo: 'Hayır', protAskS: 'Bu bir oyuncu köyü. Casus gönderirsen yeni oyuncu koruman hemen biter (kalan süre: {t}) ve artık sana da saldırılabilir. Haydut köylerine ve kervanlara casus göndermek korumanı bitirmez.', protYesS: 'Evet, casus gönder',
+    protTitle: 'Yeni oyuncu koruması', protShort: 'Korumadasın: bitene kadar sana saldırılamaz. Bir oyuncu köyüne saldırırsan biter.', protText: 'Koruma bitene kadar sana saldırılamaz. Bir oyuncu köyüne saldırırsan ya da casus gönderirsen koruman hemen biter; haydut köylerine ve kervanlara saldırmak korumanı bitirmez.', protAskT: 'Emin misin? Koruma kalkanın kalkacak.', protAskD: 'Bu bir oyuncu köyü. Saldırırsan yeni oyuncu koruman hemen biter (kalan süre: {t}) ve artık sana da saldırılabilir. Haydut köylerine ve kervanlara saldırmak korumanı bitirmez.', protYes: 'Evet, saldır', protNo: 'Hayır', protAskS: 'Bu bir oyuncu köyü. Casus gönderirsen yeni oyuncu koruman hemen biter (kalan süre: {t}) ve artık sana da saldırılabilir. Haydut köylerine ve kervanlara casus göndermek korumanı bitirmez.', protYesS: 'Evet, casus gönder',
     'lg.clan': 'Klan', 'lg.pl': 'Oyuncu',
     pMarket: 'Oyuncu pazarı', pMarketJoin: 'Diğer oyuncularla takas yapmak için dünyaya katıl.', pMarketHint: 'Teklifler diğer oyunculardan. Kabul edince mallar katırla yola çıkar; varış süresi uzaklığa bağlı.',
     yourOffer: 'Senin teklifin', acceptOffer: 'Kabul et', noOffers: 'Şu an teklif yok. İlk teklifi sen ver!', myOffers: 'Tekliflerim', deliveries: 'Yoldaki teslimatlar',
@@ -332,7 +332,7 @@ globalThis.KV_BUILD = "20261225-224447";
     connecting: 'Connecting to the world…', roTitle: 'You can only watch', roText: 'To play online, the game owner must invite you by email as an "Editor". Until then you play on your own.',
     joinTitle: 'Join the online world', joinText: 'Play on the same map as your friends: caravans, attacks, trading and clans.', joinBtn: 'Join the world',
     incTitle: '{n} attack(s) incoming!', incTip: 'Keep soldiers at home, raise your wall or spend your resources so they cannot be plundered.',
-    protTitle: 'New-player protection', protText: 'Nobody can attack you until it ends. If you attack or spy on a player\'s village, it ends at once; attacking bandit villages and caravans does not end it.', protAskT: 'Are you sure? Your shield will drop.', protAskD: 'This is a player\'s village. If you attack, your new-player protection ends at once (time left: {t}) and others can attack you too. Attacking bandit villages and caravans does not end it.', protYes: 'Yes, attack', protNo: 'No', protAskS: 'This is a player\'s village. If you send spies, your new-player protection ends at once (time left: {t}) and others can attack you too. Spying on bandit villages and caravans does not end it.', protYesS: 'Yes, send spies',
+    protTitle: 'New-player protection', protShort: 'You are shielded: nobody can attack you until it ends. Attacking a player\'s village ends it.', protText: 'Nobody can attack you until it ends. If you attack or spy on a player\'s village, it ends at once; attacking bandit villages and caravans does not end it.', protAskT: 'Are you sure? Your shield will drop.', protAskD: 'This is a player\'s village. If you attack, your new-player protection ends at once (time left: {t}) and others can attack you too. Attacking bandit villages and caravans does not end it.', protYes: 'Yes, attack', protNo: 'No', protAskS: 'This is a player\'s village. If you send spies, your new-player protection ends at once (time left: {t}) and others can attack you too. Spying on bandit villages and caravans does not end it.', protYesS: 'Yes, send spies',
     'lg.clan': 'Clan', 'lg.pl': 'Player',
     pMarket: 'Player market', pMarketJoin: 'Join the world to trade with other players.', pMarketHint: 'Offers from other players. Once accepted, the goods travel by mule; the time depends on distance.',
     yourOffer: 'Your offer', acceptOffer: 'Accept', noOffers: 'No offers right now. Post the first one!', myOffers: 'My offers', deliveries: 'Deliveries on the road',
@@ -1233,6 +1233,21 @@ globalThis.KV_BUILD = "20261225-224447";
     const key = G.scRandom(s, pickLv(s, c.lv)); G.scAdd(s, key, 1);
     return { ok: true, key };
   };
+  // converting one basic resource into another at the market: 1 to 1 and at once, as much as the storehouse can take
+  G.convert = (s, baseId, from, to, n, now) => {
+    if (now != null) G.advance(s, now);
+    const b = G.base(s, baseId); if (!b || b.owner !== 'me') return { ok: false, err: 'bad' };
+    from = +from; to = +to;
+    if (![0, 1, 2].includes(from) || ![0, 1, 2].includes(to)) return { ok: false, err: 'bad' };
+    if (from === to) return { ok: false, err: 'convSame' };
+    const want = Math.floor(+n || 0); if (!(want > 0)) return { ok: false, err: 'convNone' };
+    const room = Math.floor(G.cap(b) - b.res[to]), have = Math.floor(b.res[from]);
+    if (room <= 0) return { ok: false, err: 'convFull' };
+    const q = Math.min(want, have, room); if (q <= 0) return { ok: false, err: 'convNone' };
+    b.res[from] -= q; b.res[to] += q;
+    return { ok: true, n: q, from, to };
+  };
+  G.convMax = (b, from, to) => (from === to ? 0 : Math.max(0, Math.min(Math.floor(b.res[from]), Math.floor(G.cap(b) - b.res[to]))));
   // a teleport for the Heybe (every player gets one free when they start)
   G.buyTele = (s, now) => {
     if (now != null) G.advance(s, now);
@@ -1266,9 +1281,11 @@ globalThis.KV_BUILD = "20261225-224447";
   //   every player has an own pool per resource. Price follows x·y = const (x resources, y gems); selling pushes the price
   //   of that resource down, buying pushes it up, and the pool drifts back to its rest point (TAU). The rest price is tied
   //   to the player's own hourly production, so the exchange stays meaningful from the first village to the last.
-  G.EX = { PER_HOUR: 4, Y0: 60, TAU: 12 * 3600, FEE: 0.05, MIN_Y: 0.02 };
-  G.exProd = (s, i) => Math.max(480, G.myBases(s).reduce((a, b) => a + G.prod(b)[i] * 3600, 0));
-  G.exX0 = (s, i) => G.exProd(s, i) / G.EX.PER_HOUR * G.EX.Y0;
+  //   All three resources share one rest price (from the average production), and the Sarraf keeps 5% when you sell and 8%
+  //   when you buy: resources sold for gems and the gems spent on another resource bring back about 80%, so the house always wins.
+  G.EX = { PER_HOUR: 4, Y0: 60, TAU: 12 * 3600, FEE: 0.05, FEE_B: 0.08, MIN_Y: 0.02 };
+  G.exProd = s => Math.max(480, G.myBases(s).reduce((a, b) => { const p = G.prod(b); return a + (p[0] + p[1] + p[2]) / 3 * 3600; }, 0));
+  G.exX0 = s => G.exProd(s) / G.EX.PER_HOUR * G.EX.Y0;
   G.exState = (s, now) => {
     const e = s.ex || (s.ex = { x: [1, 1, 1], y: [1, 1, 1], t: now });
     const dt = Math.max(0, now - (e.t || now)), k = Math.exp(-dt / G.EX.TAU);
@@ -1287,7 +1304,7 @@ globalThis.KV_BUILD = "20261225-224447";
       if (y - dy < G.EX.MIN_Y) return { ok: false, err: 'exDry' };
       return { ok: true, res: Math.ceil((kk / (y - dy) - x) * X0), gems, dy };
     }
-    const dy = gems * (1 - F) / Y0;
+    const dy = gems * (1 - G.EX.FEE_B) / Y0;
     return { ok: true, res: Math.floor((x - kk / (y + dy)) * X0), gems, dy };
   };
   // the price of one gem right now (resources given when selling / got when buying)
@@ -1558,7 +1575,7 @@ globalThis.KV_BUILD = "20261225-224447";
     s.moves.push(m);
     s.stats.spies++;
     // spying on another player's village ends the new-player shield too (caravans and bandits do not)
-    if (s.prot && tgt.t === 'base') { const o = G.base(s, tgt.id); if (o && o.uid) s.prot = 0; }
+    if (s.prot && tgt.t === 'base') { const o = G.base(s, tgt.id); if (o && o.uid && !o.bd) s.prot = 0; }   // bandit villages (also those left by players) do not end the shield
     return { ok: true };
   };
 
@@ -1602,7 +1619,7 @@ globalThis.KV_BUILD = "20261225-224447";
     s.moves.push(m);
     march(s, m, tgt.t === 'cv' ? G.cv(s, tgt.id) : G.base(s, tgt.id));
     // only an attack on another player's village ends the new-player shield; bandit villages and caravans do not
-    if (tgt.t === 'base') { const o = G.base(s, tgt.id); if (o && o.uid) { s.prot = 0; bump(s, 'pAtks', 1); } }
+    if (tgt.t === 'base') { const o = G.base(s, tgt.id); if (o && o.uid && !o.bd) { s.prot = 0; bump(s, 'pAtks', 1); } }
     return { ok: true };
   };
 
@@ -1649,7 +1666,7 @@ globalThis.KV_BUILD = "20261225-224447";
       s.moves.push(m);
       march(s, m, obj);
     });
-    if (tgt.t === 'base' && obj && obj.uid) { s.prot = 0; bump(s, 'pAtks', P.n); }
+    if (tgt.t === 'base' && obj && obj.uid && !obj.bd) { s.prot = 0; bump(s, 'pAtks', P.n); }
     return { ok: true, n: P.n };
   };
 
@@ -1740,7 +1757,7 @@ globalThis.KV_BUILD = "20261225-224447";
   G.MORALE = true;
   G.morale = (ap, dp) => (!G.MORALE ? 1 : Math.max(0.3, Math.min(1, 3 * Math.max(0, dp || 0) / Math.max(1, ap || 1) + 0.3)));
   // morale against one of my targets: only against other players' villages (bandits and caravans fight at 100%)
-  G.moraleVs = (s, obj) => (obj && obj.uid && obj.owner === 'pl' ? G.morale(G.points(s), obj.ppts != null ? obj.ppts : obj.pts) : 1);
+  G.moraleVs = (s, obj) => (obj && obj.uid && obj.owner === 'pl' && !obj.bd ? G.morale(G.points(s), obj.ppts != null ? obj.ppts : obj.pts) : 1);
   // the same battle without randomness, for the simulator
   G.simulate = (att, def, wall, isCv, mor, dm, ab, db) => {
     wall = Math.max(0, Math.floor(wall || 0));
@@ -2591,7 +2608,7 @@ globalThis.KV_BUILD = "20261225-224447";
     scPutTo: 'Hangi köye?', scSwap: 'Bu köyde şu an {n} var; yerine takarsan o Heybene döner.', scPutDone: 'Sancak {n} köyüne takıldı.', scTakeDone: 'Sancak Heybene kondu.', scMergeDone: 'Birleşti: {n}',
     scFound: 'Savaş meydanında bir sancak buldun!', 'scWhy.gov': 'Yeni bir Vali yetiştirdin; Divan sana bir sancak verdi.', 'scWhy.ach': 'Başarımların için sancak kazandın:', 'rp.scGov': 'Vali sancağı kazandın', 'rp.scAch': 'Başarım sancağı kazandın',
     bdVil: 'Terk edilmiş köy', bdOwner: 'Haydut köyü', bdHint: 'Bu köyün sahibi oyunu baştan başlattı ve köy haydutlara kaldı. Binaları ve ambarındaki kaynaklar duruyor, içinde asker yok. Yağmalayabilir ya da Vali ile fethedebilirsin.',
-    chestA: 'Sıradan sancak sandığı', chestAD: 'Rastgele bir sancak · seviye 1-2 · kısa bir reklam izleyerek, günde en fazla {n} kez', chestG: 'Değerli sancak sandığı', chestGD: 'Rastgele bir sancak · seviye 3-5', chestGot: 'Sandıktan çıktı: {n}', chestOdds: 'Çıkma ihtimali: {s}', chestPct: '%{n}',
+    chestA: 'Sıradan sancak sandığı', chestAD: 'Rastgele bir sancak · seviye 1-2 · kısa bir reklam izleyerek, günde en fazla {n} kez', chestG: 'Değerli sancak sandığı', chestGD: 'Rastgele bir sancak · seviye 3-5', chestGot: 'Sandıktan çıktı: {n}', chestOdds: 'Çıkma ihtimali: {s}', chestPct: '%{n}', convT: 'Kaynak dönüştür', convD: 'Erzak, malzeme ve altını birbirine 1\'e 1 oranla, anında çevir. En fazla, alacağın kaynağın ambardaki boş yeri kadar çevrilir.', convGet: 'Alıyorum', convRoom: 'Ambarda {r} için boş yer: {n}', convMax: 'En fazla', convBtn: 'Dönüştür', convDone: '{n} {a}, {n} {b} oldu.', 'err.convNone': 'Çevrilecek kaynak yok. Bir miktar yaz.', 'err.convFull': 'Ambarda o kaynağa yer yok.', 'err.convSame': 'İki farklı kaynak seç.',
     'err.scNone': 'Bu sancak Heybende yok.', 'err.scLock': 'Takılan sancak 24 saat dolmadan çıkarılamaz ve değiştirilemez ({t} kaldı).', 'err.scPop': 'Köyünün nüfusu yetersiz olduğu için sancak çıkarılamaz: sancaksız nüfus sınırı {cap}, köyde {used} nüfus var. Önce askerlerini azalt ya da Koğuş\'u yükselt.', scPopW: 'Nüfus yetersiz: sancaksız sınır {cap}, köyde {used} nüfus var. Bu sancak şimdilik çıkarılamaz.', scLockSwap: 'Bu köydeki sancak 24 saat dolmadan değiştirilemez ({t} kaldı).', 'err.scMerge': 'Birleştirmek için aynı türden ve seviyeden 3 sancak gerekir.', 'err.adDay': 'Bugünkü {n} reklam hakkını kullandın. Gece yarısı yenilenir.', adWatch: 'Reklam izle', adLeft: 'Bugün {n}/{m} hakkın var', adNone: 'Şu an gösterilecek reklam yok. Biraz sonra tekrar dene.', adSkip: 'Reklam bitmeden kapatıldı, sandık verilmedi.',
     ovSc: 'Sancak', ovScNone: 'Bu köyde sancak takılı değil', ovScHint: 'Heybe\'den bu köye sancak takabilirsin.', 'scn.prod': 'Bereket Sancağı', 'scn.train': 'Talim Sancağı', 'scn.att': 'Hücum Sancağı', 'scn.def': 'Müdafaa Sancağı', 'scn.pop': 'Yurt Sancağı', 'scn.carry': 'Ganimet Sancağı', 'scn.cvspd': 'Yol Sancağı', 'scn.gov': 'Divan Sancağı', 'scn.axraid': 'Akıncı Sancağı',
     'scs.prod': 'Üretim +%{p}', 'scs.train': 'Eğitim +%{p}', 'scs.att': 'Saldırı +%{p}', 'scs.def': 'Savunma +%{p}', 'scs.pop': 'Nüfus +%{p}', 'scs.carry': 'Ganimet +%{p}', 'scs.cvspd': 'Kervan +%{p}', 'scs.gov': 'Vali −%{p}', 'scs.axraid': 'Baltacı, Akıncı +%{p}',
@@ -2648,7 +2665,7 @@ globalThis.KV_BUILD = "20261225-224447";
     exT: 'Sarraf', exIntro: 'Hammaddeni mücevhere, mücevherini hammaddeye anında çevir.', exSellS: 'Satış:', exBuyS: 'Alış:', exPer: 'Rakamlar 1 mücevherin kaç kaynak ettiğini gösterir.', exOpen: 'Sarrafa git',
     exSell: 'Hammadde sat', exBuy: 'Hammadde al', exNow: 'Şu anki fiyat', exRateSell: '1 mücevher için {n} {r}', exRateBuy: '1 mücevhere {n} {r}', exGemsGet: 'Kaç mücevher almak istiyorsun?', exGemsPay: 'Kaç mücevher harcamak istiyorsun?',
     exEnter: 'Mücevher sayısını yaz.', exGive: 'Vereceğin', exGet: 'Alacağın', exSellBtn: 'Sat', exBuyBtn: 'Satın al', exSold: '{n} {r} sattın, {g} mücevher aldın.', exBought: '{g} mücevherle {n} {r} aldın.',
-    exHow: 'Fiyat değişkendir: bir kaynağı çok satarsan değeri düşer, çok alırsan yükselir; birkaç saat içinde eski haline döner. Fiyat köylerinin üretimine göre ayarlanır. Sarraf her işlemden %5 pay alır.',
+    exHow: 'Fiyat değişkendir: bir kaynağı çok satarsan değeri düşer, çok alırsan yükselir; birkaç saat içinde eski haline döner. Fiyat köylerinin ortalama üretimine göre ayarlanır, üç hammaddenin fiyatı aynıdır. Sarraf satarken %5, alırken %8 pay alır: sattığın hammaddenin mücevheriyle başka bir hammadde alırsan yaklaşık %80\'i geri gelir.',
     'err.exNum': 'En az 1 mücevherlik işlem yap.', 'err.exDry': 'Sarrafın bu kaynak için mücevheri kalmadı, biraz sonra tekrar dene.', 'err.exRes': 'Bu kadar kaynağın yok.', 'err.exSpace': 'Ambarında bu kadar yer yok.',
     dngFx0: 'Satış {s}. Kervandaki casuslar 3 kat güçlü, rakip casuslar yarı güçte sayılır.', dngFx1: 'Satış {s}. Kervandaki casuslar 2 kat güçlü, rakip casuslar %25 zayıf sayılır.',
     dngFx2: 'Satış {s}. Casuslar eşit güçte: kimin casusu çoksa o kazanır.', dngFx3: 'Satış {s}. Kervanın haritada herkese açık: yükü, muhafızları ve gittiği yer casussuz görünür.',
@@ -2757,7 +2774,7 @@ globalThis.KV_BUILD = "20261225-224447";
     scPutTo: 'Which village?', scSwap: 'This village flies {n} now; it goes back to your Saddlebag if you swap.', scPutDone: 'The banner is up in {n}.', scTakeDone: 'The banner went into your Saddlebag.', scMergeDone: 'Combined: {n}',
     scFound: 'You found a banner on the battlefield!', 'scWhy.gov': 'You trained a new Governor; the Divan gave you a banner.', 'scWhy.ach': 'Banners won for your achievements:', 'rp.scGov': 'Governor banner won', 'rp.scAch': 'Achievement banner won',
     bdVil: 'Abandoned village', bdOwner: 'Bandit village', bdHint: 'The owner of this village started again and left it to the bandits. Its buildings and stored resources are still there, with no troops inside. You can plunder it or take it with a Governor.',
-    chestA: 'Plain banner chest', chestAD: 'A random banner · level 1-2 · by watching a short ad, up to {n} times a day', chestG: 'Fine banner chest', chestGD: 'A random banner · level 3-5', chestGot: 'From the chest: {n}', chestOdds: 'Chances: {s}', chestPct: '{n}%',
+    chestA: 'Plain banner chest', chestAD: 'A random banner · level 1-2 · by watching a short ad, up to {n} times a day', chestG: 'Fine banner chest', chestGD: 'A random banner · level 3-5', chestGot: 'From the chest: {n}', chestOdds: 'Chances: {s}', chestPct: '{n}%', convT: 'Convert resources', convD: 'Turn provisions, materials and gold into each other, 1 for 1, at once. You can convert up to the free room in the storehouse for the resource you get.', convGet: 'I get', convRoom: 'Free room in the storehouse for {r}: {n}', convMax: 'Max', convBtn: 'Convert', convDone: '{n} {a} became {n} {b}.', 'err.convNone': 'Nothing to convert. Type an amount.', 'err.convFull': 'No room in the storehouse for that resource.', 'err.convSame': 'Pick two different resources.',
     'err.scNone': 'That banner is not in your Saddlebag.', 'err.scLock': 'A banner put up cannot come down or be swapped before 24 hours ({t} left).', 'err.scPop': 'Your village does not have enough population room, so the banner cannot come down: the limit without it is {cap} and the village has {used}. Cut your troops or upgrade the Lodgings first.', scPopW: 'Not enough population room: the limit without it is {cap}, the village has {used}. This banner cannot come down for now.', scLockSwap: 'The banner in this village cannot be swapped before 24 hours ({t} left).', 'err.scMerge': 'Combining needs 3 banners of the same kind and level.', 'err.adDay': 'You have used today\'s {n} ads. They come back at midnight.', adWatch: 'Watch ad', adLeft: '{n}/{m} left today', adNone: 'No ad to show right now. Try again shortly.', adSkip: 'The ad was closed before the end; no chest this time.',
     ovSc: 'Banner', ovScNone: 'No banner in this village', ovScHint: 'You can put up a banner here from the Saddlebag.', 'scn.prod': 'Banner of Plenty', 'scn.train': 'Banner of Drill', 'scn.att': 'Banner of Assault', 'scn.def': 'Banner of Defence', 'scn.pop': 'Banner of Hearth', 'scn.carry': 'Banner of Plunder', 'scn.cvspd': 'Banner of the Road', 'scn.gov': 'Banner of the Divan', 'scn.axraid': 'Raider Banner',
     'scs.prod': 'Production +{p}%', 'scs.train': 'Training +{p}%', 'scs.att': 'Attack +{p}%', 'scs.def': 'Defence +{p}%', 'scs.pop': 'Population +{p}%', 'scs.carry': 'Loot +{p}%', 'scs.cvspd': 'Caravans +{p}%', 'scs.gov': 'Governor −{p}%', 'scs.axraid': 'Axe, Raider +{p}%',
@@ -2814,7 +2831,7 @@ globalThis.KV_BUILD = "20261225-224447";
     exT: 'Money Changer', exIntro: 'Turn your resources into gems, or gems into resources, at once.', exSellS: 'Sell:', exBuyS: 'Buy:', exPer: 'The numbers show how many resources 1 gem is worth.', exOpen: 'Visit the money changer',
     exSell: 'Sell resources', exBuy: 'Buy resources', exNow: 'Current price', exRateSell: '{n} {r} for 1 gem', exRateBuy: '1 gem buys {n} {r}', exGemsGet: 'How many gems do you want?', exGemsPay: 'How many gems do you want to spend?',
     exEnter: 'Type a number of gems.', exGive: 'You give', exGet: 'You get', exSellBtn: 'Sell', exBuyBtn: 'Buy', exSold: 'You sold {n} {r} for {g} gems.', exBought: 'You bought {n} {r} with {g} gems.',
-    exHow: 'Prices move: sell a lot of one resource and it gets cheaper, buy a lot and it gets dearer; it returns to normal within a few hours. Prices follow your villages\' production. The money changer keeps 5% of every trade.',
+    exHow: 'Prices move: sell a lot of one resource and it gets cheaper, buy a lot and it gets dearer; it returns to normal within a few hours. Prices follow your villages\' average production, the same for all three resources. The money changer keeps 5% when you sell and 8% when you buy: gems from one resource spent on another bring back about 80%.',
     'err.exNum': 'Trade at least 1 gem.', 'err.exDry': 'The money changer has no gems left for this resource; try again later.', 'err.exRes': 'You do not have that many resources.', 'err.exSpace': 'Your storehouse does not have that much room.',
     dngFx0: 'Sales {s}. Spies with the caravan count 3 times, enemy spies only half.', dngFx1: 'Sales {s}. Spies with the caravan count twice, enemy spies 25% weaker.',
     dngFx2: 'Sales {s}. Spies are equal: whoever sends more wins.', dngFx3: 'Sales {s}. Your caravan is open to everyone on the map: cargo, guards and destination show without spying.',
@@ -2963,7 +2980,9 @@ globalThis.KV_BUILD = "20261225-224447";
         if (!ok(p)) continue;
         let dmin = Infinity; for (const t of taken) dmin = Math.min(dmin, G.dist(p, t));
         if (dmin < MIN || dmin > MAX) continue;
-        const sc = Math.hypot(p[0] - cx, p[1] - cy) * 0.6 + Math.min(near(p), 4) * 3 + rnd() * 8;
+        // fill in around the middle of the settled world (a compact group that grows evenly in every direction),
+        // a few fields from everyone; a little weight for bandit forts nearby and some chance so it is not a grid
+        const sc = -Math.hypot(p[0] - cx, p[1] - cy) + Math.min(near(p), 4) * 1.5 + rnd() * 4;
         if (!best || sc > best.sc) best = { p, sc };
       }
       if (best) return best.p;
@@ -4030,7 +4049,8 @@ const GCMD = {
   sendShip: ['bid', 'bid', 'res', 'now'],
   claimQuest: ['bid'],
   claimSide: ['any', 'bid'],
-  scPut: ['bid', 'word', 'now'], scTake: ['bid', 'now'], scMerge: ['word', 'now'], buyChest: ['word', 'bid', 'now'], buyTele: ['now']
+  scPut: ['bid', 'word', 'now'], scTake: ['bid', 'now'], scMerge: ['word', 'now'], buyChest: ['word', 'bid', 'now'], buyTele: ['now'],
+  convert: ['bid', 'int', 'int', 'int', 'now']
 };
 // online actions (clans, mail, market...): the same code the phone used to run, now run here for the player
 const KCMD = {
