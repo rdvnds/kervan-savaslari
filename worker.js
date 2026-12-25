@@ -1,5 +1,5 @@
-// Kervan Savaşları game server, built 20261225-201148 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
-globalThis.KV_BUILD = "20261225-201148";
+// Kervan Savaşları game server, built 20261225-205735 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
+globalThis.KV_BUILD = "20261225-205735";
 /* Kervan Savaşları — translations. Add fr, de, es, ru, nl, pt as new objects with the same keys and set on:true in LANGS. */
 (function (root) {
   const LANGS = [
@@ -4639,6 +4639,7 @@ class World {
     S.seenT = T;
     this.syncFor(uid);
     this.asUser(uid, () => G.advance(S, T));
+    this.ensureSide(S);
     this.flushOutbox(uid, S);
     this.dirty.add(uid);
     this.finish(uid);
@@ -4681,7 +4682,7 @@ class World {
       else if (fn === 'A.ipok') res = this.adminIpOk(uid, args[0], args[1], !!args[2]);
       else if (fn === 'A.del') res = await this.adminDelete(uid, args[0]);
       else throw { bad: true };
-      if (this.ps[uid]) this.flushOutbox(uid, this.ps[uid]);
+      if (this.ps[uid]) { this.ensureSide(this.ps[uid]); this.flushOutbox(uid, this.ps[uid]); }
     } catch (e) {
       res = { ok: false, err: e && e.err ? e.err : e && e.bad ? 'bad' : 'server' };
       if (!(e && (e.err || e.bad)) && globalThis.console) console.log('cmd error', fn, e && e.stack ? e.stack : e);
@@ -4953,6 +4954,13 @@ class World {
     this.dirty.delete(uid);
     this.refreshPub(uid, null);
     return { ok: true };
+  }
+  // side quests live in the player's state on the server (a phone only shows them); a player who has none yet
+  // (new, just started again, or from before this fix) gets the first three counted from the start of the game
+  ensureSide(S) {
+    if (!S || S.bandit || S.side) return;
+    G.sideQuests(S);
+    for (const q of S.side) q.base = 0;
   }
   // the admin deletes a player who asked for it by e-mail (the same as the player's own "Delete my account")
   async adminDelete(uid, who) {
