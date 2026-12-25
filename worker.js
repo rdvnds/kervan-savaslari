@@ -1,5 +1,5 @@
-// Kervan Savaşları game server, built 20261225-235424 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
-globalThis.KV_BUILD = "20261225-235424";
+// Kervan Savaşları game server, built 20261226-005147 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
+globalThis.KV_BUILD = "20261226-005147";
 /* Kervan Savaşları — translations. Add fr, de, es, ru, nl, pt as new objects with the same keys and set on:true in LANGS. */
 (function (root) {
   const LANGS = [
@@ -277,6 +277,7 @@ globalThis.KV_BUILD = "20261225-235424";
     connecting: 'Dünyaya bağlanılıyor…', roTitle: 'Sadece izleyebiliyorsun', roText: 'Oyunu online oynamak için oyunun sahibi seni e-postanla "Düzenleyici" olarak davet etmeli. O zamana kadar tek başına oynarsın.',
     joinTitle: 'Online dünyaya katıl', joinText: 'Arkadaşlarınla aynı haritada oyna: kervanlar, saldırılar, takas ve klanlar.', joinBtn: 'Dünyaya katıl',
     incTitle: '{n} saldırı geliyor!', incTip: 'Kervansarayında asker tut, surunu yükselt ya da kaynaklarını harca ki yağmalanmasın.',
+    vmvCvT: 'Kervan hareketleri', vmvArT: 'Asker hareketleri', vmvGo: 'Gidenler', vmvBack: 'Dönenler', vmvInc: 'Köyüne gelen saldırılar', vmvIncC: 'Kervanlarına gelen saldırılar', vmvCvNone: 'Yolda kervanın yok.', vmvArNone: 'Yolda askerin yok.',
     protTitle: 'Yeni oyuncu koruması', protShort: 'Korumadasın: bitene kadar sana saldırılamaz. Bir oyuncu köyüne saldırırsan biter.', protText: 'Koruma bitene kadar sana saldırılamaz. Bir oyuncu köyüne saldırırsan ya da casus gönderirsen koruman hemen biter; haydut köylerine ve kervanlara saldırmak korumanı bitirmez.', protAskT: 'Emin misin? Koruma kalkanın kalkacak.', protAskD: 'Bu bir oyuncu köyü. Saldırırsan yeni oyuncu koruman hemen biter (kalan süre: {t}) ve artık sana da saldırılabilir. Haydut köylerine ve kervanlara saldırmak korumanı bitirmez.', protYes: 'Evet, saldır', protNo: 'Hayır', protAskS: 'Bu bir oyuncu köyü. Casus gönderirsen yeni oyuncu koruman hemen biter (kalan süre: {t}) ve artık sana da saldırılabilir. Haydut köylerine ve kervanlara casus göndermek korumanı bitirmez.', protYesS: 'Evet, casus gönder',
     'lg.clan': 'Klan', 'lg.pl': 'Oyuncu',
     pMarket: 'Oyuncu pazarı', pMarketJoin: 'Diğer oyuncularla takas yapmak için dünyaya katıl.', pMarketHint: 'Teklifler diğer oyunculardan. Kabul edince mallar katırla yola çıkar; varış süresi uzaklığa bağlı.',
@@ -332,6 +333,7 @@ globalThis.KV_BUILD = "20261225-235424";
     connecting: 'Connecting to the world…', roTitle: 'You can only watch', roText: 'To play online, the game owner must invite you by email as an "Editor". Until then you play on your own.',
     joinTitle: 'Join the online world', joinText: 'Play on the same map as your friends: caravans, attacks, trading and clans.', joinBtn: 'Join the world',
     incTitle: '{n} attack(s) incoming!', incTip: 'Keep soldiers at home, raise your wall or spend your resources so they cannot be plundered.',
+    vmvCvT: 'Caravan movements', vmvArT: 'Troop movements', vmvGo: 'On the way', vmvBack: 'Returning', vmvInc: 'Attacks coming at your village', vmvIncC: 'Attacks coming at your caravans', vmvCvNone: 'No caravans on the road.', vmvArNone: 'No troops on the road.',
     protTitle: 'New-player protection', protShort: 'You are shielded: nobody can attack you until it ends. Attacking a player\'s village ends it.', protText: 'Nobody can attack you until it ends. If you attack or spy on a player\'s village, it ends at once; attacking bandit villages and caravans does not end it.', protAskT: 'Are you sure? Your shield will drop.', protAskD: 'This is a player\'s village. If you attack, your new-player protection ends at once (time left: {t}) and others can attack you too. Attacking bandit villages and caravans does not end it.', protYes: 'Yes, attack', protNo: 'No', protAskS: 'This is a player\'s village. If you send spies, your new-player protection ends at once (time left: {t}) and others can attack you too. Spying on bandit villages and caravans does not end it.', protYesS: 'Yes, send spies',
     'lg.clan': 'Clan', 'lg.pl': 'Player',
     pMarket: 'Player market', pMarketJoin: 'Join the world to trade with other players.', pMarketHint: 'Offers from other players. Once accepted, the goods travel by mule; the time depends on distance.',
@@ -4255,8 +4257,39 @@ class World {
     G.hooks.canHit = uid => K.canHit(uid) || (this.sameIp(K.uid, uid) ? 'sameip' : null);
     G.hooks.canSup = uid => K.rel(uid) === 'clan' && !this.sameIp(K.uid, uid);
     G.hooks.myClan = () => K.myClan();
+    if (!kv.protfix1) { this.fixProt(nowS()); sql.exec('INSERT OR REPLACE INTO kv (k, v) VALUES (?, ?)', 'protfix1', '1'); }
     for (const uid in this.ps) this.refreshPub(uid, this.ps[uid], true);
     this.loaded = true;
+  }
+  // one-time repair: before the fix, an attack or spy on a village left by a player (a bandit village now) ended the
+  // new-player shield. Everyone whose shield ended only that way gets it back until its normal end (3 days from the start).
+  // Whoever attacked or spied on a real player's village keeps it ended: seen in their own reports and marches, and in
+  // the defenders' reports, by name.
+  fixProt(T) {
+    const PROT = num(K.PROT, 3 * 86400);
+    const isPl = u => !!u && !/^hd/.test(u) && !(this.ps[u] && this.ps[u].bandit);
+    const uidOf = id => { const m = /^r~([^~]+)~/.exec(String(id || '')); return m ? m[1] : null; };
+    const plTgt = t => !!t && t.t === 'base' && isPl(uidOf(t.id));
+    const byName = {};
+    for (const u in this.ps) { const S = this.ps[u]; if (S && !S.bandit && S.pname) byName[String(S.pname).toLowerCase()] = u; }
+    const hit = new Set();
+    for (const u in this.ps) {
+      const S = this.ps[u]; if (!S || S.bandit) continue;
+      for (const r of Array.isArray(S.reports) ? S.reports : []) {
+        if (!r) continue;
+        if ((r.type === 'atk' || r.type === 'spy') && plTgt(r.tgt)) hit.add(u);
+        if ((r.type === 'pdef' || r.type === 'pspy') && r.from && byName[String(r.from).toLowerCase()]) hit.add(byName[String(r.from).toLowerCase()]);
+      }
+      for (const m of Array.isArray(S.moves) ? S.moves : []) if (m && (m.kind === 'atk' || m.kind === 'spy') && plTgt(m.tgt)) hit.add(u);
+    }
+    const back = [];
+    for (const u in this.ps) {
+      const S = this.ps[u];
+      if (!S || S.bandit || !S.pname || num(S.prot, 0) > 0 || hit.has(u)) continue;
+      const end = num(S.start, 0) + PROT;
+      if (end > T + 60) { S.prot = end; this.saveState(u); back.push(u); }
+    }
+    return back;
   }
 
   // the checks the old database rules did and the online code relied on

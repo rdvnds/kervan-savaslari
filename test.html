@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261225-235424">
+<meta name="kv-build" content="20261226-005147">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -717,10 +717,18 @@ button.rc{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;-we
 .bldr .i{width:16px;height:16px;color:#7fe0a0}.bldr.busy .i{color:#ffb547}
 .bldr span{font-weight:700;opacity:.85;font-variant-numeric:tabular-nums}
 .bldr.prem{box-shadow:0 0 0 2px #d39cf0,0 2px 8px rgba(0,0,0,.3)}
-.loyc{position:absolute;right:8px;top:8px;z-index:2;display:flex;align-items:center;gap:5px;padding:5px 10px 5px 7px;border-radius:99px;background:rgba(18,24,52,.82);color:#f6f1e6;font:700 12.5px/1 "Nunito",sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);pointer-events:none}
-.protchip{position:absolute;right:8px;top:44px;z-index:2;display:flex;align-items:center;gap:4px;padding:4px 9px 4px 6px;border-radius:99px;border:1px solid rgba(150,210,255,.8);background:linear-gradient(rgba(20,40,70,.9),rgba(12,24,44,.9));color:#d8eeff;font:700 12px/1 "Nunito",sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer}
+.loyc{position:absolute;right:8px;top:8px;z-index:2;display:flex;align-items:center;gap:4px;padding:3px 8px 3px 5px;border-radius:99px;background:rgba(18,24,52,.82);color:#f6f1e6;font:700 11px/1 "Nunito",sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);pointer-events:none}
+.protchip{position:absolute;right:8px;top:34px;z-index:2;display:flex;align-items:center;gap:4px;padding:4px 9px 4px 6px;border-radius:99px;border:1px solid rgba(150,210,255,.8);background:linear-gradient(rgba(20,40,70,.9),rgba(12,24,44,.9));color:#d8eeff;font:700 12px/1 "Nunito",sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer}
 .protchip .i{width:14px;height:14px;color:#7cc4ff}
-.loyc .i{width:15px;height:15px;color:#7fe0a0}.loyc b{font-weight:800}.loyc.low .i{color:#ff8a6a}.loyc.low b{color:#ffb39e}
+.vmv{position:absolute;left:8px;top:44px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.vmvb{display:flex;align-items:center;gap:4px;min-width:46px;padding:4px 9px 4px 6px;border-radius:99px;border:1px solid var(--gold);background:linear-gradient(rgba(40,24,12,.9),rgba(26,15,7,.9));color:#f4e2b8;font:800 12px/1 "Nunito",sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer}
+.vmvb .i{width:15px;height:15px;color:#e9c46a}
+.vmvb b{font-weight:800;font-variant-numeric:tabular-nums}
+.vmvb.inc{border-color:#ff6b55;box-shadow:0 0 0 2px rgba(255,90,70,.45),0 2px 8px rgba(0,0,0,.3)}
+.vmvb.inc .i:last-child{width:13px;height:13px;color:#ff8a6a}
+#qcard .row>.btn{min-height:24px;padding:0 7px;font-size:11px;gap:3px;border-radius:8px;box-shadow:0 2px 0 rgba(60,20,90,.5)}
+#qcard .row>.btn .i{width:12px;height:12px}
+.loyc .i{width:12px;height:12px;color:#7fe0a0}.loyc b{font-weight:800}.loyc.low .i{color:#ff8a6a}.loyc.low b{color:#ffb39e}
 .bstat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
 .bstat>div{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}
 .bstat span{font-size:12.5px;color:var(--mut)}.bstat b{font-size:17px}.bstat b.busy{color:#d9822b}.bstat b.idle{color:#1a9a5a}.bstat small{font-size:12px;color:var(--mut)}
@@ -1753,6 +1761,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     connecting: 'Dünyaya bağlanılıyor…', roTitle: 'Sadece izleyebiliyorsun', roText: 'Oyunu online oynamak için oyunun sahibi seni e-postanla "Düzenleyici" olarak davet etmeli. O zamana kadar tek başına oynarsın.',
     joinTitle: 'Online dünyaya katıl', joinText: 'Arkadaşlarınla aynı haritada oyna: kervanlar, saldırılar, takas ve klanlar.', joinBtn: 'Dünyaya katıl',
     incTitle: '{n} saldırı geliyor!', incTip: 'Kervansarayında asker tut, surunu yükselt ya da kaynaklarını harca ki yağmalanmasın.',
+    vmvCvT: 'Kervan hareketleri', vmvArT: 'Asker hareketleri', vmvGo: 'Gidenler', vmvBack: 'Dönenler', vmvInc: 'Köyüne gelen saldırılar', vmvIncC: 'Kervanlarına gelen saldırılar', vmvCvNone: 'Yolda kervanın yok.', vmvArNone: 'Yolda askerin yok.',
     protTitle: 'Yeni oyuncu koruması', protShort: 'Korumadasın: bitene kadar sana saldırılamaz. Bir oyuncu köyüne saldırırsan biter.', protText: 'Koruma bitene kadar sana saldırılamaz. Bir oyuncu köyüne saldırırsan ya da casus gönderirsen koruman hemen biter; haydut köylerine ve kervanlara saldırmak korumanı bitirmez.', protAskT: 'Emin misin? Koruma kalkanın kalkacak.', protAskD: 'Bu bir oyuncu köyü. Saldırırsan yeni oyuncu koruman hemen biter (kalan süre: {t}) ve artık sana da saldırılabilir. Haydut köylerine ve kervanlara saldırmak korumanı bitirmez.', protYes: 'Evet, saldır', protNo: 'Hayır', protAskS: 'Bu bir oyuncu köyü. Casus gönderirsen yeni oyuncu koruman hemen biter (kalan süre: {t}) ve artık sana da saldırılabilir. Haydut köylerine ve kervanlara casus göndermek korumanı bitirmez.', protYesS: 'Evet, casus gönder',
     'lg.clan': 'Klan', 'lg.pl': 'Oyuncu',
     pMarket: 'Oyuncu pazarı', pMarketJoin: 'Diğer oyuncularla takas yapmak için dünyaya katıl.', pMarketHint: 'Teklifler diğer oyunculardan. Kabul edince mallar katırla yola çıkar; varış süresi uzaklığa bağlı.',
@@ -1808,6 +1817,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     connecting: 'Connecting to the world…', roTitle: 'You can only watch', roText: 'To play online, the game owner must invite you by email as an "Editor". Until then you play on your own.',
     joinTitle: 'Join the online world', joinText: 'Play on the same map as your friends: caravans, attacks, trading and clans.', joinBtn: 'Join the world',
     incTitle: '{n} attack(s) incoming!', incTip: 'Keep soldiers at home, raise your wall or spend your resources so they cannot be plundered.',
+    vmvCvT: 'Caravan movements', vmvArT: 'Troop movements', vmvGo: 'On the way', vmvBack: 'Returning', vmvInc: 'Attacks coming at your village', vmvIncC: 'Attacks coming at your caravans', vmvCvNone: 'No caravans on the road.', vmvArNone: 'No troops on the road.',
     protTitle: 'New-player protection', protShort: 'You are shielded: nobody can attack you until it ends. Attacking a player\'s village ends it.', protText: 'Nobody can attack you until it ends. If you attack or spy on a player\'s village, it ends at once; attacking bandit villages and caravans does not end it.', protAskT: 'Are you sure? Your shield will drop.', protAskD: 'This is a player\'s village. If you attack, your new-player protection ends at once (time left: {t}) and others can attack you too. Attacking bandit villages and caravans does not end it.', protYes: 'Yes, attack', protNo: 'No', protAskS: 'This is a player\'s village. If you send spies, your new-player protection ends at once (time left: {t}) and others can attack you too. Spying on bandit villages and caravans does not end it.', protYesS: 'Yes, send spies',
     'lg.clan': 'Clan', 'lg.pl': 'Player',
     pMarket: 'Player market', pMarketJoin: 'Join the world to trade with other players.', pMarketHint: 'Offers from other players. Once accepted, the goods travel by mule; the time depends on distance.',
@@ -4463,7 +4473,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         '**Atölye** ayrıca koçbaşı ve mancınık yapar.',
         '**Sur**: savunmaya her seviyede %5 ekler. Koçbaşıyla yıkılır.',
         '**Casus Loncası**: casus eğitir. **Divanhane**: Vali eğitir.'],
-      'İnşaat sırası 2 binadır (Premium ile 10). Aynı binanın seviyelerini arka arkaya sıraya ekleyebilirsin: Ambar 11 inşaattayken Ambar 12\'yi de eklersin; her seviye bir öncekinin bitiminde başlar ve sırada bir yer tutar. 3 dakikanın altında kalan inşaat ücretsiz bitirilir. **Puanın sadece bina seviyelerinden** gelir.'
+      'İnşaat sırası 2 binadır (Premium ile 10). Aynı binanın seviyelerini arka arkaya sıraya ekleyebilirsin: Ambar 11 inşaattayken Ambar 12\'yi de eklersin; her seviye bir öncekinin bitiminde başlar ve sırada bir yer tutar. 3 dakikanın altında kalan inşaat ücretsiz bitirilir. **Puanın sadece bina seviyelerinden** gelir.',
+      'Köy resminin sol üstünde iki küçük düğme var: **deve** düğmesi yoldaki kervanlarını, **kılıç** düğmesi yoldaki askerlerini gösterir. Üstündeki sayı yolda kaç tane olduğunu söyler. Dokununca küçük bir pencere açılır: gidenler ve dönenler ayrı yazar, her birinin varış zamanı ve kalan süresi görünür. Köyüne ya da kervanlarına bir saldırı geliyorsa düğme kırmızı olur ve saldırı pencerenin en üstünde yazar. Gelen saldırı ayrıca ekranın en üstündeki koyu kırmızı şeritte yazar; şeride dokununca bütün gelen saldırıların listesi açılır.'
     ] },
     { ic: 'atk', t: 'Birimler ve savaş', s: 'Saldırı, savunma, kayıplar', b: [
       'Her birimin bir saldırı gücü ve üç savunma değeri vardır: piyadeye, atlıya ve okçuya karşı. Savunanlar saldıran ordunun tipine göre savunur.',
@@ -4701,7 +4712,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'The **Workshop** also builds rams and catapults.',
         '**Walls**: +5% defence per level. Rams knock them down.',
         '**Spy Guild**: trains spies. **Council Hall**: trains Governors.'],
-      'The build queue holds 2 buildings (10 with Premium). You can queue several levels of the same building: while Storehouse 11 is being built you can add Storehouse 12; each level starts when the one before ends and takes one place in the queue. Building with under 3 minutes left can be finished for free. **Your points come only from building levels.**'
+      'The build queue holds 2 buildings (10 with Premium). You can queue several levels of the same building: while Storehouse 11 is being built you can add Storehouse 12; each level starts when the one before ends and takes one place in the queue. Building with under 3 minutes left can be finished for free. **Your points come only from building levels.**',
+      'At the top left of the village picture there are two small buttons: the **camel** shows your caravans on the road, the **swords** your troops on the road. The number on each says how many are out. Tap one for a small window: outgoing and returning ones are listed apart, each with its arrival time and the time left. If an attack is coming at your village or your caravans, the button turns red and the attack is listed at the top. An incoming attack also shows in the dark red bar at the top of the screen; tap it for the list of all incoming attacks.'
     ] },
     { ic: 'atk', t: 'Units and combat', s: 'Attack, defence, losses', b: [
       'Every unit has an attack value and three defence values: against infantry, cavalry and archers. Defenders defend according to the attacking army\'s type.',
@@ -9105,6 +9117,23 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     const btn = r.why === 'max' || r.why === 'req' || r.why === 'busy' ? '' : `<button class="btn${r.ok ? ' pri' : ''}" data-act="up" data-k="${k}" ${r.ok ? '' : 'aria-disabled="true"'}>${ico('up')}${l === 0 && r.lvl === 1 ? t('build') : r.lvl}</button>`;
     return `<div class="br"><button class="bi" data-act="b" data-k="${k}">${bdg(k, B.cat)}<span><b>${esc(bn(k))}</b><small>${l ? t('lvl', { n: l }) : t('notBuilt')}</small></span></button><div class="bc">${st}</div>${btn}</div>`;
   }
+  // the village's marches, split for the two buttons on the left of the village picture: caravans (trade and
+  // resource shipments) and troops (attacks, spies, support), with what is coming at the village or its caravans
+  function vmvOf(b) {
+    const T = now(), inc = pIncoming().filter(x => x.t1 > T);
+    const isCv = m => m.kind === 'trade' || m.action === 'ship';
+    const mine = S.moves.filter(m => m.home === b.id && m.kind !== 'raid');
+    return {
+      cv: mine.filter(isCv), ar: mine.filter(m => !isCv(m)),
+      raids: S.moves.filter(m => m.kind === 'raid' && m.tgt && m.tgt.id === b.id),
+      incB: inc.filter(x => x.tb != null && x.tb === b.id),
+      incC: inc.filter(x => x.tb == null && (S.moves.find(y => y.id === x.tc) || {}).home === b.id)
+    };
+  }
+  function vmvBtns(b) {
+    const d = vmvOf(b), nC = d.cv.length, nA = d.ar.length, iC = d.incC.length, iA = d.incB.length + d.raids.length;
+    return `<div class="vmv"><button class="vmvb${iC ? ' inc' : ''}" data-act="vmv" data-k="cv" aria-label="${esc(t('vmvCvT') + ': ' + nC)}">${ico('camel')}<b>${nC}</b>${iC ? ico('warn') : ''}</button><button class="vmvb${iA ? ' inc' : ''}" data-act="vmv" data-k="ar" aria-label="${esc(t('vmvArT') + ': ' + nA)}">${ico('atk')}<b>${nA}</b>${iA ? ico('warn') : ''}</button></div>`;
+  }
   function builderPill(b) {
     const busy = b.bq.length > 0, m = G.qMax(S);
     return `<button class="bldr${busy ? ' busy' : ''}${G.isPrem(S) ? ' prem' : ''}" data-act="prem" aria-label="${esc(t('bldrHint', { s: t(busy ? 'bBusy' : 'bIdle'), n: b.bq.length, m }))}">${ico('hammer')}<b>${b.bq.length}/${m}</b>${busy ? `<span class="cd" data-end="${b.bq[0].end}"></span>` : `<span>${t('bIdle')}</span>`}</button>`;
@@ -9112,7 +9141,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   function vHome() {
     const b = cur();
     const loy = Math.floor(b.loy == null ? 100 : b.loy);
-    return `${onlineCard()}<section class="vfix" id="vview">${sceneSVG(b)}${builderPill(b)}<span class="loyc${loy < 100 ? ' low' : ''}" title="${esc(t('loyHint'))}">${ico('flag')}${t('loyalty')} <b>${loy}</b></span>${(S.prot || 0) > now() ? `<button class="protchip" data-act="protinfo" aria-label="${esc(t('protTitle'))}">${ico('def')}<span data-end="${S.prot}"></span></button>` : ''}${b.sc ? `<button class="scchip" data-act="heybe" aria-label="${esc(scName(scKeyOf(b.sc)) + ' · ' + scLvTxt(scKeyOf(b.sc)))}">${scImg(scKeyOf(b.sc), 'sci xs')}<span>${esc(t('scs.' + b.sc.k, { p: Math.round(G.scPct(b.sc.k, b.sc.l) * 100) }))}</span></button>` : ''}</section>${queueCard(b)}
+    return `${onlineCard()}<section class="vfix" id="vview">${sceneSVG(b)}${builderPill(b)}${vmvBtns(b)}<span class="loyc${loy < 100 ? ' low' : ''}" title="${esc(t('loyHint'))}">${ico('flag')}${t('loyalty')} <b>${loy}</b></span>${(S.prot || 0) > now() ? `<button class="protchip" data-act="protinfo" aria-label="${esc(t('protTitle'))}">${ico('def')}<span data-end="${S.prot}"></span></button>` : ''}${b.sc ? `<button class="scchip" data-act="heybe" aria-label="${esc(scName(scKeyOf(b.sc)) + ' · ' + scLvTxt(scKeyOf(b.sc)))}">${scImg(scKeyOf(b.sc), 'sci xs')}<span>${esc(t('scs.' + b.sc.k, { p: Math.round(G.scPct(b.sc.k, b.sc.l) * 100) }))}</span></button>` : ''}</section>${queueCard(b)}
       <section class="card"><h3>${t('buildings')}</h3><div class="blist">${D.BORDER.map(k => bRow(b, k)).join('')}</div></section>${prodCard(b)}
       <p class="foot">${t('foot')}</p>`;
   }
@@ -9123,10 +9152,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (K.st === 'wait') return `<section class="card oc"><p class="mut sm">${ico('globe')} ${t('connecting')}</p></section>`;
     if (K.st === 'ro') return `<section class="card oc warnc"><h3>${ico('globe')}${t('roTitle')}</h3><p class="sm">${t('roText')}</p></section>`;
     if (!S.pname) return K.ready() ? `<section class="card oc hero"><h3>${ico('globe')}${t('joinTitle')}</h3><p class="sm">${t('joinText')}</p><button class="btn pri wide" data-act="pname">${ico('flag')}${t('joinBtn')}</button></section>` : '';
-    const inc = pIncoming().filter(x => x.t1 > T);
-    let h = '';
-    if (inc.length) h += `<section class="card oc dangerc"><h3>${ico('warn')}${t('incTitle', { n: inc.length })}</h3><div class="list">${inc.slice(0, 5).map(incRow).join('')}</div>${inc.length > 5 ? `<button class="btn wide" data-act="alert">${ico('list')}${t('incAll', { n: inc.length })}</button>` : ''}<p class="mut sm">${t('incTip')}</p></section>`;
-    return h;
+    // an incoming attack shows only in the dark red bar at the top (tap it for the list) and on the red swords button of the village picture
+    return '';
   }
 
   // MAP — Tribal Wars style: tile grid, small village icons on coloured squares, pinch to zoom
@@ -9993,6 +10020,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // update notes: every new version shows its notes once; Settings keeps the last 5
   // srv: true = only shown once the game runs on its own server (that note gets the next free id and its date on release day)
   const CHANGELOG_ALL = [
+    { id: 69, d: '2026-12-26', tr: ['Köy resminin sol üstüne iki düğme geldi: deve düğmesi yoldaki kervanlarını, kılıç düğmesi yoldaki askerlerini gösterir. Dokununca küçük bir pencere açılır; gidenler ve dönenler ayrı yazar, her birinin varış zamanı görünür. Köyüne ya da kervanlarına saldırı geliyorsa düğme kırmızı olur.', 'Sadakat yazısı ve İnşaat sırasındaki Premium düğmesi küçüldü.', 'Köy ekranındaki büyük "saldırı geliyor" kartı kalktı. Gelen saldırı en üstteki koyu kırmızı şeritte yazar; dokununca bütün gelen saldırıların listesi açılır.'],
+      en: ['Two new buttons at the top left of the village picture: the camel shows your caravans on the road, the swords your troops on the road. Tap one for a small window with outgoing and returning ones listed apart, each with its arrival time. The button turns red if an attack is coming at your village or caravans.', 'The Loyalty label and the Premium button in the build queue are smaller.', 'The big "attack incoming" card on the village screen is gone. An incoming attack shows in the dark red bar at the top; tap it for the list of all incoming attacks.'] },
+    { id: 68, d: '2026-12-26', srv: 1, tr: ['Hata düzeltildi: önceki sürümde başka bir oyuncunun bıraktığı haydut köyüne saldırmak ya da casus göndermek yeni oyuncu korumasını bitiriyordu. Koruması yalnızca bu yüzden biten herkesin koruması geri verildi; başladığın andan itibaren 3 gün sürer. Bir oyuncu köyüne saldıranların ya da casus gönderenlerin koruması bitmiş olarak kalır.'],
+      en: ['Fixed: in the previous version, attacking or spying on a bandit village left by another player ended the new-player protection. Everyone whose protection ended only because of that has it back; it lasts 3 days from when you started. Players who attacked or spied on a player\'s village stay unprotected.'] },
     { id: 67, d: '2026-12-25', tr: ['Hata düzeltildi: bir oyuncunun profilinde başarımına dokunup çarpıdan kapatınca artık aynı profile dönülüyor; önceden profil kapanıp arkadaki sayfaya (örneğin Sıralama) dönülüyordu.'],
       en: ['Fixed: when you tap an achievement on a player\'s profile and close it, you are back on the same profile; before, the profile closed too and you landed on the page behind it (for example Rankings).'] },
     { id: 66, d: '2026-12-25', tr: ['Köy ekranının üstündeki uzun koruma yazısı kalktı. Yeni oyuncu korumandayken köy resminin sağ üstünde, Sadakat\'in altında küçük mavi bir kalkan ve kalan süre görünür; dokununca kısa açıklama çıkar ve 3 saniye sonra kapanır. Kalan süre profilinde de yazar.', 'Haritada korumadaki köylerin üstünde mavi bir kalkan kubbesi var: kendi köyün de, korumadaki öteki oyuncuların köyleri de. Harita açıklamasında "Korumada" olarak yazar.', 'İnşaat sırasındaki %50 ve Bitir (mücevherle hızlandırma) düğmeleri küçüldü.'],
@@ -10438,7 +10469,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (ui.sheet.type === 'admin' && K && K.watchReports) K.watchReports();
     updPreview(); updCountdowns();
   }
-  const LIVE = { rally: 1, b: 1, ai: 1, cv: 1, city: 1, bases: 1, cvlist: 1, player: 1, online: 1, overview: 1, res: 1, prem: 1, incoming: 1, incd: 1 };
+  const LIVE = { vmv: 1, rally: 1, b: 1, ai: 1, cv: 1, city: 1, bases: 1, cvlist: 1, player: 1, online: 1, overview: 1, res: 1, prem: 1, incoming: 1, incd: 1 };
 
   function effect(k, l) {
     switch (k) {
@@ -11221,6 +11252,18 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         ${no.length ? `<p class="mut sm">${ico('lock')} ${esc(t('recNo', { b: no.map(bn).join(', ') }))}</p>` : ''}
         ${bases.length > 1 ? `<button class="btn wide" data-act="mass">${ico('list')}${t('massOpen')}</button>` : ''}`;
     },
+    // the small window from the village picture: the caravans or the troops on the road, with when each arrives
+    vmv(p) {
+      const b = cur(), d = vmvOf(b), cv = p.k === 'cv';
+      const endOf = m => (m.phase === 'back' ? m.t2 : m.t1), srt = a => a.slice().sort((x, y) => endOf(x) - endOf(y));
+      const list = cv ? d.cv : d.ar, go = srt(list.filter(m => m.phase !== 'back')), bk = srt(list.filter(m => m.phase === 'back'));
+      const inc = cv ? d.incC.map(incRow) : [...d.incB.map(x => ({ t: x.t1, h: incRow(x) })), ...d.raids.map(m => ({ t: m.t1, h: moveRow(m) }))].sort((x, y) => x.t - y.t).map(x => x.h);
+      const grp = (k, rows) => (rows.length ? `<h4>${t(k)}</h4><div class="list">${rows.join('')}</div>` : '');
+      return `<div class="sh-h">${bdg(cv ? 'camel' : 'atk', cv ? 'trade' : 'mil')}<div><h2>${t(cv ? 'vmvCvT' : 'vmvArT')}</h2><small>${esc(baseName(b))}</small></div></div>
+        ${grp(cv ? 'vmvIncC' : 'vmvInc', inc)}${grp('vmvGo', go.map(moveRow))}${grp('vmvBack', bk.map(moveRow))}
+        ${inc.length + go.length + bk.length ? '' : `<p class="mut">${t(cv ? 'vmvCvNone' : 'vmvArNone')}</p>`}
+        <div class="acts">${cv ? `<button class="btn pri" data-act="trade">${ico('camel')}${t('newTrade')}</button>` : `<button class="btn pri" data-act="rally">${ico('flag')}${t('mn.rally')}</button>`}</div>`;
+    },
     rally() {
       const b = cur(), T = now(), bases = G.myBases(S), away = G.awayUnits(S, b.id), home = {};
       for (const u of D.UORDER) if (b.units[u] >= 1) home[u] = Math.floor(b.units[u]);
@@ -11783,7 +11826,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'all': { ui.form[d.k] = d.n; const inp = document.getElementById(d.k); if (inp) inp.value = d.n; updPreview(); break; }
       case 'protyes': ui.protOk = true; act('send', { dataset: {}, getAttribute: () => null }); break;
       case 'protno': ui.protAsk = false; renderSheet(); break;
-      case 'protinfo': toast(t('protShort'), '', 3000); break;   // the explanation shows for 3 seconds, then goes
+      case 'protinfo': toast(t('protShort'), '', 3000); break;
+      case 'vmv': openSheet('vmv', { k: d.k === 'ar' ? 'ar' : 'cv' }); break;   // the explanation shows for 3 seconds, then goes
       case 'send': {
         const sh = ui.sheet, b = cur(), tgt = { t: sh.tt, id: sh.tt === 'cv' ? cvid(sh.id) : sh.id };
         // an attack on a player's village ends my new-player shield: ask first (bandits and caravans do not)
