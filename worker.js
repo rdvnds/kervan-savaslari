@@ -1,5 +1,5 @@
-// Kervan Savaşları game server, built 20261225-181124 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
-globalThis.KV_BUILD = "20261225-181124";
+// Kervan Savaşları game server, built 20261225-190153 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
+globalThis.KV_BUILD = "20261225-190153";
 /* Kervan Savaşları — translations. Add fr, de, es, ru, nl, pt as new objects with the same keys and set on:true in LANGS. */
 (function (root) {
   const LANGS = [
@@ -3972,7 +3972,7 @@ globalThis.KV_BUILD = "20261225-181124";
   async function send(sub, payload, k, opt) {
     opt = opt || {};
     const body = await encrypt(te.encode(JSON.stringify(payload)), b64u.dec(sub.keys.p256dh), b64u.dec(sub.keys.auth));
-    const h = { 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', TTL: String(opt.ttl || 86400), Urgency: opt.urgency || 'normal', Authorization: await auth(sub.endpoint, k, opt.contact || 'https://rdvnds.github.io/kervan-savaslari/') };
+    const h = { 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', TTL: String(opt.ttl || 86400), Urgency: opt.urgency || 'normal', Authorization: await auth(sub.endpoint, k, opt.contact || 'https://kervansavaslari.com') };
     if (opt.topic) h.Topic = opt.topic;
     const r = await fetch(sub.endpoint, { method: 'POST', headers: h, body });
     return r.status;
@@ -3991,7 +3991,7 @@ const NCATS = ['atk', 'bld', 'cv', 'msg'];   // notification kinds: incoming att
 const VERSION = globalThis.KV_BUILD || 'dev';
 const OWNERS_DEF = ['0PqAFEJWXthQ0Li7p6dvs34LOuF3'];
 const PROJECT_DEF = 'kervan-savaslari';
-const ORIGINS_DEF = ['https://rdvnds.github.io'];
+const ORIGINS_DEF = ['https://rdvnds.github.io', 'https://kervansavaslari.com', 'https://www.kervansavaslari.com'];
 const IP_DAYS = 30;            // two accounts that used the same internet address in the last 30 days may not deal with each other
 const MAINT_S = 3600;          // housekeeping at least every hour (clan caravans, world victory clock)
 
