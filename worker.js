@@ -1,5 +1,5 @@
-// Kervan Savaşları game server, built 20261225-122649 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
-globalThis.KV_BUILD = "20261225-122649";
+// Kervan Savaşları game server, built 20261225-125619 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
+globalThis.KV_BUILD = "20261225-125619";
 /* Kervan Savaşları — translations. Add fr, de, es, ru, nl, pt as new objects with the same keys and set on:true in LANGS. */
 (function (root) {
   const LANGS = [
@@ -413,11 +413,11 @@ globalThis.KV_BUILD = "20261225-122649";
     leader:  { bld: 'market', req: { barracks: 10, market: 10 },  cost: [8000, 10000, 12000], pop: 40, att: 30,  cls: 'i',  def: [100, 50, 100],  carry: 0,   spd: 20, t: 3600, pts: 20 },
     gov:     { bld: 'divan',    req: { divan: 1 },                cost: [40000, 50000, 50000], pop: 100, att: 30,  cls: 'i',  def: [100, 50, 100],  carry: 0,   spd: 45, t: 10800, pts: 50 }
   };
-  // world pace ("Orta"): the table above holds the base values; marches (armies, spies and caravans alike, so armies can
-  // still catch caravans) run MARCH_F times slower, and troops train TRAIN_F times slower. Kervanbaşı and Governor keep
-  // their own training time (1 h, 3 h). The Governor (spd 45) is the heaviest unit on the road.
-  const MARCH_F = 8, TRAIN_F = 6;
-  for (const k of Object.keys(U)) { U[k].spd *= MARCH_F; if (k !== 'leader' && k !== 'gov') U[k].t *= TRAIN_F; }
+  // world pace: the table above holds the base values; marches (armies, spies and caravans alike, so armies can still
+  // catch caravans) run MARCH_F times slower, and troops train TRAIN_F times slower. Kervanbaşı and Governor train in
+  // half their table time (30 min, 1.5 h). The Governor (spd 45) is the heaviest unit on the road.
+  const MARCH_F = 8, TRAIN_F = 3;
+  for (const k of Object.keys(U)) { U[k].spd *= MARCH_F; U[k].t *= (k === 'leader' || k === 'gov') ? 0.5 : TRAIN_F; }
   const UORDER = ['mule', 'camel', 'spear', 'sword', 'axe', 'archer', 'raider', 'harcher', 'ram', 'cat', 'spy', 'leader', 'gov'];
   const SIEGE = ['ram', 'cat'];
   const MIL = ['spear', 'sword', 'axe', 'archer', 'raider', 'harcher'];
@@ -701,7 +701,7 @@ globalThis.KV_BUILD = "20261225-122649";
   G.goodsTotal = b => Object.values(b.goods).reduce((a, x) => a + x, 0);
   G.bCost = (k, l) => D.B[k].cost.map(c => Math.round(c * Math.pow(D.B[k].f, l - 1)));
   // Tribal Wars-like pace: the first levels stay quick, later ones take hours; each Main Hall level speeds building up by 4%
-  G.BUILD_K = 13; G.BUILD_G = 1.26;   // "Orta" pace: Main Hall 2 about 4 min, 10 about 36 min, 20 about 4 h
+  G.BUILD_K = 6.5; G.BUILD_G = 1.26;   // Main Hall 2 about 2 min, 10 about 18 min, 20 about 2 h
   const earlyF = l => (l <= 1 ? 0.45 : Math.min(1, 0.35 + 0.065 * l));
   G.bTime = (k, l, base) => Math.max(3, Math.round(D.B[k].t * G.BUILD_K * Math.pow(G.BUILD_G, l - 1) * earlyF(l) * Math.pow(0.96, base.b.main) * (base.owner === 'me' ? 1 - G.PERK.build : 1)));
   G.bNext = (base, k) => base.b[k] + base.bq.filter(q => q.k === k).length + 1;
@@ -2585,7 +2585,7 @@ globalThis.KV_BUILD = "20261225-122649";
     scFound: 'Savaş meydanında bir sancak buldun!', 'scWhy.gov': 'Yeni bir Vali yetiştirdin; Divan sana bir sancak verdi.', 'scWhy.ach': 'Başarımların için sancak kazandın:', 'rp.scGov': 'Vali sancağı kazandın', 'rp.scAch': 'Başarım sancağı kazandın',
     chestA: 'Sıradan sancak sandığı', chestAD: 'Rastgele bir sancak · seviye 1-2 · altın şu anki köyünden ödenir', chestG: 'Değerli sancak sandığı', chestGD: 'Rastgele bir sancak · seviye 3-5', chestGot: 'Sandıktan çıktı: {n}',
     'err.scNone': 'Bu sancak Heybende yok.', 'err.scLock': 'Takılan sancak 24 saat dolmadan çıkarılamaz ve değiştirilemez ({t} kaldı).', 'err.scPop': 'Köyünün nüfusu yetersiz olduğu için sancak çıkarılamaz: sancaksız nüfus sınırı {cap}, köyde {used} nüfus var. Önce askerlerini azalt ya da Koğuş\'u yükselt.', scPopW: 'Nüfus yetersiz: sancaksız sınır {cap}, köyde {used} nüfus var. Bu sancak şimdilik çıkarılamaz.', scLockSwap: 'Bu köydeki sancak 24 saat dolmadan değiştirilemez ({t} kaldı).', 'err.scMerge': 'Birleştirmek için aynı türden ve seviyeden 3 sancak gerekir.', 'err.chestGold': 'Bu köyde {n} altın yok.',
-    'scn.prod': 'Bereket Sancağı', 'scn.train': 'Talim Sancağı', 'scn.att': 'Hücum Sancağı', 'scn.def': 'Müdafaa Sancağı', 'scn.pop': 'Yurt Sancağı', 'scn.carry': 'Ganimet Sancağı', 'scn.cvspd': 'Yol Sancağı', 'scn.gov': 'Divan Sancağı', 'scn.axraid': 'Akıncı Sancağı',
+    ovSc: 'Sancak', ovScNone: 'Bu köyde sancak takılı değil', ovScHint: 'Heybe\'den bu köye sancak takabilirsin.', 'scn.prod': 'Bereket Sancağı', 'scn.train': 'Talim Sancağı', 'scn.att': 'Hücum Sancağı', 'scn.def': 'Müdafaa Sancağı', 'scn.pop': 'Yurt Sancağı', 'scn.carry': 'Ganimet Sancağı', 'scn.cvspd': 'Yol Sancağı', 'scn.gov': 'Divan Sancağı', 'scn.axraid': 'Akıncı Sancağı',
     'scs.prod': 'Üretim +%{p}', 'scs.train': 'Eğitim +%{p}', 'scs.att': 'Saldırı +%{p}', 'scs.def': 'Savunma +%{p}', 'scs.pop': 'Nüfus +%{p}', 'scs.carry': 'Ganimet +%{p}', 'scs.cvspd': 'Kervan +%{p}', 'scs.gov': 'Vali −%{p}', 'scs.axraid': 'Baltacı, Akıncı +%{p}',
     'sce.prod': 'Erzak, malzeme ve altın üretimi +%{p}', 'sce.train': 'Asker eğitim hızı +%{p}', 'sce.att': 'Bu köyden çıkan saldırıların gücü +%{p}', 'sce.def': 'Bu köyün savunma gücü +%{p}', 'sce.pop': 'Nüfus sınırı +%{p}', 'sce.carry': 'Yağmada taşınan ganimet +%{p}', 'sce.cvspd': 'Ticaret kervanlarının hızı +%{p}', 'sce.gov': 'Vali maliyeti −%{p}', 'sce.axraid': 'Baltacı ve Akıncı saldırı gücü +%{p}',
     cvyStarted: 'Konvoy açıldı. Klan arkadaşların katılabilir.', cvyJoined: 'Kervana eklendi.', 'err.ccvBusy': 'Klanının zaten açık bir konvoyu var.', 'err.ccvClosed': 'Konvoy yola çıktı; artık katılamazsın.', 'err.ccvPop': 'Konvoya bu kadar asker sığmıyor.', 'err.ccvCarry': 'Bu yükü taşıyacak kadar katır ya da deve yok.', 'err.ccvCargo': 'Konvoy dolu.', 'err.noclan': 'Önce bir klana katıl.',
@@ -2749,7 +2749,7 @@ globalThis.KV_BUILD = "20261225-122649";
     scFound: 'You found a banner on the battlefield!', 'scWhy.gov': 'You trained a new Governor; the Divan gave you a banner.', 'scWhy.ach': 'Banners won for your achievements:', 'rp.scGov': 'Governor banner won', 'rp.scAch': 'Achievement banner won',
     chestA: 'Plain banner chest', chestAD: 'A random banner · level 1-2 · gold is paid from the current village', chestG: 'Fine banner chest', chestGD: 'A random banner · level 3-5', chestGot: 'From the chest: {n}',
     'err.scNone': 'That banner is not in your Saddlebag.', 'err.scLock': 'A banner put up cannot come down or be swapped before 24 hours ({t} left).', 'err.scPop': 'Your village does not have enough population room, so the banner cannot come down: the limit without it is {cap} and the village has {used}. Cut your troops or upgrade the Lodgings first.', scPopW: 'Not enough population room: the limit without it is {cap}, the village has {used}. This banner cannot come down for now.', scLockSwap: 'The banner in this village cannot be swapped before 24 hours ({t} left).', 'err.scMerge': 'Combining needs 3 banners of the same kind and level.', 'err.chestGold': 'This village does not have {n} gold.',
-    'scn.prod': 'Banner of Plenty', 'scn.train': 'Banner of Drill', 'scn.att': 'Banner of Assault', 'scn.def': 'Banner of Defence', 'scn.pop': 'Banner of Hearth', 'scn.carry': 'Banner of Plunder', 'scn.cvspd': 'Banner of the Road', 'scn.gov': 'Banner of the Divan', 'scn.axraid': 'Raider Banner',
+    ovSc: 'Banner', ovScNone: 'No banner in this village', ovScHint: 'You can put up a banner here from the Saddlebag.', 'scn.prod': 'Banner of Plenty', 'scn.train': 'Banner of Drill', 'scn.att': 'Banner of Assault', 'scn.def': 'Banner of Defence', 'scn.pop': 'Banner of Hearth', 'scn.carry': 'Banner of Plunder', 'scn.cvspd': 'Banner of the Road', 'scn.gov': 'Banner of the Divan', 'scn.axraid': 'Raider Banner',
     'scs.prod': 'Production +{p}%', 'scs.train': 'Training +{p}%', 'scs.att': 'Attack +{p}%', 'scs.def': 'Defence +{p}%', 'scs.pop': 'Population +{p}%', 'scs.carry': 'Loot +{p}%', 'scs.cvspd': 'Caravans +{p}%', 'scs.gov': 'Governor −{p}%', 'scs.axraid': 'Axe, Raider +{p}%',
     'sce.prod': 'Provisions, materials and gold +{p}%', 'sce.train': 'Training speed +{p}%', 'sce.att': 'Attacks from this village +{p}% strength', 'sce.def': 'Defence of this village +{p}%', 'sce.pop': 'Population limit +{p}%', 'sce.carry': 'Loot carried +{p}%', 'sce.cvspd': 'Trade caravan speed +{p}%', 'sce.gov': 'Governor price −{p}%', 'sce.axraid': 'Axemen and Raiders attack +{p}%',
     cvyStarted: 'Convoy opened. Your clanmates can join.', cvyJoined: 'Added to the caravan.', 'err.ccvBusy': 'Your clan already has an open convoy.', 'err.ccvClosed': 'The convoy has left; you can no longer join.', 'err.ccvPop': 'That many troops do not fit in the convoy.', 'err.ccvCarry': 'Not enough mules or camels to carry this load.', 'err.ccvCargo': 'The convoy is full.', 'err.noclan': 'Join a clan first.',

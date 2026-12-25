@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261225-122649">
+<meta name="kv-build" content="20261225-125619">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1850,11 +1850,11 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     leader:  { bld: 'market', req: { barracks: 10, market: 10 },  cost: [8000, 10000, 12000], pop: 40, att: 30,  cls: 'i',  def: [100, 50, 100],  carry: 0,   spd: 20, t: 3600, pts: 20 },
     gov:     { bld: 'divan',    req: { divan: 1 },                cost: [40000, 50000, 50000], pop: 100, att: 30,  cls: 'i',  def: [100, 50, 100],  carry: 0,   spd: 45, t: 10800, pts: 50 }
   };
-  // world pace ("Orta"): the table above holds the base values; marches (armies, spies and caravans alike, so armies can
-  // still catch caravans) run MARCH_F times slower, and troops train TRAIN_F times slower. Kervanbaşı and Governor keep
-  // their own training time (1 h, 3 h). The Governor (spd 45) is the heaviest unit on the road.
-  const MARCH_F = 8, TRAIN_F = 6;
-  for (const k of Object.keys(U)) { U[k].spd *= MARCH_F; if (k !== 'leader' && k !== 'gov') U[k].t *= TRAIN_F; }
+  // world pace: the table above holds the base values; marches (armies, spies and caravans alike, so armies can still
+  // catch caravans) run MARCH_F times slower, and troops train TRAIN_F times slower. Kervanbaşı and Governor train in
+  // half their table time (30 min, 1.5 h). The Governor (spd 45) is the heaviest unit on the road.
+  const MARCH_F = 8, TRAIN_F = 3;
+  for (const k of Object.keys(U)) { U[k].spd *= MARCH_F; U[k].t *= (k === 'leader' || k === 'gov') ? 0.5 : TRAIN_F; }
   const UORDER = ['mule', 'camel', 'spear', 'sword', 'axe', 'archer', 'raider', 'harcher', 'ram', 'cat', 'spy', 'leader', 'gov'];
   const SIEGE = ['ram', 'cat'];
   const MIL = ['spear', 'sword', 'axe', 'archer', 'raider', 'harcher'];
@@ -2140,7 +2140,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   G.goodsTotal = b => Object.values(b.goods).reduce((a, x) => a + x, 0);
   G.bCost = (k, l) => D.B[k].cost.map(c => Math.round(c * Math.pow(D.B[k].f, l - 1)));
   // Tribal Wars-like pace: the first levels stay quick, later ones take hours; each Main Hall level speeds building up by 4%
-  G.BUILD_K = 13; G.BUILD_G = 1.26;   // "Orta" pace: Main Hall 2 about 4 min, 10 about 36 min, 20 about 4 h
+  G.BUILD_K = 6.5; G.BUILD_G = 1.26;   // Main Hall 2 about 2 min, 10 about 18 min, 20 about 2 h
   const earlyF = l => (l <= 1 ? 0.45 : Math.min(1, 0.35 + 0.065 * l));
   G.bTime = (k, l, base) => Math.max(3, Math.round(D.B[k].t * G.BUILD_K * Math.pow(G.BUILD_G, l - 1) * earlyF(l) * Math.pow(0.96, base.b.main) * (base.owner === 'me' ? 1 - G.PERK.build : 1)));
   G.bNext = (base, k) => base.b[k] + base.bq.filter(q => q.k === k).length + 1;
@@ -4026,7 +4026,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     scFound: 'Savaş meydanında bir sancak buldun!', 'scWhy.gov': 'Yeni bir Vali yetiştirdin; Divan sana bir sancak verdi.', 'scWhy.ach': 'Başarımların için sancak kazandın:', 'rp.scGov': 'Vali sancağı kazandın', 'rp.scAch': 'Başarım sancağı kazandın',
     chestA: 'Sıradan sancak sandığı', chestAD: 'Rastgele bir sancak · seviye 1-2 · altın şu anki köyünden ödenir', chestG: 'Değerli sancak sandığı', chestGD: 'Rastgele bir sancak · seviye 3-5', chestGot: 'Sandıktan çıktı: {n}',
     'err.scNone': 'Bu sancak Heybende yok.', 'err.scLock': 'Takılan sancak 24 saat dolmadan çıkarılamaz ve değiştirilemez ({t} kaldı).', 'err.scPop': 'Köyünün nüfusu yetersiz olduğu için sancak çıkarılamaz: sancaksız nüfus sınırı {cap}, köyde {used} nüfus var. Önce askerlerini azalt ya da Koğuş\'u yükselt.', scPopW: 'Nüfus yetersiz: sancaksız sınır {cap}, köyde {used} nüfus var. Bu sancak şimdilik çıkarılamaz.', scLockSwap: 'Bu köydeki sancak 24 saat dolmadan değiştirilemez ({t} kaldı).', 'err.scMerge': 'Birleştirmek için aynı türden ve seviyeden 3 sancak gerekir.', 'err.chestGold': 'Bu köyde {n} altın yok.',
-    'scn.prod': 'Bereket Sancağı', 'scn.train': 'Talim Sancağı', 'scn.att': 'Hücum Sancağı', 'scn.def': 'Müdafaa Sancağı', 'scn.pop': 'Yurt Sancağı', 'scn.carry': 'Ganimet Sancağı', 'scn.cvspd': 'Yol Sancağı', 'scn.gov': 'Divan Sancağı', 'scn.axraid': 'Akıncı Sancağı',
+    ovSc: 'Sancak', ovScNone: 'Bu köyde sancak takılı değil', ovScHint: 'Heybe\'den bu köye sancak takabilirsin.', 'scn.prod': 'Bereket Sancağı', 'scn.train': 'Talim Sancağı', 'scn.att': 'Hücum Sancağı', 'scn.def': 'Müdafaa Sancağı', 'scn.pop': 'Yurt Sancağı', 'scn.carry': 'Ganimet Sancağı', 'scn.cvspd': 'Yol Sancağı', 'scn.gov': 'Divan Sancağı', 'scn.axraid': 'Akıncı Sancağı',
     'scs.prod': 'Üretim +%{p}', 'scs.train': 'Eğitim +%{p}', 'scs.att': 'Saldırı +%{p}', 'scs.def': 'Savunma +%{p}', 'scs.pop': 'Nüfus +%{p}', 'scs.carry': 'Ganimet +%{p}', 'scs.cvspd': 'Kervan +%{p}', 'scs.gov': 'Vali −%{p}', 'scs.axraid': 'Baltacı, Akıncı +%{p}',
     'sce.prod': 'Erzak, malzeme ve altın üretimi +%{p}', 'sce.train': 'Asker eğitim hızı +%{p}', 'sce.att': 'Bu köyden çıkan saldırıların gücü +%{p}', 'sce.def': 'Bu köyün savunma gücü +%{p}', 'sce.pop': 'Nüfus sınırı +%{p}', 'sce.carry': 'Yağmada taşınan ganimet +%{p}', 'sce.cvspd': 'Ticaret kervanlarının hızı +%{p}', 'sce.gov': 'Vali maliyeti −%{p}', 'sce.axraid': 'Baltacı ve Akıncı saldırı gücü +%{p}',
     cvyStarted: 'Konvoy açıldı. Klan arkadaşların katılabilir.', cvyJoined: 'Kervana eklendi.', 'err.ccvBusy': 'Klanının zaten açık bir konvoyu var.', 'err.ccvClosed': 'Konvoy yola çıktı; artık katılamazsın.', 'err.ccvPop': 'Konvoya bu kadar asker sığmıyor.', 'err.ccvCarry': 'Bu yükü taşıyacak kadar katır ya da deve yok.', 'err.ccvCargo': 'Konvoy dolu.', 'err.noclan': 'Önce bir klana katıl.',
@@ -4190,7 +4190,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     scFound: 'You found a banner on the battlefield!', 'scWhy.gov': 'You trained a new Governor; the Divan gave you a banner.', 'scWhy.ach': 'Banners won for your achievements:', 'rp.scGov': 'Governor banner won', 'rp.scAch': 'Achievement banner won',
     chestA: 'Plain banner chest', chestAD: 'A random banner · level 1-2 · gold is paid from the current village', chestG: 'Fine banner chest', chestGD: 'A random banner · level 3-5', chestGot: 'From the chest: {n}',
     'err.scNone': 'That banner is not in your Saddlebag.', 'err.scLock': 'A banner put up cannot come down or be swapped before 24 hours ({t} left).', 'err.scPop': 'Your village does not have enough population room, so the banner cannot come down: the limit without it is {cap} and the village has {used}. Cut your troops or upgrade the Lodgings first.', scPopW: 'Not enough population room: the limit without it is {cap}, the village has {used}. This banner cannot come down for now.', scLockSwap: 'The banner in this village cannot be swapped before 24 hours ({t} left).', 'err.scMerge': 'Combining needs 3 banners of the same kind and level.', 'err.chestGold': 'This village does not have {n} gold.',
-    'scn.prod': 'Banner of Plenty', 'scn.train': 'Banner of Drill', 'scn.att': 'Banner of Assault', 'scn.def': 'Banner of Defence', 'scn.pop': 'Banner of Hearth', 'scn.carry': 'Banner of Plunder', 'scn.cvspd': 'Banner of the Road', 'scn.gov': 'Banner of the Divan', 'scn.axraid': 'Raider Banner',
+    ovSc: 'Banner', ovScNone: 'No banner in this village', ovScHint: 'You can put up a banner here from the Saddlebag.', 'scn.prod': 'Banner of Plenty', 'scn.train': 'Banner of Drill', 'scn.att': 'Banner of Assault', 'scn.def': 'Banner of Defence', 'scn.pop': 'Banner of Hearth', 'scn.carry': 'Banner of Plunder', 'scn.cvspd': 'Banner of the Road', 'scn.gov': 'Banner of the Divan', 'scn.axraid': 'Raider Banner',
     'scs.prod': 'Production +{p}%', 'scs.train': 'Training +{p}%', 'scs.att': 'Attack +{p}%', 'scs.def': 'Defence +{p}%', 'scs.pop': 'Population +{p}%', 'scs.carry': 'Loot +{p}%', 'scs.cvspd': 'Caravans +{p}%', 'scs.gov': 'Governor −{p}%', 'scs.axraid': 'Axe, Raider +{p}%',
     'sce.prod': 'Provisions, materials and gold +{p}%', 'sce.train': 'Training speed +{p}%', 'sce.att': 'Attacks from this village +{p}% strength', 'sce.def': 'Defence of this village +{p}%', 'sce.pop': 'Population limit +{p}%', 'sce.carry': 'Loot carried +{p}%', 'sce.cvspd': 'Trade caravan speed +{p}%', 'sce.gov': 'Governor price −{p}%', 'sce.axraid': 'Axemen and Raiders attack +{p}%',
     cvyStarted: 'Convoy opened. Your clanmates can join.', cvyJoined: 'Added to the caravan.', 'err.ccvBusy': 'Your clan already has an open convoy.', 'err.ccvClosed': 'The convoy has left; you can no longer join.', 'err.ccvPop': 'That many troops do not fit in the convoy.', 'err.ccvCarry': 'Not enough mules or camels to carry this load.', 'err.ccvCargo': 'The convoy is full.', 'err.noclan': 'Join a clan first.',
@@ -4377,7 +4377,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     ] },
     { ic: 'leader', t: 'Kervan ele geçirmek', s: 'Kervanbaşı ile hayvanlar ve tüm yük senin', b: [
       'Yağma yükün bir kısmını alır. **Ele geçirme** ise kervanın tamamını alır: bütün mal ve bütün katır ve develer.',
-      ['Ordunda en az bir **Kervanbaşı** olmalı (Pazar\'da eğitilir; Kışla 10 ve Pazar 10 gerekir, eğitimi 1 saat sürer). Saldırı ekranında **Ele geçir**\'i seç.',
+      ['Ordunda en az bir **Kervanbaşı** olmalı (Pazar\'da eğitilir; Kışla 10 ve Pazar 10 gerekir, eğitimi 30 dakika sürer). Saldırı ekranında **Ele geçir**\'i seç.',
         'Her kazanılan saldırı kervanın **sadakatini 25-40** düşürür.',
         'Sadakat 0 olunca kervan senindir. Yük ve hayvanlar ordunla eve gelir, bir Kervanbaşı harcanır.',
         'Kervanın sadakati saatte yaklaşık 20 geri dolar. Bu yüzden saldırıları peş peşe gönder.',
@@ -4397,7 +4397,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     ] },
     { ic: 'atk', t: 'Birimler ve savaş', s: 'Saldırı, savunma, kayıplar', b: [
       'Her birimin bir saldırı gücü ve üç savunma değeri vardır: piyadeye, atlıya ve okçuya karşı. Savunanlar saldıran ordunun tipine göre savunur.',
-      'Bir ordu, içindeki **en yavaş birimin hızıyla** yürür. Örnek olarak 10 kare: akıncılarla yaklaşık **20 dakika**, mızrakçılarla **36 dakika**, koçbaşıyla **1 saat**, Vali ile **1,5 saat** (Vali en ağır birimdir). Asker eğitimi, binası 1. seviyedeyken mızrakçıda 2,5, akıncıda 7 dakika sürer; bina yükseldikçe kısalır.',
+      'Bir ordu, içindeki **en yavaş birimin hızıyla** yürür. Örnek olarak 10 kare: akıncılarla yaklaşık **20 dakika**, mızrakçılarla **36 dakika**, koçbaşıyla **1 saat**, Vali ile **1,5 saat** (Vali en ağır birimdir). Asker eğitimi, binası 1. seviyedeyken mızrakçıda 1 dakika 15 saniye, akıncıda 3,5 dakika sürer; bina yükseldikçe kısalır.',
       ['Saldırı gücü savunmadan büyükse **saldıran kazanır**: savunanların hepsi düşer. Güçler birbirine yakınsa saldıranlar da çok kayıp verir.',
         'Savunma büyükse saldıranların hepsi düşer. **Hiçbir askerin dönmezse savunanları göremezsin** (raporda "?").',
         '**Mızraklı** atlılara karşı, **kılıçlı** piyade ve okçulara karşı güçlü savunmadır. **Baltacı** ucuz ve sert saldırıdır.',
@@ -4411,7 +4411,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Her birimin hızını, taşıma gücünü ve değerlerini, birimi eğittiğin binanın ekranındaki "Bilgi" düğmesinde görürsün.']
     ] },
     { ic: 'gov', t: 'Fetih', s: 'Başka bir köyü ele geçirmek', b: [
-      ['**Divanhane** kur (Ana Han 20, Atölye 20 ve Pazar 10 gerekir) ve **Vali** eğit. Bir Vali 40.000 erzak, 50.000 malzeme ve 50.000 altın tutar, 100 nüfus kullanır ve eğitimi 3 saat sürer.',
+      ['**Divanhane** kur (Ana Han 20, Atölye 20 ve Pazar 10 gerekir) ve **Vali** eğit. Bir Vali 40.000 erzak, 50.000 malzeme ve 50.000 altın tutar, 100 nüfus kullanır ve eğitimi 1,5 saat sürer.',
         '**Her yeni Vali daha pahalıdır**: elindeki, eğitimdeki ve fetihte harcadığın her Vali bir sonrakinin fiyatına taban fiyatın yarısını ekler. Valileri boşa harcama.',
         'Hedefe Vali\'li bir ordu gönder ve **Fetih**\'i seç. Her kazanılan saldırı köyün sadakatini **20-35** düşürür.',
         'Bir saldırıda kaç Vali olursa olsun **yalnız biri sayılır**. Vali\'leri ayrı saldırılarla gönder: 4 dalga çoğu zaman yeter, **5 dalga** sadakati en az 100 düşürür ve köy kesin senin olur.',
@@ -4471,7 +4471,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         '**Teklif geçmişi**: verdiğin, geri çektiğin, aldığın ve satılan tekliflerin son 30 tanesi listelenir.']
     ] },
     { ic: 'bag', t: 'Heybe, sancaklar ve ışınlanma', s: 'Köyüne güç katan sancaklar, köyünü taşımak, yeniden başlamak', b: [
-      '**Heybe** (Menü → Heybe) senin eşya torbandır: ışınlanmalar ve sancaklar burada durur.',
+      '**Heybe** (Menü → Heybe) senin eşya torbandır: ışınlanmalar ve sancaklar burada durur. Bir köyde hangi sancağın takılı olduğunu ve ne işe yaradığını o köyün **Genel bakış**\'ında görürsün.',
       '## Sancaklar',
       'Sancak, köyüne takılan ve ona kalıcı bir güç veren bayraktır. **Her köye bir sancak** takılır. Takılan sancak **24 saat** boyunca çıkarılamaz ve değiştirilemez; sonra çıkarılabilir ya da yerine başkası takılabilir, çıkan sancak Heybene döner. **Yurt (nüfus) sancağı**, çıkarılınca köyün nüfusu sancaksız sınırı aşacaksa çıkarılamaz; önce askerlerini azaltman ya da Koğuş\'u yükseltmen gerekir.',
       ['**Bereket**: erzak, malzeme ve altın üretimi', '**Talim**: asker eğitim hızı', '**Hücum**: bu köyden çıkan saldırıların gücü', '**Müdafaa**: bu köyün savunma gücü',
@@ -4483,7 +4483,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       'Işınlanma köyünü yeni bir yere taşır. Dünyaya gelen her oyuncuya **1 ışınlanma bedava** verilir; sonrası Mağazadan **300 mücevher**. Üç seçenek var: **yön seçerek** (kuzey, kuzeydoğu... dünyanın o tarafındaki kenarda boş bir yer), **arkadaşının yanına** (seçtiğin oyuncunun köyünün 3-7 kare yakını) ve **klanının yakınına** (klan arkadaşlarının köylerinin ortasına yakın).',
       'Işınlanma sadece **tek köyün varken**, dışarıda askerin, destek birliğin ya da kervanın yokken ve **sana saldırı gelmiyorken** kullanılır.',
       '## Yeniden başla',
-      'Hesap → Ayarlar → **Yeniden başla** ile dünyada sıfırdan başlarsın. Başlamak istediğin **yönü** seçersin (ya da Rastgele). **Mücevherlerin dışında her şey sıfırlanır**: köylerin, binaların, askerlerin, kaynakların, Heyben ve sancakların, raporların, görevlerin, başarımların ve klan üyeliğin. Adın aynı kalır; satın aldığın mücevherler kalır. Yeni oyuncu gibi başlangıç mücevherlerini, 1 ışınlanmayı ve yeni oyuncu korumasını alırsın.'
+      'Hesap sekmesinde, Ayarlar başlığının altındaki **Yeniden başla** ile dünyada sıfırdan başlarsın. Başlamak istediğin **yönü** seçersin (ya da Rastgele). **Mücevherlerin dışında her şey sıfırlanır**: köylerin, binaların, askerlerin, kaynakların, Heyben ve sancakların, raporların, görevlerin, başarımların ve klan üyeliğin. Adın aynı kalır; satın aldığın mücevherler kalır. Yeni oyuncu gibi başlangıç mücevherlerini, 1 ışınlanmayı ve yeni oyuncu korumasını alırsın.'
     ] },
     { ic: 'def', srv: true, t: 'Hesap ve adil oyun', s: 'Giriş, sunucu, aynı internet kuralı, hesap silme, bildirimler', b: [
       'Oyuna **Google** ya da **Facebook** hesabınla girersin. Misafir girişi yoktur: her oyuncunun bir hesabı olur ve ilerlemen her cihazda seninle gelir.',
@@ -4602,7 +4602,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     ] },
     { ic: 'leader', t: 'Capturing caravans', s: 'With a Caravan Master, the animals and all cargo are yours', b: [
       'A raid takes part of the load. **Capturing** takes the whole caravan: all goods and all the mules and camels.',
-      ['Your army needs at least one **Caravan Master** (trained at the Market; needs Barracks 10 and Market 10, training takes 1 hour). Choose **Capture** on the attack screen.',
+      ['Your army needs at least one **Caravan Master** (trained at the Market; needs Barracks 10 and Market 10, training takes 30 minutes). Choose **Capture** on the attack screen.',
         'Each won attack lowers the caravan\'s **loyalty by 25-40**.',
         'At 0 the caravan is yours: the cargo and animals come home with your army and one Caravan Master is used up.',
         'Caravan loyalty refills by about 20 an hour, so send the attacks one after another.',
@@ -4622,7 +4622,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     ] },
     { ic: 'atk', t: 'Units and combat', s: 'Attack, defence, losses', b: [
       'Every unit has an attack value and three defence values: against infantry, cavalry and archers. Defenders defend according to the attacking army\'s type.',
-      'An army marches at the speed of its **slowest unit**. For 10 fields, for example: about **20 minutes** with raiders, **36 minutes** with spearmen, **1 hour** with rams and **1.5 hours** with a Governor (the Governor is the heaviest unit). Training takes 2.5 minutes for a spearman and 7 for a raider while its building is at level 1, and gets shorter as the building grows.',
+      'An army marches at the speed of its **slowest unit**. For 10 fields, for example: about **20 minutes** with raiders, **36 minutes** with spearmen, **1 hour** with rams and **1.5 hours** with a Governor (the Governor is the heaviest unit). Training takes 1 minute 15 seconds for a spearman and 3.5 minutes for a raider while its building is at level 1, and gets shorter as the building grows.',
       ['If attack beats defence, **the attacker wins**: all defenders fall. The closer the powers, the more the attacker loses.',
         'If defence is higher, all attackers fall. **If none of your troops return, you cannot see the defenders** ("?" in the report).',
         '**Spearmen** defend well against cavalry, **swordsmen** against infantry and archers. **Axemen** are cheap, hard-hitting attackers.',
@@ -4636,7 +4636,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'See every unit\'s speed, carry and values with the "Info" button in the screen of the building that trains it.']
     ] },
     { ic: 'gov', t: 'Conquest', s: 'Taking another village', b: [
-      ['Build a **Council Hall** (Main Hall 20, Workshop 20 and Market 10) and train a **Governor**. A Governor costs 40,000 provisions, 50,000 materials and 50,000 gold, uses 100 population and takes 3 hours to train.',
+      ['Build a **Council Hall** (Main Hall 20, Workshop 20 and Market 10) and train a **Governor**. A Governor costs 40,000 provisions, 50,000 materials and 50,000 gold, uses 100 population and takes 1.5 hours to train.',
         '**Every new Governor costs more**: each Governor you have, have in training or spent on a conquest adds half the base price to the next one. Do not waste them.',
         'Send an army with a Governor and choose **Conquer**. Each won attack lowers the village\'s loyalty by **20-35**.',
         'However many Governors ride in one attack, **only one counts**. Send Governors in separate attacks: 4 waves are usually enough, and **5 waves** drop loyalty by at least 100, so the village is surely yours.',
@@ -4696,7 +4696,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         '**Offer history**: your last 30 posted, withdrawn, taken and sold offers.']
     ] },
     { ic: 'bag', t: 'Saddlebag, banners and teleport', s: 'Banners that strengthen your village, moving your village, starting again', b: [
-      'The **Saddlebag** (Menu → Saddlebag) is your bag of items: teleports and banners live here.',
+      'The **Saddlebag** (Menu → Saddlebag) is your bag of items: teleports and banners live here. Which banner a village has up and what it does is shown in that village\'s **Overview**.',
       '## Banners',
       'A banner is put up in a village and gives it a lasting bonus. **Each village flies one banner.** A banner put up cannot come down or be swapped for **24 hours**; after that it can, and one taken down goes back to your Saddlebag. A **Hearth (population) banner** cannot come down while the village would then be over its population limit; cut your troops or upgrade the Lodgings first.',
       ['**Plenty**: provisions, materials and gold production', '**Drill**: training speed', '**Assault**: strength of attacks from this village', '**Defence**: defence of this village',
@@ -4708,7 +4708,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       'A teleport moves your village to a new place. Every player who comes into the world gets **1 teleport free**; after that it costs **300 gems** in the shop. There are three choices: **a direction** (north, north-east... a free spot at the edge on that side of the world), **next to a friend** (3-7 fields from the player you pick) and **near your clan** (near the middle of your clanmates\' villages).',
       'You can teleport only while you have **one village**, nothing of yours (troops, support or caravans) is out and **no attack is coming** at you.',
       '## Start again',
-      'Account → Settings → **Start again** starts you from scratch in the world. You pick the **direction** to start from (or Random). **Everything except your gems is reset**: your villages, buildings, troops, resources, Saddlebag and banners, reports, quests, achievements and clan membership. Your name stays, and gems you paid for stay. Like a new player you get the starting gems, 1 teleport and new-player protection.'
+      'In the Account tab, **Start again** under the Settings heading starts you from scratch in the world. You pick the **direction** to start from (or Random). **Everything except your gems is reset**: your villages, buildings, troops, resources, Saddlebag and banners, reports, quests, achievements and clan membership. Your name stays, and gems you paid for stay. Like a new player you get the starting gems, 1 teleport and new-player protection.'
     ] },
     { ic: 'def', srv: true, t: 'Account and fair play', s: 'Sign-in, the server, the same-connection rule, notifications, deleting your account', b: [
       'You sign in with your **Google** or **Facebook** account. There is no guest play: every player has one account and your progress follows you to every device.',
@@ -9816,6 +9816,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   const CHANGELOG_ALL = [
     { id: 99, d: '2026-12-24', srv: true, tr: ['Oyun artık kendi sunucusunda çalışıyor: bina, asker, kervan, saldırı ve ticaret gibi her işi sunucu hesaplıyor. Kimse kendi telefonunda oynayarak hile yapamaz. Dünya bu güncellemeyle sıfırdan başladı.', 'Giriş artık Google ya da Facebook ile. Misafir girişi kaldırıldı.', 'Aynı internet bağlantısından giren hesaplar birbirine saldıramaz, destek ya da takas gönderemez.', 'Hesap sekmesinde "Hesabımı sil" satırı var.', 'Telefon bildirimleri geldi (Menü → Bildirimler): oyun kapalıyken gelen saldırı, inşaat ve asker, kervan haberleri, mesaj ve klan bildirimleri. Her türü ayrı açıp kapatabilirsin. iPhone\'da önce oyunu Safari\'den "Ana Ekrana Ekle" ile eklemen gerekir.'],
       en: ['The game now runs on its own server: every building, unit, caravan, attack and trade is worked out there. Nobody can cheat by playing on their own phone. The world started again from scratch with this update.', 'Sign in with Google or Facebook. Guest play was removed.', 'Accounts that use the same internet connection cannot attack, support or trade with each other.', 'The Account tab now has a "Delete my account" row.', 'Phone notifications (Menu → Notifications): incoming attacks, buildings and troops, caravan news, messages and clan, while the game is closed. Each kind can be turned on or off. On an iPhone, first add the game to the Home Screen from Safari.'] },
+    { id: 52, d: '2026-12-25', tr: ['Asker eğitimi ve inşaatlar 2 kat hızlandı. Örneğin Ahır 17\'de 200 akıncı yaklaşık 3 saatte eğitilir; Ana Han 10 yaklaşık 18 dakika, 20 yaklaşık 2 saat sürer.', 'Kervanbaşı eğitimi 30 dakika, Vali eğitimi 1,5 saat.', 'Genel bakışta köyündeki sancak ve etkisi yazıyor; sancak yoksa Heybe\'den nasıl takılacağı gösteriliyor.', 'Yürüyüş süreleri değişmedi: 10 kareyi akıncılar yaklaşık 20 dakikada, Vali 1,5 saatte yürür. Kervanlar da aynı hızda.'],
+      en: ['Training and building are twice as fast. For example 200 raiders train in about 3 hours at Stable 17; Main Hall 10 takes about 18 minutes and 20 about 2 hours.', 'Caravan Master training takes 30 minutes, Governor training 1.5 hours.', 'The overview shows the village\'s banner and what it does; without one it points to the Saddlebag.', 'March times are unchanged: raiders cover 10 fields in about 20 minutes, a Governor in 1.5 hours. Caravans keep their speed too.'] },
     { id: 51, d: '2026-12-25', tr: ['Ayarlar sadeleşti: Menü\'deki Ayarlar simgesi kaldırıldı. Dil, açılış animasyonu, görev rehberi ve yeniden başlama artık doğrudan Hesap sekmesinde, Ayarlar başlığının altında.', 'Hata düzeltildi: bir ekranda aşağı kaydırdıktan sonra alttaki Menü sekmesine basınca menü yukarı kayıyor, alt çubuğun altında boşluk kalıyordu.'],
       en: ['Simpler settings: the Settings icon was removed from the Menu. Language, opening animation, quest guide and starting again are now right in the Account tab, under the Settings heading.', 'Bug fixed: after scrolling down on a screen, tapping the Menu tab at the bottom shifted the menu up and left a gap under the tab bar.'] },
     { id: 50, d: '2026-12-25', tr: ['Oyunun yeni bir simgesi var. Oyunu telefonunun ana ekranına ekleyip uygulama gibi tam ekran açabilirsin: iPhone\'da Safari\'de Paylaş düğmesi → "Ana Ekrana Ekle", Android\'de Chrome menüsü (⋮) → "Ana ekrana ekle".'],
@@ -10793,6 +10795,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         const rq = Object.keys(b.rq).flatMap(k => b.rq[k].map(it => ({ it, end: it.start + it.per * it.n })));
         return `<section class="ovb"><button class="ovh" data-act="mybase" data-id="${esc(b.id)}">${ico('home')}<span class="grow"><b>${esc(baseName(b))}</b><small>${Math.round(b.xy[0])}|${Math.round(b.xy[1])} · ${fmt(G.basePts(b))} ${t('points')} · ${t('loyalty')} ${Math.floor(b.loy == null ? 100 : b.loy)}</small></span>${ico('target')}</button>
           <div class="ovr">${[0, 1, 2].map(i => `<div>${ico('r' + i, 'rc' + i)}<b>${fmtc(b.res[i])}</b><small>+${fmtc(p[i] * 3600)}${t('perH')}</small></div>`).join('')}<div>${ico('pop')}<b>${fmtc(G.popUsed(S, b))}/${fmtc(G.popCap(b))}</b><small>${esc(bn('store'))} ${fmtc(G.cap(b))}</small></div></div>
+          ${(() => { const key = scKeyOf(b.sc); return `<h4>${t('ovSc')}</h4><button class="ovt ovsc" data-act="heybe">${key ? scImg(key, 'sci xs') : bdg('flag', 'mil', 'xs')}<span class="grow"><b>${key ? esc(scName(key)) + ' · ' + esc(scLvTxt(key)) : t('ovScNone')}</b><small>${key ? esc(scEff(key)) : t('ovScHint')}</small></span>${ico('bag')}</button>`; })()}
           <h4>${t('ovUnits')}</h4>${home.length ? `<div class="ovu">${home.map(u => { const on = ui.ovU === u; return `<button class="ovc${on ? ' on' : ''}" data-act="ovu" data-u="${u}" aria-pressed="${on}" aria-label="${esc(un(u))}: ${fmt(b.units[u])}">${pu(u, 'sm')}<b>${fmt(b.units[u])}</b>${on ? `<em>${esc(un(u))}</em>` : ''}</button>`; }).join('')}</div>${home.length && !ui.ovU ? `<p class="mut sm">${t('ovTap')}</p>` : ''}` : `<p class="mut sm">${t('none')}</p>`}
           ${rallyHTML(b)}
           ${storeBlock(b)}
