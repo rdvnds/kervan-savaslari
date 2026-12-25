@@ -1,5 +1,5 @@
-// Kervan Savaşları game server, built 20261225-112327 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
-globalThis.KV_BUILD = "20261225-112327";
+// Kervan Savaşları game server, built 20261225-122649 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
+globalThis.KV_BUILD = "20261225-122649";
 /* Kervan Savaşları — translations. Add fr, de, es, ru, nl, pt as new objects with the same keys and set on:true in LANGS. */
 (function (root) {
   const LANGS = [
@@ -2521,7 +2521,7 @@ globalThis.KV_BUILD = "20261225-112327";
   // ---------- texts
   Object.assign(L.tr, {
     'err.sameip': 'Bu oyuncuyla aynı internet bağlantısını kullanıyorsunuz. Birbirinize saldıramaz, destek ya da takas gönderemezsiniz.', 'err.server': 'Sunucu bunu yapamadı, tekrar dene.', 'err.bad': 'Sunucu bu isteği kabul etmedi.', 'err.noPlayer': 'Bu adla bir oyuncu yok.',
-    introSet: 'Açılış animasyonu', introOn: 'Açık', introOff: 'Kapalı', accFacebook: 'Facebook hesabı', accDel: 'Hesabımı sil', accDelQ: 'Hesabın, köylerin ve mesajların kalıcı olarak silinir. Bu geri alınamaz. Emin misin?', accDelYes: 'Evet, hesabımı sil', accDeleted: 'Hesabın silindi.',
+    introSet: 'Açılış animasyonu', introOn: 'Açık', introOff: 'Kapalı', accFacebook: 'Facebook hesabı', accDel: 'Hesabımı sil', accDelS: 'Hesabın ve köylerin kalıcı olarak silinir', accDelQ: 'Hesabın, köylerin ve mesajların kalıcı olarak silinir. Bu geri alınamaz. Emin misin?', accDelYes: 'Evet, hesabımı sil', accDeleted: 'Hesabın silindi.',
     // new layout: tabs, menu and account
     'nav.menu': 'Menü', 'nav.home': 'Köy', 'nav.account': 'Hesap', menuT: 'Menü', mEdit: 'Düzenle', mEditDone: 'Bitti', mEditHint: 'Yerlerini değiştirmek istediğin iki simgeye sırayla dokun. Bitince "Bitti"ye bas.', mReset: 'İlk sıraya dön', mResetDone: 'Menü ilk sırasına döndü',
     'mn.main': 'Ana Han', 'mn.recruit': 'Asker topla', 'mn.rally': 'İçtima meydanı', 'mn.mail': 'Mesajlar', 'mn.reports': 'Raporlar', 'mn.clan': 'Klan', 'mn.chat': 'Klan sohbeti', 'mn.inc': 'Gelen saldırılar', 'mn.rank': 'Sıralama', 'mn.profile': 'Profil', 'mn.overview': 'Genel bakış', 'mn.market': 'Pazar',
@@ -2676,6 +2676,7 @@ globalThis.KV_BUILD = "20261225-112327";
     rulesBreak: 'Kurallara uymayanlar susturulur ya da oyundan uzaklaştırılır. Rahatsız olursan oyuncuyu engelleyebilir ve şikayet edebilirsin.', rulesOk: 'Kabul ediyorum',
     'err.muted': 'Susturuldun, şu an mesaj atamazsın. Bitiş: {t}', 'err.blocked': 'Bu oyuncu senden mesaj almıyor.', 'err.slow': 'Çok hızlı yazıyorsun, biraz bekle.', 'err.empty': 'Bir şey yaz.', 'err.pbad': 'Bu isim uygun değil, başka bir isim seç.',
     mutedTag: 'Susturuldu', mutedYou: 'Susturuldun. Bitiş: {t}', mutePerm: 'süresiz',
+    ipT: 'Aynı internetten girenler', ipD: 'Bu oyuncular aynı internet bağlantısını kullanıyor; o yüzden birbirlerine saldıramaz, destek ya da takas gönderemezler. Aynı evde oturan kardeşler gibi gerçekten ayrı kişilerse izin ver, birbirleriyle normal oynasınlar.', ipAllow: 'İzin ver', ipRevoke: 'İzni kaldır', ipOkOn: 'İzin verildi: birbirleriyle oynayabilirler', ipOkOff: 'Birbirleriyle oynayamazlar', ipNone: 'Şu an aynı internetten giren oyuncu yok.', ipDone: 'İzin verildi. Artık birbirleriyle oynayabilirler.', ipUndone: 'İzin kaldırıldı.', adminNew: '{n} yeni bildirim var',
     adminReports: 'Şikayetler', noCompl: 'Şikayet yok.', mute1: '1 gün sustur', mute7: '7 gün sustur', muteP: 'Süresiz sustur', unmute: 'Susturmayı kaldır', dismiss: 'Kapat', mutedList: 'Susturulanlar', mutedDone: 'Oyuncu susturuldu.', unmutedDone: 'Susturma kaldırıldı.', reportedTxt: 'Şikayet edilen içerik', repBy: '{a} şikayet etti',
     guideOff: 'Rehberi kapat', guideOffDone: 'Rehber kapatıldı. Hesap → Ayarlar\'dan yeniden açabilirsin.', guideSet: 'Görev rehberi', guideOn: 'Açık', guideOffL: 'Kapalı', guideShow: 'Göster', guideTap: 'Buraya dokun', guideWait: 'Bitmesini bekle, sonra ödülünü al',
     ovGoods: 'mal', invDepot: 'Ambar dolu: {n} mal Hazine\'de bekliyor, yer açılınca ambara geçer.',
@@ -2686,7 +2687,7 @@ globalThis.KV_BUILD = "20261225-112327";
   });
   Object.assign(L.en, {
     'err.sameip': 'You and this player use the same internet connection, so you cannot attack, support or trade with each other.', 'err.server': 'The server could not do that, try again.', 'err.bad': 'The server did not accept this.', 'err.noPlayer': 'No player with that name.',
-    introSet: 'Opening animation', introOn: 'On', introOff: 'Off', accFacebook: 'Facebook account', accDel: 'Delete my account', accDelQ: 'Your account, villages and messages are deleted for good. This cannot be undone. Are you sure?', accDelYes: 'Yes, delete my account', accDeleted: 'Your account was deleted.',
+    introSet: 'Opening animation', introOn: 'On', introOff: 'Off', accFacebook: 'Facebook account', accDel: 'Delete my account', accDelS: 'Your account and villages are deleted for good', accDelQ: 'Your account, villages and messages are deleted for good. This cannot be undone. Are you sure?', accDelYes: 'Yes, delete my account', accDeleted: 'Your account was deleted.',
     'nav.menu': 'Menu', 'nav.home': 'Village', 'nav.account': 'Account', menuT: 'Menu', mEdit: 'Edit', mEditDone: 'Done', mEditHint: 'Tap two icons one after the other to swap them. Tap "Done" when you are finished.', mReset: 'Back to the first order', mResetDone: 'The menu is back in its first order',
     'mn.main': 'Main Hall', 'mn.recruit': 'Recruit', 'mn.rally': 'Rally point', 'mn.mail': 'Messages', 'mn.reports': 'Reports', 'mn.clan': 'Clan', 'mn.chat': 'Clan chat', 'mn.inc': 'Incoming', 'mn.rank': 'Rankings', 'mn.profile': 'Profile', 'mn.overview': 'Overview', 'mn.market': 'Market',
     'mn.trade': 'New caravan', 'mn.ledger': 'Caravan ledger', 'mn.gemx': 'Money Changer', 'mn.mass': 'Mass actions', 'mn.sim': 'Simulator', 'mn.marks': 'Map marks', 'mn.castle': 'Clan castle', 'mn.dip': 'Diplomacy', 'mn.book': 'Guidebook', 'mn.bug': 'Report a bug', 'mn.settings': 'Settings', 'mn.world': 'World news', supOwnT: 'Send support to my villages', supFrom: 'Which village sends it?', supFromOne: 'Sent from: {n}', renB: 'Rename {n}', renHint: 'Tap the pencil next to a village to rename it. Names are up to 24 letters and everyone sees them on the map.', uHomeT: 'In this village',
@@ -2839,6 +2840,7 @@ globalThis.KV_BUILD = "20261225-112327";
     rulesBreak: 'Players who break the rules are muted or removed from the game. If someone bothers you, you can block and report them.', rulesOk: 'I accept',
     'err.muted': 'You are muted and cannot send messages right now. Ends: {t}', 'err.blocked': 'This player does not accept your messages.', 'err.slow': 'You are typing too fast, wait a moment.', 'err.empty': 'Write something.', 'err.pbad': 'That name is not allowed, pick another.',
     mutedTag: 'Muted', mutedYou: 'You are muted. Ends: {t}', mutePerm: 'indefinitely',
+    ipT: 'Same internet connection', ipD: 'These players use the same internet connection, so they cannot attack, support or trade with each other. If they really are different people, like siblings at home, allow them to play together normally.', ipAllow: 'Allow', ipRevoke: 'Take back', ipOkOn: 'Allowed: they can play with each other', ipOkOff: 'They cannot play with each other', ipNone: 'No players share an internet connection right now.', ipDone: 'Allowed. They can now play with each other.', ipUndone: 'Permission taken back.', adminNew: '{n} new to read',
     adminReports: 'Reports', noCompl: 'No reports.', mute1: 'Mute 1 day', mute7: 'Mute 7 days', muteP: 'Mute indefinitely', unmute: 'Unmute', dismiss: 'Dismiss', mutedList: 'Muted players', mutedDone: 'Player muted.', unmutedDone: 'Player unmuted.', reportedTxt: 'Reported content', repBy: 'reported by {a}',
     guideOff: 'Turn off guide', guideOffDone: 'Guide turned off. You can turn it back on in Account → Settings.', guideSet: 'Quest guide', guideOn: 'On', guideOffL: 'Off', guideShow: 'Show me', guideTap: 'Tap here', guideWait: 'Wait for it to finish, then claim',
     ovGoods: 'goods', invDepot: 'Storehouse full: {n} goods wait in the Treasury and move in as room appears.',
@@ -3875,7 +3877,7 @@ globalThis.KV_BUILD = "20261225-112327";
         if (feedTo[f]) { K[feedTo[f]] = docs; K.loaded[f === 'clanreq' ? 'reqs' : f === 'claninv' ? 'invs' : f] = true; if (f === 'clans' || f === 'members' || f === 'castle') applyPerks(); emit(f === 'clanreq' ? 'reqs' : f === 'claninv' ? 'invs' : f); }
         else if (lists[f]) { K[lists[f]] = Object.keys(docs).map(id => Object.assign({ id }, docs[id])).sort((a, b) => num(a.t, 0) - num(b.t, 0)); K.loaded[f] = true; emit(f); }
         else if (f === 'blocks') { const d = docs.me; K.blocks = d && Array.isArray(d.u) ? d.u.map(String) : []; K.loaded.blocks = true; emit('blocks'); }
-        else if (f === 'me') { K.me = docs.me || {}; emit('state'); }
+        else if (f === 'me') { K.me = docs.me || {}; emit('state'); emit('me'); }
       };
       NET.onConn = on => { const st = on ? 'on' : 'wait'; if (K.st !== st) { K.st = st; emit('state'); } };
       for (const f in w.feeds) NET.onFeed(f, w.feeds[f]);
@@ -4205,6 +4207,7 @@ class World {
     this.subs = {}; this.pq = []; this.vapidK = null; this.chatPushAt = {}; this.pushLog = [];
     for (const r of sql.exec('SELECT ep, uid, sub, lang, page FROM push').toArray()) { try { (this.subs[r.uid] = this.subs[r.uid] || []).push({ ep: r.ep, sub: JSON.parse(r.sub), lang: r.lang === 'en' ? 'en' : 'tr', page: r.page || '' }); } catch (e) { /* skip */ } }
     this.lastMaint = num(+kv.maint, 0);
+    this.ipOk = new Set(); try { for (const k of JSON.parse(kv.ipok || '[]')) if (typeof k === 'string') this.ipOk.add(k); } catch (e) { /* none */ }   // pairs the admin let play together
     // online.js runs here for every player in turn
     K.st = 'on'; K.off = 0; K.synced = true; K.db = makeDb(this.store, (path, v) => this.guard(path, v)); K.user = null;
     K.P = this.pubs;
@@ -4262,7 +4265,9 @@ class World {
   }
 
   // ---------- same internet address
-  sameIp(a, b) {
+  pairKey(a, b) { return a < b ? a + '|' + b : b + '|' + a; }
+  sameIp(a, b) { return this.ipShare(a, b) && !this.ipOk.has(this.pairKey(a, b)); }
+  ipShare(a, b) {
     if (!a || !b || a === b) return false;
     const A = this.ips[a], B = this.ips[b]; if (!A || !B) return false;
     const T = nowS() - IP_DAYS * 86400;
@@ -4276,10 +4281,30 @@ class World {
     if (o[ip] && T - o[ip] < 3600) return;
     o[ip] = T;
     this.sql.exec('INSERT OR REPLACE INTO ips (uid, ip, t) VALUES (?, ?, ?)', uid, ip, T);
-    const mates = this.ipMates(uid);
-    if (mates.join(',') !== was) for (const u of [uid, ...mates]) this.sendUid(u, { t: 'f', f: 'me', id: 'me', v: this.meDoc(u) });
+    const mates = this.ipMates(uid), share = Object.keys(this.ips).filter(u => u !== uid && this.ipShare(uid, u)).join(',');
+    if (mates.join(',') !== was) this.pushMe([uid, ...mates]);
+    else if (share !== this.lastShare?.[uid]) this.pushMe([]);
+    (this.lastShare = this.lastShare || {})[uid] = share;
   }
-  meDoc(uid) { return { ipm: this.ipMates(uid), owner: this.isOwner(uid) }; }
+  // players' own record of who they share a connection with; the admin also gets the list of every pair
+  pushMe(uids) { for (const u of new Set([...uids, ...this.owners])) if (this.ps[u]) this.sendUid(u, { t: 'f', f: 'me', id: 'me', v: this.meDoc(u) }); }
+  meDoc(uid) { const d = { ipm: this.ipMates(uid), owner: this.isOwner(uid) }; if (d.owner) d.ipPairs = this.ipPairs(); return d; }
+  ipPairs() {
+    const T = nowS() - IP_DAYS * 86400, by = {};
+    for (const u in this.ips) { for (const ip in this.ips[u]) if (ip && this.ips[u][ip] > T) (by[ip] = by[ip] || []).push(u); }
+    const seen = new Set();
+    for (const ip in by) { const us = by[ip]; if (us.length > 30) continue; for (let i = 0; i < us.length; i++) for (let j = i + 1; j < us.length; j++) seen.add(this.pairKey(us[i], us[j])); }
+    return [...seen].slice(0, 200).map(k => { const [a, b] = k.split('|'); return [a, b, this.ipOk.has(k) ? 1 : 0]; });
+  }
+  adminIpOk(uid, a, b, on) {
+    if (!this.isOwner(uid)) return { ok: false, err: 'bad' };
+    if (typeof a !== 'string' || typeof b !== 'string' || a === b || !this.ps[a] || !this.ps[b]) return { ok: false, err: 'bad' };
+    const k = this.pairKey(a, b);
+    if (on) this.ipOk.add(k); else this.ipOk.delete(k);
+    this.sql.exec('INSERT OR REPLACE INTO kv (k, v) VALUES (?, ?)', 'ipok', JSON.stringify([...this.ipOk]));
+    this.pushMe([a, b]);
+    return { ok: true };
+  }
 
   // ---------- public records
   pubFor(uid, S) {
@@ -4607,6 +4632,7 @@ class World {
       else if (fn === 'S.delete') res = await this.deleteAccount(uid);
       else if (fn === 'A.self') res = this.adminSelf(uid, S, args[0], T);
       else if (fn === 'A.grant') res = this.adminGrant(uid, S, args[0], args[1], args[2], args[3]);
+      else if (fn === 'A.ipok') res = this.adminIpOk(uid, args[0], args[1], !!args[2]);
       else throw { bad: true };
       if (this.ps[uid]) this.flushOutbox(uid, this.ps[uid]);
     } catch (e) {
@@ -4847,6 +4873,8 @@ class World {
     for (const h of this.hq.slice()) if (h.to === uid) this.dropHit(h);
     delete this.ps[uid]; this.sql.exec('DELETE FROM ps WHERE uid = ?', uid);
     delete this.ips[uid]; this.sql.exec('DELETE FROM ips WHERE uid = ?', uid);
+    let drop = false; for (const k of [...this.ipOk]) if (k.split('|').includes(uid)) { this.ipOk.delete(k); drop = true; }
+    if (drop) this.sql.exec('INSERT OR REPLACE INTO kv (k, v) VALUES (?, ?)', 'ipok', JSON.stringify([...this.ipOk]));
     this.dirty.delete(uid);
     this.refreshPub(uid, null);
     return { ok: true };

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261225-112327">
+<meta name="kv-build" content="20261225-122649">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1399,6 +1399,11 @@ html.vlock body{position:fixed;left:0;right:0;top:0;width:100%}
 .ntrow .sw::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .2s}
 .ntrow.on .sw{background:#0f766e}.ntrow.on .sw::after{left:21px}
 
+/* on/off rows in the Account tab (opening animation, quest guide) */
+.arow .asw{flex:none;width:44px;height:26px;border-radius:13px;background:#b9a27a;position:relative;transition:background .2s;box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+.arow .asw::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fffaf0;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:left .2s}
+.arow.on .asw{background:#0f766e}.arow.on .asw::after{left:21px}
+
 </style>
 </head>
 <body>
@@ -1420,7 +1425,7 @@ html.vlock body{position:fixed;left:0;right:0;top:0;width:100%}
     <button data-act="nav" data-v="home"><span class="ni" data-ic="nvil"></span><span data-l="nav.home">Köy</span><i class="nb" id="nb-home" hidden>!</i></button>
     <button data-act="nav" data-v="map"><span class="ni" data-ic="nmap"></span><span data-l="nav.map">Harita</span></button>
     <button data-act="nav" data-v="quests"><span class="ni" data-ic="nquest"></span><span data-l="nav.quests">Görevler</span><i class="nb" id="nb-q" hidden></i></button>
-    <button data-act="nav" data-v="account"><span class="ni" data-ic="nacc"></span><span data-l="nav.account">Hesap</span></button>
+    <button data-act="nav" data-v="account"><span class="ni" data-ic="nacc"></span><span data-l="nav.account">Hesap</span><i class="nb" id="nb-acc" hidden></i></button>
   </nav>
   <div id="sheet" hidden><div class="scrim" data-act="close"></div><div class="panel" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheetBody"></div></div><div id="sub" hidden><div class="subscrim" data-act="subclose"></div><div class="subpanel" role="dialog" aria-modal="true"><div id="subBody"></div></div></div></div>
   <div id="toast" role="status" aria-live="polite"></div>
@@ -3957,7 +3962,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // ---------- texts
   Object.assign(L.tr, {
     'err.sameip': 'Bu oyuncuyla aynı internet bağlantısını kullanıyorsunuz. Birbirinize saldıramaz, destek ya da takas gönderemezsiniz.', 'err.server': 'Sunucu bunu yapamadı, tekrar dene.', 'err.bad': 'Sunucu bu isteği kabul etmedi.', 'err.noPlayer': 'Bu adla bir oyuncu yok.',
-    introSet: 'Açılış animasyonu', introOn: 'Açık', introOff: 'Kapalı', accFacebook: 'Facebook hesabı', accDel: 'Hesabımı sil', accDelQ: 'Hesabın, köylerin ve mesajların kalıcı olarak silinir. Bu geri alınamaz. Emin misin?', accDelYes: 'Evet, hesabımı sil', accDeleted: 'Hesabın silindi.',
+    introSet: 'Açılış animasyonu', introOn: 'Açık', introOff: 'Kapalı', accFacebook: 'Facebook hesabı', accDel: 'Hesabımı sil', accDelS: 'Hesabın ve köylerin kalıcı olarak silinir', accDelQ: 'Hesabın, köylerin ve mesajların kalıcı olarak silinir. Bu geri alınamaz. Emin misin?', accDelYes: 'Evet, hesabımı sil', accDeleted: 'Hesabın silindi.',
     // new layout: tabs, menu and account
     'nav.menu': 'Menü', 'nav.home': 'Köy', 'nav.account': 'Hesap', menuT: 'Menü', mEdit: 'Düzenle', mEditDone: 'Bitti', mEditHint: 'Yerlerini değiştirmek istediğin iki simgeye sırayla dokun. Bitince "Bitti"ye bas.', mReset: 'İlk sıraya dön', mResetDone: 'Menü ilk sırasına döndü',
     'mn.main': 'Ana Han', 'mn.recruit': 'Asker topla', 'mn.rally': 'İçtima meydanı', 'mn.mail': 'Mesajlar', 'mn.reports': 'Raporlar', 'mn.clan': 'Klan', 'mn.chat': 'Klan sohbeti', 'mn.inc': 'Gelen saldırılar', 'mn.rank': 'Sıralama', 'mn.profile': 'Profil', 'mn.overview': 'Genel bakış', 'mn.market': 'Pazar',
@@ -4112,6 +4117,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     rulesBreak: 'Kurallara uymayanlar susturulur ya da oyundan uzaklaştırılır. Rahatsız olursan oyuncuyu engelleyebilir ve şikayet edebilirsin.', rulesOk: 'Kabul ediyorum',
     'err.muted': 'Susturuldun, şu an mesaj atamazsın. Bitiş: {t}', 'err.blocked': 'Bu oyuncu senden mesaj almıyor.', 'err.slow': 'Çok hızlı yazıyorsun, biraz bekle.', 'err.empty': 'Bir şey yaz.', 'err.pbad': 'Bu isim uygun değil, başka bir isim seç.',
     mutedTag: 'Susturuldu', mutedYou: 'Susturuldun. Bitiş: {t}', mutePerm: 'süresiz',
+    ipT: 'Aynı internetten girenler', ipD: 'Bu oyuncular aynı internet bağlantısını kullanıyor; o yüzden birbirlerine saldıramaz, destek ya da takas gönderemezler. Aynı evde oturan kardeşler gibi gerçekten ayrı kişilerse izin ver, birbirleriyle normal oynasınlar.', ipAllow: 'İzin ver', ipRevoke: 'İzni kaldır', ipOkOn: 'İzin verildi: birbirleriyle oynayabilirler', ipOkOff: 'Birbirleriyle oynayamazlar', ipNone: 'Şu an aynı internetten giren oyuncu yok.', ipDone: 'İzin verildi. Artık birbirleriyle oynayabilirler.', ipUndone: 'İzin kaldırıldı.', adminNew: '{n} yeni bildirim var',
     adminReports: 'Şikayetler', noCompl: 'Şikayet yok.', mute1: '1 gün sustur', mute7: '7 gün sustur', muteP: 'Süresiz sustur', unmute: 'Susturmayı kaldır', dismiss: 'Kapat', mutedList: 'Susturulanlar', mutedDone: 'Oyuncu susturuldu.', unmutedDone: 'Susturma kaldırıldı.', reportedTxt: 'Şikayet edilen içerik', repBy: '{a} şikayet etti',
     guideOff: 'Rehberi kapat', guideOffDone: 'Rehber kapatıldı. Hesap → Ayarlar\'dan yeniden açabilirsin.', guideSet: 'Görev rehberi', guideOn: 'Açık', guideOffL: 'Kapalı', guideShow: 'Göster', guideTap: 'Buraya dokun', guideWait: 'Bitmesini bekle, sonra ödülünü al',
     ovGoods: 'mal', invDepot: 'Ambar dolu: {n} mal Hazine\'de bekliyor, yer açılınca ambara geçer.',
@@ -4122,7 +4128,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   });
   Object.assign(L.en, {
     'err.sameip': 'You and this player use the same internet connection, so you cannot attack, support or trade with each other.', 'err.server': 'The server could not do that, try again.', 'err.bad': 'The server did not accept this.', 'err.noPlayer': 'No player with that name.',
-    introSet: 'Opening animation', introOn: 'On', introOff: 'Off', accFacebook: 'Facebook account', accDel: 'Delete my account', accDelQ: 'Your account, villages and messages are deleted for good. This cannot be undone. Are you sure?', accDelYes: 'Yes, delete my account', accDeleted: 'Your account was deleted.',
+    introSet: 'Opening animation', introOn: 'On', introOff: 'Off', accFacebook: 'Facebook account', accDel: 'Delete my account', accDelS: 'Your account and villages are deleted for good', accDelQ: 'Your account, villages and messages are deleted for good. This cannot be undone. Are you sure?', accDelYes: 'Yes, delete my account', accDeleted: 'Your account was deleted.',
     'nav.menu': 'Menu', 'nav.home': 'Village', 'nav.account': 'Account', menuT: 'Menu', mEdit: 'Edit', mEditDone: 'Done', mEditHint: 'Tap two icons one after the other to swap them. Tap "Done" when you are finished.', mReset: 'Back to the first order', mResetDone: 'The menu is back in its first order',
     'mn.main': 'Main Hall', 'mn.recruit': 'Recruit', 'mn.rally': 'Rally point', 'mn.mail': 'Messages', 'mn.reports': 'Reports', 'mn.clan': 'Clan', 'mn.chat': 'Clan chat', 'mn.inc': 'Incoming', 'mn.rank': 'Rankings', 'mn.profile': 'Profile', 'mn.overview': 'Overview', 'mn.market': 'Market',
     'mn.trade': 'New caravan', 'mn.ledger': 'Caravan ledger', 'mn.gemx': 'Money Changer', 'mn.mass': 'Mass actions', 'mn.sim': 'Simulator', 'mn.marks': 'Map marks', 'mn.castle': 'Clan castle', 'mn.dip': 'Diplomacy', 'mn.book': 'Guidebook', 'mn.bug': 'Report a bug', 'mn.settings': 'Settings', 'mn.world': 'World news', supOwnT: 'Send support to my villages', supFrom: 'Which village sends it?', supFromOne: 'Sent from: {n}', renB: 'Rename {n}', renHint: 'Tap the pencil next to a village to rename it. Names are up to 24 letters and everyone sees them on the map.', uHomeT: 'In this village',
@@ -4275,6 +4281,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     rulesBreak: 'Players who break the rules are muted or removed from the game. If someone bothers you, you can block and report them.', rulesOk: 'I accept',
     'err.muted': 'You are muted and cannot send messages right now. Ends: {t}', 'err.blocked': 'This player does not accept your messages.', 'err.slow': 'You are typing too fast, wait a moment.', 'err.empty': 'Write something.', 'err.pbad': 'That name is not allowed, pick another.',
     mutedTag: 'Muted', mutedYou: 'You are muted. Ends: {t}', mutePerm: 'indefinitely',
+    ipT: 'Same internet connection', ipD: 'These players use the same internet connection, so they cannot attack, support or trade with each other. If they really are different people, like siblings at home, allow them to play together normally.', ipAllow: 'Allow', ipRevoke: 'Take back', ipOkOn: 'Allowed: they can play with each other', ipOkOff: 'They cannot play with each other', ipNone: 'No players share an internet connection right now.', ipDone: 'Allowed. They can now play with each other.', ipUndone: 'Permission taken back.', adminNew: '{n} new to read',
     adminReports: 'Reports', noCompl: 'No reports.', mute1: 'Mute 1 day', mute7: 'Mute 7 days', muteP: 'Mute indefinitely', unmute: 'Unmute', dismiss: 'Dismiss', mutedList: 'Muted players', mutedDone: 'Player muted.', unmutedDone: 'Player unmuted.', reportedTxt: 'Reported content', repBy: 'reported by {a}',
     guideOff: 'Turn off guide', guideOffDone: 'Guide turned off. You can turn it back on in Account → Settings.', guideSet: 'Quest guide', guideOn: 'On', guideOffL: 'Off', guideShow: 'Show me', guideTap: 'Tap here', guideWait: 'Wait for it to finish, then claim',
     ovGoods: 'goods', invDepot: 'Storehouse full: {n} goods wait in the Treasury and move in as room appears.',
@@ -4295,7 +4302,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       'Kervan Savaşları\'nda bir **kervansarayın** sahibisin. Oyunun kalbi kervanlardır: kervanlarla şehirler arasında ticaret yapar, zengin olursun. Rakiplerin de yüklü kervanlarının peşine düşer. Sen de onların kervanlarını yağmalar, ele geçirirsin.',
       'Oyun gerçek zamanlıdır. Sen oyunda değilken de üretim, inşaat, asker eğitimi ve kervan yolculukları devam eder.',
       '## İlk adımlar',
-      ['**Alt sekmeler**: Menü, Köy, Harita, Görevler ve Hesap. **Menü**\'de oyunun bütün ekranları simgelerle durur (Pazar, Klan, Raporlar, Dünya haberleri, Mesajlar, Sıralama...). İki sayfadır, yana kaydırılır; **Düzenle** ile simgelerin yerini değiştirirsin. Menüden açılan ekranlarda soldaki **Menü** düğmesi geri götürür. Mücevher, Premium, hesap, ayarlar ve güncellemeler **Hesap** sekmesindedir.',
+      ['**Alt sekmeler**: Menü, Köy, Harita, Görevler ve Hesap. **Menü**\'de oyunun bütün ekranları simgelerle durur (Pazar, Klan, Raporlar, Dünya haberleri, Mesajlar, Sıralama...). İki sayfadır, yana kaydırılır; **Düzenle** ile simgelerin yerini değiştirirsin. Menüden açılan ekranlarda soldaki **Menü** düğmesi geri götürür. Mücevher, Premium, hesap, güncellemeler ve ayarlar (dil, açılış animasyonu, görev rehberi, yeniden başlama) **Hesap** sekmesindedir.',
         'Alttaki **Görevler** sekmesindeki görev kartını takip et. "Göster"e basınca parmak hangi binaya dokunacağını gösterir. Görevler kaynak ödülü verir; hazır görev olunca sekmede sayı çıkar.',
         'Köydeki **Ana Han** binasına dokununca **genel bakış** açılır: köylerinin kaynakları, ambarı, birlikleri, İçtima meydanı ve hareketler. Ana Han\'ı yükseltmek için genel bakışın en üstündeki düğmeye bas.',
         'Asker ve hayvan eğitimi binanın kendi ekranındadır: **Kışla, Ahır, Atölye, Casus Loncası** ya da **Divanhane**\'ye dokun, eğitmek istediğin sayıyı yaz. Hepsi birden Menü → **Asker topla** ekranında da durur.',
@@ -4487,7 +4494,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Aynı evde ya da aynı ağda oynayan arkadaşlar da bu kurala girer.',
         'Böyle bir oyuncuya bir şey göndermeye çalışırsan oyun seni uyarır. Mesajlaşmak ve aynı klanda olmak serbesttir.'],
       '## Hesabını silmek',
-      'Hesap sekmesinde **Ayarlar**\'ı aç, en alttaki **Hesabımı sil** düğmesine bas. Hesabın, köylerin ve mesajların kalıcı olarak silinir. Bu geri alınamaz.',
+      'Hesap sekmesinde, Hesap başlığının altındaki **Hesabımı sil** satırına bas ve onayla. Hesabın, köylerin ve mesajların kalıcı olarak silinir. Bu geri alınamaz.',
       '## Telefon bildirimleri',
       ['**Menü → Bildirimler**\'den bu telefonda bildirimleri aç. Oyun kapalıyken telefonuna haber gelir: **gelen saldırı** (saldırı yola çıkınca, haydut baskını ve saldırının sonucu), **inşaat ve asker** (bina bitince, eğitim tamamlanınca), **kervan haberleri** (şehre vardı, eve döndü, soyuldu, gözetlendi) ve **mesaj ve klan** (özel mesaj, klan sohbeti en fazla 10 dakikada bir, savaş ilanı).',
         'Her türü ayrı açıp kapatabilirsin; seçimin hesabına kaydedilir. Bildirimleri her telefonda ayrıca açman gerekir. **Deneme bildirimi** ile çalıştığını görebilirsin.',
@@ -4520,7 +4527,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       'In Caravan Wars you own a **caravanserai**. Caravans are the heart of the game: you trade between cities with them and grow rich, while rivals hunt your loaded caravans and you raid and capture theirs.',
       'The game runs in real time. Production, building, training and caravan journeys go on while you are away.',
       '## First steps',
-      ['**Bottom tabs**: Menu, Village, Map, Quests and Account. The **Menu** holds every screen of the game as icons (Market, Clan, Reports, World news, Messages, Rankings...). It has two pages you swipe; with **Edit** you move the icons around. On screens opened from the menu, the **Menu** button on the left takes you back. Gems, Premium, your account, settings and updates are in the **Account** tab.',
+      ['**Bottom tabs**: Menu, Village, Map, Quests and Account. The **Menu** holds every screen of the game as icons (Market, Clan, Reports, World news, Messages, Rankings...). It has two pages you swipe; with **Edit** you move the icons around. On screens opened from the menu, the **Menu** button on the left takes you back. Gems, Premium, your account, updates and settings (language, opening animation, quest guide, starting again) are in the **Account** tab.',
         'Follow the quest card in the **Quests** tab at the bottom. "Show" points at the building to tap. Quests give resource rewards; the tab shows a number when one is ready.',
         'Tap the **Main Hall** in your village to open the **overview**: resources, storehouse, troops, Rally point and movements of all your villages. To upgrade the Main Hall, use the button at the top of the overview.',
         'Units are trained in their building\'s own screen: tap the **Barracks, Stable, Workshop, Spy Guild** or **Council Hall** and type how many to train. All of them are also together in Menu → **Recruit**.',
@@ -4712,7 +4719,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Friends who play from the same home or the same network are covered by this rule too.',
         'If you try to send something to such a player, the game tells you. Messaging and being in the same clan are allowed.'],
       '## Deleting your account',
-      'In the Account tab open **Settings** and press **Delete my account** at the bottom. Your account, villages and messages are deleted for good. This cannot be undone.',
+      'In the Account tab, tap **Delete my account** under the Account heading and confirm. Your account, villages and messages are deleted for good. This cannot be undone.',
       '## Phone notifications',
       ['Turn notifications on for this phone in **Menu → Notifications**. While the game is closed your phone gets news of **incoming attacks** (when an attack sets off, bandit raids and how an attack ended), **buildings and troops** (a building finished, training done), **caravan news** (reached a city, came home, robbed, spied on) and **messages and clan** (private messages, clan chat at most once every 10 minutes, declarations of war).',
         'Each kind can be turned on or off; your choice is saved to your account. Turn notifications on separately on each phone. A **test notification** shows that it works.',
@@ -5872,7 +5879,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         if (feedTo[f]) { K[feedTo[f]] = docs; K.loaded[f === 'clanreq' ? 'reqs' : f === 'claninv' ? 'invs' : f] = true; if (f === 'clans' || f === 'members' || f === 'castle') applyPerks(); emit(f === 'clanreq' ? 'reqs' : f === 'claninv' ? 'invs' : f); }
         else if (lists[f]) { K[lists[f]] = Object.keys(docs).map(id => Object.assign({ id }, docs[id])).sort((a, b) => num(a.t, 0) - num(b.t, 0)); K.loaded[f] = true; emit(f); }
         else if (f === 'blocks') { const d = docs.me; K.blocks = d && Array.isArray(d.u) ? d.u.map(String) : []; K.loaded.blocks = true; emit('blocks'); }
-        else if (f === 'me') { K.me = docs.me || {}; emit('state'); }
+        else if (f === 'me') { K.me = docs.me || {}; emit('state'); emit('me'); }
       };
       NET.onConn = on => { const st = on ? 'on' : 'wait'; if (K.st !== st) { K.st = st; emit('state'); } };
       for (const f in w.feeds) NET.onFeed(f, w.feeds[f]);
@@ -8605,7 +8612,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (ui.view === 'menu') updMenuBadges();
     const q = G.quest(S), qn = (q && q.done ? 1 : 0) + G.sideQuests(S).filter(x => x.done).length, qb = $('#nb-q');
     if (qb) { qb.hidden = !qn; qb.textContent = qn > 9 ? '9+' : qn; }
+    const ab = $('#nb-acc'); if (ab) { const n = adminN(); ab.hidden = !n; ab.textContent = n > 99 ? '99+' : n; }
   }
+  // the admin's red count: open reports and bug reports waiting in the admin panel
+  function adminN() { return ui.isOwner && K && K.st === 'on' && Array.isArray(K.reports) ? K.reports.length : 0; }
 
   // ---------- incoming attacks (like Tribal Wars): who, from which village, to which village, when; and the
   // slowest unit that fits the march's speed, worked out from distance and travel time
@@ -8653,7 +8663,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // ---------- the menu (a grid of our own drawn icons, two pages, order kept per player)
   const KM = window.KMENU;
   const SUBV = ['market', 'clan', 'reports', 'profile'];
-  const MENU = ['main', 'recruit', 'rally', 'mail', 'reports', 'world', 'clan', 'chat', 'inc', 'rank', 'profile', 'heybe', 'notif', 'market', 'overview', 'trade', 'ledger', 'gemx', 'mass', 'sim', 'marks', 'castle', 'dip', 'book', 'bug', 'settings'];
+  const MENU = ['main', 'recruit', 'rally', 'mail', 'reports', 'world', 'clan', 'chat', 'inc', 'rank', 'profile', 'heybe', 'notif', 'market', 'overview', 'trade', 'ledger', 'gemx', 'mass', 'sim', 'marks', 'castle', 'dip', 'book', 'bug'];
   if (!(window.KFB_CONFIG && window.KFB_CONFIG.server)) MENU.splice(MENU.indexOf('notif'), 1);   // phone notifications need the game server
   const menuOrder = () => { const o = Array.isArray(S.menuOrder) ? S.menuOrder.filter((k, i, a) => MENU.includes(k) && a.indexOf(k) === i) : []; for (const k of MENU) if (!o.includes(k)) o.push(k); return o; };
   function menuBadge(k) {
@@ -8696,6 +8706,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   }
   function mountMenu() {
     sizeMenu();
+    // a scroll still gliding when the tab was tapped can land after the menu is pinned: put it back at the top
+    const fix = () => { if (ui.view === 'menu' && (window.scrollY || document.documentElement.scrollTop)) { window.scrollTo(0, 0); document.documentElement.scrollTop = 0; sizeMenu(); } };
+    requestAnimationFrame(fix); setTimeout(fix, 350);
     const el = $('#mpages'); if (!el) return;
     const pg = ui.mPage || 0; el.scrollLeft = pg * el.clientWidth;
     el.onscroll = () => {
@@ -8733,12 +8746,12 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'dip': go('clan', { ctab: 'd' }); break;
       case 'book': fire('book'); break;
       case 'bug': fire('bug'); break;
-      case 'settings': fire('gear'); break;
     }
   }
   // ACCOUNT tab: profile card, gems and premium, account, settings and help
   function vAccount() {
     const row = (act, ic, l, sub, data) => `<button class="arow" data-act="${act}"${data || ''}>${KM.svg(ic, 'ari')}<span class="grow"><b>${esc(l)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span><i class="chev" aria-hidden="true">›</i></button>`;
+    const tog = (act, ic, l, on) => `<button class="arow${on ? ' on' : ''}" data-act="${act}" aria-pressed="${on}">${KM.svg(ic, 'ari')}<span class="grow"><b>${esc(l)}</b><small>${on ? t('introOn') : t('introOff')}</small></span><i class="asw" aria-hidden="true"></i></button>`;
     const uid = K && K.uid, rk = K && K.st !== 'none' && uid && K.P[uid] ? rankOf(uid) : 0, prem = G.isPrem(S);
     const acc = window.KFB && window.KFB.uid ? (window.KFB.anon ? t('accGuest') : window.KFB.prov === 'facebook' ? t('accFacebook') : t('accGoogle')) : t('st.' + (K ? K.st : 'none'));
     return `<section class="accv">
@@ -8750,15 +8763,19 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         ${row('gemx', 'gemx', t('mn.gemx'), t('accGemxS'))}</div>
       <h4 class="ash">${t('accAccH')}</h4><div class="agrp">
         ${S.pname ? row('pname', 'profile', t('pnameL'), S.pname + ' · ' + t('pnameLeft', { n: Math.max(0, 2 - (S.nameCh || 0)) })) : ''}
-        ${row('online', 'hour', t('accLogin'), acc + ' · ' + t('accClock'))}</div>
+        ${row('online', 'hour', t('accLogin'), acc + ' · ' + t('accClock'))}
+        ${K && K.net && window.KFB && window.KFB.uid ? row('accdel', 'nacc', t('accDel'), t('accDelS')) : ''}</div>
       <h4 class="ash">${t('accSetH')}</h4><div class="agrp">
-        ${row('gear', 'settings', t('settings'), t('accSetS'))}
+        ${row('langs', 'world', t('language'), (L.LANGS.find(x => x.c === ui.lang) || {}).n || '')}
+        ${tog('introset', 'nmap', t('introSet'), introOn())}
+        ${tog('guideset', 'nquest', t('guideSet'), !S.guideOff)}
+        ${row('rsopen', 'nvil', t('resetGame'), t('rsS'))}
         ${row('updates', 'reports', t('updsT'), t('accUpdS'))}
         ${latestNews() ? row('news', 'mail', t('newsT'), String(latestNews().title || '')) : ''}</div>
       <h4 class="ash">${t('accHelpH')}</h4><div class="agrp">
         ${row('book', 'book', t('mn.book'), t('bookSub'))}
         ${row('bug', 'bug', t('mn.bug'), t('accBugS'))}
-        ${ui.isOwner ? row('admin', 'castle', t('admin'), t('adminOpen')) : ''}</div>
+        ${ui.isOwner ? row('admin', 'castle', t('admin'), adminN() ? t('adminNew', { n: adminN() }) : t('adminOpen')).replace('<i class="chev"', adminN() ? `<i class="nbi">${adminN()}</i><i class="chev"` : '<i class="chev"') : ''}</div>
       <p class="mut sm acv">${t('version')}</p></section>`;
   }
   const backBar = title => `<div class="vback"><button class="vbk" data-act="nav" data-v="menu">${ico('back')}<span>${t('menuT')}</span></button><h2>${esc(title)}</h2></div>`;
@@ -8785,7 +8802,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     } else {
       if (ui.unmountMap) { ui.unmountMap(); ui.unmountMap = null; }
       v.classList.remove('mapmode');
-      v.classList.toggle('menumode', ui.view === 'menu'); document.documentElement.classList.toggle('vlock', ui.view === 'menu');
+      // the menu pins the page in place (body fixed): go to the top first, or a phone (iPhone) keeps the old scroll as a gap under the tab bar
+      const H = document.documentElement;
+      if (ui.view === 'menu' && !H.classList.contains('vlock')) { window.scrollTo(0, 0); H.scrollTop = 0; document.body.scrollTop = 0; }
+      v.classList.toggle('menumode', ui.view === 'menu'); H.classList.toggle('vlock', ui.view === 'menu');
       if (ui.view !== 'menu') v.style.height = '';
       if (ui.unmountVillage) { ui.unmountVillage(); ui.unmountVillage = null; }
       v.innerHTML = ui.view === 'home' ? vHome() : ui.view === 'menu' ? vMenu() : ui.view === 'account' ? vAccount() : ui.view === 'quests' ? vQuests() : (SUBV.includes(ui.view) ? backBar(subTitle()) : '') + (ui.view === 'market' ? vMarket() : ui.view === 'clan' ? vClan() : ui.view === 'profile' ? vProfile() : vReports());
@@ -9794,8 +9814,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // update notes: every new version shows its notes once; Settings keeps the last 5
   // srv: true = only shown once the game runs on its own server (that note gets the next free id and its date on release day)
   const CHANGELOG_ALL = [
-    { id: 99, d: '2026-12-24', srv: true, tr: ['Oyun artık kendi sunucusunda çalışıyor: bina, asker, kervan, saldırı ve ticaret gibi her işi sunucu hesaplıyor. Kimse kendi telefonunda oynayarak hile yapamaz. Dünya bu güncellemeyle sıfırdan başladı.', 'Giriş artık Google ya da Facebook ile. Misafir girişi kaldırıldı.', 'Aynı internet bağlantısından giren hesaplar birbirine saldıramaz, destek ya da takas gönderemez.', 'Hesap → Ayarlar\'da "Hesabımı sil" düğmesi var.', 'Telefon bildirimleri geldi (Menü → Bildirimler): oyun kapalıyken gelen saldırı, inşaat ve asker, kervan haberleri, mesaj ve klan bildirimleri. Her türü ayrı açıp kapatabilirsin. iPhone\'da önce oyunu Safari\'den "Ana Ekrana Ekle" ile eklemen gerekir.'],
-      en: ['The game now runs on its own server: every building, unit, caravan, attack and trade is worked out there. Nobody can cheat by playing on their own phone. The world started again from scratch with this update.', 'Sign in with Google or Facebook. Guest play was removed.', 'Accounts that use the same internet connection cannot attack, support or trade with each other.', 'Account → Settings now has a "Delete my account" button.', 'Phone notifications (Menu → Notifications): incoming attacks, buildings and troops, caravan news, messages and clan, while the game is closed. Each kind can be turned on or off. On an iPhone, first add the game to the Home Screen from Safari.'] },
+    { id: 99, d: '2026-12-24', srv: true, tr: ['Oyun artık kendi sunucusunda çalışıyor: bina, asker, kervan, saldırı ve ticaret gibi her işi sunucu hesaplıyor. Kimse kendi telefonunda oynayarak hile yapamaz. Dünya bu güncellemeyle sıfırdan başladı.', 'Giriş artık Google ya da Facebook ile. Misafir girişi kaldırıldı.', 'Aynı internet bağlantısından giren hesaplar birbirine saldıramaz, destek ya da takas gönderemez.', 'Hesap sekmesinde "Hesabımı sil" satırı var.', 'Telefon bildirimleri geldi (Menü → Bildirimler): oyun kapalıyken gelen saldırı, inşaat ve asker, kervan haberleri, mesaj ve klan bildirimleri. Her türü ayrı açıp kapatabilirsin. iPhone\'da önce oyunu Safari\'den "Ana Ekrana Ekle" ile eklemen gerekir.'],
+      en: ['The game now runs on its own server: every building, unit, caravan, attack and trade is worked out there. Nobody can cheat by playing on their own phone. The world started again from scratch with this update.', 'Sign in with Google or Facebook. Guest play was removed.', 'Accounts that use the same internet connection cannot attack, support or trade with each other.', 'The Account tab now has a "Delete my account" row.', 'Phone notifications (Menu → Notifications): incoming attacks, buildings and troops, caravan news, messages and clan, while the game is closed. Each kind can be turned on or off. On an iPhone, first add the game to the Home Screen from Safari.'] },
+    { id: 51, d: '2026-12-25', tr: ['Ayarlar sadeleşti: Menü\'deki Ayarlar simgesi kaldırıldı. Dil, açılış animasyonu, görev rehberi ve yeniden başlama artık doğrudan Hesap sekmesinde, Ayarlar başlığının altında.', 'Hata düzeltildi: bir ekranda aşağı kaydırdıktan sonra alttaki Menü sekmesine basınca menü yukarı kayıyor, alt çubuğun altında boşluk kalıyordu.'],
+      en: ['Simpler settings: the Settings icon was removed from the Menu. Language, opening animation, quest guide and starting again are now right in the Account tab, under the Settings heading.', 'Bug fixed: after scrolling down on a screen, tapping the Menu tab at the bottom shifted the menu up and left a gap under the tab bar.'] },
     { id: 50, d: '2026-12-25', tr: ['Oyunun yeni bir simgesi var. Oyunu telefonunun ana ekranına ekleyip uygulama gibi tam ekran açabilirsin: iPhone\'da Safari\'de Paylaş düğmesi → "Ana Ekrana Ekle", Android\'de Chrome menüsü (⋮) → "Ana ekrana ekle".'],
       en: ['The game has a new icon. You can add it to your phone\'s home screen and open it full screen like an app: on an iPhone, in Safari tap Share → "Add to Home Screen"; on Android, in the Chrome menu (⋮) tap "Add to Home screen".'] },
     { id: 49, d: '2026-12-25', tr: ['Hata düzeltildi: bir şehre çok büyük yük (örneğin 70.000 tuz) satınca neredeyse hiç para gelmiyordu; 8.000 adetten fazlası sattıkça daha az altın getiriyordu. Artık fazla satmak hep daha çok altın getirir. Dev bir yük bir şehirde o malın o anki fiyatının en fazla 4.000 katı eder; yükü birkaç şehre bölmek daha kârlıdır.', 'Şehirden çok büyük miktarda mal ya da kaynak almak da artık doğru hesaplanıyor: aldıkça fiyat yükselir.'],
@@ -10370,7 +10392,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         <h4>${t('rsDir')}</h4>${compassHTML('rsdir', d, true)}
         ${ui.rsAsk ? `<div class="warnbox" id="rsAsk"><p class="sm"><b>${t('rsSure')}</b></p><button class="btn danger wide" data-act="rsyes">${t('rsYes')}</button><button class="btn wide" data-act="rsno">${t('protNo')}</button></div>`
           : `<button class="btn danger wide" data-act="rsgo">${ico('back')}${t('rsGo')}</button>`}
-        <button class="btn wide" data-act="gear">${t('cancel')}</button>`;
+        <button class="btn wide" data-act="close">${t('cancel')}</button>`;
     },
     // one of my own villages tapped on the map: what is there, and what I can do with it
     myb(p) {
@@ -10797,19 +10819,13 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         <label class="fl" for="bug_txt">${t('bugL')}</label><textarea id="bug_txt" data-f="bug_txt" maxlength="1200" rows="6" placeholder="${esc(t('bugPh'))}">${esc(ui.form.bug_txt || '')}</textarea>
         <button class="btn pri wide" data-act="bugsend">${ico('send')}${t('bugSend')}</button><p class="mut sm">${t('bugNote')}</p>`;
     },
-    settings() {
-      const b = cur();
-      return `<div class="sh-h">${ico('gear', 'big')}<div><h2>${t('settings')}</h2></div></div>
-        <h4>${t('language')}</h4><div class="langs">${L.LANGS.map(x => `<button class="btn${x.c === ui.lang ? ' pri' : ''}" data-act="lang" data-c="${x.c}" ${x.on ? '' : 'aria-disabled="true"'}>${esc(x.n)}${x.on ? '' : ` <small>${t('soon')}</small>`}</button>`).join('')}</div>
-        ${latestNews() ? `<h4>${t('newsT')}</h4><button class="btn wide" data-act="news">${ico('scroll')}${esc(String(latestNews().title || t('newsT')))}</button>` : ''}
-        <h4>${t('introSet')}</h4><button class="btn wide" data-act="introset">${ico('scroll')}${t('introSet')}: <b>${introOn() ? t('introOn') : t('introOff')}</b></button>
-        <h4>${t('guideSet')}</h4><button class="btn wide" data-act="guideset">${ico('target')}${t('guideSet')}: <b>${S.guideOff ? t('guideOffL') : t('guideOn')}</b></button>
-        <h4>${t('help')}</h4><button class="btn wide" data-act="updates">${ico('up')}${t('updsT')}</button><button class="btn wide" data-act="book">${ico('book')}${t('howTo')} · ${t('bookT')}</button><button class="btn wide" data-act="bug">${ico('warn')}${t('bugT')}</button>
-        <button class="btn wide" data-act="shop">${ico('mkt')}${t('shop')}</button>
-        ${ui.isOwner ? `<h4>${t('admin')}</h4><button class="btn wide" data-act="admin">${ico('gear')}${t('adminOpen')}</button>` : ''}
-        <h4>${t('newGame')}</h4><button class="btn wide" data-act="rsopen">${t('resetGame')}</button>
-        ${K && K.net && window.KFB && window.KFB.uid ? `<h4>${t('accDel')}</h4>${ui.confirmDel ? `<div class="warnbox"><p class="sm">${t('accDelQ')}</p><button class="btn danger wide" data-act="accdel2">${t('accDelYes')}</button><button class="btn wide" data-act="accdel0">${t('cancel')}</button></div>` : `<button class="btn wide danger" data-act="accdel">${t('accDel')}</button>`}` : ''}
-        <p class="mut sm">${t('version')}</p>`;
+    langs() {
+      return `<div class="sh-h">${ico('globe', 'big')}<div><h2>${t('language')}</h2></div></div>
+        <div class="langs">${L.LANGS.map(x => `<button class="btn${x.c === ui.lang ? ' pri' : ''}" data-act="lang" data-c="${x.c}" ${x.on ? '' : 'aria-disabled="true"'}>${esc(x.n)}${x.on ? '' : ` <small>${t('soon')}</small>`}</button>`).join('')}</div>`;
+    },
+    accdel() {
+      return `<div class="sh-h"><span class="bdg lg c-mil">${ico('warn')}</span><div><h2>${t('accDel')}</h2></div></div>
+        <div class="warnbox"><p class="sm">${t('accDelQ')}</p><button class="btn danger wide" data-act="accdel2">${t('accDelYes')}</button><button class="btn wide" data-act="accdel0">${t('cancel')}</button></div>`;
     },
     cvlist() {
       return `<div class="sh-h">${ico('camel', 'big')}<div><h2>${t('map.cvs')}</h2><small>${t('map.cvsHint')}</small></div></div><div class="list">${cvListHTML()}</div>`;
@@ -10869,6 +10885,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     admin() {
       return `<div class="sh-h"><span class="bdg lg c-mil">${ico('gear')}</span><div><h2>${t('admin')}</h2><small>${t('adminSub')}</small></div></div>
         ${K && K.st === 'on' ? (() => { const T2 = Date.now() + (K.off || 0), mus = Object.keys(K.bans).filter(u => K.mutedUntil(u)); return `<h4>${t('adminReports')} <small class="mut">${K.reports.length}</small></h4>${K.reports.length ? K.reports.map(r => r.reason === 'bug' ? `<div class="repc"><div class="row"><b class="grow">${ico('warn')} ${esc(t('rep.bug'))}</b><small class="mut">${esc(when(r.t || 0))}</small></div><small class="mut">${esc(t('repBy', { a: String(r.fn || '?') }))}</small>${r.txt ? `<pre class="reptxt">${esc(String(r.txt))}</pre>` : ''}${r.note ? `<p class="sm mut">${esc(String(r.note))}</p>` : ''}<div class="acts sm2"><button class="btn sm" data-act="adelrep" data-id="${esc(r.id)}">${ico('x')}${t('dismiss')}</button></div></div>` : `<div class="repc"><div class="row"><b class="grow">${esc(String(r.tn || '?'))}</b><small class="mut">${esc(t('rep.' + r.reason))}</small></div><small class="mut">${esc(t('repBy', { a: String(r.fn || '?') }))} · ${esc(when(r.t || 0))}</small>${r.txt ? `<pre class="reptxt">${esc(String(r.txt))}</pre>` : ''}${r.note ? `<p class="sm">${esc(String(r.note))}</p>` : ''}<div class="acts sm2">${K.mutedUntil(r.target) ? `<button class="btn sm" data-act="aunmute" data-u="${esc(String(r.target))}">${t('unmute')}</button>` : `<button class="btn sm" data-act="amute" data-u="${esc(String(r.target))}" data-s="86400">${t('mute1')}</button><button class="btn sm" data-act="amute" data-u="${esc(String(r.target))}" data-s="604800">${t('mute7')}</button><button class="btn sm danger" data-act="amute" data-u="${esc(String(r.target))}" data-s="0">${t('muteP')}</button>`}<button class="btn sm" data-act="adelrep" data-id="${esc(r.id)}">${ico('x')}${t('dismiss')}</button></div></div>`).join('') : `<p class="mut sm">${t('noCompl')}</p>`}
+          ${SRVMODE ? (() => { const pr = (K.me && Array.isArray(K.me.ipPairs) ? K.me.ipPairs : []).filter(x => K.P[x[0]] && K.P[x[1]]); return `<h4>${t('ipT')} <small class="mut">${pr.length}</small></h4><p class="mut sm">${t('ipD')}</p>${pr.length ? `<div class="list">${pr.map(([a, b, ok]) => `<div class="li">${ico('globe')}<span class="grow"><b>${esc(K.nameOf(a))} · ${esc(K.nameOf(b))}</b><small>${ok ? t('ipOkOn') : t('ipOkOff')}</small></span><button class="btn sm${ok ? '' : ' pri'}" data-act="aipok" data-a="${esc(a)}" data-b="${esc(b)}" data-on="${ok ? 0 : 1}">${ok ? t('ipRevoke') : t('ipAllow')}</button></div>`).join('')}</div>` : `<p class="mut sm">${t('ipNone')}</p>`}`; })() : ''}
           ${mus.length ? `<h4>${t('mutedList')}</h4><div class="list">${mus.map(u => `<div class="li">${ico('ban')}<span class="grow"><b>${esc(String((K.bans[u] && K.bans[u].n) || K.nameOf(u)))}</b><small>${esc(muteTxt(K.mutedUntil(u)))}</small></span><button class="btn sm" data-act="aunmute" data-u="${esc(u)}">${t('unmute')}</button></div>`).join('')}</div>` : ''}`; })() : ''}
         ${K && K.st === 'on' ? `<h4>${t('newsAdmin')}</h4><p class="mut sm">${t('newsAdminD')}</p>
           <input type="text" id="n_title" data-f="n_title" maxlength="80" value="${esc(ui.form.n_title != null ? ui.form.n_title : t('tradeGuideT'))}">
@@ -11655,6 +11672,12 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'agv': { const sh = ui.sheet; if (!sh || !sh.u) break; const sel = agSel(sh.u), i = sel.indexOf(d.id); if (i >= 0) sel.splice(i, 1); else sel.push(d.id); ui.ag.ids = sel; renderSheet(); break; }
       case 'agva': { const sh = ui.sheet; if (!sh || !sh.u) break; const vils = agVils(sh.u); ui.ag = { u: sh.u, ids: agSel(sh.u).length === vils.length ? [] : vils.map(v => v.id) }; renderSheet(); break; }
       case 'agm': ui.agM = d.m === 'cur' ? 'cur' : 'all'; renderSheet(); break;
+      case 'aipok': {
+        if (!ui.isOwner || !K.net) break;
+        const on = d.on === '1';
+        NET.rpc('A.ipok', [d.a, d.b, on ? 1 : 0]).then(r => { toast(r.ok ? t(on ? 'ipDone' : 'ipUndone') : t('err.' + (r.err || 'net')), r.ok ? 'ok' : 'bad'); renderSheet(); });
+        break;
+      }
       case 'ag': {
         if (!ui.isOwner || !K || K.st !== 'on') { toast(t('err.offline'), 'bad'); break; }
         // village gifts go to the villages picked in the sheet; gems and protection belong to the account
@@ -11714,9 +11737,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'online': openSheet('online'); break;
       case 'fblink': if (window.KFB) window.KFB.link().then(() => { toast(t('accLinked'), 'ok'); renderSheet(); }).catch(e => toast(e && e.code === 'auth/credential-already-in-use' ? t('accInUse') : t('err.net'), 'bad')); break;
       case 'fbcopy': if (window.KFB && navigator.clipboard) navigator.clipboard.writeText(window.KFB.uid).then(() => toast(t('accCopied'), 'ok'), () => toast(window.KFB.uid, '')); break;
-      case 'introset': { const on = !introOn(); try { localStorage.setItem('kervan.intro', on ? '1' : '0'); } catch (e) { /* storage unavailable */ } renderSheet(); toast(t('introSet') + ': ' + (on ? t('introOn') : t('introOff')), 'ok'); break; }
-      case 'accdel': ui.confirmDel = true; renderSheet(); break;
-      case 'accdel0': ui.confirmDel = false; renderSheet(); break;
+      case 'introset': { const on = !introOn(); try { localStorage.setItem('kervan.intro', on ? '1' : '0'); } catch (e) { /* storage unavailable */ } if (ui.view === 'account') render(); toast(t('introSet') + ': ' + (on ? t('introOn') : t('introOff')), 'ok'); break; }
+      case 'accdel': openSheet('accdel'); break;
+      case 'accdel0': closeSheet(); break;
+      case 'langs': openSheet('langs'); break;
       case 'accdel2': {
         ui.confirmDel = false;
         if (!(K && K.net)) break;
@@ -11768,7 +11792,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'oacc': K.acceptOffer(S, d.id, cur()).then(r => { if (r.ok) toast(t('offerDone', { t: clk(r.at) }), 'ok'); else toast(t('err.' + (r.err || 'net')), 'bad'); save(); render(); }); break;
       case 'readall': S.reports.forEach(r => { r.read = true; }); render(); save(); break;
       case 'rtab': ui.rtab = d.t; render(); break;
-      case 'lang': { const x = L.LANGS.find(l => l.c === d.c); if (!x || !x.on) { toast(t('soonText'), ''); return; } ui.lang = d.c; savePref(); buildTop(); render(); renderSheet(); if (ui.pushEp && window.KNET) KNET.cmd('N.set', [{ ep: ui.pushEp, lang: ui.lang }]); break; }
+      case 'lang': { const x = L.LANGS.find(l => l.c === d.c); if (!x || !x.on) { toast(t('soonText'), ''); return; } ui.lang = d.c; savePref(); buildTop(); closeSheet(); render(); if (ui.pushEp && window.KNET) KNET.cmd('N.set', [{ ep: ui.pushEp, lang: ui.lang }]); break; }
       case 'rename': cur().name = (ui.form.s_name || '').trim().slice(0, 24); delete ui.form.s_name; toast(t('saved'), 'ok'); render(); renderSheet(); save(); break;
       case 'help': openSheet('help'); break;
       case 'book': openSheet('book', { ch: null }); break;
@@ -11777,7 +11801,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'reset0': ui.confirmReset = false; renderSheet(); break;
       case 'reset2': if (K && K.net) { ui.confirmReset = false; NET.rpc('S.reset', []).then(r => { if (!r.ok) { toast(t('err.' + (r.err || 'net')), 'bad'); return; } ui.form = {}; ui.view = 'home'; ui.centered = false; closeSheet(); render(); setTimeout(() => openSheet('help'), 250); }); break; } else { ui.confirmReset = false; const keep = { pname: S.pname, chatSeen: S.chatSeen }; S = G.newGame(now(), K && K.uid ? { xy: K.findSpot(null, null) } : {}); if (keep.pname) { S.pname = keep.pname; S.prot = now() + K.PROT; } S.chatSeen = keep.chatSeen; if (K && K.uid) { K.sync(S); K.publish(S, true); } } ui.form = {}; ui.view = 'home'; ui.centered = false; save(); closeSheet(); render(); setTimeout(() => openSheet('help'), 250); break;
       case 'switch': S.cur = d.id; closeSheet(); ui.centered = false; render(); break;
-      case 'gear': ui.confirmReset = false; openSheet('settings'); break;
+      case 'gear': closeSheet(); ui.view = 'account'; render(); window.scrollTo(0, 0); break;
       case 'bases': ui.renId = null; delete ui.form.ren_name; openSheet('bases'); break;
       case 'renb': ui.renId = d.id; delete ui.form.ren_name; renderSheet(); setTimeout(() => { const el = $('#ren_name'); if (el) { el.focus(); el.select(); } }, 50); break;
       case 'ren0': ui.renId = null; delete ui.form.ren_name; renderSheet(); break;
@@ -11874,6 +11898,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         if (what === 'blocks' && ui.sheet && (ui.sheet.type === 'dm' || ui.sheet.type === 'player')) renderSheet();
       }
       if (what === 'reports' && ui.sheet && ui.sheet.type === 'admin') renderSheet();
+      if (what === 'reports' && begun) { updTop(); if (ui.view === 'account') requestRender(); }
+      if (what === 'me' && ui.sheet && ui.sheet.type === 'admin') renderSheet();
     };
     K.init().then(async ok => {
       if (!ok) { clearTimeout(timer); go(st); return; }
