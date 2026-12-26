@@ -1,5 +1,5 @@
-// Kervan Savaşları game server, built 20261226-121738 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
-globalThis.KV_BUILD = "20261226-121738";
+// Kervan Savaşları game server, built 20261226-124441 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
+globalThis.KV_BUILD = "20261226-124441";
 /* Kervan Savaşları — translations. Add fr, de, es, ru, nl, pt as new objects with the same keys and set on:true in LANGS. */
 (function (root) {
   const LANGS = [
@@ -270,7 +270,7 @@ globalThis.KV_BUILD = "20261226-121738";
     gemPacks: 'Mücevher paketleri', firstBuy: 'İlk alışverişte paketteki mücevher iki katı.', guild: 'Üyelik', guildT: 'Tüccar Loncası', guild1: 'Aynı anda 3 bina inşa et (+1 sıra)', guild2: '+1 ticaret yeri', guild3: 'Her gün 20 mücevher', guild4: 'Adının yanında altın sancak', month: 'ay',
     looks: 'Görünümler', 'look.l1': 'Lâl kırmızısı kervan', 'look.l2': 'Firuze sancak', 'look.l3': 'Altın işlemeli bayrak', 'look.l4': 'Mermer kervansaray', shopFair: 'Mağaza asker ya da kaynak satmaz: savaşları parası olan değil, iyi oynayan kazanır.', pricesEx: 'Fiyatlar örnektir; mağazaya çıkarken birlikte belirleriz.',
     admin: 'Yönetici paneli', adminOpen: 'Yönetici panelini aç', adminSub: 'Sadece oyunun sahibi görür',
-    aMax: 'Binaları fulle', aMaxD: 'Bu kervansaraydaki tüm binalar en üst seviyeye çıkar.', aMaxOD: 'Seçili kervansaraylardaki tüm binalar en üst seviyeye çıkar.', aRes: 'Ambarları doldur', aResD: 'Erzak, malzeme, altın ve mallar ambar kapasitesine kadar dolar.', aGems: '+1.000 mücevher', aGemsD: 'Hızlandırmaları denemek için.',
+    aMax: 'Binaları fulle', aBlds: 'Binalar', aBldsD: 'Her binanın seviyesini ayrı ayrı seç.', aBldT: 'Bina seviyeleri', aBldS: 'istediğin binaya yeni seviyesini yaz', aBldGo: 'Seviyeleri uygula', aBldDone: '{n} binanın seviyesi değişti.', aMaxAll: 'Hepsi en üst seviye', aUnits: 'Ordu ekle / sil', aUnitsD: 'Her birimden istediğin kadar ekle ya da sil.', aUnT: 'Ordu ekle / sil', aUnS: 'miktarları yaz, sonra Ekle ya da Sil', aUnDef: 'Savunma birimleri', aUnOff: 'Saldırı birimleri', aUnSpec: 'Özel birimler', aUnPack: 'Yük hayvanları', aUnHome: 'Köyde {n}', aUnAll: 'Hepsi', aUnAdd: 'Ekle', aUnDel: 'Sil', aUnAdded: '{n} birim türü eklendi.', aUnDeleted: '{n} birim türü silindi.', 'err.adNone': 'Hiçbir şey değişmedi: önce miktar ya da seviye yaz.', aMaxD: 'Bu kervansaraydaki tüm binalar en üst seviyeye çıkar.', aMaxOD: 'Seçili kervansaraylardaki tüm binalar en üst seviyeye çıkar.', aRes: 'Ambarları doldur', aResD: 'Erzak, malzeme, altın ve mallar ambar kapasitesine kadar dolar.', aGems: '+1.000 mücevher', aGemsD: 'Hızlandırmaları denemek için.',
     aArmy: 'Ordu ekle', aArmyD: 'Her birimden asker, casus, Kervanbaşı, Vali, katır ve deve gelir.', aUnitsH: 'Asker ekle', aUeach: 'Her seçili kervansaraya: {u}', aUdef: 'Savunma birlikleri', aUoff: 'Saldırı birlikleri', aUspy: 'Casus', aUgov: 'Vali', aUlead: 'Kervanbaşı', aUpack: 'Katır ve deve', aQueue: 'Sırayı bitir', aQueueD: 'İnşaat ve asker sıraları anında tamamlanır.', aProt: 'Korumamı kaldır', aProtD: 'Yeni oyuncu korumanı bitirir; sana saldırılabilir.',
     aDone: 'Tamam!', testTag: 'test', bSkip: 'Atla', bReplay: 'Tekrar izle', bVictory: 'ZAFER!', bDefeat: 'YENİLGİ', bAttWon: '{n} kazandı', bDefWon: '{n} dayandı', bAria: 'Savaş sahnesi', sim: 'Savaş simülatörü', simSub: 'İki orduyu gir, sonucu gör', simNoIntel: 'Bu hedefin casus raporu yok: savunmayı tahmin edip kendin gir ya da önce casus gönder.', simOpen: 'Simülatör', simCard: 'Saldırmadan önce kimin kazanacağını, kayıpları ve ganimeti gör.', simBase: 'Kervansaraya', simCv: 'Kervana', simHome: 'Evdeki askerlerim', simIntel: 'Casus raporundan', simClear: 'Temizle', simGo: 'Bu orduyla saldır', simNote: 'Simülatör ortalamayı gösterir; gerçek savaşta kayıplar ±1 asker oynayabilir. Savunanların bilgisi casus raporu kadar günceldir.', simEmpty: 'Saldıran tarafa asker gir.', simWin: 'Saldıran kazanır', simLose: 'Savunan kazanır', simCarry: 'Taşınabilecek ganimet', simNeed: 'Kazanmak için en az', simWhich: 'Savunanlar {k} saldırısına karşı savunma değerleriyle sayıldı.', 'cls.i': 'piyade', 'cls.c': 'atlı', 'cls.a': 'okçu', you: 'Sen', attPow: 'Saldırı', defPow: 'Savunma', whyAtt: 'Saldırı gücü ({a}) savunmadan ({d}) büyüktü, saldıran kazandı. Savunanların hepsi düştü; saldıranlar güçler birbirine ne kadar yakınsa o kadar kayıp verdi ve taşıyabildikleri kadar ganimet aldı.', whyDef: 'Savunma gücü ({d}) saldırıdan ({a}) büyüktü, savunan kazandı. Saldıran birliklerin hepsi düştü; savunanlar güçler birbirine ne kadar yakınsa o kadar kayıp verdi. Ganimet yok.', wallNote: 'Sur seviyesi {n}: savunmaya %{p} ekledi.', renameP: 'Adını değiştir', today: 'Bugün', yesterday: 'Dün', pBase: '{n} kervansarayı', playerTag: 'oyuncu', arrAt: 'varış {t}', cvTo: '{c} kervanın',
     pIncoming: '{from} saldırıyor → {base}', pCvIncoming: '{from} kervanına saldırıyor → {base}', 'mv.pinc': '{from} saldırıyor',
@@ -327,7 +327,7 @@ globalThis.KV_BUILD = "20261226-121738";
     gemPacks: 'Gem packs', firstBuy: 'Your first purchase gives double gems.', guild: 'Membership', guildT: "Merchants' Guild", guild1: 'Build 3 buildings at once (+1 queue)', guild2: '+1 trade slot', guild3: '20 gems every day', guild4: 'Gold banner next to your name', month: 'month',
     looks: 'Looks', 'look.l1': 'Ruby-red caravan', 'look.l2': 'Turquoise banner', 'look.l3': 'Gold-embroidered flag', 'look.l4': 'Marble caravanserai', shopFair: 'The shop sells no troops or resources: battles are won by good play, not money.', pricesEx: 'Prices are examples; we will set them together before launch.',
     admin: 'Admin panel', adminOpen: 'Open admin panel', adminSub: 'Only the game owner sees this',
-    aMax: 'Max all buildings', aMaxD: 'Every building in this caravanserai goes to its top level.', aMaxOD: 'Every building in the picked caravanserais goes to its top level.', aRes: 'Fill the stores', aResD: 'Provisions, materials, gold and goods fill up to capacity.', aGems: '+1,000 gems', aGemsD: 'To try speed-ups.',
+    aMax: 'Max all buildings', aBlds: 'Buildings', aBldsD: 'Pick each building\'s level one by one.', aBldT: 'Building levels', aBldS: 'write the new level for the buildings you want', aBldGo: 'Apply levels', aBldDone: '{n} buildings changed level.', aMaxAll: 'All to the top level', aUnits: 'Add / remove troops', aUnitsD: 'Add or remove as many of each unit as you like.', aUnT: 'Add / remove troops', aUnS: 'write the amounts, then Add or Remove', aUnDef: 'Defence units', aUnOff: 'Attack units', aUnSpec: 'Special units', aUnPack: 'Pack animals', aUnHome: 'At home {n}', aUnAll: 'All', aUnAdd: 'Add', aUnDel: 'Remove', aUnAdded: '{n} unit types added.', aUnDeleted: '{n} unit types removed.', 'err.adNone': 'Nothing changed: write an amount or a level first.', aMaxD: 'Every building in this caravanserai goes to its top level.', aMaxOD: 'Every building in the picked caravanserais goes to its top level.', aRes: 'Fill the stores', aResD: 'Provisions, materials, gold and goods fill up to capacity.', aGems: '+1,000 gems', aGemsD: 'To try speed-ups.',
     aArmy: 'Add an army', aArmyD: 'Troops of every kind, spies, a Caravan Master, a Governor, mules and camels.', aUnitsH: 'Add troops', aUeach: 'To each picked caravanserai: {u}', aUdef: 'Defensive troops', aUoff: 'Attack troops', aUspy: 'Spies', aUgov: 'Governor', aUlead: 'Caravan Master', aUpack: 'Mules and camels', aQueue: 'Finish queues', aQueueD: 'Building and training queues complete at once.', aProt: 'Remove my protection', aProtD: 'Ends your new-player protection; you can be attacked.',
     aDone: 'Done!', testTag: 'test', bSkip: 'Skip', bReplay: 'Replay', bVictory: 'VICTORY!', bDefeat: 'DEFEAT', bAttWon: '{n} won', bDefWon: '{n} held', bAria: 'Battle scene', sim: 'Battle simulator', simSub: 'Enter both armies, see the result', simNoIntel: 'No spy report for this target: guess the defence yourself or send spies first.', simOpen: 'Simulator', simCard: 'See who wins, the losses and the loot before you attack.', simBase: 'Caravanserai', simCv: 'Caravan', simHome: 'My troops at home', simIntel: 'From spy report', simClear: 'Clear', simGo: 'Attack with this army', simNote: 'The simulator shows the average; in a real battle losses can differ by ±1 unit. Defender data is only as fresh as your spy report.', simEmpty: 'Enter troops for the attacker.', simWin: 'Attacker wins', simLose: 'Defender wins', simCarry: 'Loot it can carry', simNeed: 'To win you need at least', simWhich: 'Defenders counted with their defence against {k} attacks.', 'cls.i': 'infantry', 'cls.c': 'cavalry', 'cls.a': 'archer', you: 'You', attPow: 'Attack', defPow: 'Defence', whyAtt: 'Attack power ({a}) beat defence ({d}), so the attacker won. All defenders fell; the attackers lost more the closer the two powers were, and carried off as much loot as they could.', whyDef: 'Defence power ({d}) beat attack ({a}), so the defender won. All attacking units fell; the defenders lost more the closer the two powers were. No loot.', wallNote: 'Wall level {n}: added {p}% to the defence.', renameP: 'Change name', today: 'Today', yesterday: 'Yesterday', pBase: "{n}'s caravanserai", playerTag: 'player', arrAt: 'arrives {t}', cvTo: 'your caravan to {c}',
     pIncoming: '{from} is attacking → {base}', pCvIncoming: '{from} is attacking your caravan → {base}', 'mv.pinc': '{from} is attacking',
@@ -4758,7 +4758,7 @@ class World {
       else if (fn === 'F.do') res = this.friendDo(uid, S, args[0], args[1]);
       else if (fn === 'S.reset') res = await this.reset(uid, S, T, args[0]);
       else if (fn === 'S.delete') res = await this.deleteAccount(uid);
-      else if (fn === 'A.self') res = this.adminSelf(uid, S, args[0], T);
+      else if (fn === 'A.self') res = this.adminSelf(uid, S, args[0], T, args[1]);
       else if (fn === 'A.grant') res = this.adminGrant(uid, S, args[0], args[1], args[2], args[3]);
       else if (fn === 'A.ipok') res = this.adminIpOk(uid, args[0], args[1], !!args[2]);
       else if (fn === 'A.del') res = await this.adminDelete(uid, args[0]);
@@ -5102,7 +5102,7 @@ class World {
     for (const w of this.socketsOf(who)) { try { w.close(4004, 'deleted'); } catch (e) { /* gone */ } }
     return r;
   }
-  adminSelf(uid, S, a, T) {
+  adminSelf(uid, S, a, T, p) {
     if (!this.isOwner(uid)) return { ok: false, err: 'bad' };
     const b = G.base(S, S.cur) && G.base(S, S.cur).owner === 'me' ? G.base(S, S.cur) : G.myBases(S)[0];
     if (!b) return { ok: false };
@@ -5113,8 +5113,36 @@ class World {
     else if (a === 'aarmy') { const add = { spear: 100, sword: 100, axe: 100, archer: 50, raider: 50, harcher: 20, spy: 20, leader: 2, gov: 1, mule: 50, camel: 30 }; for (const u in add) b.units[u] = (b.units[u] || 0) + add[u]; }
     else if (a === 'aqueue') { let e = T; for (const q of b.bq) { q.end = e; e += 0.01; } for (const k in b.rq) for (const it of b.rq[k]) it.start = T - it.per * it.n - 1; this.asUser(uid, () => G.advance(S, T)); }
     else if (a === 'aprot') S.prot = 0;
+    else if (a === 'aunits') return this.adminUnits(b, p);
+    else if (a === 'ablds') return this.adminBlds(b, p);
     else return { ok: false };
     return { ok: true };
+  }
+  // the owner's own village: add or remove units, each by the amount given ({ op: 'add' | 'del', u: { spear: 100 } })
+  adminUnits(b, p) {
+    if (!isObj(p) || !isObj(p.u) || (p.op !== 'add' && p.op !== 'del')) return { ok: false, err: 'bad' };
+    let n = 0;
+    for (const u in p.u) {
+      if (!D.U[u]) continue;
+      const k = int(p.u[u], 1000000); if (k <= 0) continue;
+      const have = Math.floor(b.units[u] || 0);
+      b.units[u] = p.op === 'add' ? have + k : Math.max(0, have - k);
+      n++;
+    }
+    return n ? { ok: true, n } : { ok: false, err: 'adNone' };
+  }
+  // the owner's own village: put buildings at the levels given ({ farm: 12, wall: 5 }); a building set this way loses
+  // its queued upgrades. The Main Hall stays at level 1 or more.
+  adminBlds(b, p) {
+    if (!isObj(p)) return { ok: false, err: 'bad' };
+    let n = 0;
+    for (const k in p) {
+      if (!D.B[k]) continue;
+      const lv = Math.max(k === 'main' ? 1 : 0, Math.min(D.B[k].max, int(p[k], 100)));
+      if ((b.b[k] || 0) === lv) continue;
+      b.b[k] = lv; b.bq = b.bq.filter(q => q.k !== k); n++;
+    }
+    return n ? { ok: true, n } : { ok: false, err: 'adNone' };
   }
   adminGrant(uid, S, g, n, who, v) {
     if (!this.isOwner(uid)) return { ok: false, err: 'bad' };
