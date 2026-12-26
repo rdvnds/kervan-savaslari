@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261227-013808">
+<meta name="kv-build" content="20261227-024814">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -4460,7 +4460,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       'Saatlik üretimini görmek için üstteki kaynak kutularına dokun.'
     ] },
     { ic: 'mkt', t: 'Kervan ticareti', s: 'Ucuza al, pahalıya sat', b: [
-      'Her şehir bazı malları ucuza satar, bazılarını pahalıya alır. **Kervan gönder** ekranının (Menü → Kervan seferi) altındaki şehir fiyatları tablosunda **yeşil ucuz, turuncu pahalı** demektir; bir şehre dokununca varış yeri olur.',
+      'Her şehir bazı malları ucuza satar, bazılarını pahalıya alır. **Kervan gönder** ekranının (Menü → Kervan seferi) altındaki şehir fiyatları tablosunda **yeşil ucuz, turuncu pahalı** demektir; bir şehre dokununca varış yeri olur. Kervan yola çıkınca pencere açık kalır ve boşalır, aynı şehre ya da başka bir şehre hemen yeni kervan gönderebilirsin.',
       '## Kâr iki seferde gelir',
       ['1. Kervana altın koy, malı ucuz satan bir şehre gönder ve "Orada ne alınsın?" bölümünde almak istediğin malların miktarını yaz. **Birden fazla mal ya da kaynak** seçebilirsin; "Doldur" kalan yük yerini o mala ayırır. Kervan listede yukarıdan aşağı sırayla, altını ve yük yeri yettiği kadar alır.',
         '2. Kervan malı eve getirir. Raporda yazan "Eve dönen altın" kazanç değil, harcanmayan bozukluktur.',
@@ -4706,7 +4706,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       'Tap the resource boxes at the top to see your hourly production.'
     ] },
     { ic: 'mkt', t: 'Caravan trade', s: 'Buy low, sell high', b: [
-      'Every city sells some goods cheap and pays well for others. In the city price table at the bottom of the **Send caravan** window (Menu → New caravan) **green is cheap, orange is dear**; tap a city to make it the destination.',
+      'Every city sells some goods cheap and pays well for others. In the city price table at the bottom of the **Send caravan** window (Menu → New caravan) **green is cheap, orange is dear**; tap a city to make it the destination. When a caravan sets off the window stays open with an empty form, so you can send the next one to the same or another city at once.',
       '## Profit comes in two trips',
       ['1. Load gold, send the caravan to a city that sells a good cheap and type how much to buy under "What to buy there?". You can pick **several goods or resources**; "Fill" gives the caravan\'s remaining room to that one. The caravan buys from top to bottom as far as its gold and room allow.',
         '2. The caravan brings the goods home. "Unspent gold coming home" in the report is change, not profit.',
@@ -9444,6 +9444,14 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   }
   // the menu fits the screen between the header and the tab bar: it never moves up or down, pages swipe sideways
   // clan chat: the message list fills the space down to the bottom bar, so the newest messages and the box show without scrolling the page
+  // the caravan form: destination, gold up to 400, and the city's order filled in if the goods are at hand
+  function tradeForm(dest) {
+    const b = cur(), f = ui.form;
+    for (const k in f) if (k.startsWith('t_')) delete f[k];
+    f.t_dest = dest;
+    f.t_gold = String(Math.min(Math.floor(b.res[2]), 400));
+    const od = G.orderFor(S, dest); if (od && (b.goods[od.g] || 0) > 0) f['t_g_' + od.g] = String(Math.min(od.q, Math.floor(b.goods[od.g])));
+  }
   function sizeChat() {
     const cl = $('#chatlog'), card = cl && cl.closest('.chatc'), nav = $('#nav'); if (!cl || !card) return;
     const navTop = nav ? nav.getBoundingClientRect().top : window.innerHeight;
@@ -10684,6 +10692,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // update notes: every new version shows its notes once; Settings keeps the last 5
   // srv: true = only shown once the game runs on its own server (that note gets the next free id and its date on release day)
   const CHANGELOG_ALL = [
+    { id: 79, d: '2026-12-27', tr: ['Kervan seferi: kervan yola çıkınca artık menüye dönülmüyor. Pencere açık kalıyor ve boşalıyor, aynı şehre ya da başka bir şehre hemen yeni kervan gönderebilirsin.'],
+      en: ['New caravan: sending a caravan no longer takes you back to the menu. The window stays open with an empty form, so you can send the next caravan to the same or another city at once.'] },
     { id: 78, d: '2026-12-27', tr: ['Klan sohbeti düzeldi: mesaj listesi artık ekrana göre boyutlanıyor, en yeni mesajlar ve yazma kutusu alttaki çubuğun altında kalmadan, sayfayı kaydırmadan görünüyor.'],
       en: ['Clan chat fixed: the message list now sizes itself to the screen, so the newest messages and the message box show above the bottom bar without scrolling the page.'] },
     { id: 77, d: '2026-12-26', tr: ['Kaynak binalarının adları değişti: Tarlalar artık Erzak, Atölye Malzeme, Han Odaları Altın. Simgeleri de üst çubuktaki erzak, malzeme ve altın simgeleriyle aynı oldu. Binaların işi aynı: her biri adındaki kaynağı üretir; Malzeme binası koçbaşı ve mancınık da yapar.'],
@@ -12625,11 +12635,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       }
       case 'trade': {
         const b = cur(), f = ui.form;
-        const dest = d.id || f.t_dest || D.CORDER.map(c => ({ c, L: G.pathToCity(b, c).L })).sort((x, y) => x.L - y.L)[0].c;
-        for (const k in f) if (k.startsWith('t_')) delete f[k];
-        f.t_dest = dest;
-        f.t_gold = String(Math.min(Math.floor(b.res[2]), 400));
-        { const od = G.orderFor(S, dest); if (od && (b.goods[od.g] || 0) > 0) f['t_g_' + od.g] = String(Math.min(od.q, Math.floor(b.goods[od.g]))); }
+        tradeForm(d.id || f.t_dest || D.CORDER.map(c => ({ c, L: G.pathToCity(b, c).L })).sort((x, y) => x.L - y.L)[0].c);
         openSheet('trade'); break;
       }
       case 'mvrecall': {
@@ -12652,7 +12658,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         for (const u of [...PACK, ...D.MIL, 'spy']) { const n = num('t_u_' + u); if (n) units[u] = n; }
         for (const g of D.GORDER) { const n = num('t_g_' + g); if (n) cargo[g] = n; }
         const r = G.sendTrade(S, b.id, f.t_dest, units, cargo, num('t_gold'), buyForm(f.t_dest), T);
-        if (r.ok) { toast(t('caravanLeft', { c: cn(f.t_dest) }) + ' ' + t('cancelHint'), 'ok'); closeSheet(); render(); save(); } else toast(errMsg(r), 'bad');
+        // the Kervan seferi window stays open with a fresh form, so the next caravan can be sent at once
+        if (r.ok) { toast(t('caravanLeft', { c: cn(f.t_dest) }) + ' ' + t('cancelHint'), 'ok'); tradeForm(f.t_dest); save(); render(); if (ui.sheet && ui.sheet.type === 'trade') { renderSheet(); const pn = $('#sheet .panel'); if (pn) pn.scrollTop = 0; } } else toast(errMsg(r), 'bad');
         break;
       }
       case 'rep': openSheet('report', { id: +d.id }); break;
