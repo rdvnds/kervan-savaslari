@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261226-210858">
+<meta name="kv-build" content="20261227-013808">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -4582,7 +4582,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     { ic: 'flag', t: 'Klan', s: 'Birlikte daha güçlüsünüz', b: [
       ['Menü → **Klan**\'dan klan kur ya da bir klana katıl.',
         'Lider oyuncuları **davet edebilir**. Davet edilen oyuncu kabul ederse klan kapalı olsa bile girer.',
-        'Klan sohbetinde planlarınızı konuşun. Lider **sirkülerle** bütün üyelere tek mesajla yazabilir.',
+        'Klan sohbetinde planlarınızı konuşun. Sohbet ekranı telefonuna göre boyutlanır: en yeni mesajlar ve yazma kutusu sayfayı kaydırmadan görünür. Lider **sirkülerle** bütün üyelere tek mesajla yazabilir.',
         'Klan arkadaşlarının köyleri haritada mavi görünür.',
         '**Diplomasi** (Menü → Klan → Diplomasi sekmesi): lider diğer klanları **müttefik**, **saldırmazlık** ya da **düşman** olarak işaretler. Haritada müttefikler turkuaz, saldırmazlık mor, düşmanlar pembe-kırmızı görünür. Bu işaretler saldırıyı engellemez; saldırı ekranı uyarır.',
         '**Savaş ilanı**: lider Diplomasi\'de bir klanı seçip **Savaş ilan et**\'e basar (iki kez basarak onaylar). O klanın bütün üyelerine bildiri gider ve iki taraf da haritada birbirini düşman renginde görür. **Savaşı bitir** ile kaldırılır.',
@@ -4828,7 +4828,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     { ic: 'flag', t: 'Clan', s: 'Stronger together', b: [
       ['Found or join a clan in Menu → **Clan**.',
         'The leader can **invite players**. An invited player joins even if the clan is closed.',
-        'Plan together in the clan chat. The leader can write to every member at once with a **circular**.',
+        'Plan together in the clan chat. The chat screen sizes itself to your phone, so the newest messages and the message box show without scrolling the page. The leader can write to every member at once with a **circular**.',
         'Clanmates\' villages show in blue on the map.',
         '**Diplomacy** (Menu → Clan → Diplomacy tab): the leader marks other clans as **ally**, **pact** or **enemy**. On the map allies show turquoise, pacts purple and enemies pink-red. The marks do not block attacks; the attack screen warns you.',
         '**Declaring war**: the leader picks a clan in Diplomacy and taps **Declare war** (tap twice to confirm). Every member of that clan is told, and both sides see each other in the enemy colour on the map. **End the war** removes it.',
@@ -9443,6 +9443,14 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       ${ed ? `<button class="btn wide" data-act="mreset">${ico('back')}${t('mReset')}</button>` : ''}</section>`;
   }
   // the menu fits the screen between the header and the tab bar: it never moves up or down, pages swipe sideways
+  // clan chat: the message list fills the space down to the bottom bar, so the newest messages and the box show without scrolling the page
+  function sizeChat() {
+    const cl = $('#chatlog'), card = cl && cl.closest('.chatc'), nav = $('#nav'); if (!cl || !card) return;
+    const navTop = nav ? nav.getBoundingClientRect().top : window.innerHeight;
+    const r = cl.getBoundingClientRect(), below = card.getBoundingClientRect().bottom - r.bottom;
+    cl.style.height = Math.max(150, Math.floor(navTop - (r.top + window.scrollY) - below - 10)) + 'px';
+    cl.scrollTop = cl.scrollHeight;
+  }
   function sizeMenu() {
     const v = $('#view'), el = $('#mpages'); if (!v || !el) return;
     window.scrollTo(0, 0);
@@ -9570,7 +9578,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       if (ui.view === 'menu') mountMenu();
       if (ui.view === 'home') { const ph = $('#scnph'); if (ph && ui.scnEl) ph.replaceWith(ui.scnEl); else ui.scnEl = $('#vview .scn'); }
       { const rc = $('.rkc'), on = rc && rc.querySelector('.on'); if (on) rc.scrollLeft = Math.max(0, on.offsetLeft - (rc.clientWidth - on.offsetWidth) / 2); }
-      if (ui.view === 'clan' && ui.ctab === 'c') { const cl = $('#chatlog'); if (cl) cl.scrollTop = cl.scrollHeight; if (K && K.chat.length) S.chatSeen = K.chat[K.chat.length - 1].t; }
+      if (ui.view === 'clan' && ui.ctab === 'c') { sizeChat(); if (K && K.chat.length) S.chatSeen = K.chat[K.chat.length - 1].t; }
 
     }
     updCountdowns();
@@ -10676,6 +10684,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // update notes: every new version shows its notes once; Settings keeps the last 5
   // srv: true = only shown once the game runs on its own server (that note gets the next free id and its date on release day)
   const CHANGELOG_ALL = [
+    { id: 78, d: '2026-12-27', tr: ['Klan sohbeti düzeldi: mesaj listesi artık ekrana göre boyutlanıyor, en yeni mesajlar ve yazma kutusu alttaki çubuğun altında kalmadan, sayfayı kaydırmadan görünüyor.'],
+      en: ['Clan chat fixed: the message list now sizes itself to the screen, so the newest messages and the message box show above the bottom bar without scrolling the page.'] },
     { id: 77, d: '2026-12-26', tr: ['Kaynak binalarının adları değişti: Tarlalar artık Erzak, Atölye Malzeme, Han Odaları Altın. Simgeleri de üst çubuktaki erzak, malzeme ve altın simgeleriyle aynı oldu. Binaların işi aynı: her biri adındaki kaynağı üretir; Malzeme binası koçbaşı ve mancınık da yapar.'],
       en: ['The resource buildings have new names: the Fields are now Provisions, the Workshop Materials and the Guest Rooms Gold. Their icons are now the same as the provisions, materials and gold icons on the top bar. They work as before: each produces the resource it is named after; the Materials building also builds rams and catapults.'] },
     { id: 76, d: '2026-12-26', tr: ['Yeni: Danışman. Menünün en üstündeki "Sor…" çubuğuna oyunla ilgili sorunu yaz, örneğin "neden asker basamıyorum?". Danışman köyünü tarar, sebebini ve ne yapman gerektiğini söyler (Koğuş dolu, Ambar küçük, şart eksik, sıra dolu gibi) ve ilgili binaya giden bir düğme koyar. Kılavuzdan ilgili paragrafları da gösterir; paragrafa dokununca o bölüm açılır, kapatınca Danışman\'a geri dönersin. Hazır sorulardan birine dokunabilirsin; "Köyümü tara" bütün köyü kontrol eder.'],
@@ -13121,7 +13131,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (h && h.snapshot) h.snapshot(() => ({ S, ui: { view: ui.view, lang: ui.lang } }));
     document.addEventListener('visibilitychange', () => { if (document.hidden) save(); else tick(); });
     window.addEventListener('pagehide', save);
-    window.addEventListener('resize', () => { if (ui.view === 'map') { sizeMap(); applyZ(); } if (ui.view === 'menu') { sizeMenu(); const el = $('#mpages'); if (el) el.scrollLeft = (ui.mPage || 0) * el.clientWidth; } });
+    window.addEventListener('resize', () => { if (ui.view === 'map') { sizeMap(); applyZ(); } if (ui.view === 'clan' && ui.ctab === 'c') sizeChat(); if (ui.view === 'menu') { sizeMenu(); const el = $('#mpages'); if (el) el.scrollLeft = (ui.mPage || 0) * el.clientWidth; } });
   }
 
   // small name bubble for icon-only things (like a mouse-over hint on a computer)
