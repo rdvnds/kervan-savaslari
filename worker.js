@@ -1,5 +1,5 @@
-// Kervan Savaşları game server, built 20261226-193018 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
-globalThis.KV_BUILD = "20261226-193018";
+// Kervan Savaşları game server, built 20261226-210858 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
+globalThis.KV_BUILD = "20261226-210858";
 /* Kervan Savaşları — translations. Add fr, de, es, ru, nl, pt as new objects with the same keys and set on:true in LANGS. */
 (function (root) {
   const LANGS = [
@@ -85,7 +85,7 @@ globalThis.KV_BUILD = "20261226-193018";
     help: 'Yardım', howTo: 'Nasıl oynanır', newGame: 'Yeni oyun', resetGame: 'Yeniden başla', resetSure: 'Emin misin? Tüm ilerleme silinir.', resetYes: 'Evet, sıfırla',
     version: 'Sürüm 0.5 (online) · Türkçe ve İngilizce. Fransızca, Almanca, İspanyolca, Rusça, Hollandaca ve Portekizce yakında.',
     myBases: 'Kervansaraylarım', welcome: 'Kervan Savaşları\'na hoş geldin', welcomeSub: 'Ticaret yollarında kervanını büyüt',
-    h1t: 'Kervansarayını büyüt', h1: 'Tarlalar, Atölye ve Han Odaları erzak, malzeme ve altın üretir. Yükselttikçe üretim artar.',
+    h1t: 'Kervansarayını büyüt', h1: 'Erzak, Malzeme ve Altın binaları adlarındaki kaynağı üretir. Yükselttikçe üretim artar.',
     h2t: 'Ucuza al, pahalıya sat', h2: 'Menü → Pazar\'dan kervan gönder. Her şehir bazı malları ucuza satar, bazılarını pahalıya alır.',
     h3t: 'Kervanını koru', h3: 'Diğer oyuncular kervanını casuslayıp yağmalayabilir. Kervanının yanına muhafız kat.',
     h4t: 'Kervan avı', h4: 'Haritada yürüyen develer rakip kervanlardır. Doğrudan yağmalayabilir ya da Kervanbaşı ile kaçırabilirsin; önce casus gönderirsen muhafızları görür, kervanı yavaşlatırsın.',
@@ -104,9 +104,9 @@ globalThis.KV_BUILD = "20261226-193018";
     'err.slots': 'Tüm ticaret yerleri dolu. Pazarı yükselt.', 'err.gone': 'Hedef artık orada değil.', 'err.late': 'Bu kervana yetişemezsin; şehre senden önce varır.',
     'err.intel': 'Saldırmadan önce casus gönderip kervanı bulmalısın.', 'err.noAtt': 'Saldırı gücü olan birlik seç.',
     'err.needLeader': 'Kaçırmak için en az 1 Kervanbaşı gerekli.', 'err.needGov': 'Fetih için en az 1 Vali gerekli.', 'err.x': 'Olmadı.',
-    'b.main': 'Ana Han', 'b.farm': 'Tarlalar', 'b.lumber': 'Atölye', 'b.inn': 'Han Odaları', 'b.store': 'Ambar', 'b.treasury': 'Hazine', 'b.dorm': 'Koğuş',
+    'b.main': 'Ana Han', 'b.farm': 'Erzak', 'b.lumber': 'Malzeme', 'b.inn': 'Altın', 'b.store': 'Ambar', 'b.treasury': 'Hazine', 'b.dorm': 'Koğuş',
     'b.market': 'Pazar', 'b.stable': 'Ahır', 'b.barracks': 'Kışla', 'b.wall': 'Sur', 'b.spies': 'Casus Loncası', 'b.divan': 'Divanhane',
-    'bs.main': 'Han', 'bs.farm': 'Tarla', 'bs.lumber': 'Atölye', 'bs.inn': 'Odalar', 'bs.store': 'Ambar', 'bs.treasury': 'Hazine', 'bs.dorm': 'Koğuş',
+    'bs.main': 'Han', 'bs.farm': 'Erzak', 'bs.lumber': 'Malzeme', 'bs.inn': 'Altın', 'bs.store': 'Ambar', 'bs.treasury': 'Hazine', 'bs.dorm': 'Koğuş',
     'bs.market': 'Pazar', 'bs.stable': 'Ahır', 'bs.barracks': 'Kışla', 'bs.wall': 'Sur', 'bs.spies': 'Casuslar', 'bs.divan': 'Divan',
     'bd.main': 'Kervansarayın kalbi. Seviyesi arttıkça inşaatlar hızlanır ve yeni binalar açılır.',
     'bd.farm': 'Kervanlarını ve askerlerini besleyen erzakı üretir.',
@@ -130,8 +130,8 @@ globalThis.KV_BUILD = "20261226-193018";
     'ud.spy': 'Hedefin askerlerini, yükünü ve rotasını öğrenir.', 'ud.leader': 'Kazanılan saldırıda kervanın sadakatini düşürür.',
     'ud.gov': 'Kazanılan saldırıda kervansarayın sadakatini düşürür.',
     'g.silk': 'İpek', 'g.spice': 'Baharat', 'g.carpet': 'Halı', 'g.oil': 'Zeytinyağı', 'g.salt': 'Tuz',
-    'q.farm2': 'Tarlaları 2. seviyeye yükselt', 'q.lumber2': 'Atölyeyi 2. seviyeye yükselt', 'q.inn2': 'Han Odalarını 2. seviyeye yükselt',
-    'q.trade1': 'İlk ticaret kervanını gönder (Menü → Kervan seferi)', 'q.main3': 'Ana Han\'ı 3. seviyeye yükselt', 'q.dorm5': 'Koğuşu 5. seviyeye yükselt', 'q.res5': 'Tarlaları, Atölyeyi ve Han Odalarını 5. seviyeye yükselt', 'q.wall3': 'Suru 3. seviyeye yükselt', 'q.axe30': '30 baltacıya ulaş', 'q.store10': 'Ambarı 10. seviyeye yükselt', 'q.res10': 'Tarlaları, Atölyeyi ve Han Odalarını 10. seviyeye yükselt', 'q.main10': 'Ana Han\'ı 10. seviyeye yükselt', 'q.dorm10': 'Koğuşu 10. seviyeye yükselt', 'q.army100': '100 askere ulaş (mızraklı, kılıçlı, baltacı, okçu, akıncı ve atlı okçu)', 'q.market10': 'Pazarı 10. seviyeye yükselt', 'q.res15': 'Tarlaları, Atölyeyi ve Han Odalarını 15. seviyeye yükselt', 'q.store20': 'Ambarı 20. seviyeye yükselt (Vali için yer açılır)', 'q.main20': 'Ana Han\'ı 20. seviyeye yükselt', 'q.lumber20': 'Atölyeyi 20. seviyeye yükselt', 'q.gov1': 'Bir Vali eğit', 'q.store3': 'Ambarı 3. seviyeye yükselt', 'q.trade2': 'İlk ticaretini tamamla (kervanın şehre varsın)', 'q.stable1': 'Ahır inşa et', 'q.mule10': '10 katıra ulaş', 'q.barracks1': 'Kışla inşa et',
+    'q.farm2': 'Erzak binasını 2. seviyeye yükselt', 'q.lumber2': 'Malzeme binasını 2. seviyeye yükselt', 'q.inn2': 'Altın binasını 2. seviyeye yükselt',
+    'q.trade1': 'İlk ticaret kervanını gönder (Menü → Kervan seferi)', 'q.main3': 'Ana Han\'ı 3. seviyeye yükselt', 'q.dorm5': 'Koğuşu 5. seviyeye yükselt', 'q.res5': 'Erzak, Malzeme ve Altın binalarını 5. seviyeye yükselt', 'q.wall3': 'Suru 3. seviyeye yükselt', 'q.axe30': '30 baltacıya ulaş', 'q.store10': 'Ambarı 10. seviyeye yükselt', 'q.res10': 'Erzak, Malzeme ve Altın binalarını 10. seviyeye yükselt', 'q.main10': 'Ana Han\'ı 10. seviyeye yükselt', 'q.dorm10': 'Koğuşu 10. seviyeye yükselt', 'q.army100': '100 askere ulaş (mızraklı, kılıçlı, baltacı, okçu, akıncı ve atlı okçu)', 'q.market10': 'Pazarı 10. seviyeye yükselt', 'q.res15': 'Erzak, Malzeme ve Altın binalarını 15. seviyeye yükselt', 'q.store20': 'Ambarı 20. seviyeye yükselt (Vali için yer açılır)', 'q.main20': 'Ana Han\'ı 20. seviyeye yükselt', 'q.lumber20': 'Malzeme binasını 20. seviyeye yükselt', 'q.gov1': 'Bir Vali eğit', 'q.store3': 'Ambarı 3. seviyeye yükselt', 'q.trade2': 'İlk ticaretini tamamla (kervanın şehre varsın)', 'q.stable1': 'Ahır inşa et', 'q.mule10': '10 katıra ulaş', 'q.barracks1': 'Kışla inşa et',
     'q.spear15': '15 mızraklıya ulaş', 'q.raid1': 'Bir haydut kervansarayını yağmala', 'q.spies1': 'Casus Loncası inşa et', 'q.spy1': 'Casus gönder',
     'q.cvraid1': 'Bir rakip kervanı yağmala', 'q.store6': 'Ambarı 6. seviyeye yükselt', 'q.leader1': 'Bir Kervanbaşı eğit', 'q.hijack1': 'Bir kervanı kaçır',
     'q.divan1': 'Divanhane inşa et', 'q.conquer1': 'Vali ile bir kervansarayı fethet'
@@ -209,7 +209,7 @@ globalThis.KV_BUILD = "20261226-193018";
     help: 'Help', howTo: 'How to play', newGame: 'New game', resetGame: 'Start again', resetSure: 'Are you sure? All progress will be erased.', resetYes: 'Yes, reset',
     version: 'Version 0.5 (online) · Turkish and English. French, German, Spanish, Russian, Dutch and Portuguese coming soon.',
     myBases: 'My caravanserais', welcome: 'Welcome to Caravan Wars', welcomeSub: 'Grow your caravan along the trade roads',
-    h1t: 'Grow your caravanserai', h1: 'Fields, Workshop and Guest Rooms produce provisions, materials and gold. Upgrade them to produce more.',
+    h1t: 'Grow your caravanserai', h1: 'The Provisions, Materials and Gold buildings produce the resource they are named after. Upgrade them to produce more.',
     h2t: 'Buy low, sell high', h2: 'Send caravans from Menu → Market. Each city sells some goods cheaply and pays well for others.',
     h3t: 'Guard your caravan', h3: 'Other players can spy on your caravan and raid it. Send guards along with your caravan.',
     h4t: 'Caravan hunting', h4: 'The walking camels on the map are rival caravans. Plunder them or hijack them with a Caravan Master; spy first to see the guards and slow the caravan down.',
@@ -228,9 +228,9 @@ globalThis.KV_BUILD = "20261226-193018";
     'err.slots': 'All trade slots are in use. Upgrade the Market.', 'err.gone': 'The target is gone.', 'err.late': 'You can\'t catch this caravan; it reaches the city first.',
     'err.intel': 'Send spies to find this caravan before you attack.', 'err.noAtt': 'Choose units with attack power.',
     'err.needLeader': 'Hijacking needs at least 1 Caravan Master.', 'err.needGov': 'Conquest needs at least 1 Governor.', 'err.x': 'That didn\'t work.',
-    'b.main': 'Main Hall', 'b.farm': 'Fields', 'b.lumber': 'Workshop', 'b.inn': 'Guest Rooms', 'b.store': 'Storehouse', 'b.treasury': 'Treasury', 'b.dorm': 'Lodgings',
+    'b.main': 'Main Hall', 'b.farm': 'Provisions', 'b.lumber': 'Materials', 'b.inn': 'Gold', 'b.store': 'Storehouse', 'b.treasury': 'Treasury', 'b.dorm': 'Lodgings',
     'b.market': 'Market', 'b.stable': 'Stable', 'b.barracks': 'Barracks', 'b.wall': 'Walls', 'b.spies': 'Spy Guild', 'b.divan': 'Council Hall',
-    'bs.main': 'Hall', 'bs.farm': 'Fields', 'bs.lumber': 'Workshop', 'bs.inn': 'Rooms', 'bs.store': 'Store', 'bs.treasury': 'Treasury', 'bs.dorm': 'Lodging',
+    'bs.main': 'Hall', 'bs.farm': 'Provisions', 'bs.lumber': 'Materials', 'bs.inn': 'Gold', 'bs.store': 'Store', 'bs.treasury': 'Treasury', 'bs.dorm': 'Lodging',
     'bs.market': 'Market', 'bs.stable': 'Stable', 'bs.barracks': 'Barracks', 'bs.wall': 'Walls', 'bs.spies': 'Spies', 'bs.divan': 'Council',
     'bd.main': 'The heart of your caravanserai. Higher levels build faster and unlock new buildings.',
     'bd.farm': 'Produces the provisions that feed your caravans and soldiers.',
@@ -254,8 +254,8 @@ globalThis.KV_BUILD = "20261226-193018";
     'ud.spy': 'Learns a target\'s troops, cargo and route.', 'ud.leader': 'Lowers a caravan\'s loyalty after a won battle.',
     'ud.gov': 'Lowers a caravanserai\'s loyalty after a won battle.',
     'g.silk': 'Silk', 'g.spice': 'Spices', 'g.carpet': 'Carpets', 'g.oil': 'Olive oil', 'g.salt': 'Salt',
-    'q.farm2': 'Upgrade the Fields to level 2', 'q.lumber2': 'Upgrade the Workshop to level 2', 'q.inn2': 'Upgrade the Guest Rooms to level 2',
-    'q.trade1': 'Send your first trade caravan (Menu → New caravan)', 'q.main3': 'Upgrade the Main Hall to level 3', 'q.dorm5': 'Upgrade the Lodgings to level 5', 'q.res5': 'Upgrade the Fields, Workshop and Guest Rooms to level 5', 'q.wall3': 'Upgrade the Walls to level 3', 'q.axe30': 'Own 30 axemen', 'q.store10': 'Upgrade the Storehouse to level 10', 'q.res10': 'Upgrade the Fields, Workshop and Guest Rooms to level 10', 'q.main10': 'Upgrade the Main Hall to level 10', 'q.dorm10': 'Upgrade the Lodgings to level 10', 'q.army100': 'Own 100 soldiers (spearmen, swordsmen, axemen, archers, raiders and horse archers)', 'q.market10': 'Upgrade the Market to level 10', 'q.res15': 'Upgrade the Fields, Workshop and Guest Rooms to level 15', 'q.store20': 'Upgrade the Storehouse to level 20 (room for a Governor)', 'q.main20': 'Upgrade the Main Hall to level 20', 'q.lumber20': 'Upgrade the Workshop to level 20', 'q.gov1': 'Train a Governor', 'q.store3': 'Upgrade the Storehouse to level 3', 'q.trade2': 'Complete your first trade (your caravan reaches the city)', 'q.stable1': 'Build a Stable', 'q.mule10': 'Own 10 mules', 'q.barracks1': 'Build the Barracks',
+    'q.farm2': 'Upgrade the Provisions building to level 2', 'q.lumber2': 'Upgrade the Materials building to level 2', 'q.inn2': 'Upgrade the Gold building to level 2',
+    'q.trade1': 'Send your first trade caravan (Menu → New caravan)', 'q.main3': 'Upgrade the Main Hall to level 3', 'q.dorm5': 'Upgrade the Lodgings to level 5', 'q.res5': 'Upgrade the Provisions, Materials and Gold buildings to level 5', 'q.wall3': 'Upgrade the Walls to level 3', 'q.axe30': 'Own 30 axemen', 'q.store10': 'Upgrade the Storehouse to level 10', 'q.res10': 'Upgrade the Provisions, Materials and Gold buildings to level 10', 'q.main10': 'Upgrade the Main Hall to level 10', 'q.dorm10': 'Upgrade the Lodgings to level 10', 'q.army100': 'Own 100 soldiers (spearmen, swordsmen, axemen, archers, raiders and horse archers)', 'q.market10': 'Upgrade the Market to level 10', 'q.res15': 'Upgrade the Provisions, Materials and Gold buildings to level 15', 'q.store20': 'Upgrade the Storehouse to level 20 (room for a Governor)', 'q.main20': 'Upgrade the Main Hall to level 20', 'q.lumber20': 'Upgrade the Materials building to level 20', 'q.gov1': 'Train a Governor', 'q.store3': 'Upgrade the Storehouse to level 3', 'q.trade2': 'Complete your first trade (your caravan reaches the city)', 'q.stable1': 'Build a Stable', 'q.mule10': 'Own 10 mules', 'q.barracks1': 'Build the Barracks',
     'q.spear15': 'Own 15 spearmen', 'q.raid1': 'Plunder a bandit caravanserai', 'q.spies1': 'Build the Spy Guild', 'q.spy1': 'Send spies',
     'q.cvraid1': 'Plunder a rival caravan', 'q.store6': 'Upgrade the Storehouse to level 6', 'q.leader1': 'Train a Caravan Master', 'q.hijack1': 'Hijack a caravan',
     'q.divan1': 'Build the Council Hall', 'q.conquer1': 'Conquer a caravanserai with a Governor'

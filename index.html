@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261226-193018">
+<meta name="kv-build" content="20261226-210858">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1041,6 +1041,7 @@ input,select{background:#fbf3df;border:1px solid #a88a56;color:var(--ink);border
 .lvl .lmed .mc{fill:#f1dfb4;stroke:#8a6418;stroke-width:1.4}
 .lvl .lmed .mg path{fill:none;stroke:#3b2410;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .lvl .lmed .mg path.f{fill:#3b2410;stroke:none}
+.lvl .lmed .mg circle{fill:none;stroke:#3b2410;stroke-width:2.1}
 .lvl .lmed .mg path.h{fill:#f1dfb4;stroke:none}
 .ovmain{margin:0 0 10px}.ovmain .ic{flex:none}
 .bsrec{margin-top:12px}.bsrec>.card{margin:0;box-shadow:none}
@@ -1599,7 +1600,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     help: 'Yardım', howTo: 'Nasıl oynanır', newGame: 'Yeni oyun', resetGame: 'Yeniden başla', resetSure: 'Emin misin? Tüm ilerleme silinir.', resetYes: 'Evet, sıfırla',
     version: 'Sürüm 0.5 (online) · Türkçe ve İngilizce. Fransızca, Almanca, İspanyolca, Rusça, Hollandaca ve Portekizce yakında.',
     myBases: 'Kervansaraylarım', welcome: 'Kervan Savaşları\'na hoş geldin', welcomeSub: 'Ticaret yollarında kervanını büyüt',
-    h1t: 'Kervansarayını büyüt', h1: 'Tarlalar, Atölye ve Han Odaları erzak, malzeme ve altın üretir. Yükselttikçe üretim artar.',
+    h1t: 'Kervansarayını büyüt', h1: 'Erzak, Malzeme ve Altın binaları adlarındaki kaynağı üretir. Yükselttikçe üretim artar.',
     h2t: 'Ucuza al, pahalıya sat', h2: 'Menü → Pazar\'dan kervan gönder. Her şehir bazı malları ucuza satar, bazılarını pahalıya alır.',
     h3t: 'Kervanını koru', h3: 'Diğer oyuncular kervanını casuslayıp yağmalayabilir. Kervanının yanına muhafız kat.',
     h4t: 'Kervan avı', h4: 'Haritada yürüyen develer rakip kervanlardır. Doğrudan yağmalayabilir ya da Kervanbaşı ile kaçırabilirsin; önce casus gönderirsen muhafızları görür, kervanı yavaşlatırsın.',
@@ -1618,9 +1619,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     'err.slots': 'Tüm ticaret yerleri dolu. Pazarı yükselt.', 'err.gone': 'Hedef artık orada değil.', 'err.late': 'Bu kervana yetişemezsin; şehre senden önce varır.',
     'err.intel': 'Saldırmadan önce casus gönderip kervanı bulmalısın.', 'err.noAtt': 'Saldırı gücü olan birlik seç.',
     'err.needLeader': 'Kaçırmak için en az 1 Kervanbaşı gerekli.', 'err.needGov': 'Fetih için en az 1 Vali gerekli.', 'err.x': 'Olmadı.',
-    'b.main': 'Ana Han', 'b.farm': 'Tarlalar', 'b.lumber': 'Atölye', 'b.inn': 'Han Odaları', 'b.store': 'Ambar', 'b.treasury': 'Hazine', 'b.dorm': 'Koğuş',
+    'b.main': 'Ana Han', 'b.farm': 'Erzak', 'b.lumber': 'Malzeme', 'b.inn': 'Altın', 'b.store': 'Ambar', 'b.treasury': 'Hazine', 'b.dorm': 'Koğuş',
     'b.market': 'Pazar', 'b.stable': 'Ahır', 'b.barracks': 'Kışla', 'b.wall': 'Sur', 'b.spies': 'Casus Loncası', 'b.divan': 'Divanhane',
-    'bs.main': 'Han', 'bs.farm': 'Tarla', 'bs.lumber': 'Atölye', 'bs.inn': 'Odalar', 'bs.store': 'Ambar', 'bs.treasury': 'Hazine', 'bs.dorm': 'Koğuş',
+    'bs.main': 'Han', 'bs.farm': 'Erzak', 'bs.lumber': 'Malzeme', 'bs.inn': 'Altın', 'bs.store': 'Ambar', 'bs.treasury': 'Hazine', 'bs.dorm': 'Koğuş',
     'bs.market': 'Pazar', 'bs.stable': 'Ahır', 'bs.barracks': 'Kışla', 'bs.wall': 'Sur', 'bs.spies': 'Casuslar', 'bs.divan': 'Divan',
     'bd.main': 'Kervansarayın kalbi. Seviyesi arttıkça inşaatlar hızlanır ve yeni binalar açılır.',
     'bd.farm': 'Kervanlarını ve askerlerini besleyen erzakı üretir.',
@@ -1644,8 +1645,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     'ud.spy': 'Hedefin askerlerini, yükünü ve rotasını öğrenir.', 'ud.leader': 'Kazanılan saldırıda kervanın sadakatini düşürür.',
     'ud.gov': 'Kazanılan saldırıda kervansarayın sadakatini düşürür.',
     'g.silk': 'İpek', 'g.spice': 'Baharat', 'g.carpet': 'Halı', 'g.oil': 'Zeytinyağı', 'g.salt': 'Tuz',
-    'q.farm2': 'Tarlaları 2. seviyeye yükselt', 'q.lumber2': 'Atölyeyi 2. seviyeye yükselt', 'q.inn2': 'Han Odalarını 2. seviyeye yükselt',
-    'q.trade1': 'İlk ticaret kervanını gönder (Menü → Kervan seferi)', 'q.main3': 'Ana Han\'ı 3. seviyeye yükselt', 'q.dorm5': 'Koğuşu 5. seviyeye yükselt', 'q.res5': 'Tarlaları, Atölyeyi ve Han Odalarını 5. seviyeye yükselt', 'q.wall3': 'Suru 3. seviyeye yükselt', 'q.axe30': '30 baltacıya ulaş', 'q.store10': 'Ambarı 10. seviyeye yükselt', 'q.res10': 'Tarlaları, Atölyeyi ve Han Odalarını 10. seviyeye yükselt', 'q.main10': 'Ana Han\'ı 10. seviyeye yükselt', 'q.dorm10': 'Koğuşu 10. seviyeye yükselt', 'q.army100': '100 askere ulaş (mızraklı, kılıçlı, baltacı, okçu, akıncı ve atlı okçu)', 'q.market10': 'Pazarı 10. seviyeye yükselt', 'q.res15': 'Tarlaları, Atölyeyi ve Han Odalarını 15. seviyeye yükselt', 'q.store20': 'Ambarı 20. seviyeye yükselt (Vali için yer açılır)', 'q.main20': 'Ana Han\'ı 20. seviyeye yükselt', 'q.lumber20': 'Atölyeyi 20. seviyeye yükselt', 'q.gov1': 'Bir Vali eğit', 'q.store3': 'Ambarı 3. seviyeye yükselt', 'q.trade2': 'İlk ticaretini tamamla (kervanın şehre varsın)', 'q.stable1': 'Ahır inşa et', 'q.mule10': '10 katıra ulaş', 'q.barracks1': 'Kışla inşa et',
+    'q.farm2': 'Erzak binasını 2. seviyeye yükselt', 'q.lumber2': 'Malzeme binasını 2. seviyeye yükselt', 'q.inn2': 'Altın binasını 2. seviyeye yükselt',
+    'q.trade1': 'İlk ticaret kervanını gönder (Menü → Kervan seferi)', 'q.main3': 'Ana Han\'ı 3. seviyeye yükselt', 'q.dorm5': 'Koğuşu 5. seviyeye yükselt', 'q.res5': 'Erzak, Malzeme ve Altın binalarını 5. seviyeye yükselt', 'q.wall3': 'Suru 3. seviyeye yükselt', 'q.axe30': '30 baltacıya ulaş', 'q.store10': 'Ambarı 10. seviyeye yükselt', 'q.res10': 'Erzak, Malzeme ve Altın binalarını 10. seviyeye yükselt', 'q.main10': 'Ana Han\'ı 10. seviyeye yükselt', 'q.dorm10': 'Koğuşu 10. seviyeye yükselt', 'q.army100': '100 askere ulaş (mızraklı, kılıçlı, baltacı, okçu, akıncı ve atlı okçu)', 'q.market10': 'Pazarı 10. seviyeye yükselt', 'q.res15': 'Erzak, Malzeme ve Altın binalarını 15. seviyeye yükselt', 'q.store20': 'Ambarı 20. seviyeye yükselt (Vali için yer açılır)', 'q.main20': 'Ana Han\'ı 20. seviyeye yükselt', 'q.lumber20': 'Malzeme binasını 20. seviyeye yükselt', 'q.gov1': 'Bir Vali eğit', 'q.store3': 'Ambarı 3. seviyeye yükselt', 'q.trade2': 'İlk ticaretini tamamla (kervanın şehre varsın)', 'q.stable1': 'Ahır inşa et', 'q.mule10': '10 katıra ulaş', 'q.barracks1': 'Kışla inşa et',
     'q.spear15': '15 mızraklıya ulaş', 'q.raid1': 'Bir haydut kervansarayını yağmala', 'q.spies1': 'Casus Loncası inşa et', 'q.spy1': 'Casus gönder',
     'q.cvraid1': 'Bir rakip kervanı yağmala', 'q.store6': 'Ambarı 6. seviyeye yükselt', 'q.leader1': 'Bir Kervanbaşı eğit', 'q.hijack1': 'Bir kervanı kaçır',
     'q.divan1': 'Divanhane inşa et', 'q.conquer1': 'Vali ile bir kervansarayı fethet'
@@ -1723,7 +1724,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     help: 'Help', howTo: 'How to play', newGame: 'New game', resetGame: 'Start again', resetSure: 'Are you sure? All progress will be erased.', resetYes: 'Yes, reset',
     version: 'Version 0.5 (online) · Turkish and English. French, German, Spanish, Russian, Dutch and Portuguese coming soon.',
     myBases: 'My caravanserais', welcome: 'Welcome to Caravan Wars', welcomeSub: 'Grow your caravan along the trade roads',
-    h1t: 'Grow your caravanserai', h1: 'Fields, Workshop and Guest Rooms produce provisions, materials and gold. Upgrade them to produce more.',
+    h1t: 'Grow your caravanserai', h1: 'The Provisions, Materials and Gold buildings produce the resource they are named after. Upgrade them to produce more.',
     h2t: 'Buy low, sell high', h2: 'Send caravans from Menu → Market. Each city sells some goods cheaply and pays well for others.',
     h3t: 'Guard your caravan', h3: 'Other players can spy on your caravan and raid it. Send guards along with your caravan.',
     h4t: 'Caravan hunting', h4: 'The walking camels on the map are rival caravans. Plunder them or hijack them with a Caravan Master; spy first to see the guards and slow the caravan down.',
@@ -1742,9 +1743,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     'err.slots': 'All trade slots are in use. Upgrade the Market.', 'err.gone': 'The target is gone.', 'err.late': 'You can\'t catch this caravan; it reaches the city first.',
     'err.intel': 'Send spies to find this caravan before you attack.', 'err.noAtt': 'Choose units with attack power.',
     'err.needLeader': 'Hijacking needs at least 1 Caravan Master.', 'err.needGov': 'Conquest needs at least 1 Governor.', 'err.x': 'That didn\'t work.',
-    'b.main': 'Main Hall', 'b.farm': 'Fields', 'b.lumber': 'Workshop', 'b.inn': 'Guest Rooms', 'b.store': 'Storehouse', 'b.treasury': 'Treasury', 'b.dorm': 'Lodgings',
+    'b.main': 'Main Hall', 'b.farm': 'Provisions', 'b.lumber': 'Materials', 'b.inn': 'Gold', 'b.store': 'Storehouse', 'b.treasury': 'Treasury', 'b.dorm': 'Lodgings',
     'b.market': 'Market', 'b.stable': 'Stable', 'b.barracks': 'Barracks', 'b.wall': 'Walls', 'b.spies': 'Spy Guild', 'b.divan': 'Council Hall',
-    'bs.main': 'Hall', 'bs.farm': 'Fields', 'bs.lumber': 'Workshop', 'bs.inn': 'Rooms', 'bs.store': 'Store', 'bs.treasury': 'Treasury', 'bs.dorm': 'Lodging',
+    'bs.main': 'Hall', 'bs.farm': 'Provisions', 'bs.lumber': 'Materials', 'bs.inn': 'Gold', 'bs.store': 'Store', 'bs.treasury': 'Treasury', 'bs.dorm': 'Lodging',
     'bs.market': 'Market', 'bs.stable': 'Stable', 'bs.barracks': 'Barracks', 'bs.wall': 'Walls', 'bs.spies': 'Spies', 'bs.divan': 'Council',
     'bd.main': 'The heart of your caravanserai. Higher levels build faster and unlock new buildings.',
     'bd.farm': 'Produces the provisions that feed your caravans and soldiers.',
@@ -1768,8 +1769,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     'ud.spy': 'Learns a target\'s troops, cargo and route.', 'ud.leader': 'Lowers a caravan\'s loyalty after a won battle.',
     'ud.gov': 'Lowers a caravanserai\'s loyalty after a won battle.',
     'g.silk': 'Silk', 'g.spice': 'Spices', 'g.carpet': 'Carpets', 'g.oil': 'Olive oil', 'g.salt': 'Salt',
-    'q.farm2': 'Upgrade the Fields to level 2', 'q.lumber2': 'Upgrade the Workshop to level 2', 'q.inn2': 'Upgrade the Guest Rooms to level 2',
-    'q.trade1': 'Send your first trade caravan (Menu → New caravan)', 'q.main3': 'Upgrade the Main Hall to level 3', 'q.dorm5': 'Upgrade the Lodgings to level 5', 'q.res5': 'Upgrade the Fields, Workshop and Guest Rooms to level 5', 'q.wall3': 'Upgrade the Walls to level 3', 'q.axe30': 'Own 30 axemen', 'q.store10': 'Upgrade the Storehouse to level 10', 'q.res10': 'Upgrade the Fields, Workshop and Guest Rooms to level 10', 'q.main10': 'Upgrade the Main Hall to level 10', 'q.dorm10': 'Upgrade the Lodgings to level 10', 'q.army100': 'Own 100 soldiers (spearmen, swordsmen, axemen, archers, raiders and horse archers)', 'q.market10': 'Upgrade the Market to level 10', 'q.res15': 'Upgrade the Fields, Workshop and Guest Rooms to level 15', 'q.store20': 'Upgrade the Storehouse to level 20 (room for a Governor)', 'q.main20': 'Upgrade the Main Hall to level 20', 'q.lumber20': 'Upgrade the Workshop to level 20', 'q.gov1': 'Train a Governor', 'q.store3': 'Upgrade the Storehouse to level 3', 'q.trade2': 'Complete your first trade (your caravan reaches the city)', 'q.stable1': 'Build a Stable', 'q.mule10': 'Own 10 mules', 'q.barracks1': 'Build the Barracks',
+    'q.farm2': 'Upgrade the Provisions building to level 2', 'q.lumber2': 'Upgrade the Materials building to level 2', 'q.inn2': 'Upgrade the Gold building to level 2',
+    'q.trade1': 'Send your first trade caravan (Menu → New caravan)', 'q.main3': 'Upgrade the Main Hall to level 3', 'q.dorm5': 'Upgrade the Lodgings to level 5', 'q.res5': 'Upgrade the Provisions, Materials and Gold buildings to level 5', 'q.wall3': 'Upgrade the Walls to level 3', 'q.axe30': 'Own 30 axemen', 'q.store10': 'Upgrade the Storehouse to level 10', 'q.res10': 'Upgrade the Provisions, Materials and Gold buildings to level 10', 'q.main10': 'Upgrade the Main Hall to level 10', 'q.dorm10': 'Upgrade the Lodgings to level 10', 'q.army100': 'Own 100 soldiers (spearmen, swordsmen, axemen, archers, raiders and horse archers)', 'q.market10': 'Upgrade the Market to level 10', 'q.res15': 'Upgrade the Provisions, Materials and Gold buildings to level 15', 'q.store20': 'Upgrade the Storehouse to level 20 (room for a Governor)', 'q.main20': 'Upgrade the Main Hall to level 20', 'q.lumber20': 'Upgrade the Materials building to level 20', 'q.gov1': 'Train a Governor', 'q.store3': 'Upgrade the Storehouse to level 3', 'q.trade2': 'Complete your first trade (your caravan reaches the city)', 'q.stable1': 'Build a Stable', 'q.mule10': 'Own 10 mules', 'q.barracks1': 'Build the Barracks',
     'q.spear15': 'Own 15 spearmen', 'q.raid1': 'Plunder a bandit caravanserai', 'q.spies1': 'Build the Spy Guild', 'q.spy1': 'Send spies',
     'q.cvraid1': 'Plunder a rival caravan', 'q.store6': 'Upgrade the Storehouse to level 6', 'q.leader1': 'Train a Caravan Master', 'q.hijack1': 'Hijack a caravan',
     'q.divan1': 'Build the Council Hall', 'q.conquer1': 'Conquer a caravanserai with a Governor'
@@ -4437,10 +4438,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       '## İlk adımlar',
       ['**Alt sekmeler**: Menü, Köy, Harita, Görevler, Profil ve Hesap. **Profil** sekmesinde kendi profilin (avatarın, hakkında yazısı, başarımların) durur. **Menü**\'de oyunun bütün ekranları simgelerle durur (Pazar, Klan, Raporlar, Dünya haberleri, Mesajlar, Sıralama...). İki sayfadır, yana kaydırılır; **Düzenle** ile simgelerin yerini değiştirirsin. Menünün en üstündeki **Sor…** çubuğu **Danışman**\'ı açar: "neden asker basamıyorum?" gibi bir soru yaz; köyünü oyunun kurallarıyla tarar, sebebini ve ne yapacağını söyler (Koğuş dolu, Ambar küçük, şart eksik gibi), ilgili kılavuz paragraflarını da gösterir (paragrafa dokununca o bölüm açılır, kapatınca Danışman\'a dönersin). Yapay zeka değildir, her şey telefonunda çalışır. Ana Han menüde yoktur, köy resmindeki Ana Han binasına dokunarak açılır. Klan sohbeti, Kale ve Diplomasi **Klan** ekranının sekmeleridir; harita işaretleri haritadaki süzgeç düğmesindedir. Menüden açılan ekranlarda soldaki **Menü** düğmesi geri götürür. Mücevher, Premium, hesap, güncellemeler ve ayarlar (dil, açılış animasyonu, görev rehberi, müzik, dokunma sesi, yeniden başlama) **Hesap** sekmesindedir. Oyunun kendi müziği (ud, ney ve darbuka) ilk dokunuşta başlar; Ayarlar\'dan **Müzik** ve **Dokunma sesi** ayrı ayrı kapatılır. Oyundan çıkınca müzik durur, iPhone sessizdeyken çalmaz.',
         'Alttaki **Görevler** sekmesindeki görev kartını takip et. "Göster"e basınca parmak hangi binaya dokunacağını gösterir. Görevler kaynak ödülü verir; hazır görev olunca sekmede sayı çıkar.',
-        '**Ana görevler** oyunu dengeli bir sırayla öğretir: önce kaynak binaları ve ilk kervan, sonra Ahır, Kışla ve ilk yağma, Koğuş, Sur ve casuslar, ardından binaları ve orduyu birlikte büyütmek, en sonda Pazar 10, Ana Han 20, Atölye 20, Ambar 20, **Divanhane**, **bir Vali** ve **Vali ile bir köy fethi**. Ödüller adımın maliyetine göre büyür. Görevler ekranında önce ana görevler, altında yan görevler durur; biten ana görevler tek satırda toplanır (**Göster** ile açılır).',
+        '**Ana görevler** oyunu dengeli bir sırayla öğretir: önce kaynak binaları ve ilk kervan, sonra Ahır, Kışla ve ilk yağma, Koğuş, Sur ve casuslar, ardından binaları ve orduyu birlikte büyütmek, en sonda Pazar 10, Ana Han 20, Malzeme binası 20, Ambar 20, **Divanhane**, **bir Vali** ve **Vali ile bir köy fethi**. Ödüller adımın maliyetine göre büyür. Görevler ekranında önce ana görevler, altında yan görevler durur; biten ana görevler tek satırda toplanır (**Göster** ile açılır).',
         'Köydeki **Ana Han** binasına dokununca **genel bakış** açılır: köylerinin kaynakları, ambarı, birlikleri, İçtima meydanı ve hareketler. Ana Han\'ı yükseltmek için genel bakışın en üstündeki düğmeye bas.',
-        'Asker ve hayvan eğitimi binanın kendi ekranındadır: **Kışla, Ahır, Atölye, Casus Loncası** ya da **Divanhane**\'ye dokun, eğitmek istediğin sayıyı yaz. Hepsi birden Menü → **Asker topla** ekranında da durur. Birimin resmindeki sayı köydeki askerlerdir; bir kısmı dışarıdaysa (saldırıda, kervanda, destekte) yanında köyün toplamı yazar, örneğin **40/50**.',
-        'Önce kaynak binalarını (**Tarlalar, Atölye, Han Odaları**) ve **Ambar**\'ı yükselt.',
+        'Asker ve hayvan eğitimi binanın kendi ekranındadır: **Kışla, Ahır, Malzeme binası, Casus Loncası** ya da **Divanhane**\'ye dokun, eğitmek istediğin sayıyı yaz. Hepsi birden Menü → **Asker topla** ekranında da durur. Birimin resmindeki sayı köydeki askerlerdir; bir kısmı dışarıdaysa (saldırıda, kervanda, destekte) yanında köyün toplamı yazar, örneğin **40/50**.',
+        'Önce kaynak binalarını (**Erzak, Malzeme, Altın**) ve **Ambar**\'ı yükselt.',
         '**Ahır** kur, katır eğit, **Pazar**\'ı yükselt ve ilk kervanını gönder.',
         '**Ana Han**\'ı yükselt: her seviye bütün inşaatları %4 hızlandırır.',
         'İlk **3 gün korumadasın**: oyuncular sana saldıramaz. Sen bir **oyuncu köyüne** saldırırsan ya da **casus** gönderirsen koruman biter; oyun göndermeden önce sorar. Haydut köylerine ve kervanlara (oyuncu kervanları dahil) saldırmak ya da casus göndermek korumanı bitirmez. Korumadaki bir oyuncuya hiç saldırılamaz ve casus gönderilemez. Koruman sürerken köy resminin sağ üstünde küçük mavi bir **kalkan** ve kalan süre görünür; dokununca kısa açıklama çıkar, 3 saniye sonra kapanır. Haritada korumadaki köylerin üstünde **mavi kalkan kubbesi** vardır; kalan süre profilinde de yazar.'],
@@ -4448,9 +4449,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       'Takıldığın yerde birimlerin "Bilgi" sayfasına ve bu kitapçığa bak.'
     ] },
     { ic: 'r0', t: 'Kaynaklar ve mallar', s: 'Erzak, malzeme, altın, nüfus, mallar', b: [
-      ['**Erzak** (Tarlalar üretir): binaların ve askerlerin yapımında kullanılır. Ticarette şehirlerden satın alınabilir.',
-        '**Malzeme** (Atölye üretir): bina, asker, koçbaşı ve mancınık yapımında kullanılır. Şehirlerden de alınabilir.',
-        '**Altın** (Han Odaları üretir): her yapımın bir parçasıdır ve kervanla mal satın almanın tek yoludur. Ticaretten gelen altın ambar dolu olsa da kaybolmaz.',
+      ['**Erzak** (Erzak binası üretir): binaların ve askerlerin yapımında kullanılır. Ticarette şehirlerden satın alınabilir.',
+        '**Malzeme** (Malzeme binası üretir): bina, asker, koçbaşı ve mancınık yapımında kullanılır. Şehirlerden de alınabilir.',
+        '**Altın** (Altın binası üretir): her yapımın bir parçasıdır ve kervanla mal satın almanın tek yoludur. Ticaretten gelen altın ambar dolu olsa da kaybolmaz.',
         '**Ambar** her kaynaktan ne kadar saklayabileceğini belirler. Ambar dolunca üretim durur, kaynaklarını harca.',
         '**Hazine** binasını kur (Ana Han 3, Ambar 3): ambar doluyken kervandan, yağmadan ve ödüllerden gelenler çöpe gitmez, Hazine\'ye girer ve ambarda yer açıldıkça kendiliğinden ambara geçer. Hazine yağmalanamaz; seviyesi arttıkça daha çok alır. Hazine yoksa ambar doluyken gelenler kaybolur.',
         '**Nüfus**: Koğuş nüfus sınırını belirler (1. seviyede 120, 30. seviyede yaklaşık 50.000). Her birim nüfus kullanır (katır 1, mızraklı 1, akıncı 3, koçbaşı 5, mancınık 8, Kervanbaşı 40, Vali 100). Sınır dolunca asker eğitemezsin.',
@@ -4519,12 +4520,12 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     ] },
     { ic: 'home', t: 'Binalar', s: 'Hangi bina ne işe yarar', b: [
       ['**Ana Han**: her seviye bütün inşaat sürelerini %4 kısaltır. Birçok bina ve birim için gerekir.',
-        '**Tarlalar / Atölye / Han Odaları**: erzak / malzeme / altın üretir.',
+        '**Erzak / Malzeme / Altın** binaları: her biri adındaki kaynağı üretir. Simgeleri üst çubuktaki kaynak simgeleriyle aynıdır.',
         '**Ambar**: depolama sınırı. **Hazine**: ambar doluyken gelenleri saklar. **Koğuş**: nüfus sınırı.',
         '**Pazar**: aynı anda yolda olabilecek kervan sayısı.',
         '**Ahır**: katır, deve, akıncı ve atlı okçu eğitir.',
         '**Kışla**: mızraklı, kılıçlı, baltacı ve okçu eğitir. **Pazar** Kervanbaşı eğitir.',
-        '**Atölye** ayrıca koçbaşı ve mancınık yapar.',
+        '**Malzeme** binası ayrıca koçbaşı ve mancınık yapar.',
         '**Sur**: savunmaya her seviyede %5 ekler. Koçbaşıyla yıkılır.',
         '**Casus Loncası**: casus eğitir. **Divanhane**: Vali eğitir.'],
       'İnşaat sırası 2 binadır (Premium ile 10). Aynı binanın seviyelerini arka arkaya sıraya ekleyebilirsin: Ambar 11 inşaattayken Ambar 12\'yi de eklersin; her seviye bir öncekinin bitiminde başlar ve sırada bir yer tutar. 3 dakikanın altında kalan inşaat ücretsiz bitirilir. **Puanın sadece bina seviyelerinden** gelir.',
@@ -4546,7 +4547,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Her birimin hızını, taşıma gücünü ve değerlerini, birimi eğittiğin binanın ekranındaki "Bilgi" düğmesinde görürsün.']
     ] },
     { ic: 'gov', t: 'Fetih', s: 'Başka bir köyü ele geçirmek', b: [
-      ['**Divanhane** kur (Ana Han 20, Atölye 20 ve Pazar 10 gerekir) ve **Vali** eğit. Bir Vali 40.000 erzak, 50.000 malzeme ve 50.000 altın tutar, 100 nüfus kullanır ve eğitimi 1,5 saat sürer.',
+      ['**Divanhane** kur (Ana Han 20, Malzeme binası 20 ve Pazar 10 gerekir) ve **Vali** eğit. Bir Vali 40.000 erzak, 50.000 malzeme ve 50.000 altın tutar, 100 nüfus kullanır ve eğitimi 1,5 saat sürer.',
         '**Her yeni Vali daha pahalıdır**: elindeki, eğitimdeki ve fetihte harcadığın her Vali bir sonrakinin fiyatına taban fiyatın yarısını ekler. Valileri boşa harcama.',
         'Hedefe Vali\'li bir ordu gönder ve **Fetih**\'i seç. Her kazanılan saldırı köyün sadakatini **20-35** düşürür.',
         'Bir saldırıda kaç Vali olursa olsun **yalnız biri sayılır**. Vali\'leri ayrı saldırılarla gönder: 4 dalga çoğu zaman yeter, **5 dalga** sadakati en az 100 düşürür ve köy kesin senin olur.',
@@ -4683,10 +4684,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       '## First steps',
       ['**Bottom tabs**: Menu, Village, Map, Quests, Profile and Account. The **Profile** tab holds your own profile (avatar, about text, achievements). The **Menu** holds every screen of the game as icons (Market, Clan, Reports, World news, Messages, Rankings...). It has two pages you swipe; with **Edit** you move the icons around. The **Ask…** bar at the top of the menu opens the **Advisor**: type a question such as "why can\'t I train troops?"; it checks your village with the game\'s rules, tells you the reason and what to do (Lodgings full, Storehouse too small, missing requirement...) and shows the matching guide paragraphs (tap one to open its chapter; closing it brings you back to the Advisor). It is not an AI; it all runs on your phone. The Main Hall is not in the menu: tap its building in the village picture. Clan chat, Castle and Diplomacy are tabs of the **Clan** screen; map marks are on the filter button of the map. On screens opened from the menu, the **Menu** button on the left takes you back. Gems, Premium, your account, updates and settings (language, opening animation, quest guide, music, tap sound, starting again) are in the **Account** tab. The game\'s own music (oud, ney and darbuka) starts at your first tap; turn **Music** and **Tap sound** off separately in Settings. The music stops when you leave the game, and does not play while an iPhone is on silent.',
         'Follow the quest card in the **Quests** tab at the bottom. "Show" points at the building to tap. Quests give resource rewards; the tab shows a number when one is ready.',
-        'The **main quests** teach the game in a balanced order: first the resource buildings and your first caravan, then the Stable, Barracks and a first plunder, the Lodgings, Walls and spies, then growing buildings and army together, and at the end Market 10, Main Hall 20, Workshop 20, Storehouse 20, the **Council Hall**, **one Governor** and **conquering a village with it**. Rewards grow with what each step costs. The Quests screen shows the main quests first and the side quests below; finished main quests fold into one line (**Show** opens them).',
+        'The **main quests** teach the game in a balanced order: first the resource buildings and your first caravan, then the Stable, Barracks and a first plunder, the Lodgings, Walls and spies, then growing buildings and army together, and at the end Market 10, Main Hall 20, Materials building 20, Storehouse 20, the **Council Hall**, **one Governor** and **conquering a village with it**. Rewards grow with what each step costs. The Quests screen shows the main quests first and the side quests below; finished main quests fold into one line (**Show** opens them).',
         'Tap the **Main Hall** in your village to open the **overview**: resources, storehouse, troops, Rally point and movements of all your villages. To upgrade the Main Hall, use the button at the top of the overview.',
-        'Units are trained in their building\'s own screen: tap the **Barracks, Stable, Workshop, Spy Guild** or **Council Hall** and type how many to train. All of them are also together in Menu → **Recruit**. The number on a unit\'s picture is how many are at home; if some are out (attacking, with a caravan, supporting), the village\'s total follows, for example **40/50**.',
-        'Upgrade the resource buildings (**Fields, Workshop, Guest Rooms**) and the **Storehouse** first.',
+        'Units are trained in their building\'s own screen: tap the **Barracks, Stable, Materials building, Spy Guild** or **Council Hall** and type how many to train. All of them are also together in Menu → **Recruit**. The number on a unit\'s picture is how many are at home; if some are out (attacking, with a caravan, supporting), the village\'s total follows, for example **40/50**.',
+        'Upgrade the resource buildings (**Provisions, Materials, Gold**) and the **Storehouse** first.',
         'Build a **Stable**, train mules, upgrade the **Market** and send your first caravan.',
         'Upgrade the **Main Hall**: each level makes all building 4% faster.',
         'You are **protected for the first 3 days**: players cannot attack you. Attacking or **spying on** a **player\'s village** ends your protection; the game asks before sending. Attacking or spying on bandit villages and caravans (players\' caravans too) does not end it. A shielded player cannot be attacked or spied on at all. While your protection lasts, a small blue **shield** with the time left shows at the top right of the village picture; tap it for a short explanation that closes after 3 seconds. On the map shielded villages have a **blue shield dome**; the time left is on your profile too.'],
@@ -4694,9 +4695,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       'When stuck, check a unit\'s "Info" page and this guidebook.'
     ] },
     { ic: 'r0', t: 'Resources and goods', s: 'Provisions, materials, gold, population, goods', b: [
-      ['**Provisions** (Fields): used for buildings and troops. Cities also sell them to caravans.',
-        '**Materials** (Workshop): used for buildings, troops, rams and catapults. Cities sell them too.',
-        '**Gold** (Guest Rooms): part of every cost and the only way to buy goods with caravans. Gold from trade is never lost, even with full storage.',
+      ['**Provisions** (the Provisions building): used for buildings and troops. Cities also sell them to caravans.',
+        '**Materials** (the Materials building): used for buildings, troops, rams and catapults. Cities sell them too.',
+        '**Gold** (the Gold building): part of every cost and the only way to buy goods with caravans. Gold from trade is never lost, even with full storage.',
         'The **Storehouse** sets how much of each resource you can keep. When it is full, production stops, so spend.',
         'Build the **Treasury** (Main Hall 3, Storehouse 3): while the storehouse is full, what comes from caravans, loot and rewards is not thrown away; it goes into the Treasury and flows into the storehouse by itself as room appears. It cannot be looted and holds more at higher levels. Without it, what arrives while the storehouse is full is lost.',
         '**Population**: the Lodgings set the limit (120 at level 1, about 50,000 at level 30). Every unit uses some (mule 1, spearman 1, raider 3, ram 5, catapult 8, Caravan Master 40, Governor 100).',
@@ -4765,12 +4766,12 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     ] },
     { ic: 'home', t: 'Buildings', s: 'What each building does', b: [
       ['**Main Hall**: each level cuts all building times by 4%. Many buildings and units need it.',
-        '**Fields / Workshop / Guest Rooms**: produce provisions / materials / gold.',
+        'The **Provisions / Materials / Gold** buildings: each produces the resource it is named after. Their icons are the same as the resource icons on the top bar.',
         '**Storehouse**: storage limit. **Treasury**: keeps what arrives while the storehouse is full. **Lodgings**: population limit.',
         '**Market**: how many caravans can be on the road at once.',
         '**Stable**: trains mules, camels, raiders and horse archers.',
         '**Barracks**: trains spearmen, swordsmen, axemen and archers. The **Market** trains the Caravan Master.',
-        'The **Workshop** also builds rams and catapults.',
+        'The **Materials** building also builds rams and catapults.',
         '**Walls**: +5% defence per level. Rams knock them down.',
         '**Spy Guild**: trains spies. **Council Hall**: trains Governors.'],
       'The build queue holds 2 buildings (10 with Premium). You can queue several levels of the same building: while Storehouse 11 is being built you can add Storehouse 12; each level starts when the one before ends and takes one place in the queue. Building with under 3 minutes left can be finished for free. **Your points come only from building levels.**',
@@ -4792,7 +4793,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'See every unit\'s speed, carry and values with the "Info" button in the screen of the building that trains it.']
     ] },
     { ic: 'gov', t: 'Conquest', s: 'Taking another village', b: [
-      ['Build a **Council Hall** (Main Hall 20, Workshop 20 and Market 10) and train a **Governor**. A Governor costs 40,000 provisions, 50,000 materials and 50,000 gold, uses 100 population and takes 1.5 hours to train.',
+      ['Build a **Council Hall** (Main Hall 20, Materials building 20 and Market 10) and train a **Governor**. A Governor costs 40,000 provisions, 50,000 materials and 50,000 gold, uses 100 population and takes 1.5 hours to train.',
         '**Every new Governor costs more**: each Governor you have, have in training or spent on a conquest adds half the base price to the next one. Do not waste them.',
         'Send an army with a Governor and choose **Conquer**. Each won attack lowers the village\'s loyalty by **20-35**.',
         'However many Governors ride in one attack, **only one counts**. Send Governors in separate attacks: 4 waves are usually enough, and **5 waves** drop loyalty by at least 100, so the village is surely yours.',
@@ -6714,12 +6715,12 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     }
     return DEFS + ground + `<g fill="#1b2a0e" opacity=".3" filter="url(#kvSoft)">${SHD.join('')}</g>` + backS + backW + innerS + frontW + frontS + pins;
   }
-  // building medallion glyphs (24 × 24, stroked; class f = filled)
+  // building medallion glyphs (24 × 24, stroked; class f = filled); the resource buildings use the top bar's resource icons
   const GLY = {
     main: '<path d="M4.5 20h15M6.5 20v-5.5h11V20M6.5 14.5a5.5 5.5 0 0 1 11 0M12 9V5.2"/><path class="f" d="M12 2.6a1.6 1.6 0 1 0 1.3 2.6 1.3 1.3 0 1 1-1.3-2.6z"/><path d="M10.5 20v-3a1.5 1.5 0 0 1 3 0v3"/>',
-    farm: '<path d="M12 21.5V7"/><path class="f" d="M12 8.6c-2.6-.6-3.9-2.4-3.9-4.8 2.6.4 3.9 2.2 3.9 4.8zM12 8.6c2.6-.6 3.9-2.4 3.9-4.8-2.6.4-3.9 2.2-3.9 4.8zM12 12.8c-2.6-.6-3.9-2.4-3.9-4.8 2.6.4 3.9 2.2 3.9 4.8zM12 12.8c2.6-.6 3.9-2.4 3.9-4.8-2.6.4-3.9 2.2-3.9 4.8zM12 17c-2.6-.6-3.9-2.4-3.9-4.8 2.6.4 3.9 2.2 3.9 4.8zM12 17c2.6-.6 3.9-2.4 3.9-4.8-2.6.4-3.9 2.2-3.9 4.8z"/>',
-    lumber: '<path d="M4.5 19.5l9-9"/><path class="f" d="M12.2 5.4l2.3-2.3 6.4 6.4-2.3 2.3-1.6-1.6-1.6 1.6-3.2-3.2 1.6-1.6z"/><path d="M3.5 21h7"/>',
-    inn: '<path d="M3 18V7.5M3 14h18v4M21 18v-4"/><path class="f" d="M7.2 9a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8z"/><path d="M10.5 14v-2.2a1.8 1.8 0 0 1 1.8-1.8h5.9a2.8 2.8 0 0 1 2.8 2.8V14"/>',
+    farm: '<path d="M12 21V9"/><path d="M12 9c-2.5-.5-4-2.5-4-5 2.5.3 4 2 4 4.5M12 9c2.5-.5 4-2.5 4-5-2.5.3-4 2-4 4.5M12 14c-2.5-.5-4-2.3-4-4.5 2.5.3 4 2 4 4.5M12 14c2.5-.5 4-2.3 4-4.5-2.5.3-4 2-4 4.5M12 19c-2.5-.5-4-2.3-4-4.5 2.5.3 4 2 4 4.5M12 19c2.5-.5 4-2.3 4-4.5-2.5.3-4 2-4 4.5"/>',
+    lumber: '<circle cx="7" cy="16" r="3.6"/><circle cx="17" cy="16" r="3.6"/><circle cx="12" cy="8.4" r="3.6"/><circle cx="7" cy="16" r=".9"/><circle cx="17" cy="16" r=".9"/><circle cx="12" cy="8.4" r=".9"/>',
+    inn: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><path d="M12 9.5v5"/>',
     store: '<path d="M9 4.5h6l-1.6 3.2c3.7 1.7 5.6 4.8 5.6 8.1a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4c0-3.3 1.9-6.4 5.6-8.1z"/><path d="M9.6 7.7h4.8M10 14h4"/>',
     treasury: '<path d="M4 10.5a8 5 0 0 1 16 0V19H4z"/><path d="M4 12.5h16"/><path class="f" d="M10.6 11.4h2.8v4h-2.8z"/>',
     dorm: '<path d="M12 4L3 20h18z"/><path d="M12 4v3M9.2 20l2.8-6 2.8 6"/>',
@@ -8858,7 +8859,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     const waitT = m => { let t = 0; for (let i = 0; i < 3; i++) if (m[i] > 0) { if (!(prod[i] > 0)) return Infinity; t = Math.max(t, m[i] / prod[i]); } return t; };
     const reqList = req => Object.keys(req).filter(k => (b.b[k] || 0) < req[k]).map(k => fill(T.reqItem, { b: c.bn(k), n: req[k], c: b.b[k] || 0 })).join(', ');
     // which names of buildings and units the question mentions
-    const bNames = D.BORDER.filter(k => { const n = toks(c.bn(k)); return n.length && n.every(w => tk.some(x => x.startsWith(w.slice(0, Math.max(4, w.length - 2))))); });
+    const bWord = has(tk, TOPIC.build), RESB = ['farm', 'lumber', 'inn'];   // "erzak", "malzeme", "altın" mean the building only next to a building word
+    const bNames = D.BORDER.filter(k => { if (RESB.includes(k) && !bWord) return false; const n = toks(c.bn(k)); return n.length && n.every(w => tk.some(x => x.startsWith(w.slice(0, Math.max(4, w.length - 2))))); });
     const uNames = D.UORDER.filter(u => { const n = toks(c.un(u)); return n.length && n.every(w => tk.some(x => x.startsWith(w.slice(0, Math.max(4, w.length - 2))))); });
     const top = {}; for (const k in TOPIC) top[k] = has(tk, TOPIC[k]);
     if (uNames.length) top.train = true;
@@ -9208,7 +9210,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     mul = mul || 1;
     return `<span class="cost">${cost.map((c, i) => `<span class="${base && base.res[i] < c * mul ? 'lack' : ''}">${ico('r' + i, 'rc' + i)}${fmtc(c * mul)}</span>`).join('')}</span>`;
   }
-  const bdg = (n, c, extra) => `<span class="bdg c-${c}${extra ? ' ' + extra : ''}">${ico(n)}</span>`;
+  // the resource buildings (Erzak, Malzeme, Altın) wear the same icon and colour as their resource on the top bar
+  const RBI = { farm: 'r0', lumber: 'r1', inn: 'r2' };
+  const bdg = (n, c, extra) => { if (RBI[n]) c = n = RBI[n]; return `<span class="bdg c-${c}${extra ? ' ' + extra : ''}">${ico(n)}</span>`; };
   // unit pictures: full-body figures (unitfig.js); the old round portraits only if that file is missing
   const pu = (u, cls) => (window.KFIG ? window.KFIG.svg(u, cls) : window.KART.portrait(u, cls));
   const gemHTML = n => `<span class="gemv">${ico('gem', 'gemi')}${fmt(n)}</span>`;
@@ -10672,6 +10676,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // update notes: every new version shows its notes once; Settings keeps the last 5
   // srv: true = only shown once the game runs on its own server (that note gets the next free id and its date on release day)
   const CHANGELOG_ALL = [
+    { id: 77, d: '2026-12-26', tr: ['Kaynak binalarının adları değişti: Tarlalar artık Erzak, Atölye Malzeme, Han Odaları Altın. Simgeleri de üst çubuktaki erzak, malzeme ve altın simgeleriyle aynı oldu. Binaların işi aynı: her biri adındaki kaynağı üretir; Malzeme binası koçbaşı ve mancınık da yapar.'],
+      en: ['The resource buildings have new names: the Fields are now Provisions, the Workshop Materials and the Guest Rooms Gold. Their icons are now the same as the provisions, materials and gold icons on the top bar. They work as before: each produces the resource it is named after; the Materials building also builds rams and catapults.'] },
     { id: 76, d: '2026-12-26', tr: ['Yeni: Danışman. Menünün en üstündeki "Sor…" çubuğuna oyunla ilgili sorunu yaz, örneğin "neden asker basamıyorum?". Danışman köyünü tarar, sebebini ve ne yapman gerektiğini söyler (Koğuş dolu, Ambar küçük, şart eksik, sıra dolu gibi) ve ilgili binaya giden bir düğme koyar. Kılavuzdan ilgili paragrafları da gösterir; paragrafa dokununca o bölüm açılır, kapatınca Danışman\'a geri dönersin. Hazır sorulardan birine dokunabilirsin; "Köyümü tara" bütün köyü kontrol eder.'],
       en: ['New: the Advisor. Type your question in the "Ask…" bar at the top of the menu, for example "why can\'t I train troops?". It checks your village, tells you the reason and what to do (Lodgings full, Storehouse too small, missing requirement, queue full...) and adds a button to the building. It also shows the matching guide paragraphs; tap one to open its chapter, and closing it brings you back to the Advisor. Tap a ready question, or "Check my village" for a full check-up.'] },
     { id: 75, d: '2026-12-26', tr: ['Oyunun kendi müziği geldi: ud, ney ve darbukayla çalan, oyuna özel yazılmış bir ezgi. İlk dokunuşta başlar, oyundan çıkınca durur; iPhone sessiz moddayken çalmaz.', 'Düğmelere dokununca kısa bir tık sesi çıkar.', 'İkisi de Hesap → Ayarlar\'dan ayrı ayrı kapatılıp açılır (Müzik, Dokunma sesi).'],
