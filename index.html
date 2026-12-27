@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261227-024814">
+<meta name="kv-build" content="20261227-151949">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -3706,7 +3706,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       else if (h.g === 'prot') s.prot = 0;
       else if (!vil) return true;
       s.admin = true;
-      report(s, { type: 'grant', home: vil ? bs[0].id : cb.id, from: fromN, g: h.g, n, vn: vil ? bs.length : 0, vs: vil ? bs.slice(0, 8).map(x => x.name) : null, units: add ? Object.assign({}, add) : null });
+      report(s, { type: 'grant', home: vil ? bs[0].id : cb.id, from: fromN, g: h.g, n, vn: vil ? bs.length : 0, vs: vil ? bs.slice(0, 8).map(x => x.name) : null, units: add ? Object.assign({}, add) : null, note: h.note ? String(h.note).slice(0, 600) : undefined });
       return true;
     }
     if (h.k === 'cvslow') {
@@ -10818,7 +10818,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   function checkNews() {
     if (!K || K.st !== 'on' || !S || !S.pname || ui.sheet || ui.isOwner) return;
     const n = latestNews();
-    if (n && n.id !== S.newsSeen) { S.newsSeen = n.id; save(); openSheet('news', { n }); }
+    if (n && n.id !== S.newsSeen) { S.newsSeen = n.id; save(); openSheet('news', { n }); return; }
+    // a gift from the admin with a note opens once by itself (opening a report marks it read)
+    const g = S.reports.find(r => r.type === 'grant' && r.note && !r.read);
+    if (g) { openSheet('report', { id: g.id }); save(); prefsSoon(); }
   }
   // ---------- days played (Turkey date)
   function dayTick() {
@@ -11540,7 +11543,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         body = `<p>${t(r.why === 'ach' ? 'scWhy.ach' : 'scWhy.gov')}</p><div class="scgrid">${L.filter(x => x.sc && G.scOk(x.sc)).map(x => `<div class="sccard">${scImg(x.sc)}<b>${esc(scName(x.sc))}</b><small>${esc(scLvTxt(x.sc))}</small>${x.k ? `<small class="mut">${esc(t('ach.' + x.k))} · ${t('tier' + x.t)}</small>` : ''}</div>`).join('')}</div><button class="btn wide" data-act="heybe">${KM.svg('heybe', 'mi sm')}${t('mn.heybe')}</button>`;
       } else if (r.type === 'tele') {
         body = `<p>${t('teleRep', { a: (r.from || []).join('|'), b: (r.to || []).join('|') })}</p>${r.to ? `<button class="btn wide" data-act="goto" data-x="${r.to[0]}" data-y="${r.to[1]}">${ico('map')}${t('srepGo', { x: r.to[0], y: r.to[1] })}</button>` : ''}`;
-      } else if (r.type === 'grant') { body = `<p>${t('grantText.' + r.g, { n: fmt(r.n || 0), from: r.from })}</p>${r.units ? unitList(r.units) : ''}${r.vn > 1 ? `<p class="sm">${t('grantVils', { n: r.vn, v: (r.vs || []).map(esc).join(', ') + (r.vn > (r.vs || []).length ? ' …' : '') })}</p>` : ''}`;
+      } else if (r.type === 'grant') { body = `<p>${t('grantText.' + r.g, { n: fmt(r.n || 0), from: r.from })}</p>${r.note ? `<div class="newsbody">${esc(String(r.note))}</div>` : ''}${r.units ? unitList(r.units) : ''}${r.vn > 1 ? `<p class="sm">${t('grantVils', { n: r.vn, v: (r.vs || []).map(esc).join(', ') + (r.vn > (r.vs || []).length ? ' …' : '') })}</p>` : ''}`;
       } else if (r.type === 'pspy') body = `<p>${t('pspyText', { from: r.from, n: r.n })}</p>`;
       else if (r.type === 'sup' || r.type === 'supin' || r.type === 'supleft' || r.type === 'supret') body = `<p>${t('rpb.' + r.type + (r.type === 'sup' && !r.ok ? 'No' : ''), { n: r.pname || r.name || r.bname || '', from: r.from || '' })}</p>${unitList(r.units || {})}`;
       else if (r.type === 'war') body = `<p>${t('warText', { n: r.cn + (r.tag ? ' [' + r.tag + ']' : ''), by: r.from || '?' })}</p><button class="btn wide" data-act="nav" data-v="clan">${ico('flag')}${t('dipTab')}</button>`;

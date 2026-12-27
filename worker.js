@@ -1,5 +1,5 @@
-// Kervan Savaşları game server, built 20261227-024814 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
-globalThis.KV_BUILD = "20261227-024814";
+// Kervan Savaşları game server, built 20261227-151949 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
+globalThis.KV_BUILD = "20261227-151949";
 /* Kervan Savaşları — translations. Add fr, de, es, ru, nl, pt as new objects with the same keys and set on:true in LANGS. */
 (function (root) {
   const LANGS = [
@@ -2186,7 +2186,7 @@ globalThis.KV_BUILD = "20261227-024814";
       else if (h.g === 'prot') s.prot = 0;
       else if (!vil) return true;
       s.admin = true;
-      report(s, { type: 'grant', home: vil ? bs[0].id : cb.id, from: fromN, g: h.g, n, vn: vil ? bs.length : 0, vs: vil ? bs.slice(0, 8).map(x => x.name) : null, units: add ? Object.assign({}, add) : null });
+      report(s, { type: 'grant', home: vil ? bs[0].id : cb.id, from: fromN, g: h.g, n, vn: vil ? bs.length : 0, vs: vil ? bs.slice(0, 8).map(x => x.name) : null, units: add ? Object.assign({}, add) : null, note: h.note ? String(h.note).slice(0, 600) : undefined });
       return true;
     }
     if (h.k === 'cvslow') {
@@ -4091,6 +4091,7 @@ const KCMD = {
   postOffer: ['$S', '$b', 'word', 'int', 'word', 'int'], cancelOffer: ['$S', 'id'], acceptOffer: ['$S', 'id', '$b']
 };
 const KOWNER = { mute: 1, unmute: 1, delReport: 1 };
+const GIFT_NOTE = 'KORUMA ÖNCESİ HIZLI KADEME BASMANIZ İÇİN HESAPLARINIZA 200 MÜCEVHER EKLENMİŞTİR. BU ELMASLAR İLE PREMİUM HESABA GEÇİP İNŞAAT SIRASINA TAKILMADAN KADEME BASABİLİRSİNİZ. 1 HAFTALIK PREMİUM HESABINIZ HAYIRLI OLSUN';
 // at most n calls in s seconds
 const THROTTLE = { say: [8, 10], report: [10, 3600], createClan: [5, 3600], postOffer: [20, 600], invite: [30, 600] };
 
@@ -4285,6 +4286,7 @@ class World {
     G.hooks.myClan = () => K.myClan();
     if (!kv.protfix1) { this.fixProt(nowS()); sql.exec('INSERT OR REPLACE INTO kv (k, v) VALUES (?, ?)', 'protfix1', '1'); }
     for (const uid in this.ps) this.refreshPub(uid, this.ps[uid], true);
+    if (!kv.gift200a && this.giftOnce(nowS()) >= 0) sql.exec('INSERT OR REPLACE INTO kv (k, v) VALUES (?, ?)', 'gift200a', '1');
     this.loaded = true;
   }
   // one-time repair: before the fix, an attack or spy on a village left by a player (a bandit village now) ended the
@@ -4316,6 +4318,21 @@ class World {
       if (end > T + 60) { S.prot = end; this.saveState(u); back.push(u); }
     }
     return back;
+  }
+
+  // one-time gift (27.12.2026): 200 gems to every player with the admin's note, sent the way the admin panel's
+  // gift to everyone goes (a Padişahtan hediye report each); the note pops up once when the player opens the game.
+  // Players who join later get nothing. Returns -1 while the admin has no game yet (tried again at the next start).
+  giftOnce(T) {
+    const own = this.owners.find(u => this.ps[u]); if (!own) return -1;
+    const S = this.ps[own]; let n = 0;
+    for (const u in this.ps) {
+      const P = this.ps[u];
+      if (this.isOwner(u) || /^hd/.test(u) || !P || P.bandit || !P.pname) continue;
+      (S.outbox = S.outbox || []).push({ type: 'hit', to: u, at: T, k: 'grant', g: 'gems', n: 200, note: GIFT_NOTE, from: S.cur }); n++;
+    }
+    this.flushOutbox(own, S);
+    return n;
   }
 
   // the checks the old database rules did and the online code relied on
