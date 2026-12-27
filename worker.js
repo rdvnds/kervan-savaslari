@@ -1,5 +1,5 @@
-// Kervan Savaşları game server, built 20261227-192410 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
-globalThis.KV_BUILD = "20261227-192410";
+// Kervan Savaşları game server, built 20261227-194643 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
+globalThis.KV_BUILD = "20261227-194643";
 /* Kervan Savaşları — translations. Add fr, de, es, ru, nl, pt as new objects with the same keys and set on:true in LANGS. */
 (function (root) {
   const LANGS = [
@@ -405,12 +405,12 @@ globalThis.KV_BUILD = "20261227-192410";
   const U = {
     mule:    { bld: 'stable',   req: { stable: 1 },               cost: [40, 30, 20],       pop: 1,  att: 0,   cls: null, def: [5, 5, 5],       carry: 50,  spd: 12, t: 20,  pts: 1,  pack: true },
     camel:   { bld: 'stable',   req: { stable: 3 },               cost: [100, 60, 60],      pop: 2,  att: 0,   cls: null, def: [10, 10, 10],    carry: 150, spd: 15, t: 45,  pts: 3,  pack: true },
-    spear:   { bld: 'barracks', req: { barracks: 1 },             cost: [50, 30, 15],       pop: 1,  att: 10,  cls: 'i',  def: [15, 45, 20],    carry: 25,  spd: 18, t: 25,  pts: 1 },
-    sword:   { bld: 'barracks', req: { barracks: 2 },             cost: [30, 40, 70],       pop: 1,  att: 25,  cls: 'i',  def: [50, 15, 40],    carry: 15,  spd: 22, t: 35,  pts: 1 },
-    axe:     { bld: 'barracks', req: { barracks: 2 },             cost: [60, 30, 40],       pop: 1,  att: 100, cls: 'i',  def: [10, 5, 10],     carry: 10,  spd: 18, t: 30,  pts: 1 },
-    archer:  { bld: 'barracks', req: { barracks: 3 },             cost: [80, 40, 50],       pop: 1,  att: 15,  cls: 'a',  def: [50, 40, 5],     carry: 10,  spd: 18, t: 35,  pts: 1 },
-    raider:  { bld: 'stable', req: { barracks: 4, stable: 2 },  cost: [120, 90, 200],     pop: 3,  att: 120, cls: 'c',  def: [30, 40, 30],    carry: 80,  spd: 10, t: 70,  pts: 4 },
-    harcher: { bld: 'stable', req: { barracks: 6, stable: 5 },  cost: [200, 120, 160],    pop: 4,  att: 110, cls: 'a',  def: [40, 30, 50],    carry: 50,  spd: 10, t: 90,  pts: 5 },
+    spear:   { bld: 'barracks', req: { barracks: 1 },             cost: [50, 30, 10],       pop: 1,  att: 10,  cls: 'i',  def: [15, 45, 20],    carry: 25,  spd: 18, t: 25,  pts: 1 },
+    sword:   { bld: 'barracks', req: { barracks: 2 },             cost: [30, 30, 70],       pop: 1,  att: 25,  cls: 'i',  def: [50, 15, 40],    carry: 15,  spd: 22, t: 35,  pts: 1 },
+    axe:     { bld: 'barracks', req: { barracks: 2 },             cost: [60, 30, 40],       pop: 1,  att: 40,  cls: 'i',  def: [10, 5, 10],     carry: 10,  spd: 18, t: 30,  pts: 1 },
+    archer:  { bld: 'barracks', req: { barracks: 3 },             cost: [100, 30, 60],      pop: 1,  att: 15,  cls: 'a',  def: [50, 40, 5],     carry: 10,  spd: 18, t: 35,  pts: 1 },
+    raider:  { bld: 'stable', req: { barracks: 4, stable: 2 },  cost: [120, 90, 200],     pop: 3,  att: 130, cls: 'c',  def: [30, 40, 30],    carry: 80,  spd: 10, t: 70,  pts: 4 },
+    harcher: { bld: 'stable', req: { barracks: 6, stable: 5 },  cost: [200, 120, 160],    pop: 4,  att: 120, cls: 'a',  def: [40, 30, 50],    carry: 50,  spd: 10, t: 90,  pts: 5 },
     ram:     { bld: 'lumber',   req: { lumber: 5, barracks: 3 },  cost: [300, 200, 200],    pop: 5,  att: 2,   cls: 'i',  def: [20, 50, 20],    carry: 0,   spd: 30, t: 120, pts: 5,  siege: true },
     cat:     { bld: 'lumber',   req: { lumber: 10, barracks: 5 }, cost: [320, 400, 100],    pop: 8,  att: 100, cls: 'i',  def: [100, 50, 100],  carry: 0,   spd: 30, t: 180, pts: 8,  siege: true },
     spy:     { bld: 'spies',    req: { spies: 1 },                cost: [50, 50, 40],       pop: 2,  att: 0,   cls: null, def: [2, 1, 2],       carry: 0,   spd: 9,  t: 30,  pts: 2 },

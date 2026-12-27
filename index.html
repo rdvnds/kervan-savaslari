@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261227-192410">
+<meta name="kv-build" content="20261227-194643">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1923,12 +1923,12 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   const U = {
     mule:    { bld: 'stable',   req: { stable: 1 },               cost: [40, 30, 20],       pop: 1,  att: 0,   cls: null, def: [5, 5, 5],       carry: 50,  spd: 12, t: 20,  pts: 1,  pack: true },
     camel:   { bld: 'stable',   req: { stable: 3 },               cost: [100, 60, 60],      pop: 2,  att: 0,   cls: null, def: [10, 10, 10],    carry: 150, spd: 15, t: 45,  pts: 3,  pack: true },
-    spear:   { bld: 'barracks', req: { barracks: 1 },             cost: [50, 30, 15],       pop: 1,  att: 10,  cls: 'i',  def: [15, 45, 20],    carry: 25,  spd: 18, t: 25,  pts: 1 },
-    sword:   { bld: 'barracks', req: { barracks: 2 },             cost: [30, 40, 70],       pop: 1,  att: 25,  cls: 'i',  def: [50, 15, 40],    carry: 15,  spd: 22, t: 35,  pts: 1 },
-    axe:     { bld: 'barracks', req: { barracks: 2 },             cost: [60, 30, 40],       pop: 1,  att: 100, cls: 'i',  def: [10, 5, 10],     carry: 10,  spd: 18, t: 30,  pts: 1 },
-    archer:  { bld: 'barracks', req: { barracks: 3 },             cost: [80, 40, 50],       pop: 1,  att: 15,  cls: 'a',  def: [50, 40, 5],     carry: 10,  spd: 18, t: 35,  pts: 1 },
-    raider:  { bld: 'stable', req: { barracks: 4, stable: 2 },  cost: [120, 90, 200],     pop: 3,  att: 120, cls: 'c',  def: [30, 40, 30],    carry: 80,  spd: 10, t: 70,  pts: 4 },
-    harcher: { bld: 'stable', req: { barracks: 6, stable: 5 },  cost: [200, 120, 160],    pop: 4,  att: 110, cls: 'a',  def: [40, 30, 50],    carry: 50,  spd: 10, t: 90,  pts: 5 },
+    spear:   { bld: 'barracks', req: { barracks: 1 },             cost: [50, 30, 10],       pop: 1,  att: 10,  cls: 'i',  def: [15, 45, 20],    carry: 25,  spd: 18, t: 25,  pts: 1 },
+    sword:   { bld: 'barracks', req: { barracks: 2 },             cost: [30, 30, 70],       pop: 1,  att: 25,  cls: 'i',  def: [50, 15, 40],    carry: 15,  spd: 22, t: 35,  pts: 1 },
+    axe:     { bld: 'barracks', req: { barracks: 2 },             cost: [60, 30, 40],       pop: 1,  att: 40,  cls: 'i',  def: [10, 5, 10],     carry: 10,  spd: 18, t: 30,  pts: 1 },
+    archer:  { bld: 'barracks', req: { barracks: 3 },             cost: [100, 30, 60],      pop: 1,  att: 15,  cls: 'a',  def: [50, 40, 5],     carry: 10,  spd: 18, t: 35,  pts: 1 },
+    raider:  { bld: 'stable', req: { barracks: 4, stable: 2 },  cost: [120, 90, 200],     pop: 3,  att: 130, cls: 'c',  def: [30, 40, 30],    carry: 80,  spd: 10, t: 70,  pts: 4 },
+    harcher: { bld: 'stable', req: { barracks: 6, stable: 5 },  cost: [200, 120, 160],    pop: 4,  att: 120, cls: 'a',  def: [40, 30, 50],    carry: 50,  spd: 10, t: 90,  pts: 5 },
     ram:     { bld: 'lumber',   req: { lumber: 5, barracks: 3 },  cost: [300, 200, 200],    pop: 5,  att: 2,   cls: 'i',  def: [20, 50, 20],    carry: 0,   spd: 30, t: 120, pts: 5,  siege: true },
     cat:     { bld: 'lumber',   req: { lumber: 10, barracks: 5 }, cost: [320, 400, 100],    pop: 8,  att: 100, cls: 'i',  def: [100, 50, 100],  carry: 0,   spd: 30, t: 180, pts: 8,  siege: true },
     spy:     { bld: 'spies',    req: { spies: 1 },                cost: [50, 50, 40],       pop: 2,  att: 0,   cls: null, def: [2, 1, 2],       carry: 0,   spd: 9,  t: 30,  pts: 2 },
@@ -4536,7 +4536,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       'Bir ordu, içindeki **en yavaş birimin hızıyla** yürür. Örnek olarak 10 kare: akıncılarla yaklaşık **7 dakika**, mızrakçılarla **12 dakika**, koçbaşıyla **20 dakika**, Vali ile **30 dakika** (Vali en ağır birimdir). Asker eğitimi, binası 1. seviyedeyken mızrakçıda 1 dakika 15 saniye, akıncıda 3,5 dakika sürer; bina yükseldikçe kısalır.',
       ['Saldırı gücü savunmadan büyükse **saldıran kazanır**: savunanların hepsi düşer. Güçler birbirine yakınsa saldıranlar da çok kayıp verir.',
         'Savunma büyükse saldıranların hepsi düşer. **Hiçbir askerin dönmezse savunanları göremezsin** (raporda "?").',
-        '**Mızraklı** atlılara karşı, **kılıçlı** piyade ve okçulara karşı güçlü savunmadır. **Baltacı** ucuz ve sert saldırıdır: saldırı gücü **100**.',
+        '**Mızraklı** atlılara karşı, **kılıçlı** piyade ve okçulara karşı güçlü savunmadır. **Baltacı** ucuz ve sert saldırıdır.',
         '**Koçbaşı** suru yıkar, **mancınık** seçtiğin binanın seviyesini düşürür.',
         'Ordu içindeki en yavaş birimin hızıyla gider.',
         'Saldırmadan önce **savaş simülatörünü** kullan; kimin kazanacağını, kayıpları, surun etkisini ve saldırının piyade, süvari, okçu oranını gösterir. Casus bilgisi eskiyse uyarır.',
@@ -4782,7 +4782,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       'An army marches at the speed of its **slowest unit**. For 10 fields, for example: about **7 minutes** with raiders, **12 minutes** with spearmen, **20 minutes** with rams and **30 minutes** with a Governor (the Governor is the heaviest unit). Training takes 1 minute 15 seconds for a spearman and 3.5 minutes for a raider while its building is at level 1, and gets shorter as the building grows.',
       ['If attack beats defence, **the attacker wins**: all defenders fall. The closer the powers, the more the attacker loses.',
         'If defence is higher, all attackers fall. **If none of your troops return, you cannot see the defenders** ("?" in the report).',
-        '**Spearmen** defend well against cavalry, **swordsmen** against infantry and archers. **Axemen** are cheap, hard-hitting attackers: attack **100**.',
+        '**Spearmen** defend well against cavalry, **swordsmen** against infantry and archers. **Axemen** are cheap, hard-hitting attackers.',
         '**Rams** break walls, **catapults** lower the building you choose.',
         'An army moves at the speed of its slowest unit.',
         'Use the **battle simulator** before attacking; it shows who wins, the losses, the wall\'s effect and the infantry, cavalry and archer mix of the attack. It warns you when the spy report is old.',
@@ -10692,6 +10692,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // update notes: every new version shows its notes once; Settings keeps the last 5
   // srv: true = only shown once the game runs on its own server (that note gets the next free id and its date on release day)
   const CHANGELOG_ALL = [
+    { id: 81, d: '2026-12-27', tr: ['Birim güçleri dengelendi: baltacının saldırı gücü yeniden 40 oldu, akıncının saldırısı 120\'den 130\'a, atlı okçunun saldırısı 110\'dan 120\'ye çıktı. Diğer birimlerin saldırı ve savunma değerleri aynı.', 'Savunma birimlerinin maliyeti değişti: mızraklı 50/30/10, kılıçlı 30/30/70, okçu 100/30/60 (erzak/malzeme/altın).'],
+      en: ['Unit strengths balanced: the axeman\'s attack is back to 40, the raider\'s attack went from 120 to 130 and the horse archer\'s from 110 to 120. Other units\' attack and defence are unchanged.', 'Defensive units cost differently now: spearman 50/30/10, swordsman 30/30/70, archer 100/30/60 (provisions/materials/gold).'] },
     { id: 80, d: '2026-12-27', tr: ['Baltacının saldırı gücü 40\'tan 100\'e çıktı.', 'Kışla gibi bir binadan ya da Asker topla\'dan açılan birim bilgisi kapatılınca artık köy ekranına değil, geldiğin pencereye aynı yerden dönülüyor.'],
       en: ['The axeman\'s attack went up from 40 to 100.', 'Unit details opened from a building such as the Barracks or from Recruit now go back to that window, at the same place, when closed, instead of the village screen.'] },
     { id: 79, d: '2026-12-27', tr: ['Kervan seferi: kervan yola çıkınca artık menüye dönülmüyor. Pencere açık kalıyor ve boşalıyor, aynı şehre ya da başka bir şehre hemen yeni kervan gönderebilirsin.'],
