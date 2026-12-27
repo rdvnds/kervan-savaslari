@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261227-194643">
+<meta name="kv-build" content="20261227-204936">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1483,6 +1483,20 @@ a.fbl-btn{text-decoration:none;box-sizing:border-box}.fbl-btn.a{margin-top:10px}
 .advi p{margin:3px 0 0;line-height:1.45;font-size:14px}.advb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .advbk .grow{display:flex;flex-direction:column;gap:2px}.advbk .grow > span{font-size:13.5px;line-height:1.4}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chip{padding:7px 11px;border-radius:99px;border:1px solid rgba(120,80,40,.3);background:rgba(255,248,230,.9);font:600 13px/1.2 "Nunito",sans-serif;color:#5a3a1a;cursor:pointer}
+/* Başlangıç rehberi */
+.sgdots{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 10px}
+.sgd{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line,#c9ad7a);background:var(--card);font:600 12px/1 inherit;color:var(--ink2,#6b4a2a);display:grid;place-items:center;padding:0}
+.sgd svg{width:15px;height:15px}
+.sgd.ok{background:#3f7d3a;border-color:#3f7d3a;color:#fff}
+.sgd.on{box-shadow:0 0 0 3px rgba(190,140,40,.45);border-color:var(--gold,#b8892e)}
+.sgst{display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:12px;background:#f6e2b0;color:#6b4310;font-weight:600;font-size:14px;margin-bottom:8px}
+.sgst svg{width:18px;height:18px;flex:none}
+.sgst.ok{background:#d9ecd0;color:#2f5f2a}
+.sgn{margin-top:10px}
+.sgc .row{display:flex;align-items:center;gap:10px}
+.sgc .row small{display:block;color:var(--ink2,#6b4a2a)}
+.sgbar{height:7px;border-radius:4px;background:rgba(0,0,0,.09);margin:10px 0 8px;overflow:hidden}
+.sgbar i{display:block;height:100%;background:linear-gradient(90deg,#3f7d3a,#6aa84f);border-radius:4px}
 
 </style>
 </head>
@@ -4138,7 +4152,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     cvyT: 'Klan konvoyu', cvyIntro: 'Klanından biri bir şehre konvoy açar; toplanma süresi boyunca herkes katır, deve, muhafız ve mal ekler. Konvoy tek büyük kervan olarak yola çıkar, muhafızlar hep birlikte savunur. Şehirde herkes kendi malını kendi fiyatıyla satar, altın ve hayvanlar sahiplerine döner.', cvyGather: 'Toplanma süresi', cvyStart: 'Konvoy başlat',
     cvyBy: 'Açan', cvyLeaves: 'Yola çıkış', cvyLoad: 'Yük / taşıma', cvyMembers: 'Katılanlar', cvyNobody: 'Henüz kimse katılmadı.', cvyJoin: 'Konvoya katıl', cvyAddMore: 'Daha fazla ekle', cvyJoinBtn: 'Ekle', cvyRule: 'Eklediğin hayvan, asker ve mallar hemen köyünden çıkar. Konvoya saldırı olursa kayıplar herkese oranla dağılır. Yükü taşıyacak kadar katır ya da deve gerekir.', cvyRoad: 'Konvoy yolda. Vardığında herkes kendi payını satar ve geri alır.',
     mybCur: 'seçili', mybEnter: 'Köye gir', mybSel: 'Bu köyü seç', mybSelDone: 'Seçili köy: {n}', mybInc: '{n} saldırı geliyor', mybAway: '{n} asker şu an dışarıda.', mybHint: 'Destek ve kaynak başka köylerinden buraya gönderilir. Kervan seferi ve içtima meydanı bu köyden açılır.', mybOne: 'Kervan seferi ve içtima meydanı bu köyden açılır. İkinci bir köyün olunca buraya destek ve kaynak da gönderebilirsin.',
-    'mn.notif': 'Bildirimler', 'mn.friends': 'Arkadaşlar', askT: 'Danışman', askS: 'Oyunla ilgili sor; köyünü tarayıp cevap vereyim', askPh: 'Sor… (örn. neden asker basamıyorum?)', askGo: 'Sor', askNote: 'Danışman yapay zeka değildir: köyünü oyunun kurallarıyla kontrol eder ve kılavuzda arar. Her şey telefonunda çalışır, sorun hiçbir yere gönderilmez.', askErr: 'Bir şey ters gitti; başka bir şekilde sormayı dene.', instT: 'Uygulamayı yükle', instS: 'Oyunu telefonunun ana ekranına ekle', instW1: 'Tek dokunuşla açılır, tam ekran oynanır', instW2: 'Adres çubuğu ve sekmeler olmadan, uygulama gibi', instW3: 'Telefon bildirimleri gelir (iPhone\'da yalnızca ana ekrandan açınca)', instOne: 'Tarayıcın oyunu doğrudan yükleyebiliyor.', instGo: 'Yükle', instOk: 'Oyun ana ekrana eklendi!', instIos1: 'Safari\'nin altındaki <b>Paylaş</b> düğmesine dokun {i}', instIos1b: 'Tarayıcının <b>Paylaş</b> düğmesine dokun {i} (Chrome\'da adres çubuğunun yanında)', instIos2: 'Listeyi aşağı kaydırıp <b>Ana Ekrana Ekle</b>\'yi seç {i}', instIos3: 'Sağ üstteki <b>Ekle</b>\'ye dokun. Oyun simgesi ana ekranına gelir.', instIosNote: 'Ana ekrandaki simgeden ilk açışta bir kez daha Google ile giriş yaparsın; köyün olduğu gibi yerinde.', instApp1: 'Bu uygulamanın içinden yüklenemiyor. Sağ üstteki <b>•••</b> menüsünden <b>{b}\'de aç</b>\'ı seç.', instApp2: 'Açılan sayfada bu düğmeye yine dokun.', instAnd1: 'Tarayıcının sağ üstündeki <b>⋮</b> menüsüne dokun {i}', instAnd2: '<b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b>\'yi seç.', instPc1: 'Adres çubuğunun sağındaki <b>yükle</b> simgesine tıkla ya da tarayıcı menüsünü aç.', instPc2: '<b>Uygulamayı yükle</b>\'yi seç.', instHide: 'Bu düğmeyi bir daha gösterme', frS: 'Arkadaş ekle, kimin oyunda olduğunu gör', frAddL: 'Oyuncu adı', frAddB: 'İstek gönder', frIn: 'Gelen istekler', frOut: 'Gönderdiğin istekler', frList: 'Arkadaşların ({n})', frOnN: '{n} çevrimiçi', frNone: 'Henüz arkadaşın yok. Yukarıya bir oyuncunun adını yaz ya da onun profilinden istek gönder.', frOk: 'Kabul et', frNo: 'Reddet', frCancel: 'İptal', frAdd: 'Arkadaş ekle', frSentT: 'Arkadaşlık isteği gönderildi.', frPend: 'İstek gönderildi', frIsF: 'Arkadaşın', frDel: 'Arkadaşlıktan çıkar', frDelQ: 'Emin misin? Tekrar bas', frAccepted: 'Artık arkadaşsınız!', frWants: 'Seni arkadaş olarak eklemek istiyor', frHint: 'Arkadaşlar birbirinin oyunda olup olmadığını ve en son ne zaman girdiğini görür. Arkadaş olmak için karşı tarafın isteği kabul etmesi gerekir. En fazla 100 arkadaş.', 'err.frNone': 'Bu adda bir oyuncu bulunamadı.', 'err.frAlready': 'Zaten arkadaşsınız.', 'err.frBlocked': 'Bu oyuncuyla arkadaş olamazsın (engel var).', 'err.frSent': 'İsteğin zaten gönderildi.', 'err.frFull': 'Arkadaş listesi dolu (en fazla 100).', 'nt.sub': 'Oyun kapalıyken telefonuna haber gelsin', 'nt.kinds': 'Hangi haberler gelsin?', 'nt.atk': 'Gelen saldırı', 'nt.atkD': 'Köyüne ya da kervanına saldırı yola çıkınca, haydut baskınında ve saldırının sonucunda', 'nt.bld': 'İnşaat ve asker', 'nt.bldD': 'Bina bitince ve asker eğitimi tamamlanınca', 'nt.cv': 'Kervan haberleri', 'nt.cvD': 'Kervanın şehre vardı, eve döndü, soyuldu ya da gözetlendi', 'nt.msg': 'Mesaj ve klan', 'nt.msgD': 'Yeni özel mesaj, klan sohbeti (en fazla 10 dakikada bir) ve savaş ilanı', 'nt.turnOn': 'Bu telefonda bildirimleri aç', 'nt.onDev': 'Bu telefonda bildirimler açık.', 'nt.offDev': 'Bu telefonda kapat', 'nt.test': 'Deneme bildirimi', 'nt.testSent': 'Deneme bildirimi gönderildi; birkaç saniye içinde gelmeli.', 'nt.lastOk': 'Son bildirim {t}: telefonuna gönderildi.', 'nt.lastBad': 'Son bildirim {t}: gönderilemedi ({c}).', 'nt.onDone': 'Bildirimler açıldı.', 'nt.offDone': 'Bu telefonda bildirimler kapatıldı.', 'nt.fail': 'Bildirimler açılamadı. Biraz sonra tekrar dene.', 'nt.noSup': 'Bu tarayıcı bildirim desteklemiyor. Chrome, Edge ya da Firefox kullan; iPhone\'da oyunu ana ekrana ekle.', 'nt.denied': 'Bildirim izni kapalı. Tarayıcı ayarlarından bu siteye bildirim izni ver, sonra tekrar dene.', 'nt.deniedIos': 'Bildirim izni kapalı. iPhone\'da Ayarlar → Bildirimler → Kervan Savaşları\'ndan izni aç.', 'nt.iosT': 'iPhone ve iPad kullananlar için önemli', 'nt.ios1': 'Oyunu Safari\'de aç.', 'nt.ios2': 'Alttaki Paylaş düğmesine (yukarı oklu kare) dokun ve "Ana Ekrana Ekle"yi seç.', 'nt.ios3': 'Oyunu ana ekrandaki Kervan Savaşları simgesinden aç ve buradan bildirimleri aç.', 'nt.iosWhy': 'Böyle yapmazsan bildirim alamazsın: Apple bildirimleri yalnızca ana ekrana eklenmiş oyunlara gönderiyor. iOS 16.4 ya da daha yenisi gerekir.', 'nt.iosOk': 'Oyun ana ekranında açık; bildirim alabilirsin.', 'nt.foot': 'Oyun ekranda açıkken bildirim gelmez; olanları zaten oyunda görürsün. Seçtiğin haberler hesabına kaydedilir; her telefonda bildirimleri ayrıca açman gerekir.', 
+    'mn.notif': 'Bildirimler', 'mn.friends': 'Arkadaşlar', askT: 'Danışman', askS: 'Oyunla ilgili sor; köyünü tarayıp cevap vereyim', askPh: 'Sor… (örn. neden asker basamıyorum?)', askGo: 'Sor', askNote: 'Danışman yapay zeka değildir: köyünü oyunun kurallarıyla kontrol eder ve kılavuzda arar. Her şey telefonunda çalışır, sorun hiçbir yere gönderilmez.', sgT: 'Başlangıç rehberi', sgSub: 'Yeni başlayana adım adım ne yapacağını söyler', sgStep: 'Adım {n}/{m}', sgDone: 'Bu adım tamam', sgTodo: 'Sıradaki işin bu: aşağıdakini yap', sgPrev: 'Geri', sgNext: 'İleri', sgEnd: 'Bitir', sgNow: 'Adım {n}/{m}: {s}', sgCont: 'Devam et', sgHide: 'Gizle', sgHidden: 'Rehberi Hesap sekmesindeki Başlangıç rehberi satırından yeniden açabilirsin.', sgBack: 'Rehbere Görevler sekmesinin üstündeki karttan dönebilirsin.', sgOpenB: 'Oyunu bilmiyorum: Başlangıç rehberi', askErr: 'Bir şey ters gitti; başka bir şekilde sormayı dene.', instT: 'Uygulamayı yükle', instS: 'Oyunu telefonunun ana ekranına ekle', instW1: 'Tek dokunuşla açılır, tam ekran oynanır', instW2: 'Adres çubuğu ve sekmeler olmadan, uygulama gibi', instW3: 'Telefon bildirimleri gelir (iPhone\'da yalnızca ana ekrandan açınca)', instOne: 'Tarayıcın oyunu doğrudan yükleyebiliyor.', instGo: 'Yükle', instOk: 'Oyun ana ekrana eklendi!', instIos1: 'Safari\'nin altındaki <b>Paylaş</b> düğmesine dokun {i}', instIos1b: 'Tarayıcının <b>Paylaş</b> düğmesine dokun {i} (Chrome\'da adres çubuğunun yanında)', instIos2: 'Listeyi aşağı kaydırıp <b>Ana Ekrana Ekle</b>\'yi seç {i}', instIos3: 'Sağ üstteki <b>Ekle</b>\'ye dokun. Oyun simgesi ana ekranına gelir.', instIosNote: 'Ana ekrandaki simgeden ilk açışta bir kez daha Google ile giriş yaparsın; köyün olduğu gibi yerinde.', instApp1: 'Bu uygulamanın içinden yüklenemiyor. Sağ üstteki <b>•••</b> menüsünden <b>{b}\'de aç</b>\'ı seç.', instApp2: 'Açılan sayfada bu düğmeye yine dokun.', instAnd1: 'Tarayıcının sağ üstündeki <b>⋮</b> menüsüne dokun {i}', instAnd2: '<b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b>\'yi seç.', instPc1: 'Adres çubuğunun sağındaki <b>yükle</b> simgesine tıkla ya da tarayıcı menüsünü aç.', instPc2: '<b>Uygulamayı yükle</b>\'yi seç.', instHide: 'Bu düğmeyi bir daha gösterme', frS: 'Arkadaş ekle, kimin oyunda olduğunu gör', frAddL: 'Oyuncu adı', frAddB: 'İstek gönder', frIn: 'Gelen istekler', frOut: 'Gönderdiğin istekler', frList: 'Arkadaşların ({n})', frOnN: '{n} çevrimiçi', frNone: 'Henüz arkadaşın yok. Yukarıya bir oyuncunun adını yaz ya da onun profilinden istek gönder.', frOk: 'Kabul et', frNo: 'Reddet', frCancel: 'İptal', frAdd: 'Arkadaş ekle', frSentT: 'Arkadaşlık isteği gönderildi.', frPend: 'İstek gönderildi', frIsF: 'Arkadaşın', frDel: 'Arkadaşlıktan çıkar', frDelQ: 'Emin misin? Tekrar bas', frAccepted: 'Artık arkadaşsınız!', frWants: 'Seni arkadaş olarak eklemek istiyor', frHint: 'Arkadaşlar birbirinin oyunda olup olmadığını ve en son ne zaman girdiğini görür. Arkadaş olmak için karşı tarafın isteği kabul etmesi gerekir. En fazla 100 arkadaş.', 'err.frNone': 'Bu adda bir oyuncu bulunamadı.', 'err.frAlready': 'Zaten arkadaşsınız.', 'err.frBlocked': 'Bu oyuncuyla arkadaş olamazsın (engel var).', 'err.frSent': 'İsteğin zaten gönderildi.', 'err.frFull': 'Arkadaş listesi dolu (en fazla 100).', 'nt.sub': 'Oyun kapalıyken telefonuna haber gelsin', 'nt.kinds': 'Hangi haberler gelsin?', 'nt.atk': 'Gelen saldırı', 'nt.atkD': 'Köyüne ya da kervanına saldırı yola çıkınca, haydut baskınında ve saldırının sonucunda', 'nt.bld': 'İnşaat ve asker', 'nt.bldD': 'Bina bitince ve asker eğitimi tamamlanınca', 'nt.cv': 'Kervan haberleri', 'nt.cvD': 'Kervanın şehre vardı, eve döndü, soyuldu ya da gözetlendi', 'nt.msg': 'Mesaj ve klan', 'nt.msgD': 'Yeni özel mesaj, klan sohbeti (en fazla 10 dakikada bir) ve savaş ilanı', 'nt.turnOn': 'Bu telefonda bildirimleri aç', 'nt.onDev': 'Bu telefonda bildirimler açık.', 'nt.offDev': 'Bu telefonda kapat', 'nt.test': 'Deneme bildirimi', 'nt.testSent': 'Deneme bildirimi gönderildi; birkaç saniye içinde gelmeli.', 'nt.lastOk': 'Son bildirim {t}: telefonuna gönderildi.', 'nt.lastBad': 'Son bildirim {t}: gönderilemedi ({c}).', 'nt.onDone': 'Bildirimler açıldı.', 'nt.offDone': 'Bu telefonda bildirimler kapatıldı.', 'nt.fail': 'Bildirimler açılamadı. Biraz sonra tekrar dene.', 'nt.noSup': 'Bu tarayıcı bildirim desteklemiyor. Chrome, Edge ya da Firefox kullan; iPhone\'da oyunu ana ekrana ekle.', 'nt.denied': 'Bildirim izni kapalı. Tarayıcı ayarlarından bu siteye bildirim izni ver, sonra tekrar dene.', 'nt.deniedIos': 'Bildirim izni kapalı. iPhone\'da Ayarlar → Bildirimler → Kervan Savaşları\'ndan izni aç.', 'nt.iosT': 'iPhone ve iPad kullananlar için önemli', 'nt.ios1': 'Oyunu Safari\'de aç.', 'nt.ios2': 'Alttaki Paylaş düğmesine (yukarı oklu kare) dokun ve "Ana Ekrana Ekle"yi seç.', 'nt.ios3': 'Oyunu ana ekrandaki Kervan Savaşları simgesinden aç ve buradan bildirimleri aç.', 'nt.iosWhy': 'Böyle yapmazsan bildirim alamazsın: Apple bildirimleri yalnızca ana ekrana eklenmiş oyunlara gönderiyor. iOS 16.4 ya da daha yenisi gerekir.', 'nt.iosOk': 'Oyun ana ekranında açık; bildirim alabilirsin.', 'nt.foot': 'Oyun ekranda açıkken bildirim gelmez; olanları zaten oyunda görürsün. Seçtiğin haberler hesabına kaydedilir; her telefonda bildirimleri ayrıca açman gerekir.', 
     'mn.sancak': 'Sancaklar', sancakS: 'Köylerine güç katan sancaklar',
     'mn.heybe': 'Heybe', heybeS: 'Eşyaların ve sancakların', heyItems: 'Eşyalar', heybeShop: 'Mağazadan sandık ya da ışınlanma al', shopHeybe: 'Heybe için',
     teleT: 'Işınlanma', teleD: 'Köyünü yeni bir yere taşır. Sadece tek köyün varken, dışarıda askerin ya da kervanın yokken ve sana saldırı gelmiyorken kullanılır.', teleShopD: 'Heybene 1 ışınlanma konur.', teleHave: 'Heybende {n} ışınlanma var', teleUse: 'Işınlan', teleBuy: '{n} mücevherle al', teleBought: 'Heybene bir ışınlanma kondu.',
@@ -4304,7 +4318,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     cvyT: 'Clan convoy', cvyIntro: 'Someone in your clan opens a convoy to a city; while it gathers everyone adds mules, camels, guards and goods. It travels as one big caravan and the guards defend it together. At the city everyone sells their own goods at their own prices, and the gold and animals go back to their owners.', cvyGather: 'Gathering time', cvyStart: 'Open a convoy',
     cvyBy: 'Opened by', cvyLeaves: 'Leaves in', cvyLoad: 'Load / capacity', cvyMembers: 'Members', cvyNobody: 'Nobody has joined yet.', cvyJoin: 'Join the convoy', cvyAddMore: 'Add more', cvyJoinBtn: 'Add', cvyRule: 'What you add leaves your village at once. If the convoy is attacked, losses are shared in proportion. It needs enough mules or camels to carry the load.', cvyRoad: 'The convoy is on the road. When it arrives everyone sells and gets back their share.',
     mybCur: 'current', mybEnter: 'Enter village', mybSel: 'Select this village', mybSelDone: 'Current village: {n}', mybInc: '{n} attacks incoming', mybAway: '{n} troops are out right now.', mybHint: 'Support and resources are sent here from your other villages. A caravan and the rally point open from this village.', mybOne: 'A caravan and the rally point open from this village. Once you have a second village you can also send support and resources here.',
-    'mn.notif': 'Notifications', 'mn.friends': 'Friends', askT: 'Advisor', askS: 'Ask about the game; I check your village and answer', askPh: 'Ask… (e.g. why can\'t I train troops?)', askGo: 'Ask', askNote: 'The advisor is not an AI: it checks your village with the game\'s rules and searches the guide. It all runs on your phone; your question goes nowhere.', askErr: 'Something went wrong; try asking another way.', instT: 'Install the app', instS: 'Put the game on your phone\'s home screen', instW1: 'Opens with one tap, full screen', instW2: 'No address bar or tabs, like an app', instW3: 'Phone notifications (on iPhone only when opened from the home screen)', instOne: 'Your browser can install the game right away.', instGo: 'Install', instOk: 'The game is on your home screen!', instIos1: 'Tap <b>Share</b> at the bottom of Safari {i}', instIos1b: 'Tap your browser\'s <b>Share</b> button {i} (in Chrome, next to the address bar)', instIos2: 'Scroll down and choose <b>Add to Home Screen</b> {i}', instIos3: 'Tap <b>Add</b> at the top right. The game icon appears on your home screen.', instIosNote: 'The first time you open it from the home screen, sign in with Google once more; your village is just where you left it.', instApp1: 'It cannot be installed from inside this app. Open the <b>•••</b> menu at the top right and choose <b>Open in {b}</b>.', instApp2: 'On the page that opens, tap this button again.', instAnd1: 'Tap the <b>⋮</b> menu at the top right of your browser {i}', instAnd2: 'Choose <b>Install app</b> or <b>Add to Home screen</b>.', instPc1: 'Click the <b>install</b> icon at the right of the address bar, or open the browser menu.', instPc2: 'Choose <b>Install app</b>.', instHide: 'Do not show this button again', frS: 'Add friends and see who is in the game', frAddL: 'Player name', frAddB: 'Send request', frIn: 'Requests for you', frOut: 'Requests you sent', frList: 'Your friends ({n})', frOnN: '{n} online', frNone: 'No friends yet. Type a player\'s name above or send a request from their profile.', frOk: 'Accept', frNo: 'Decline', frCancel: 'Cancel', frAdd: 'Add friend', frSentT: 'Friend request sent.', frPend: 'Request sent', frIsF: 'Your friend', frDel: 'Remove friend', frDelQ: 'Sure? Tap again', frAccepted: 'You are friends now!', frWants: 'Wants to be your friend', frHint: 'Friends see whether the other is in the game and when they were last on. The other player has to accept your request. Up to 100 friends.', 'err.frNone': 'No player with that name.', 'err.frAlready': 'You are already friends.', 'err.frBlocked': 'You cannot be friends with this player (blocked).', 'err.frSent': 'Your request is already sent.', 'err.frFull': 'The friend list is full (100 at most).', 'nt.sub': 'News on your phone while the game is closed', 'nt.kinds': 'Which news?', 'nt.atk': 'Incoming attacks', 'nt.atkD': 'When an attack sets off for your village or caravan, on bandit raids and when an attack lands', 'nt.bld': 'Buildings and troops', 'nt.bldD': 'When a building is finished and when training is done', 'nt.cv': 'Caravan news', 'nt.cvD': 'Your caravan reached a city, came home, was robbed or spied on', 'nt.msg': 'Messages and clan', 'nt.msgD': 'New private messages, clan chat (at most once every 10 minutes) and declarations of war', 'nt.turnOn': 'Turn on notifications on this phone', 'nt.onDev': 'Notifications are on on this phone.', 'nt.offDev': 'Turn off on this phone', 'nt.test': 'Test notification', 'nt.testSent': 'Test notification sent; it should arrive in a few seconds.', 'nt.lastOk': 'Last notification {t}: sent to your phone.', 'nt.lastBad': 'Last notification {t}: could not be sent ({c}).', 'nt.onDone': 'Notifications are on.', 'nt.offDone': 'Notifications are off on this phone.', 'nt.fail': 'Notifications could not be turned on. Try again in a little while.', 'nt.noSup': 'This browser does not support notifications. Use Chrome, Edge or Firefox; on an iPhone, add the game to the Home Screen.', 'nt.denied': 'Notification permission is off. Allow notifications for this site in the browser settings, then try again.', 'nt.deniedIos': 'Notification permission is off. On the iPhone, turn it on in Settings → Notifications → Caravan Wars.', 'nt.iosT': 'Important for iPhone and iPad', 'nt.ios1': 'Open the game in Safari.', 'nt.ios2': 'Tap the Share button at the bottom (the square with an arrow) and choose "Add to Home Screen".', 'nt.ios3': 'Open the game from its icon on the Home Screen and turn notifications on here.', 'nt.iosWhy': 'Without this you get no notifications: Apple sends them only to games added to the Home Screen. iOS 16.4 or newer is needed.', 'nt.iosOk': 'The game is open from your Home Screen; you can get notifications.', 'nt.foot': 'No notifications come while the game is on the screen; you see the news in the game. Your choice of news is saved to your account; turn notifications on separately on each phone.', 
+    'mn.notif': 'Notifications', 'mn.friends': 'Friends', askT: 'Advisor', askS: 'Ask about the game; I check your village and answer', askPh: 'Ask… (e.g. why can\'t I train troops?)', askGo: 'Ask', askNote: 'The advisor is not an AI: it checks your village with the game\'s rules and searches the guide. It all runs on your phone; your question goes nowhere.', sgT: 'Beginner guide', sgSub: 'Tells a new player what to do, step by step', sgStep: 'Step {n}/{m}', sgDone: 'This step is done', sgTodo: 'Your next job: do the steps below', sgPrev: 'Back', sgNext: 'Next', sgEnd: 'Finish', sgNow: 'Step {n}/{m}: {s}', sgCont: 'Continue', sgHide: 'Hide', sgHidden: 'You can open the guide again from the Beginner guide row in the Account tab.', sgBack: 'Get back to the guide from the card at the top of the Quests tab.', sgOpenB: 'New to the game: Beginner guide', askErr: 'Something went wrong; try asking another way.', instT: 'Install the app', instS: 'Put the game on your phone\'s home screen', instW1: 'Opens with one tap, full screen', instW2: 'No address bar or tabs, like an app', instW3: 'Phone notifications (on iPhone only when opened from the home screen)', instOne: 'Your browser can install the game right away.', instGo: 'Install', instOk: 'The game is on your home screen!', instIos1: 'Tap <b>Share</b> at the bottom of Safari {i}', instIos1b: 'Tap your browser\'s <b>Share</b> button {i} (in Chrome, next to the address bar)', instIos2: 'Scroll down and choose <b>Add to Home Screen</b> {i}', instIos3: 'Tap <b>Add</b> at the top right. The game icon appears on your home screen.', instIosNote: 'The first time you open it from the home screen, sign in with Google once more; your village is just where you left it.', instApp1: 'It cannot be installed from inside this app. Open the <b>•••</b> menu at the top right and choose <b>Open in {b}</b>.', instApp2: 'On the page that opens, tap this button again.', instAnd1: 'Tap the <b>⋮</b> menu at the top right of your browser {i}', instAnd2: 'Choose <b>Install app</b> or <b>Add to Home screen</b>.', instPc1: 'Click the <b>install</b> icon at the right of the address bar, or open the browser menu.', instPc2: 'Choose <b>Install app</b>.', instHide: 'Do not show this button again', frS: 'Add friends and see who is in the game', frAddL: 'Player name', frAddB: 'Send request', frIn: 'Requests for you', frOut: 'Requests you sent', frList: 'Your friends ({n})', frOnN: '{n} online', frNone: 'No friends yet. Type a player\'s name above or send a request from their profile.', frOk: 'Accept', frNo: 'Decline', frCancel: 'Cancel', frAdd: 'Add friend', frSentT: 'Friend request sent.', frPend: 'Request sent', frIsF: 'Your friend', frDel: 'Remove friend', frDelQ: 'Sure? Tap again', frAccepted: 'You are friends now!', frWants: 'Wants to be your friend', frHint: 'Friends see whether the other is in the game and when they were last on. The other player has to accept your request. Up to 100 friends.', 'err.frNone': 'No player with that name.', 'err.frAlready': 'You are already friends.', 'err.frBlocked': 'You cannot be friends with this player (blocked).', 'err.frSent': 'Your request is already sent.', 'err.frFull': 'The friend list is full (100 at most).', 'nt.sub': 'News on your phone while the game is closed', 'nt.kinds': 'Which news?', 'nt.atk': 'Incoming attacks', 'nt.atkD': 'When an attack sets off for your village or caravan, on bandit raids and when an attack lands', 'nt.bld': 'Buildings and troops', 'nt.bldD': 'When a building is finished and when training is done', 'nt.cv': 'Caravan news', 'nt.cvD': 'Your caravan reached a city, came home, was robbed or spied on', 'nt.msg': 'Messages and clan', 'nt.msgD': 'New private messages, clan chat (at most once every 10 minutes) and declarations of war', 'nt.turnOn': 'Turn on notifications on this phone', 'nt.onDev': 'Notifications are on on this phone.', 'nt.offDev': 'Turn off on this phone', 'nt.test': 'Test notification', 'nt.testSent': 'Test notification sent; it should arrive in a few seconds.', 'nt.lastOk': 'Last notification {t}: sent to your phone.', 'nt.lastBad': 'Last notification {t}: could not be sent ({c}).', 'nt.onDone': 'Notifications are on.', 'nt.offDone': 'Notifications are off on this phone.', 'nt.fail': 'Notifications could not be turned on. Try again in a little while.', 'nt.noSup': 'This browser does not support notifications. Use Chrome, Edge or Firefox; on an iPhone, add the game to the Home Screen.', 'nt.denied': 'Notification permission is off. Allow notifications for this site in the browser settings, then try again.', 'nt.deniedIos': 'Notification permission is off. On the iPhone, turn it on in Settings → Notifications → Caravan Wars.', 'nt.iosT': 'Important for iPhone and iPad', 'nt.ios1': 'Open the game in Safari.', 'nt.ios2': 'Tap the Share button at the bottom (the square with an arrow) and choose "Add to Home Screen".', 'nt.ios3': 'Open the game from its icon on the Home Screen and turn notifications on here.', 'nt.iosWhy': 'Without this you get no notifications: Apple sends them only to games added to the Home Screen. iOS 16.4 or newer is needed.', 'nt.iosOk': 'The game is open from your Home Screen; you can get notifications.', 'nt.foot': 'No notifications come while the game is on the screen; you see the news in the game. Your choice of news is saved to your account; turn notifications on separately on each phone.', 
     'mn.sancak': 'Banners', sancakS: 'Banners that strengthen your villages',
     'mn.heybe': 'Saddlebag', heybeS: 'Your items and banners', heyItems: 'Items', heybeShop: 'Buy chests or teleports in the shop', shopHeybe: 'For your Saddlebag',
     teleT: 'Teleport', teleD: 'Moves your village to a new place. Only while you have one village, nothing of yours is out and no attack is coming.', teleShopD: 'Puts 1 teleport in your Saddlebag.', teleHave: '{n} teleports in your Saddlebag', teleUse: 'Teleport', teleBuy: 'Buy for {n} gems', teleBought: 'A teleport went into your Saddlebag.',
@@ -4435,6 +4449,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       'Kervan Savaşları\'nda bir **kervansarayın** sahibisin. Oyunun kalbi kervanlardır: kervanlarla şehirler arasında ticaret yapar, zengin olursun. Rakiplerin de yüklü kervanlarının peşine düşer. Sen de onların kervanlarını yağmalar, ele geçirirsin.',
       'Oyun gerçek zamanlıdır. Sen oyunda değilken de üretim, inşaat, asker eğitimi ve kervan yolculukları devam eder.',
       'Dünyaya katılınca köyün, öteki oyuncuların ortasına en yakın boş yere, herkesten birkaç kare (9-18) uzağa kurulur. Komşuların yakındır ama dibinde değildir.',
+      'Oyunu hiç bilmiyorsan **Başlangıç rehberi** seni adım adım yönlendirir: ne yapacağını söyler, düğmesiyle doğru ekrana götürür ve yaptığın adımlara ✓ koyar. Yeni oyuncuya kendiliğinden açılır; sonra **Görevler** sekmesinin üstündeki karttan, **Hesap** sekmesinden ya da Danışman\'a "nasıl başlarım" yazarak açılır.',
       '## İlk adımlar',
       ['**Alt sekmeler**: Menü, Köy, Harita, Görevler, Profil ve Hesap. **Profil** sekmesinde kendi profilin (avatarın, hakkında yazısı, başarımların) durur. **Menü**\'de oyunun bütün ekranları simgelerle durur (Pazar, Klan, Raporlar, Dünya haberleri, Mesajlar, Sıralama...). İki sayfadır, yana kaydırılır; **Düzenle** ile simgelerin yerini değiştirirsin. Menünün en üstündeki **Sor…** çubuğu **Danışman**\'ı açar: "neden asker basamıyorum?" gibi bir soru yaz; köyünü oyunun kurallarıyla tarar, sebebini ve ne yapacağını söyler (Koğuş dolu, Ambar küçük, şart eksik gibi), ilgili kılavuz paragraflarını da gösterir (paragrafa dokununca o bölüm açılır, kapatınca Danışman\'a dönersin). Yapay zeka değildir, her şey telefonunda çalışır. Ana Han menüde yoktur, köy resmindeki Ana Han binasına dokunarak açılır. Klan sohbeti, Kale ve Diplomasi **Klan** ekranının sekmeleridir; harita işaretleri haritadaki süzgeç düğmesindedir. Menüden açılan ekranlarda soldaki **Menü** düğmesi geri götürür. Mücevher, Premium, hesap, güncellemeler ve ayarlar (dil, açılış animasyonu, görev rehberi, müzik, dokunma sesi, yeniden başlama) **Hesap** sekmesindedir. Oyunun kendi müziği (ud, ney ve darbuka) ilk dokunuşta başlar; Ayarlar\'dan **Müzik** ve **Dokunma sesi** ayrı ayrı kapatılır. Oyundan çıkınca müzik durur, iPhone sessizdeyken çalmaz.',
         'Alttaki **Görevler** sekmesindeki görev kartını takip et. "Göster"e basınca parmak hangi binaya dokunacağını gösterir. Görevler kaynak ödülü verir; hazır görev olunca sekmede sayı çıkar.',
@@ -4681,6 +4696,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       'In Caravan Wars you own a **caravanserai**. Caravans are the heart of the game: you trade between cities with them and grow rich, while rivals hunt your loaded caravans and you raid and capture theirs.',
       'The game runs in real time. Production, building, training and caravan journeys go on while you are away.',
       'When you join the world, your village is built in the free spot nearest the middle of the other players, a few fields (9-18) from everyone. Your neighbours are close, but not right next to you.',
+      'If you do not know the game at all, the **Beginner guide** leads you step by step: it tells you what to do, takes you to the right screen with its button and ticks the steps you have done. It opens by itself for new players; later open it from the card at the top of the **Quests** tab, from the **Account** tab, or by asking the Advisor "how do I start".',
       '## First steps',
       ['**Bottom tabs**: Menu, Village, Map, Quests, Profile and Account. The **Profile** tab holds your own profile (avatar, about text, achievements). The **Menu** holds every screen of the game as icons (Market, Clan, Reports, World news, Messages, Rankings...). It has two pages you swipe; with **Edit** you move the icons around. The **Ask…** bar at the top of the menu opens the **Advisor**: type a question such as "why can\'t I train troops?"; it checks your village with the game\'s rules, tells you the reason and what to do (Lodgings full, Storehouse too small, missing requirement...) and shows the matching guide paragraphs (tap one to open its chapter; closing it brings you back to the Advisor). It is not an AI; it all runs on your phone. The Main Hall is not in the menu: tap its building in the village picture. Clan chat, Castle and Diplomacy are tabs of the **Clan** screen; map marks are on the filter button of the map. On screens opened from the menu, the **Menu** button on the left takes you back. Gems, Premium, your account, updates and settings (language, opening animation, quest guide, music, tap sound, starting again) are in the **Account** tab. The game\'s own music (oud, ney and darbuka) starts at your first tap; turn **Music** and **Tap sound** off separately in Settings. The music stops when you leave the game, and does not play while an iPhone is on silent.',
         'Follow the quest card in the **Quests** tab at the bottom. "Show" points at the building to tap. Quests give resource rewards; the tab shows a number when one is ready.',
@@ -4922,7 +4938,134 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Nobody is shown whether a player is online, so nobody can wait for the moment you go offline.']
     ] }
   ];
-  root.KBOOK = { tr, en };
+  // Başlangıç rehberi (separate from the guidebook): step by step it tells a new player what to do next and takes them there.
+  // go = the button that opens the screen; q = main quests whose completion ticks the step (done when claimed or already true);
+  // chk = another check ('q1': first quest reward collected, 'clan': in a clan). Steps without q/chk are ticked once read.
+  const startTr = [
+    { ic: 'camel', c: 'trade', t: 'Hoş geldin!', b: [
+      'Kervan Savaşları\'nda bir **kervansarayın** sahibisin. Kaynak üretir, binalarını büyütür, kervanlarla **ticaret** yapıp altın kazanır, ordu kurar ve sonunda başka köyleri **fethedersin**.',
+      'Oyun **gerçek zamanlıdır**: sen yokken de üretim, inşaat ve kervan yolculukları sürer.',
+      'Bu rehber sana sırayla **ne yapacağını** söyler. Her adımdaki düğme seni o ekrana götürür; adımı yapınca yanına ✓ gelir. Başlayalım!'] },
+    { ic: 'r0', c: 'trade', t: 'Kaynak binalarını yükselt', q: ['farm2', 'lumber2', 'inn2'], b: [
+      'Her şey **erzak, malzeme ve altınla** yapılır. Bunları adı aynı olan binalar üretir.',
+      ['**Yap:** köy resminde **Erzak** binasına dokun, **2. seviyeye yükselt** düğmesine bas.',
+        'Aynısını **Malzeme** ve **Altın** binalarına da yap. Üçünü de 2. seviyeye çıkar.',
+        'Aynı anda 2 inşaat yapılır; biri bitince sıradakini başlat.']],
+      go: { act: 'b', k: 'farm', l: 'Erzak binasına git' } },
+    { ic: 'check', c: 'infra', t: 'Görev ödülünü al', chk: 'q1', b: [
+      'Alttaki **Görevler** sekmesi oyunu adım adım öğretir ve her görevde kaynak ödülü verir.',
+      ['**Yap:** Görevler sekmesini aç, biten görevin **Al** düğmesine bas.',
+        'Göreve dokunursan parmak işareti hangi düğmeye basacağını gösterir.',
+        'Hazır görev olunca sekmenin üstünde sayı çıkar; ödülleri bekletme.']],
+      go: { act: 'nav', v: 'quests', l: 'Görevleri aç' } },
+    { ic: 'store', c: 'infra', t: 'Ambar\'ı ve Ana Han\'ı büyüt', q: ['store3', 'main3'], b: [
+      '**Ambar** ne kadar kaynak saklayacağını belirler; dolunca üretim durur. **Ana Han** her seviyede bütün inşaatları %4 hızlandırır.',
+      ['**Yap:** **Ambar**\'a dokun ve 3. seviyeye çıkar.',
+        '**Ana Han**\'a dokun, açılan genel bakışın en üstündeki düğmeyle onu da 3. seviyeye çıkar.',
+        'İpucu: uzun inşaatları yatmadan önce başlat, sen yokken biter.']],
+      go: { act: 'b', k: 'store', l: 'Ambar\'a git' } },
+    { ic: 'mule', c: 'trade', t: 'Ahır kur, katır eğit', q: ['stable1', 'mule10'], b: [
+      'Kervanlarını **katırlar** taşır. Katırlar **Ahır**\'da eğitilir.',
+      ['**Yap:** **Ahır**\'a dokun, **İnşa et**\'e bas.',
+        'Ahır\'ın ekranında katır sayısını yaz (10 katır iyi bir başlangıç) ve **Eğit**\'e bas.']],
+      go: { act: 'b', k: 'stable', l: 'Ahır\'a git' } },
+    { ic: 'mkt', c: 'trade', t: 'İlk kervanını gönder', q: ['trade1'], b: [
+      'Oyunun kalbi kervan ticaretidir: **ucuza al, pahalıya sat**.',
+      ['**Yap:** Menü → **Kervan seferi**\'ni aç.',
+        'Kervana katır ve altın koy. En alttaki tabloda **yeşil ucuz, turuncu pahalı** demektir; malı ucuz satan bir şehir seç.',
+        '"Orada ne alınsın?" bölümünde malı seç ve **Kervanı yola çıkar**\'a bas.',
+        'Mal eve gelince onu **pahalı alan** şehre götürüp sat. Asıl kâr bu ikinci seferde gelir.']],
+      go: { act: 'trade', l: 'Kervan seferini aç' } },
+    { ic: 'def', c: 'mil', t: 'Kışla kur, köyünü koru', q: ['barracks1', 'spear15'], b: [
+      'İlk **3 gün korumadasın**: hiçbir oyuncu sana saldıramaz. Koruma bitmeden savunmanı hazırla.',
+      ['**Yap:** **Kışla**\'ya dokun, **İnşa et**\'e bas; bitince 15 **mızraklı** eğit. Mızraklı atlılara karşı iyi savunur; **kılıçlı** da piyadeye karşı.',
+        'Sonra **Sur**\'u yükselt: her seviye savunmana %5 ekler.',
+        'Dikkat: korumadayken bir **oyuncu köyüne** saldırır ya da casus gönderirsen koruman erken biter. Oyun göndermeden önce sorar.']],
+      go: { act: 'b', k: 'barracks', l: 'Kışla\'ya git' } },
+    { ic: 'atk', c: 'mil', t: 'İlk yağmanı yap', q: ['raid1'], b: [
+      'Haritadaki **gri haydut köyleri** kolay hedeftir. Onları yağmalamak kaynak getirir ve **korumanı bitirmez**.',
+      ['**Yap:** **Harita**\'yı aç, yakındaki bir haydut köyüne dokun ve **Yağmala**\'yı seç.',
+        'Askerlerini seç (baltacı saldırı askeridir, akıncı hızlıdır ve çok yük taşır) ve gönder.',
+        'Emin değilsen önce casus gönder ya da Menü → **Simülatör**\'de dene.']],
+      go: { act: 'nav', v: 'map', l: 'Haritayı aç' } },
+    { ic: 'flag', c: 'intel', t: 'Bir klana katıl', chk: 'clan', b: [
+      'Yalnız oynamak zordur. Klan arkadaşların sana destek askeri gönderir, birlikte saldırırsınız.',
+      ['**Yap:** Menü → **Klan**\'ı aç, bir klana katıl ya da kendi klanını kur.',
+        'Arkadaşlarını Menü → **Arkadaşlar**\'dan ekle; oyunda olup olmadıklarını görürsün.',
+        'Takıldığın yerde Menü\'nün en üstündeki **Sor…** çubuğuna yaz: **Danışman** köyünü tarayıp ne yapacağını söyler.']],
+      go: { act: 'nav', v: 'clan', l: 'Klan\'ı aç' } },
+    { ic: 'warn', c: 'intel', t: 'Bunları unutma', b: [
+      ['**Ambarı taşırma**: dolu ambar üretimi durdurur. Harca ya da Ambar\'ı yükselt.',
+        '**Koğuşu unutma**: Koğuş doluysa asker basamazsın.',
+        '**Sırayı boş bırakma**: her boş dakika kayıp zamandır.',
+        '**Korumayı erken bitirme**: korumadayken haydutları yağmala, oyunculara saldırma.',
+        '**Kervanı korumasız gönderme**: uzun ve tehlikeli yollarda kervanına muhafız ekle.'],
+      'Hazırsın! Buradan sonra **Görevler** seni yönlendirmeye devam eder. Kolay gelsin.'],
+      go: { act: 'nav', v: 'quests', l: 'Görevlerle devam et' } }
+  ];
+  const startEn = [
+    { ic: 'camel', c: 'trade', t: 'Welcome!', b: [
+      'In Caravan Wars you own a **caravanserai**. You produce resources, grow your buildings, **trade** with caravans to earn gold, build an army and in the end **conquer** other villages.',
+      'The game runs in **real time**: production, construction and caravan trips go on while you are away.',
+      'This guide tells you **what to do next**, one step at a time. The button on each step takes you to the right screen; when you have done a step it gets a ✓. Let\'s start!'] },
+    { ic: 'r0', c: 'trade', t: 'Upgrade the resource buildings', q: ['farm2', 'lumber2', 'inn2'], b: [
+      'Everything is paid with **provisions, materials and gold**. Each is produced by the building of the same name.',
+      ['**Do:** tap the **Provisions** building in your village and press **Upgrade to level 2**.',
+        'Do the same for the **Materials** and **Gold** buildings. Bring all three to level 2.',
+        'Two constructions run at once; when one finishes, start the next.']],
+      go: { act: 'b', k: 'farm', l: 'Go to the Provisions building' } },
+    { ic: 'check', c: 'infra', t: 'Collect a quest reward', chk: 'q1', b: [
+      'The **Quests** tab at the bottom teaches the game step by step and pays a resource reward for each quest.',
+      ['**Do:** open the Quests tab and press **Claim** on a finished quest.',
+        'Tap a quest and a pointing hand shows which button to press.',
+        'The tab shows a number when a reward is ready; don\'t leave it waiting.']],
+      go: { act: 'nav', v: 'quests', l: 'Open the quests' } },
+    { ic: 'store', c: 'infra', t: 'Grow the Storehouse and the Main Hall', q: ['store3', 'main3'], b: [
+      'The **Storehouse** sets how much you can keep; when it is full, production stops. Every level of the **Main Hall** speeds up all construction by 4%.',
+      ['**Do:** tap the **Storehouse** and bring it to level 3.',
+        'Tap the **Main Hall** and, with the button at the top of the overview that opens, bring it to level 3 too.',
+        'Tip: start long constructions before you sleep; they finish while you are away.']],
+      go: { act: 'b', k: 'store', l: 'Go to the Storehouse' } },
+    { ic: 'mule', c: 'trade', t: 'Build a Stable, train mules', q: ['stable1', 'mule10'], b: [
+      '**Mules** carry your caravans. They are trained in the **Stable**.',
+      ['**Do:** tap the **Stable** and press **Build**.',
+        'On the Stable\'s screen type how many mules to train (10 is a good start) and press **Train**.']],
+      go: { act: 'b', k: 'stable', l: 'Go to the Stable' } },
+    { ic: 'mkt', c: 'trade', t: 'Send your first caravan', q: ['trade1'], b: [
+      'Caravan trade is the heart of the game: **buy low, sell high**.',
+      ['**Do:** open Menu → **New caravan**.',
+        'Put mules and gold in the caravan. In the table at the bottom **green is cheap, orange is dear**; pick a city that sells goods cheap.',
+        'Choose the goods under "What to buy there?" and press **Send the caravan**.',
+        'When the goods are home, take them to a city that **pays a lot** for them and sell. The real profit comes on this second trip.']],
+      go: { act: 'trade', l: 'Open New caravan' } },
+    { ic: 'def', c: 'mil', t: 'Build Barracks, protect your village', q: ['barracks1', 'spear15'], b: [
+      'For your first **3 days you are protected**: no player can attack you. Get your defence ready before it ends.',
+      ['**Do:** tap the **Barracks** and press **Build**; when it is done, train 15 **spearmen**. Spearmen defend well against cavalry; **swordsmen** against infantry.',
+        'Then upgrade the **Wall**: every level adds 5% to your defence.',
+        'Careful: while protected, attacking or spying on a **player\'s village** ends your protection early. The game asks before sending.']],
+      go: { act: 'b', k: 'barracks', l: 'Go to the Barracks' } },
+    { ic: 'atk', c: 'mil', t: 'Make your first raid', q: ['raid1'], b: [
+      'The **grey bandit villages** on the map are easy targets. Raiding them brings resources and **does not end your protection**.',
+      ['**Do:** open the **Map**, tap a nearby bandit village and choose **Plunder**.',
+        'Pick your soldiers (axemen are attackers, raiders are fast and carry a lot) and send them.',
+        'Not sure? Send a spy first, or try it in Menu → **Simulator**.']],
+      go: { act: 'nav', v: 'map', l: 'Open the map' } },
+    { ic: 'flag', c: 'intel', t: 'Join a clan', chk: 'clan', b: [
+      'Playing alone is hard. Clan mates send you support troops and you attack together.',
+      ['**Do:** open Menu → **Clan** and join a clan or found your own.',
+        'Add friends in Menu → **Friends**; you see whether they are in the game.',
+        'When you are stuck, type into the **Ask…** bar at the top of the Menu: the **Advisor** checks your village and tells you what to do.']],
+      go: { act: 'nav', v: 'clan', l: 'Open the Clan' } },
+    { ic: 'warn', c: 'intel', t: 'Don\'t forget', b: [
+      ['**Don\'t let the storehouse overflow**: a full storehouse stops production. Spend or upgrade it.',
+        '**Mind the Lodgings**: when they are full you cannot train.',
+        '**Never leave the queue empty**: every idle minute is lost time.',
+        '**Don\'t end your protection early**: while protected, raid bandits, not players.',
+        '**Don\'t send caravans unguarded**: add escorts on long, dangerous roads.'],
+      'You are ready! From here on the **Quests** keep guiding you. Good luck.'],
+      go: { act: 'nav', v: 'quests', l: 'Continue with the quests' } }
+  ];
+  root.KBOOK = { tr, en, start: { tr: startTr, en: startEn } };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
@@ -8776,7 +8919,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       spyT: 'Casus Loncası yok', spyB: 'Casus Casus Loncası\'nda eğitilir; önce Casus Loncası kur (Ana Han 4 gerekir).', spyOk: 'Evde {n} casus var', spyOkB: 'Haritada bir köye dokunup Casus gönder\'i seç. Başarı, gönderdiğin casus sayısına ve oradaki casuslara bağlıdır.',
       gemB: 'Mücevherler mağazadan alınır, reklam sandıklarından ve bazı başarımlardan da gelir. Premium, Sarraf ve hızlandırma için kullanılır.',
       incT: 'Sana saldırı geliyor', incB: '{n} saldırı yolda. Üstteki kırmızı şeride dokunup ayrıntıya bak; savunma birliklerini evde tut, Suru yükselt.',
-      sugg: ['Neden asker basamıyorum?', 'Neden bina yükseltemiyorum?', 'Kervan gönderemiyorum', 'Köy nasıl fethedilir?', 'Ambarım doluyor mu?', 'Köyümü tara']
+      sgT: 'Yeni misin? Başlangıç rehberi', sgB: 'Başlangıç rehberi sana sırayla ne yapacağını söyler ve her adımda seni doğru ekrana götürür: kaynak binaları, ilk görev ödülü, Ambar ve Ana Han, Ahır ve katırlar, ilk kervan, Kışla ve savunma, ilk yağma, klan.', sgGo: 'Rehberi aç',
+      sugg: ['Nasıl başlarım?', 'Neden asker basamıyorum?', 'Neden bina yükseltemiyorum?', 'Kervan gönderemiyorum', 'Köy nasıl fethedilir?', 'Ambarım doluyor mu?', 'Köyümü tara']
     },
     en: {
       ok: 'All fine', scanT: 'I checked your village', bookT: 'From the guide', none: 'I could not find an answer. Try other words, or tap one of the suggestions below.',
@@ -8817,7 +8961,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       spyT: 'No Spy Guild', spyB: 'Spies train in the Spy Guild; build it first (needs Main Hall 4).', spyOk: '{n} spies at home', spyOkB: 'Tap a village on the map and choose Send spies. Success depends on how many you send and how many are there.',
       gemB: 'Gems come from the shop, from ad chests and from some achievements. They pay for Premium, the Money Changer and speed-ups.',
       incT: 'An attack is coming', incB: '{n} attacks on the way. Tap the red bar at the top for details; keep your defence at home and raise the Walls.',
-      sugg: ['Why can\'t I train troops?', 'Why can\'t I upgrade a building?', 'I cannot send a caravan', 'How do I conquer a village?', 'Is my storehouse filling up?', 'Check my village']
+      sgT: 'New here? Beginner guide', sgB: 'The beginner guide tells you what to do, one step at a time, and takes you to the right screen for each step: resource buildings, your first quest reward, Storehouse and Main Hall, Stable and mules, your first caravan, Barracks and defence, your first raid, a clan.', sgGo: 'Open the guide',
+      sugg: ['How do I start?', 'Why can\'t I train troops?', 'Why can\'t I upgrade a building?', 'I cannot send a caravan', 'How do I conquer a village?', 'Is my storehouse filling up?', 'Check my village']
     }
   };
   const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (m, k) => (o && o[k] != null ? o[k] : ''));
@@ -8984,6 +9129,11 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     }
 
     const qt = tk.join(' ');
+    // "how do I start", "I don't know the game": the beginner guide
+    if (/(nasil|nereden|ne ile|neyle) basla|baslangic|yeni (baslad|oyuncu|geldim)|acemi|oyunu (hic )?bilmiyorum|hic bilmiyorum|nasil oynan|how (do i|to|should i) (start|begin|play)|beginner|new player|getting started|new to the game/.test(fold(question))) {
+      add('ok', T.sgT, T.sgB, [{ l: T.sgGo, act: 'sgopen' }]);
+      return { title: T.scanT, items: out, book: [], none: '' };
+    }
     const problem = /(a|e)miyor|olmuyor|gitmiyor|yapamiyor|neden|niye|\bcant\b|cannot|\bwhy\b|dont|wont/.test(qt);   // "I can't...", not "how / what is..."
     const define = !problem && /nedir|ne demek|ne ise yar|ne yarar|ne icin|anlami|ne yapar|what is|what does|meaning/.test(qt);
     if (define) { const bk = search(question, c.lang, c.book, 3); if (bk.length) return { title: T.scanT, items: [], book: bk, bookT: T.bookT, none: '' }; }
@@ -9444,6 +9594,37 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   }
   // the menu fits the screen between the header and the tab bar: it never moves up or down, pages swipe sideways
   // clan chat: the message list fills the space down to the bottom bar, so the newest messages and the box show without scrolling the page
+  // ---------- Başlangıç rehberi: separate from the guidebook; step by step it tells a new player what to do next and takes them there
+  const SG = () => ((window.KBOOK && window.KBOOK.start && (window.KBOOK.start[ui.lang] || window.KBOOK.start.tr)) || []).filter(x => x.chk !== 'clan' || SRVMODE);
+  const sgKey = () => 'kv_sg_' + ((K && K.uid) || 'x');
+  function sgSt() { try { return JSON.parse(localStorage.getItem(sgKey()) || '{}') || {}; } catch (e) { return {}; } }
+  function sgSave(o) { try { localStorage.setItem(sgKey(), JSON.stringify(o)); } catch (e) { /* private mode */ } }
+  // a step is done when its main quests are claimed or already true, its own check holds, or (a plain page) it was read
+  function sgDone(st, x, i) {
+    if (x.q) return x.q.every(k => { const qi = G.QUESTS.findIndex(q => q.k === k); return qi >= 0 && ((S.quest || 0) > qi || G.QUESTS[qi].ok(S)); });
+    if (x.chk === 'q1') return (S.quest || 0) >= 1;
+    if (x.chk === 'clan') return !!(K && K.myClan && K.myClan());
+    return !!(st.seen && st.seen[i]);
+  }
+  const sgNext = () => { const st = sgSt(), L = SG(); for (let i = 0; i < L.length; i++) if (!sgDone(st, L[i], i)) return i; return -1; };
+  function sgOpen(i) { const n = sgNext(); openSheet('sg', { i: i != null ? i : n >= 0 ? n : 0 }); }
+  // the step's button: windows come back to the guide when closed; tabs close it (the Görevler card brings it back)
+  function sgGo(i) {
+    const x = SG()[i]; if (!x || !x.go) return;
+    const g = x.go, ret = { type: 'sg', p: { i }, y: 0 };
+    if (g.act === 'b') { openSheet('b', { k: g.k, ret }); return; }
+    if (g.act === 'trade') { const b = cur(); tradeForm(ui.form.t_dest || D.CORDER.map(c => ({ c, L: G.pathToCity(b, c).L })).sort((a, z) => a.L - z.L)[0].c); openSheet('trade', { ret }); return; }
+    if (g.act === 'ask') { ui.askRes = null; openSheet('ask', { ret }); return; }
+    if (g.act === 'nav') { closeSheet(); if (g.v === 'clan') menuGo('clan'); else { ui.view = g.v; render(); window.scrollTo(0, 0); } if (sgNext() >= 0 && !sgSt().hide) toast(t('sgBack'), 'ok'); }
+  }
+  // the card on top of the Görevler tab while the guide has steps left
+  function sgCard() {
+    const n = sgNext(), st = sgSt(); if (n < 0 || st.hide || !S.pname && SRVMODE) return '';
+    const L = SG(), dn = L.filter((x, i) => sgDone(st, x, i)).length;
+    return `<section class="card sgc"><div class="row">${bdg('book', 'trade')}<span class="grow"><b>${t('sgT')}</b><small>${esc(t('sgNow', { n: n + 1, m: L.length, s: L[n].t }))}</small></span></div>
+      <div class="sgbar"><i style="width:${Math.round(dn / L.length * 100)}%"></i></div>
+      <div class="acts"><button class="btn pri" data-act="sgopen">${t('sgCont')}</button><button class="btn" data-act="sghide">${t('sgHide')}</button></div></section>`;
+  }
   // the caravan form: destination, gold up to 400, and the city's order filled in if the goods are at hand
   function tradeForm(dest) {
     const b = cur(), f = ui.form;
@@ -9539,6 +9720,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         ${row('updates', 'reports', t('updsT'), t('accUpdS'))}
         ${latestNews() ? row('news', 'mail', t('newsT'), String(latestNews().title || '')) : ''}</div>
       <h4 class="ash">${t('accHelpH')}</h4><div class="agrp">
+        ${row('sgopen', 'nquest', t('sgT'), t('sgSub'))}
         ${row('book', 'book', t('mn.book'), t('bookSub'))}
         ${row('bug', 'bug', t('mn.bug'), t('accBugS'))}
         ${ui.isOwner ? row('admin', 'castle', t('admin'), adminN() ? t('adminNew', { n: adminN() }) : t('adminOpen')).replace('<i class="chev"', adminN() ? `<i class="nbi">${adminN()}</i><i class="chev"` : '<i class="chev"') : ''}</div>
@@ -10209,7 +10391,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     const n = G.QUESTS.length, done = Math.min(S.quest || 0, n), all = !!ui.qDone;
     const row = (q, i) => `<div class="li${i < done ? ' doneq' : i === done ? ' curq' : ''}">${ico(i < done ? 'up' : i === done ? 'target' : 'lock')}<span class="grow"><b>${esc(t('q.' + q.k))}</b><small>${costHTML(q.r)}</small></span></div>`;
     const fold = done ? `<button class="li doneq qfold" data-act="qdone">${ico('up')}<span class="grow"><b>${esc(t('qDoneN', { n: done }))}</b></span><small>${t(all ? 'qHide' : 'qShow')}</small></button>` : '';
-    return `${questCard()}<section class="card"><h3>${t('mainQuests')} <small>${done}/${n}</small></h3><div class="list">${fold}${G.QUESTS.map((q, i) => (all || i >= done ? row(q, i) : '')).join('')}</div></section>${sideCard()}`;
+    return `${sgCard()}${questCard()}<section class="card"><h3>${t('mainQuests')} <small>${done}/${n}</small></h3><div class="list">${fold}${G.QUESTS.map((q, i) => (all || i >= done ? row(q, i) : '')).join('')}</div></section>${sideCard()}`;
   }
 
   // MARKET
@@ -10692,6 +10874,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // update notes: every new version shows its notes once; Settings keeps the last 5
   // srv: true = only shown once the game runs on its own server (that note gets the next free id and its date on release day)
   const CHANGELOG_ALL = [
+    { id: 82, d: '2026-12-27', tr: ['Yeni: Başlangıç rehberi. Oyunu bilmeyenlere sırayla ne yapacaklarını söyler: kaynak binaları, ilk görev ödülü, Ambar ve Ana Han, Ahır ve katırlar, ilk kervan, Kışla ve savunma, ilk yağma ve klan. Her adımdaki düğme doğru ekrana götürür, yapılan adımlara ✓ gelir. Yeni oyunculara kendiliğinden açılır; Görevler sekmesinin üstündeki karttan, Hesap sekmesinden ya da Danışman\'a "nasıl başlarım" yazarak da açılır.'],
+      en: ['New: the Beginner guide. It tells players who do not know the game what to do, one step at a time: resource buildings, the first quest reward, Storehouse and Main Hall, Stable and mules, the first caravan, Barracks and defence, the first raid and a clan. Each step\'s button takes you to the right screen and finished steps get a ✓. It opens by itself for new players; you can also open it from the card at the top of the Quests tab, from the Account tab, or by asking the Advisor "how do I start".'] },
     { id: 81, d: '2026-12-27', tr: ['Birim güçleri dengelendi: baltacının saldırı gücü yeniden 40 oldu, akıncının saldırısı 120\'den 130\'a, atlı okçunun saldırısı 110\'dan 120\'ye çıktı. Diğer birimlerin saldırı ve savunma değerleri aynı.', 'Savunma birimlerinin maliyeti değişti: mızraklı 50/30/10, kılıçlı 30/30/70, okçu 100/30/60 (erzak/malzeme/altın).'],
       en: ['Unit strengths balanced: the axeman\'s attack is back to 40, the raider\'s attack went from 120 to 130 and the horse archer\'s from 110 to 120. Other units\' attack and defence are unchanged.', 'Defensive units cost differently now: spearman 50/30/10, swordsman 30/30/70, archer 100/30/60 (provisions/materials/gold).'] },
     { id: 80, d: '2026-12-27', tr: ['Baltacının saldırı gücü 40\'tan 100\'e çıktı.', 'Kışla gibi bir binadan ya da Asker topla\'dan açılan birim bilgisi kapatılınca artık köy ekranına değil, geldiğin pencereye aynı yerden dönülüyor.'],
@@ -12107,10 +12291,25 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         <div class="bookp">${body}</div>
         <div class="acts bookn"><button class="btn" data-act="bookch" data-i="">${ico('list')}${t('bookToc')}</button>${i + 1 < B.length ? `<button class="btn pri" data-act="bookch" data-i="${i + 1}">${esc(B[i + 1].t)} ›</button>` : ''}</div>`;
     },
+    sg(p) {
+      const L = SG(); if (!L.length) return '';
+      const i = Math.max(0, Math.min(L.length - 1, +p.i || 0)), x = L[i], st = sgSt();
+      if (!x.q && !x.chk && !(st.seen && st.seen[i])) { st.seen = st.seen || {}; st.seen[i] = 1; sgSave(st); }
+      const fx = v => esc(v).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+      const body = x.b.map(v => Array.isArray(v) ? `<ul class="bkul">${v.map(li => `<li>${fx(li)}</li>`).join('')}</ul>` : v.startsWith('## ') ? `<h4>${fx(v.slice(3))}</h4>` : `<p>${fx(v)}</p>`).join('');
+      const done = sgDone(st, x, i), task = !!(x.q || x.chk);
+      const dots = L.map((y, j) => { const ok = sgDone(st, y, j); return `<button class="sgd${j === i ? ' on' : ''}${ok ? ' ok' : ''}" data-act="sgo" data-i="${j}" aria-label="${j + 1}">${ok ? ico('check') : j + 1}</button>`; }).join('');
+      return `<div class="sh-h">${bdg(x.ic, x.c || 'trade', 'lg')}<div><small>${t('sgT')} · ${t('sgStep', { n: i + 1, m: L.length })}</small><h2>${esc(x.t)}</h2></div></div>
+        <div class="sgdots">${dots}</div>
+        ${task ? `<div class="sgst${done ? ' ok' : ''}">${ico(done ? 'check' : 'target')}<span>${t(done ? 'sgDone' : 'sgTodo')}</span></div>` : ''}
+        <div class="bookp">${body}</div>
+        ${x.go ? `<button class="btn${task && !done ? ' pri' : ''} wide" data-act="sggo" data-i="${i}">${esc(x.go.l)} ›</button>` : ''}
+        <div class="acts sgn">${i > 0 ? `<button class="btn" data-act="sgo" data-i="${i - 1}">‹ ${t('sgPrev')}</button>` : ''}${i + 1 < L.length ? `<button class="btn${!task || done ? ' pri' : ''}" data-act="sgo" data-i="${i + 1}">${t('sgNext')} ›</button>` : `<button class="btn pri" data-act="close">${t('sgEnd')}</button>`}</div>`;
+    },
     help() {
       return `<div class="sh-h">${ico('camel', 'big')}<div><h2>${t('welcome')}</h2><small>${t('welcomeSub')}</small></div></div>
         <ol class="steps">${[1, 2, 3, 4, 5].map(i => `<li><b>${t('h' + i + 't')}</b><span>${t('h' + i)}</span></li>`).join('')}</ol>
-        <p class="mut sm">${t('proto')}</p><button class="btn pri wide" data-act="close">${t('start')}</button>`;
+        <p class="mut sm">${t('proto')}</p><button class="btn wide" data-act="sgopen">${ico('book')}${t('sgOpenB')}</button><button class="btn pri wide" data-act="close">${t('start')}</button>`;
     },
     away(p) {
       const full = (p.full || []).map(id => G.base(S, id)).filter(Boolean), tr = Object.keys(p.trained || {});
@@ -12605,6 +12804,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'askq': ui.form.ask_q = d.q; askNow(); break;
       case 'askgo': askNow(); break;
       case 'advbook': openSheet('book', { ch: +d.i, ret: 'ask' }); break;
+      case 'sgopen': if (ui.sheet && ui.sheet.type === 'ask') { const n = sgNext(); openSheet('sg', { i: n >= 0 ? n : 0, ret: 'ask' }); } else sgOpen(); break;
+      case 'sgo': if (ui.sheet && ui.sheet.type === 'sg') { ui.sheet.i = +d.i; renderSheet(); const pn = $('#sheet .panel'); if (pn) pn.scrollTop = 0; } else sgOpen(+d.i); break;
+      case 'sggo': sgGo(+d.i); break;
+      case 'sghide': { const st = sgSt(); st.hide = 1; sgSave(st); render(); toast(t('sgHidden'), 'ok'); break; }
       case 'inst':
         if (ui.instEv) {   // the browser's own install window (Android, computers)
           const ev = ui.instEv; ui.instEv = null;
@@ -12916,6 +13119,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
           if (!r.ok) { toast(t('err.' + r.err), 'bad'); return; }
           delete ui.form.p_name; save(); closeSheet(); ui.centered = false;
           toast(first ? t('joined', { n: S.pname }) : t('saved'), 'ok'); K.sync(S); render();
+          if (first) setTimeout(() => { if (!ui.sheet) sgOpen(0); }, 600);   // a brand-new player starts with the Başlangıç rehberi
         });
         break;
       }
