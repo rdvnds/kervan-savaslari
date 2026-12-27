@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261227-151949">
+<meta name="kv-build" content="20261227-192410">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1925,7 +1925,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     camel:   { bld: 'stable',   req: { stable: 3 },               cost: [100, 60, 60],      pop: 2,  att: 0,   cls: null, def: [10, 10, 10],    carry: 150, spd: 15, t: 45,  pts: 3,  pack: true },
     spear:   { bld: 'barracks', req: { barracks: 1 },             cost: [50, 30, 15],       pop: 1,  att: 10,  cls: 'i',  def: [15, 45, 20],    carry: 25,  spd: 18, t: 25,  pts: 1 },
     sword:   { bld: 'barracks', req: { barracks: 2 },             cost: [30, 40, 70],       pop: 1,  att: 25,  cls: 'i',  def: [50, 15, 40],    carry: 15,  spd: 22, t: 35,  pts: 1 },
-    axe:     { bld: 'barracks', req: { barracks: 2 },             cost: [60, 30, 40],       pop: 1,  att: 40,  cls: 'i',  def: [10, 5, 10],     carry: 10,  spd: 18, t: 30,  pts: 1 },
+    axe:     { bld: 'barracks', req: { barracks: 2 },             cost: [60, 30, 40],       pop: 1,  att: 100, cls: 'i',  def: [10, 5, 10],     carry: 10,  spd: 18, t: 30,  pts: 1 },
     archer:  { bld: 'barracks', req: { barracks: 3 },             cost: [80, 40, 50],       pop: 1,  att: 15,  cls: 'a',  def: [50, 40, 5],     carry: 10,  spd: 18, t: 35,  pts: 1 },
     raider:  { bld: 'stable', req: { barracks: 4, stable: 2 },  cost: [120, 90, 200],     pop: 3,  att: 120, cls: 'c',  def: [30, 40, 30],    carry: 80,  spd: 10, t: 70,  pts: 4 },
     harcher: { bld: 'stable', req: { barracks: 6, stable: 5 },  cost: [200, 120, 160],    pop: 4,  att: 110, cls: 'a',  def: [40, 30, 50],    carry: 50,  spd: 10, t: 90,  pts: 5 },
@@ -4440,7 +4440,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Alttaki **Görevler** sekmesindeki görev kartını takip et. "Göster"e basınca parmak hangi binaya dokunacağını gösterir. Görevler kaynak ödülü verir; hazır görev olunca sekmede sayı çıkar.',
         '**Ana görevler** oyunu dengeli bir sırayla öğretir: önce kaynak binaları ve ilk kervan, sonra Ahır, Kışla ve ilk yağma, Koğuş, Sur ve casuslar, ardından binaları ve orduyu birlikte büyütmek, en sonda Pazar 10, Ana Han 20, Malzeme binası 20, Ambar 20, **Divanhane**, **bir Vali** ve **Vali ile bir köy fethi**. Ödüller adımın maliyetine göre büyür. Görevler ekranında önce ana görevler, altında yan görevler durur; biten ana görevler tek satırda toplanır (**Göster** ile açılır).',
         'Köydeki **Ana Han** binasına dokununca **genel bakış** açılır: köylerinin kaynakları, ambarı, birlikleri, İçtima meydanı ve hareketler. Ana Han\'ı yükseltmek için genel bakışın en üstündeki düğmeye bas.',
-        'Asker ve hayvan eğitimi binanın kendi ekranındadır: **Kışla, Ahır, Malzeme binası, Casus Loncası** ya da **Divanhane**\'ye dokun, eğitmek istediğin sayıyı yaz. Hepsi birden Menü → **Asker topla** ekranında da durur. Birimin resmindeki sayı köydeki askerlerdir; bir kısmı dışarıdaysa (saldırıda, kervanda, destekte) yanında köyün toplamı yazar, örneğin **40/50**.',
+        'Asker ve hayvan eğitimi binanın kendi ekranındadır: **Kışla, Ahır, Malzeme binası, Casus Loncası** ya da **Divanhane**\'ye dokun, eğitmek istediğin sayıyı yaz. Hepsi birden Menü → **Asker topla** ekranında da durur. Birimin resmindeki sayı köydeki askerlerdir; bir kısmı dışarıdaysa (saldırıda, kervanda, destekte) yanında köyün toplamı yazar, örneğin **40/50**. Birimin resmine ya da bilgi düğmesine dokununca birim bilgisi açılır; kapatınca geldiğin ekrana (Kışla, Asker topla…) aynı yerden dönersin.',
         'Önce kaynak binalarını (**Erzak, Malzeme, Altın**) ve **Ambar**\'ı yükselt.',
         '**Ahır** kur, katır eğit, **Pazar**\'ı yükselt ve ilk kervanını gönder.',
         '**Ana Han**\'ı yükselt: her seviye bütün inşaatları %4 hızlandırır.',
@@ -4536,7 +4536,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       'Bir ordu, içindeki **en yavaş birimin hızıyla** yürür. Örnek olarak 10 kare: akıncılarla yaklaşık **7 dakika**, mızrakçılarla **12 dakika**, koçbaşıyla **20 dakika**, Vali ile **30 dakika** (Vali en ağır birimdir). Asker eğitimi, binası 1. seviyedeyken mızrakçıda 1 dakika 15 saniye, akıncıda 3,5 dakika sürer; bina yükseldikçe kısalır.',
       ['Saldırı gücü savunmadan büyükse **saldıran kazanır**: savunanların hepsi düşer. Güçler birbirine yakınsa saldıranlar da çok kayıp verir.',
         'Savunma büyükse saldıranların hepsi düşer. **Hiçbir askerin dönmezse savunanları göremezsin** (raporda "?").',
-        '**Mızraklı** atlılara karşı, **kılıçlı** piyade ve okçulara karşı güçlü savunmadır. **Baltacı** ucuz ve sert saldırıdır.',
+        '**Mızraklı** atlılara karşı, **kılıçlı** piyade ve okçulara karşı güçlü savunmadır. **Baltacı** ucuz ve sert saldırıdır: saldırı gücü **100**.',
         '**Koçbaşı** suru yıkar, **mancınık** seçtiğin binanın seviyesini düşürür.',
         'Ordu içindeki en yavaş birimin hızıyla gider.',
         'Saldırmadan önce **savaş simülatörünü** kullan; kimin kazanacağını, kayıpları, surun etkisini ve saldırının piyade, süvari, okçu oranını gösterir. Casus bilgisi eskiyse uyarır.',
@@ -4686,7 +4686,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Follow the quest card in the **Quests** tab at the bottom. "Show" points at the building to tap. Quests give resource rewards; the tab shows a number when one is ready.',
         'The **main quests** teach the game in a balanced order: first the resource buildings and your first caravan, then the Stable, Barracks and a first plunder, the Lodgings, Walls and spies, then growing buildings and army together, and at the end Market 10, Main Hall 20, Materials building 20, Storehouse 20, the **Council Hall**, **one Governor** and **conquering a village with it**. Rewards grow with what each step costs. The Quests screen shows the main quests first and the side quests below; finished main quests fold into one line (**Show** opens them).',
         'Tap the **Main Hall** in your village to open the **overview**: resources, storehouse, troops, Rally point and movements of all your villages. To upgrade the Main Hall, use the button at the top of the overview.',
-        'Units are trained in their building\'s own screen: tap the **Barracks, Stable, Materials building, Spy Guild** or **Council Hall** and type how many to train. All of them are also together in Menu → **Recruit**. The number on a unit\'s picture is how many are at home; if some are out (attacking, with a caravan, supporting), the village\'s total follows, for example **40/50**.',
+        'Units are trained in their building\'s own screen: tap the **Barracks, Stable, Materials building, Spy Guild** or **Council Hall** and type how many to train. All of them are also together in Menu → **Recruit**. The number on a unit\'s picture is how many are at home; if some are out (attacking, with a caravan, supporting), the village\'s total follows, for example **40/50**. Tap a unit\'s picture or its info button to see its details; closing them brings you back to the screen you came from (Barracks, Recruit…) at the same place.',
         'Upgrade the resource buildings (**Provisions, Materials, Gold**) and the **Storehouse** first.',
         'Build a **Stable**, train mules, upgrade the **Market** and send your first caravan.',
         'Upgrade the **Main Hall**: each level makes all building 4% faster.',
@@ -4782,7 +4782,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       'An army marches at the speed of its **slowest unit**. For 10 fields, for example: about **7 minutes** with raiders, **12 minutes** with spearmen, **20 minutes** with rams and **30 minutes** with a Governor (the Governor is the heaviest unit). Training takes 1 minute 15 seconds for a spearman and 3.5 minutes for a raider while its building is at level 1, and gets shorter as the building grows.',
       ['If attack beats defence, **the attacker wins**: all defenders fall. The closer the powers, the more the attacker loses.',
         'If defence is higher, all attackers fall. **If none of your troops return, you cannot see the defenders** ("?" in the report).',
-        '**Spearmen** defend well against cavalry, **swordsmen** against infantry and archers. **Axemen** are cheap, hard-hitting attackers.',
+        '**Spearmen** defend well against cavalry, **swordsmen** against infantry and archers. **Axemen** are cheap, hard-hitting attackers: attack **100**.',
         '**Rams** break walls, **catapults** lower the building you choose.',
         'An army moves at the speed of its slowest unit.',
         'Use the **battle simulator** before attacking; it shows who wins, the losses, the wall\'s effect and the infantry, cavalry and archer mix of the attack. It warns you when the spy report is old.',
@@ -10692,6 +10692,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // update notes: every new version shows its notes once; Settings keeps the last 5
   // srv: true = only shown once the game runs on its own server (that note gets the next free id and its date on release day)
   const CHANGELOG_ALL = [
+    { id: 80, d: '2026-12-27', tr: ['Baltacının saldırı gücü 40\'tan 100\'e çıktı.', 'Kışla gibi bir binadan ya da Asker topla\'dan açılan birim bilgisi kapatılınca artık köy ekranına değil, geldiğin pencereye aynı yerden dönülüyor.'],
+      en: ['The axeman\'s attack went up from 40 to 100.', 'Unit details opened from a building such as the Barracks or from Recruit now go back to that window, at the same place, when closed, instead of the village screen.'] },
     { id: 79, d: '2026-12-27', tr: ['Kervan seferi: kervan yola çıkınca artık menüye dönülmüyor. Pencere açık kalıyor ve boşalıyor, aynı şehre ya da başka bir şehre hemen yeni kervan gönderebilirsin.'],
       en: ['New caravan: sending a caravan no longer takes you back to the menu. The window stays open with an empty form, so you can send the next caravan to the same or another city at once.'] },
     { id: 78, d: '2026-12-27', tr: ['Klan sohbeti düzeldi: mesaj listesi artık ekrana göre boyutlanıyor, en yeni mesajlar ve yazma kutusu alttaki çubuğun altında kalmadan, sayfayı kaydırmadan görünüyor.'],
@@ -11150,8 +11152,13 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     ui.pushDev = 'off'; ui.pushEp = null; toast(t('nt.offDone'), 'ok'); renderSheet();
   }
   function openSheet(type, p) { closeSub(); ui.protAsk = false; ui.protOk = false; ui.sheet = Object.assign({ type }, p || {}); renderSheet(); const sh = $('#sheet'); sh.hidden = false; lockPage(); dmBottom(); requestAnimationFrame(() => { sh.classList.add('open'); dmBottom(); }); setTimeout(dmBottom, 260); }
-  // a sheet opened from the Danışman goes back to it (same question and answers) when closed
-  function sheetX() { if (ui.sheet && ui.sheet.ret === 'ask') { openSheet('ask'); return; } closeSheet(); }
+  // a sheet opened from the Danışman goes back to it (same question and answers) when closed; one opened from another window goes back to that window
+  function sheetX() {
+    const r = ui.sheet && ui.sheet.ret;
+    if (r === 'ask') { openSheet('ask'); return; }
+    if (r && r.type) { delete r.p.type; openSheet(r.type, r.p); const pn = $('#sheet .panel'); if (pn && r.y) pn.scrollTop = r.y; return; }
+    closeSheet();
+  }
   function closeSheet() { closeSub(); if (window.KBATTLE) window.KBATTLE.stop(); const sh = $('#sheet'); const was = ui.sheet; sh.classList.remove('open'); ui.sheet = null; unlockPage(); if (was && was.type === 'report' && ui.view === 'reports') render(); setTimeout(() => { if (!ui.sheet) sh.hidden = true; }, 200); }
   function renderSheet() {
     if (!ui.sheet) return;
@@ -12563,7 +12570,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         break;
       }
       case 'ovu': ui.ovU = ui.ovU === d.u ? null : d.u; renderSheet(); break;
-      case 'uinfo': openSheet('uinfo', { u: d.u }); break;
+      // unit info opened from another window (Kışla, Asker topla…) goes back there when closed, at the same scroll
+      case 'uinfo': { const s0 = ui.sheet, pn = $('#sheet .panel'); openSheet('uinfo', { u: d.u, ret: s0 && s0.type !== 'uinfo' ? { type: s0.type, p: Object.assign({}, s0), y: pn ? pn.scrollTop : 0 } : s0 && s0.ret }); break; }
       case 'cv': openSheet('cv', { id: cvid(d.id) }); break;
       case 'zoom': { const [vw, vh] = viewSize(); zoomAt(vw / 2, vh / 2, +d.z > 0 ? 1.5 : 1 / 1.5); break; }
       case 'locate': centerOn(cur().xy, Math.max(ui.mz.s, 1.8)); break;
