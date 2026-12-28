@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261228-225122">
+<meta name="kv-build" content="20261229-003216">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1076,6 +1076,9 @@ input,select{background:#fbf3df;border:1px solid #a88a56;color:var(--ink);border
 .cvk .cvb{display:block;width:46px;height:28px;transform-origin:23px 24px;animation:cvWalk .62s ease-in-out infinite alternate}
 .cvk.slow .cvb{animation-duration:1.25s}
 .lite .cvk .cvb{animation:none}
+/* Android: the wide soft inner shading of cards and quests is the costliest thing to draw on every repaint; the background gradient keeps the darker edges */
+.lite .card{box-shadow:inset 0 0 0 3px rgba(255,248,225,.45),inset 0 0 0 4px rgba(201,162,74,.55),0 3px 8px rgba(0,0,0,.45)}
+.lite .quest{box-shadow:inset 0 0 0 3px rgba(255,248,225,.4),0 3px 8px rgba(0,0,0,.45)}
 .cvk .lg.a{transform:rotate(9deg);transform-box:fill-box;transform-origin:50% 0}
 .cvk .lg.b{transform:rotate(-9deg);transform-box:fill-box;transform-origin:50% 0}
 @keyframes cvWalk{from{transform:translateY(0) rotate(-1.4deg)}to{transform:translateY(-1.2px) rotate(1.4deg)}}
@@ -4458,7 +4461,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       'Dünyaya katılınca köyün, öteki oyuncuların ortasına en yakın boş yere, herkesten birkaç kare (9-18) uzağa kurulur. Komşuların yakındır ama dibinde değildir.',
       'Oyunu hiç bilmiyorsan **Başlangıç rehberi** seni adım adım yönlendirir: ne yapacağını söyler, düğmesiyle doğru ekrana götürür ve yaptığın adımlara ✓ koyar. Yeni oyuncuya kendiliğinden açılır; sonra **Görevler** sekmesinin üstündeki karttan, **Hesap** sekmesinden ya da Danışman\'a "nasıl başlarım" yazarak açılır.',
       '## İlk adımlar',
-      ['**Alt sekmeler**: Menü, Köy, Harita, Görevler, Profil ve Hesap. **Profil** sekmesinde kendi profilin (avatarın, hakkında yazısı, başarımların) durur. **Menü**\'de oyunun bütün ekranları simgelerle durur (Pazar, Klan, Raporlar, Dünya haberleri, Mesajlar, Sıralama...). İki sayfadır, yana kaydırılır; **Düzenle** ile simgelerin yerini değiştirirsin. Menünün en üstündeki **Sor…** çubuğu **Danışman**\'ı açar: "neden asker basamıyorum?" gibi bir soru yaz; köyünü oyunun kurallarıyla tarar, sebebini ve ne yapacağını söyler (Koğuş dolu, Ambar küçük, şart eksik gibi), ilgili kılavuz paragraflarını da gösterir (paragrafa dokununca o bölüm açılır, kapatınca Danışman\'a dönersin). Yapay zeka değildir, her şey telefonunda çalışır. Ana Han menüde yoktur, köy resmindeki Ana Han binasına dokunarak açılır. Klan sohbeti, Kale ve Diplomasi **Klan** ekranının sekmeleridir; harita işaretleri haritadaki süzgeç düğmesindedir. Menüden açılan ekranlarda soldaki **Menü** düğmesi geri götürür. Mücevher, Premium, hesap, güncellemeler ve ayarlar (dil, açılış animasyonu, görev rehberi, müzik, dokunma sesi, yeniden başlama) **Hesap** sekmesindedir. Oyunun kendi müziği (ud, ney ve darbuka) ilk dokunuşta başlar; Ayarlar\'dan **Müzik** ve **Dokunma sesi** ayrı ayrı kapatılır. Oyundan çıkınca müzik durur, iPhone sessizdeyken çalmaz.',
+      ['**Alt sekmeler**: Menü, Köy, Harita, Görevler, Profil ve Hesap. **Profil** sekmesinde kendi profilin (avatarın, hakkında yazısı, başarımların) durur. Başarımlarda yalnız kazandığın madalya görünür; kaç birlik eğittiğin, kaç inşaat yaptığın gibi sayılar kimseye, sana da gösterilmez. **Menü**\'de oyunun bütün ekranları simgelerle durur (Pazar, Klan, Raporlar, Dünya haberleri, Mesajlar, Sıralama...). İki sayfadır, yana kaydırılır; **Düzenle** ile simgelerin yerini değiştirirsin. Menünün en üstündeki **Sor…** çubuğu **Danışman**\'ı açar: "neden asker basamıyorum?" gibi bir soru yaz; köyünü oyunun kurallarıyla tarar, sebebini ve ne yapacağını söyler (Koğuş dolu, Ambar küçük, şart eksik gibi), ilgili kılavuz paragraflarını da gösterir (paragrafa dokununca o bölüm açılır, kapatınca Danışman\'a dönersin). Yapay zeka değildir, her şey telefonunda çalışır. Ana Han menüde yoktur, köy resmindeki Ana Han binasına dokunarak açılır. Klan sohbeti, Kale ve Diplomasi **Klan** ekranının sekmeleridir; harita işaretleri haritadaki süzgeç düğmesindedir. Menüden açılan ekranlarda soldaki **Menü** düğmesi geri götürür. Mücevher, Premium, hesap, güncellemeler ve ayarlar (dil, açılış animasyonu, görev rehberi, müzik, dokunma sesi, yeniden başlama) **Hesap** sekmesindedir. Oyunun kendi müziği (ud, ney ve darbuka) ilk dokunuşta başlar; Ayarlar\'dan **Müzik** ve **Dokunma sesi** ayrı ayrı kapatılır. Oyundan çıkınca müzik durur, iPhone sessizdeyken çalmaz.',
         'Alttaki **Görevler** sekmesindeki görev kartını takip et. "Göster"e basınca parmak hangi binaya dokunacağını gösterir. Görevler kaynak ödülü verir; hazır görev olunca sekmede sayı çıkar.',
         '**Ana görevler** oyunu dengeli bir sırayla öğretir: önce kaynak binaları ve ilk kervan, sonra Ahır, Kışla ve ilk yağma, Koğuş, Sur ve casuslar, ardından binaları ve orduyu birlikte büyütmek, en sonda Pazar 10, Ana Han 20, Malzeme binası 20, Ambar 20, **Divanhane**, **bir Vali** ve **Vali ile bir köy fethi**. Ödüller adımın maliyetine göre büyür. Görevler ekranında önce ana görevler, altında yan görevler durur; biten ana görevler tek satırda toplanır (**Göster** ile açılır).',
         'Köydeki **Ana Han** binasına dokununca **genel bakış** açılır: köylerinin kaynakları, ambarı, birlikleri, İçtima meydanı ve hareketler. Ana Han\'ı yükseltmek için genel bakışın en üstündeki düğmeye bas.',
@@ -4661,6 +4664,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       'Bağlantıyı **Instagram, TikTok ya da Facebook** içinden açtıysan Google girişi o uygulamanın kendi tarayıcısında çalışmaz. Android\'de oyun kendiliğinden Chrome\'da açılır. iPhone\'da sağ üstteki ⋯ menüsünden tarayıcıda aç ya da **Bağlantıyı kopyala** düğmesine basıp linki Safari\'ye yapıştır.',
       'Oyun **sunucuda** çalışır. Bina, asker, kervan, saldırı ve ticaret gibi her işi sunucu hesaplar; telefonun sadece ne yapmak istediğini söyler ve sonucu gösterir. Bu yüzden kimse kendi telefonunda oynayarak hile yapamaz.',
       'İnternet bağlantın koparsa oyun kendiliğinden yeniden bağlanır. Bağlantı yokken yaptığın işler sunucuya ulaşmaz; bağlantı gelince oyun sunucudaki son hâline döner.',
+      'Oyun yavaş telefonlarda da akıcı çalışsın diye **Android**\'de bazı süsler çizilmez: kartların ve görevlerin kenarındaki geniş yumuşak gölge ve haritadaki kervanların sallanması. Oyunun kendisi ve kuralları her telefonda aynıdır.',
       '## Aynı internet kuralı',
       ['Son 30 gün içinde **aynı internet bağlantısından** (aynı IP adresi) giren hesaplar birbirine **saldıramaz, casus gönderemez, destek gönderemez** ve pazarda birbirinin teklifini alamaz.',
         'Aynı evde ya da aynı ağda oynayan arkadaşlar da bu kurala girer.',
@@ -4705,7 +4709,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       'When you join the world, your village is built in the free spot nearest the middle of the other players, a few fields (9-18) from everyone. Your neighbours are close, but not right next to you.',
       'If you do not know the game at all, the **Beginner guide** leads you step by step: it tells you what to do, takes you to the right screen with its button and ticks the steps you have done. It opens by itself for new players; later open it from the card at the top of the **Quests** tab, from the **Account** tab, or by asking the Advisor "how do I start".',
       '## First steps',
-      ['**Bottom tabs**: Menu, Village, Map, Quests, Profile and Account. The **Profile** tab holds your own profile (avatar, about text, achievements). The **Menu** holds every screen of the game as icons (Market, Clan, Reports, World news, Messages, Rankings...). It has two pages you swipe; with **Edit** you move the icons around. The **Ask…** bar at the top of the menu opens the **Advisor**: type a question such as "why can\'t I train troops?"; it checks your village with the game\'s rules, tells you the reason and what to do (Lodgings full, Storehouse too small, missing requirement...) and shows the matching guide paragraphs (tap one to open its chapter; closing it brings you back to the Advisor). It is not an AI; it all runs on your phone. The Main Hall is not in the menu: tap its building in the village picture. Clan chat, Castle and Diplomacy are tabs of the **Clan** screen; map marks are on the filter button of the map. On screens opened from the menu, the **Menu** button on the left takes you back. Gems, Premium, your account, updates and settings (language, opening animation, quest guide, music, tap sound, starting again) are in the **Account** tab. The game\'s own music (oud, ney and darbuka) starts at your first tap; turn **Music** and **Tap sound** off separately in Settings. The music stops when you leave the game, and does not play while an iPhone is on silent.',
+      ['**Bottom tabs**: Menu, Village, Map, Quests, Profile and Account. The **Profile** tab holds your own profile (avatar, about text, achievements). Achievements show only the medal you have earned; numbers such as how many units you trained or how many constructions you finished are shown to no one, not even you. The **Menu** holds every screen of the game as icons (Market, Clan, Reports, World news, Messages, Rankings...). It has two pages you swipe; with **Edit** you move the icons around. The **Ask…** bar at the top of the menu opens the **Advisor**: type a question such as "why can\'t I train troops?"; it checks your village with the game\'s rules, tells you the reason and what to do (Lodgings full, Storehouse too small, missing requirement...) and shows the matching guide paragraphs (tap one to open its chapter; closing it brings you back to the Advisor). It is not an AI; it all runs on your phone. The Main Hall is not in the menu: tap its building in the village picture. Clan chat, Castle and Diplomacy are tabs of the **Clan** screen; map marks are on the filter button of the map. On screens opened from the menu, the **Menu** button on the left takes you back. Gems, Premium, your account, updates and settings (language, opening animation, quest guide, music, tap sound, starting again) are in the **Account** tab. The game\'s own music (oud, ney and darbuka) starts at your first tap; turn **Music** and **Tap sound** off separately in Settings. The music stops when you leave the game, and does not play while an iPhone is on silent.',
         'Follow the quest card in the **Quests** tab at the bottom. "Show" points at the building to tap. Quests give resource rewards; the tab shows a number when one is ready.',
         'The **main quests** teach the game in a balanced order: first the resource buildings and your first caravan, then the Stable, Barracks and a first plunder, the Lodgings, Walls and spies, then growing buildings and army together, and at the end Market 10, Main Hall 20, Materials building 20, Storehouse 20, the **Council Hall**, **one Governor** and **conquering a village with it**. Rewards grow with what each step costs. The Quests screen shows the main quests first and the side quests below; finished main quests fold into one line (**Show** opens them).',
         'Tap the **Main Hall** in your village to open the **overview**: resources, storehouse, troops, Rally point and movements of all your villages. To upgrade the Main Hall, use the button at the top of the overview.',
@@ -4908,6 +4912,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       'If you opened the link inside **Instagram, TikTok or Facebook**, Google sign-in does not work in that app\'s own browser. On Android the game opens in Chrome by itself. On iPhone use the ⋯ menu at the top right to open it in your browser, or tap **Copy link** and paste the link into Safari.',
       'The game runs on a **server**. Every building, unit, caravan, attack and trade is worked out there; your phone only says what you want to do and shows the result. So nobody can cheat by playing on their own phone.',
       'If your connection drops, the game reconnects by itself. What you do while offline does not reach the server; when the connection is back, the game returns to the server\'s latest state.',
+      'So the game runs smoothly on slower phones too, a few decorations are not drawn on **Android**: the wide soft shading along the edges of cards and quests, and the swaying of caravans on the map. The game itself and its rules are the same on every phone.',
       '## Same-connection rule',
       ['Accounts that used the **same internet connection** (the same IP address) in the last 30 days **cannot attack, spy on or support** each other, and cannot take each other\'s market offers.',
         'Friends who play from the same home or the same network are covered by this rule too.',
@@ -9480,7 +9485,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   }
   function renderTop() {
     const b = cur();
-    $('#baseBtn').innerHTML = `${ico('home')}<span>${esc(baseName(b))}</span>${G.myBases(S).length > 1 ? ico('down') : ''}`;
+    const bb = $('#baseBtn'), bh = `${ico('home')}<span>${esc(baseName(b))}</span>${G.myBases(S).length > 1 ? ico('down') : ''}`;
+    if (bb.__h !== bh) { bb.innerHTML = bh; bb.__h = bh; }
     updTop();
   }
   function updTop() {
@@ -9595,7 +9601,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     return `<section class="menuv"><div class="mhead"><h2>${t('menuT')}</h2><button class="btn sm${ed ? ' pri' : ''}" data-act="medit">${ed ? t('mEditDone') : t('mEdit')}</button></div>
       ${ed ? `<p class="mhint">${t('mEditHint')}</p>` : ''}
       ${ed ? '' : `<button class="askbar" data-act="ask">${ico('search')}<span>${t('askPh')}</span></button>`}
-      <div class="mpages" id="mpages">${pages.map(p => `<div class="mpage">${p.map(tile).join('')}</div>`).join('')}</div>
+      <div class="mpages" id="mpages"${ui.mTi ? ` style="--ti:${ui.mTi}px"` : ''}>${pages.map(p => `<div class="mpage">${p.map(tile).join('')}</div>`).join('')}</div>
       <div class="mdots">${pages.map((_, i) => `<button class="${i === pg ? 'on' : ''}" data-act="mpage" data-i="${i}" aria-label="${i + 1}"></button>`).join('')}</div>
       ${ed ? `<button class="btn wide" data-act="mreset">${ico('back')}${t('mReset')}</button>` : ''}</section>`;
   }
@@ -9603,6 +9609,30 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // clan chat: the message list fills the space down to the bottom bar, so the newest messages and the box show without scrolling the page
   // Android phones draw much slower than iPhones: there the purely decorative endless animations are left out
   if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add('lite');
+  // the paper and wood textures are SVG noise filters, and every repaint (a tab, a window, a scrolled list) works the noise out again;
+  // each is drawn once into a picture after start-up and the picture is used from then on (the SVG stays if anything goes wrong)
+  function bakeTex() {
+    const root = document.documentElement, k = Math.max(1, Math.min(2, Math.round(window.devicePixelRatio || 1)));
+    const one = name => new Promise(done => {
+      try {
+        const v = getComputedStyle(root).getPropertyValue(name).trim(), src = v.replace(/^url\(\s*["']?/, '').replace(/["']?\s*\)$/, '');
+        if (!src.startsWith('data:image/svg+xml')) return done();
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height; if (!w || !h) return done();
+            const cv = document.createElement('canvas'); cv.width = w * k; cv.height = h * k;
+            cv.getContext('2d').drawImage(img, 0, 0, w * k, h * k);
+            cv.toBlob(b => { try { if (b) root.style.setProperty(name, `-webkit-image-set(url("${URL.createObjectURL(b)}") ${k}x)`); } catch (e) {} done(); }, 'image/png');
+          } catch (e) { done(); }
+        };
+        img.onerror = () => done(); img.src = src;
+      } catch (e) { done(); }
+    });
+    const later = f => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 2000 }) : setTimeout(f, 50));
+    later(() => one('--parch').then(() => later(() => one('--wood'))));
+  }
+  setTimeout(bakeTex, 1200);
   // ---------- Başlangıç rehberi: separate from the guidebook; step by step it tells a new player what to do next and takes them there
   const SG = () => ((window.KBOOK && window.KBOOK.start && (window.KBOOK.start[ui.lang] || window.KBOOK.start.tr)) || []).filter(x => x.chk !== 'clan' || SRVMODE);
   const sgKey = () => 'kv_sg_' + ((K && K.uid) || 'x');
@@ -9651,10 +9681,13 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   }
   function sizeMenu() {
     const v = $('#view'), el = $('#mpages'); if (!v || !el) return;
-    window.scrollTo(0, 0);
-    v.style.height = Math.max(300, window.innerHeight - $('#top').offsetHeight - $('#nav').offsetHeight) + 'px';
+    if (window.scrollY) window.scrollTo(0, 0);
+    // each size is written only when it changes: every write makes the phone lay the page out again
+    const hh = Math.max(300, window.innerHeight - $('#top').offsetHeight - $('#nav').offsetHeight) + 'px';
+    if (v.style.height !== hh) v.style.height = hh;
     const ph = el.clientHeight, rows = 4, ti = Math.max(40, Math.min(76, Math.floor(ph / rows - 40)));
-    el.style.setProperty('--ti', ti + 'px');
+    if (el.style.getPropertyValue('--ti') !== ti + 'px') el.style.setProperty('--ti', ti + 'px');
+    ui.mTi = ti;
   }
   function mountMenu() {
     sizeMenu();
@@ -9662,7 +9695,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     const fix = () => { if (ui.view === 'menu' && (window.scrollY || document.documentElement.scrollTop)) { window.scrollTo(0, 0); document.documentElement.scrollTop = 0; sizeMenu(); } };
     requestAnimationFrame(fix); setTimeout(fix, 350);
     const el = $('#mpages'); if (!el) return;
-    const pg = ui.mPage || 0; el.scrollLeft = pg * el.clientWidth;
+    const pg = ui.mPage || 0, sl = pg * el.clientWidth; if (el.scrollLeft !== sl) el.scrollLeft = sl;
     el.onscroll = () => {
       const i = Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
       if (i !== ui.mPage) { ui.mPage = i; document.querySelectorAll('.mdots button').forEach((d, k) => d.classList.toggle('on', k === i)); }
@@ -9752,18 +9785,18 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   }
 
   // ---------- views
-  function render() {
+  function render(bg) {
     ui.pending = false;
-    document.documentElement.lang = ui.lang;
-    document.title = t('gameName');
+    if (document.documentElement.lang !== ui.lang) document.documentElement.lang = ui.lang;
+    if (document.title !== t('gameName')) document.title = t('gameName');
     if (!S) return; // not signed in yet (login screen)
     renderTop();
     document.querySelectorAll('#nav button').forEach(el => el.classList.toggle('on', profTab() ? el.dataset.v === 'profile' : el.dataset.v !== 'profile' && (el.dataset.v === ui.view || (el.dataset.v === 'menu' && SUBV.includes(ui.view)))));
-    document.querySelectorAll('#nav [data-l]').forEach(el => { el.textContent = t(el.dataset.l); });
+    document.querySelectorAll('#nav [data-l]').forEach(el => { const s = t(el.dataset.l); if (el.textContent !== s) el.textContent = s; });
     const v = $('#view');
     if (ui.view === 'map') {
       v.classList.remove('menumode'); document.documentElement.classList.remove('vlock'); v.style.height = '';
-      if (!$('#mapview')) { v.innerHTML = vMap(); v.classList.add('mapmode'); mountMap(); } else { mapStatic(); labelsLayer(); }
+      if (!$('#mapview')) { v.innerHTML = vMap(); v.__v = null; v.classList.add('mapmode'); mountMap(); } else { mapStatic(); labelsLayer(); }
     } else {
       if (ui.unmountMap) { ui.unmountMap(); ui.unmountMap = null; }
       v.classList.remove('mapmode');
@@ -9773,7 +9806,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       v.classList.toggle('menumode', ui.view === 'menu'); H.classList.toggle('vlock', ui.view === 'menu');
       if (ui.view !== 'menu') v.style.height = '';
       if (ui.unmountVillage) { ui.unmountVillage(); ui.unmountVillage = null; }
-      v.innerHTML = ui.view === 'home' ? vHome() : ui.view === 'menu' ? vMenu() : ui.view === 'account' ? vAccount() : ui.view === 'quests' ? vQuests() : (SUBV.includes(ui.view) && !profTab() ? backBar(subTitle()) : '') + (ui.view === 'market' ? vMarket() : ui.view === 'clan' ? vClan() : ui.view === 'profile' ? vProfile() : vReports());
+      const html = ui.view === 'home' ? vHome() : ui.view === 'menu' ? vMenu() : ui.view === 'account' ? vAccount() : ui.view === 'quests' ? vQuests() : (SUBV.includes(ui.view) && !profTab() ? backBar(subTitle()) : '') + (ui.view === 'market' ? vMarket() : ui.view === 'clan' ? vClan() : ui.view === 'profile' ? vProfile() : vReports());
+      const same = setView(v, html, bg);
+      if (same) { updCountdowns(); return; }
       if (ui.view === 'menu') mountMenu();
       if (ui.view === 'home') { const ph = $('#scnph'); if (ph && ui.scnEl) ph.replaceWith(ui.scnEl); else ui.scnEl = $('#vview .scn'); }
       { const rc = $('.rkc'), on = rc && rc.querySelector('.on'); if (on) rc.scrollLeft = Math.max(0, on.offsetLeft - (rc.clientWidth - on.offsetWidth) / 2); }
@@ -9786,7 +9821,29 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (ui.gest) { ui.pending = true; return; }
     const a = document.activeElement;
     if (a && a.closest && a.closest('#view') && /INPUT|SELECT|TEXTAREA/.test(a.tagName)) { ui.pending = true; return; }
-    render();
+    render(true);
+  }
+  // a redraw that comes by itself (a finished building, other players' news, the regular refresh) changes only the parts of the screen
+  // whose content is new: the rest stays as it is on screen, so the phone does not have to lay out and draw the whole screen again;
+  // a redraw from a tap rebuilds everything. Returns true when nothing at all changed.
+  function setView(v, html, bg) {
+    const tpl = document.createElement('template');
+    const parts = h => { tpl.innerHTML = h; return [...tpl.content.childNodes].map(n => (n.nodeType === 1 ? n.outerHTML : n.nodeType === 3 ? n.nodeValue : '')); };
+    if (bg && v.__v === ui.view && v.__h != null) {
+      if (v.__h === html) return true;
+      const old = v.__p || parts(v.__h), nw = parts(html), nodes = [...tpl.content.childNodes], live = [...v.childNodes];
+      if (old.length === nw.length && live.length === nw.length) {
+        for (let i = 0; i < nw.length; i++) if (nw[i] !== old[i]) live[i].replaceWith(nodes[i]);
+        v.__h = html; v.__p = nw;
+        if (ui.view === 'menu') ui.mCache = { h: html, n: [...v.childNodes] };
+        return false;
+      }
+    }
+    // the menu built last time is kept and put back as it is when nothing in it changed (no building it again)
+    if (ui.view === 'menu' && ui.mCache && ui.mCache.h === html) v.replaceChildren(...ui.mCache.n); else v.innerHTML = html;
+    v.__v = ui.view; v.__h = html; v.__p = null;
+    if (ui.view === 'menu') ui.mCache = { h: html, n: [...v.childNodes] };
+    return false;
   }
 
   // HOME
@@ -9885,7 +9942,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       else if (p.length === 1 && g.n === 1) { const dx = p[0].x - g.p0[0].x, dy = p[0].y - g.p0[0].y; if (Math.hypot(dx, dy) > 6) ui.vdrag = true; if (ui.vdrag) { z.tx = g.tx0 + dx; z.ty = g.ty0 + dy; } }
       vReq();
     };
-    const onUp = e => { if (!Pm.has(e.pointerId)) return; Pm.delete(e.pointerId); if (Pm.size) begin(); else { g = null; ui.gest = false; if (ui.pending) setTimeout(() => { if (!ui.gest && ui.pending) render(); }, 60); } };
+    const onUp = e => { if (!Pm.has(e.pointerId)) return; Pm.delete(e.pointerId); if (Pm.size) begin(); else { g = null; ui.gest = false; if (ui.pending) setTimeout(() => { if (!ui.gest && ui.pending) render(true); }, 60); } };
     window.addEventListener('pointermove', onMove, { passive: true }); window.addEventListener('pointerup', onUp); window.addEventListener('pointercancel', onUp);
     v.addEventListener('click', e => { if (ui.vdrag && !e.target.closest('.vctl')) { e.stopPropagation(); e.preventDefault(); ui.vdrag = false; } }, true);
     v.addEventListener('wheel', e => { e.preventDefault(); const r = v.getBoundingClientRect(); vZoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
@@ -10896,6 +10953,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // update notes: every new version shows its notes once; Settings keeps the last 5
   // srv: true = only shown once the game runs on its own server (that note gets the next free id and its date on release day)
   const CHANGELOG_ALL = [
+    { id: 86, d: '2026-12-29', tr: ['Android telefonlarda menü, sekmeler ve mesajlar daha akıcı: kağıt ve tahta desenleri artık her çizimde yeniden hesaplanmıyor, bir kez çizilip hazır resim olarak kullanılıyor.', 'Ekran kendiliğinden yenilenirken (biten inşaat, öteki oyunculardan haber, düzenli yenileme) yalnız değişen kısımlar yeniden çiziliyor; hiçbir şey değişmediyse ekrana dokunulmuyor. Menü her açılışta baştan kurulmuyor.', 'Android\'de kartların ve görevlerin kenarındaki geniş yumuşak gölge kaldırıldı (en ağır çizilen şeydi).'], en: ['Menu, tabs and messages run smoother on Android phones: the paper and wood patterns are no longer worked out again on every redraw, they are drawn once and used as a ready picture.', 'When the screen refreshes by itself (a finished building, news from other players, the regular refresh), only the parts that changed are drawn again; if nothing changed the screen is left alone. The menu is no longer rebuilt every time it opens.', 'On Android the wide soft shading along the edges of cards and quests is gone (it was the heaviest thing to draw).'] },
+    { id: 85, d: '2026-12-28', tr: ['Başarımlar artık yalnız madalyayı gösteriyor: kaç birlik eğittiğin, kaç inşaat yaptığın gibi sayılar ve ilerleme çubuğu kalktı, kendi profilinde de görünmüyor. Madalya, kademenin sınırına ulaşınca kendiliğinden gelir.'], en: ['Achievements now show only the medal: numbers such as how many units you trained or constructions you finished, and the progress bar, are gone, on your own profile too. The medal comes by itself when you reach the tier.'] },
     { id: 84, d: '2026-12-28', tr: ['Yeni oyuncu koruması: korumalıyken korumasız bir oyuncunun kervanına saldırırsan koruman hemen biter. Saldırıdan önce uyarı çıkar, kalan koruma süreni gösterir ve onayını ister.', 'Tüccar kervanlarına ve haydut köylerine saldırmak, kervanlara casus göndermek korumayı bitirmez.'], en: ['New player protection: if you attack an unprotected player\'s caravan while protected, your protection ends at once. A warning shows your remaining protection time and asks you to confirm before the attack.', 'Attacking merchant caravans and bandit villages, or sending spies to caravans, does not end your protection.'] },
     { id: 83, d: '2026-12-28', tr: ['Ticaret düzeldi: kervan artık gönderdiğin anda tabloda yazan fiyattan satıyor ve alıyor. Yük ne kadar büyük olursa olsun birim fiyat aynı; kervan yoldayken fiyat değişse de o fiyat geçerli. Güvenli yoldaki %10 satış kesintisi kalktı; tehlikeli yolun primi ve itibar indirimi aynen geçerli.', 'Kervanın eve getirdiği altın ve mallar artık kaybolmuyor: ambara ve Hazine\'ye sığmayan kısım ambar sınırının üstünde bekliyor (o kaynakta üretim duruyor, fazlası yağmalanabilir). Oyuncu pazarından gelen ödemeler de aynı şekilde.', 'Ana Han görevinde rehber parmağı artık Binalar listesindeki Ana Han\'ın yükseltme düğmesini gösteriyor.', 'Android telefonlarda harita çok daha akıcı: köyler yalnızca değişince yeniden çiziliyor, yakın arazi dokusu telefonun boş anlarında hazırlanıyor ve harita kaydırılırken duruyor; kervanların ve kalkan kubbesinin animasyonları hafifledi.'],
       en: ['Trade fixed: a caravan now sells and buys at the price in the table when you send it. Every unit at the same price however big the load, and that price holds even if the table changes while it travels. The 10% cut on safe roads is gone; a dangerous road\'s bonus and the reputation discount stay.', 'What a caravan brings home is no longer lost: the part the storehouse and the Treasury cannot take waits over the limit (production of that resource stops, the extra can be raided). Payments from the player market work the same way.', 'In the Main Hall quest the guide\'s finger now points at the Main Hall\'s upgrade button in the Buildings list.', 'The map runs much more smoothly on Android phones: villages are drawn again only when something changes, the close-up terrain is prepared in the phone\'s idle moments and pauses while you move the map, and the caravan and shield animations are lighter.'] },
@@ -11903,16 +11962,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     },
     ach(p) {
       const A = KS.ACH.find(a => a.k === p.k); if (!A) return '';
-      if (p.u && p.u !== (K && K.uid)) {
-        const tr = pubAch(K.P[p.u]).find(a => a.k === p.k).tier;
-        return `<div class="achbig">${medal(A.ic, tr, 'xl')}<h2>${esc(t('ach.' + A.k))}</h2><b class="tiern t${tr}">${tr ? t('tier' + tr) : t('achLocked')}</b>
-          <p>${tr ? esc(t('acht.' + A.k, { n: fmt(A.tiers[tr - 1]) })) + '+' : esc(t('achd.' + A.k, { n: fmt(A.tiers[0]) }))}</p>
-          <div class="tiers">${A.tiers.map((n, i) => `<span class="t${i + 1}${tr > i ? ' got' : ''}">${t('tier' + (i + 1))}<small>${fmtc(n)}</small></span>`).join('')}</div></div>`;
-      }
-      const a = KS.achState(S, G).find(x => x.k === p.k), tr = a.tier;
+      // only the medal: no counts or progress, on the player's own profile too
+      const tr = p.u && p.u !== (K && K.uid) ? pubAch(K.P[p.u]).find(a => a.k === p.k).tier : KS.achState(S, G).find(x => x.k === p.k).tier;
       return `<div class="achbig">${medal(A.ic, tr, 'xl')}<h2>${esc(t('ach.' + A.k))}</h2><b class="tiern t${tr}">${tr ? t('tier' + tr) : t('achLocked')}</b>
-        <p>${tr ? esc(t('acht.' + A.k, { n: fmt(a.v) })) : esc(t('achd.' + A.k, { n: fmt(A.tiers[0]) }))}</p>
-        ${a.next != null ? `<div class="bar big"><i style="width:${Math.min(100, a.v / a.next * 100)}%"></i></div><p class="mut sm">${t('achNext', { t: t('tier' + (tr + 1)), v: fmt(a.v), n: fmt(a.next) })}</p>` : `<p class="okp">${t('achMax')}</p>`}
+        <p>${tr ? esc(t('acht.' + A.k, { n: fmt(A.tiers[tr - 1]) + '+' })) : esc(t('achd.' + A.k, { n: fmt(A.tiers[0]) }))}</p>
         <div class="tiers">${A.tiers.map((n, i) => `<span class="t${i + 1}${tr > i ? ' got' : ''}">${t('tier' + (i + 1))}<small>${fmtc(n)}</small></span>`).join('')}</div></div>`;
     },
     dm(p) {
@@ -13414,7 +13467,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   });
   document.addEventListener('input', e => { const f = e.target.dataset && e.target.dataset.f; if (f === 'tl_q') { const q = e.target.value.toLocaleLowerCase('tr'); document.querySelectorAll('.tlps [data-u]').forEach(el => { el.hidden = !!q && !String(el.dataset.n || '').includes(q); }); } if (f) { ui.form[f] = e.target.value; if (ui.sheet) updPreview(); if (f.startsWith('r_')) { const el = document.getElementById('uc-' + f.slice(2)); if (el) el.innerHTML = ucHTML(cur(), f.slice(2)); } } });
   document.addEventListener('change', e => { const f = e.target.dataset && e.target.dataset.f; if (f === 't_dest') { ui.form.t_dest = e.target.value; renderSheet(); } if (f === 'ms_to') { ui.form.ms_to = e.target.value; renderSheet(); } if (f === 'sc_to') { ui.form.sc_to = e.target.value; if (ui.sub) renderSub(); else renderSheet(); } if (f === 'c_from' || f === 'c_to') { ui.form[f] = e.target.value; render(); } });
-  document.addEventListener('focusout', () => { setTimeout(() => { if (ui.pending) { const a = document.activeElement; if (!(a && a.closest && a.closest('#view') && /INPUT|SELECT|TEXTAREA/.test(a.tagName))) render(); } }, 50); });
+  document.addEventListener('focusout', () => { setTimeout(() => { if (ui.pending) { const a = document.activeElement; if (!(a && a.closest && a.closest('#view') && /INPUT|SELECT|TEXTAREA/.test(a.tagName))) render(true); } }, 50); });
 
   const h = window.claude && window.claude.hot;
   if (h && h.ready) h.ready(start); else start((h && h.data) || {});
