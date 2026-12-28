@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261227-204936">
+<meta name="kv-build" content="20261228-174319">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -424,7 +424,8 @@ input,select{min-height:40px}
 #map .ssh{fill:#120c04;opacity:.3}
 #map .own{opacity:.5}
 #map .vil.me .own{fill:#f2c200;opacity:.45}
-#map .shld{pointer-events:none;animation:shPulse 3.2s ease-in-out infinite}
+/* the dome stays still: an animation inside the map would repaint the whole map every frame (very slow on Android) */
+#map .shld{pointer-events:none;opacity:.9}
 #map .shld .dome{fill:rgba(130,196,255,.17);stroke:rgba(178,224,255,.95);stroke-width:.13}
 #map .shld .shi{fill:#4aa3f0;stroke:#f4fbff;stroke-width:1.5}
 @keyframes shPulse{0%,100%{opacity:.78}50%{opacity:1}}
@@ -1070,15 +1071,14 @@ input,select{background:#fbf3df;border:1px solid #a88a56;color:var(--ink);border
 .cvk.me .rg{fill:rgba(240,196,70,.28);stroke:#f0c446;stroke-dasharray:none}
 .cvk.me .cl{fill:#d9a021}
 .cvk.cl .rg{fill:rgba(70,130,230,.22);stroke:#5b8fe6;stroke-dasharray:none}
-.cvk .lg{transform-box:fill-box;transform-origin:50% 0;animation:cvLeg .62s ease-in-out infinite alternate}
-.cvk .lg.b{animation-delay:-.31s}
-.cvk .cm{animation:cvBob .31s ease-in-out infinite alternate}
-.cvk .c2{animation-delay:-.1s}.cvk .c3{animation-delay:-.2s}
-.cvk .c2 .lg{animation-delay:-.2s}.cvk .c2 .lg.b{animation-delay:-.51s}
-.cvk .c3 .lg{animation-delay:-.42s}.cvk .c3 .lg.b{animation-delay:-.11s}
-.cvk.slow .lg,.cvk.slow .cm{animation-duration:1.25s}
-@keyframes cvLeg{from{transform:rotate(18deg)}to{transform:rotate(-18deg)}}
-@keyframes cvBob{from{transform:translateY(0)}to{transform:translateY(-.9px)}}
+/* the camels sway as one piece on an HTML wrapper: the phone's graphics chip does it for free. Moving each leg inside the
+   drawing made the phone work out every caravan again on every frame (very slow on Android). */
+.cvk .cvb{display:block;width:46px;height:28px;transform-origin:23px 24px;animation:cvWalk .62s ease-in-out infinite alternate}
+.cvk.slow .cvb{animation-duration:1.25s}
+.lite .cvk .cvb{animation:none}
+.cvk .lg.a{transform:rotate(9deg);transform-box:fill-box;transform-origin:50% 0}
+.cvk .lg.b{transform:rotate(-9deg);transform-box:fill-box;transform-origin:50% 0}
+@keyframes cvWalk{from{transform:translateY(0) rotate(-1.4deg)}to{transform:translateY(-1.2px) rotate(1.4deg)}}
 @media (prefers-reduced-motion:reduce){.cvk .lg,.cvk .cm{animation:none}}
 #map .cvway{fill:none;stroke:#4a2e14;stroke-width:.22;stroke-dasharray:.25 .55;stroke-linecap:round;opacity:.5}
 #map .cvway.sp{stroke:#0c8f80;opacity:.7}
@@ -2259,7 +2259,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   //   def = power of each spy riding with the caravan, att = power of each enemy spy, sell = sale price factor
   //   open = the caravan is visible to everyone (cargo, guards, destination) without spying
   G.DNG = [
-    { def: 3, att: 0.5, sell: 0.9 },
+    { def: 3, att: 0.5, sell: 1 },          // safe roads sell at the price in the table (they used to sell 10% under it)
     { def: 2, att: 0.75, sell: 1 },
     { def: 1, att: 1, sell: 1.25 },
     { def: 1, att: 1, sell: 1.6, open: true }
@@ -2485,7 +2485,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       if (q > 0 && base.owner === 'me') { const d = depot(base); d[i] = Math.min(dc, d[i] + q); }
     }
   }
-  const addResFree = addRes;
+  // what a caravan or a player's payment brings home is never lost: it all goes in, even over the limit; the Treasury
+  // takes the part over the limit as far as it has room (kept safe), the rest stays over the limit (production of it
+  // stops, and raids can take it) until it is spent
+  function addResFree(base, arr) { for (let i = 0; i < 3; i++) base.res[i] += Math.max(0, arr[i] || 0); flowDepot(base); }
   function addGoods(base, goods) {
     let room = Math.max(0, G.cap(base) - G.goodsTotal(base)), droom = Math.max(0, G.depCap(base) - G.depotGoods(base));
     for (const g of D.GORDER) {
@@ -2494,15 +2497,18 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       if (q > 0 && base.owner === 'me' && droom > 0) { const k = Math.min(droom, q), dg = dgoods(base); dg[g] = (dg[g] || 0) + k; droom -= k; }
     }
   }
-  const addGoodsFree = addGoods;
+  function addGoodsFree(base, goods) {
+    for (const g of D.GORDER) { const q = Math.floor((goods || {})[g] || 0); if (q > 0) base.goods[g] = (base.goods[g] || 0) + q; }
+    flowDepot(base);
+  }
   function flowDepot(b) {
     const cap = G.cap(b);
     for (let i = 0; i < 3; i++) {
-      if (b.res[i] > cap + 0.5) { const d = depot(b); d[i] += b.res[i] - cap; b.res[i] = cap; } // older saves kept trade income above the limit
+      if (b.res[i] > cap + 0.5) { const d = depot(b), mv = Math.min(b.res[i] - cap, Math.max(0, G.depCap(b) - d[i])); if (mv > 0) { d[i] += mv; b.res[i] -= mv; } }   // over the limit: into the Treasury as far as it has room
       else if (b.depot && b.depot[i] > 0 && b.res[i] < cap) { const mv = Math.min(b.depot[i], cap - b.res[i]); b.res[i] += mv; b.depot[i] -= mv; if (b.depot[i] < 1e-6) b.depot[i] = 0; }
     }
     let tot = G.goodsTotal(b);
-    if (tot > cap) { const dg = dgoods(b); for (const g of D.GORDER.slice().reverse()) { if (tot <= cap) break; const n = Math.min(b.goods[g] || 0, Math.ceil(tot - cap)); if (n > 0) { b.goods[g] -= n; if (b.goods[g] <= 0) delete b.goods[g]; dg[g] = (dg[g] || 0) + n; tot -= n; } } }
+    if (tot > cap) { const dg = dgoods(b); let droom = Math.max(0, G.depCap(b) - G.depotGoods(b)); for (const g of D.GORDER.slice().reverse()) { if (tot <= cap || droom <= 0) break; const n = Math.min(b.goods[g] || 0, Math.ceil(tot - cap), droom); if (n > 0) { droom -= n; b.goods[g] -= n; if (b.goods[g] <= 0) delete b.goods[g]; dg[g] = (dg[g] || 0) + n; tot -= n; } } }
     else if (b.dgoods) for (const g of D.GORDER) { const n = Math.min(b.dgoods[g] || 0, Math.floor(cap - tot)); if (n > 0) { b.goods[g] = (b.goods[g] || 0) + n; b.dgoods[g] -= n; tot += n; if (b.dgoods[g] <= 0) delete b.dgoods[g]; } }
   }
   const clean = units => { for (const u in units) if (!(units[u] > 0)) delete units[u]; return units; };
@@ -2514,11 +2520,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   const drift = (c, g, t) => 1 + 0.12 * Math.sin(t / 21600 * 2 * Math.PI + (hash(c + g) % 1000) / 1000 * 2 * Math.PI);
   const priceAt = (s, c, g, p) => D.GOODS[g] * mult(c, g) * drift(c, g, s.t) * Math.exp(-p / 4000);
   G.price = (s, c, g) => priceAt(s, c, g, s.press[c][g]);
-  // what a whole load sells for / costs: every unit moves the price a little (the exact sum, so selling more never brings less
-  // gold: a huge load brings at most 4,000 × today's price, and buying a huge load costs more and more)
-  const sumDown = q => 4000 * (1 - Math.exp(-q / 4000)), sumUp = q => 4000 * (Math.exp(Math.min(q, 200000) / 4000) - 1);
-  G.sellValue = (s, c, g, q) => (q > 0 ? priceAt(s, c, g, s.press[c][g]) * sumDown(q) : 0);
-  const buyCost = (s, c, g, q) => (q > 0 ? priceAt(s, c, g, s.press[c][g]) * sumUp(q) : 0);
+  // a load sells and buys at the price in the table for every unit, whatever its size (a caravan keeps the prices shown when
+  // it left); afterwards the city's price moves (s.press: down after a sale, up after a purchase) and comes back within about
+  // half an hour
+  G.sellValue = (s, c, g, q) => (q > 0 ? priceAt(s, c, g, s.press[c][g]) * q : 0);
   G.trend = (c, g) => mult(c, g);
 
   // ---------- city reputation: trading with a city earns standing, standing gives better prices
@@ -2533,7 +2538,6 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   const rpressOf = (s, c) => { s.rpress = s.rpress || {}; return (s.rpress[c] = s.rpress[c] || [0, 0]); };
   const rprAt = (s, c, i, p) => (RMULT[D.CITIES[c].r] || [1, 1])[i] * drift(c, 'res' + i, s.t) * Math.exp(-p / 4000);
   G.rprice = (s, c, i) => rprAt(s, c, i, rpressOf(s, c)[i]) * G.repBuy(s, c);
-  const rbuyCost = (s, c, i, q) => (q > 0 ? rprAt(s, c, i, rpressOf(s, c)[i]) * sumUp(q) * G.repBuy(s, c) : 0);
   G.isRes = k => k === 'r0' || k === 'r1';
   G.buyPrice = (s, c, k) => (G.isRes(k) ? G.rprice(s, c, +k[1]) : G.price(s, c, k) * G.repBuy(s, c));
 
@@ -3063,7 +3067,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     for (const g in p.cargo) { base.goods[g] -= p.cargo[g]; if (base.goods[g] <= 0) delete base.goods[g]; }
     base.res[2] -= p.gold;
     s.moves.push({ id: s.nid++, kind: 'trade', home: baseId, tgt: { t: 'city', id: c }, units: p.units, cargo: p.cargo, gold: p.gold, buy: typeof buy === 'string' ? buy : (G.buyList(buy).length ? Object.fromEntries(G.buyList(buy)) : null),
-      path: p.path.pts, segs: p.path.segs, L: p.path.L, pts: p.path.pts, spd: p.spd, legT0: now, t0: now, t1: now + p.oneWay, t2: null, phase: 'out', amb: rollAmbush(s, p.path.segs, p.spd, now), dng: p.danger });
+      path: p.path.pts, segs: p.path.segs, L: p.path.L, pts: p.path.pts, spd: p.spd, legT0: now, t0: now, t1: now + p.oneWay, t2: null, phase: 'out', amb: rollAmbush(s, p.path.segs, p.spd, now), dng: p.danger,
+      sp: Object.fromEntries(Object.keys(p.cargo).map(g => [g, G.price(s, c, g)])),   // the load sells at the prices shown when it left
+      bp: Object.fromEntries(G.buyList(buy).map(([k]) => [k, G.buyPrice(s, c, k)])) });   // and buys at them
     s.stats.trades++;
     const mv = s.moves[s.moves.length - 1];
     led(s, mv, { t0: now, home: baseId, city: c, dng: mvDng(mv), out: Object.assign({}, p.cargo), gold0: p.gold, units: snap(p.units), st: 'road' });
@@ -3439,7 +3445,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     const dk = G.dng(mvDng(m)).sell, sb = G.repSell(s, c) * dk;
     for (const g in m.cargo) {
       const q = Math.floor(m.cargo[g]);
-      if (q > 0) { const v = G.sellValue(s, c, g, q) * sb; s.press[c][g] += q; rev += v; sold[g] = { q, v: Math.round(v) }; }
+      if (q > 0) { const v = (m.sp && m.sp[g] > 0 ? m.sp[g] * q : G.sellValue(s, c, g, q)) * sb; s.press[c][g] += q; rev += v; sold[g] = { q, v: Math.round(v) }; }
     }
     m.cargo = {};
     let gold = (m.gold || 0) + rev + (order ? order.gold : 0) + (big ? big.pay + (big.gold || 0) : 0), bought = null, spent = 0;
@@ -3449,17 +3455,13 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     let room = cap;
     for (const [k, w] of want) {
       if (room <= 0 || gold <= 0) break;
-      if (G.isRes(k)) {
-        const i = +k[1], pr = G.rprice(s, c, i);
-        let q = Math.min(room, w, Math.floor(gold / pr));
-        while (q > 0 && rbuyCost(s, c, i, q) > gold) q = Math.floor(q * 0.97);
-        if (q > 0) { const cost = rbuyCost(s, c, i, q); rpressOf(s, c)[i] -= q; gold -= cost; spent += cost; room -= q; m.rcargo = m.rcargo || [0, 0, 0]; m.rcargo[i] += q; got.push({ r: i, q, cost: Math.round(cost) }); }
-      } else if (D.GOODS[k]) {
-        const bk = G.repBuy(s, c);
-        let q = Math.min(room, w, Math.floor(gold / (G.price(s, c, k) * bk)));
-        while (q > 0 && buyCost(s, c, k, q) * bk > gold) q = Math.floor(q * 0.97);
-        if (q > 0) { const cost = buyCost(s, c, k, q) * bk; s.press[c][k] -= q; gold -= cost; spent += cost; room -= q; m.cargo[k] = (m.cargo[k] || 0) + q; got.push({ g: k, q, cost: Math.round(cost) }); }
-      }
+      if (!G.isRes(k) && !D.GOODS[k]) continue;
+      const pr = m.bp && m.bp[k] > 0 ? m.bp[k] : G.buyPrice(s, c, k);   // the price shown when the caravan left, every unit alike
+      const q = Math.min(room, w, Math.floor(gold / pr)); if (q <= 0) continue;
+      const cost = pr * q;
+      if (G.isRes(k)) { const i = +k[1]; rpressOf(s, c)[i] -= q; m.rcargo = m.rcargo || [0, 0, 0]; m.rcargo[i] += q; got.push({ r: i, q, cost: Math.round(cost) }); }
+      else { s.press[c][k] -= q; m.cargo[k] = (m.cargo[k] || 0) + q; got.push({ g: k, q, cost: Math.round(cost) }); }
+      gold -= cost; spent += cost; room -= q;
     }
     if (got.length) bought = got;
     m.gold = Math.floor(gold);
@@ -4468,7 +4470,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         '**Malzeme** (Malzeme binası üretir): bina, asker, koçbaşı ve mancınık yapımında kullanılır. Şehirlerden de alınabilir.',
         '**Altın** (Altın binası üretir): her yapımın bir parçasıdır ve kervanla mal satın almanın tek yoludur. Ticaretten gelen altın ambar dolu olsa da kaybolmaz.',
         '**Ambar** her kaynaktan ne kadar saklayabileceğini belirler. Ambar dolunca üretim durur, kaynaklarını harca.',
-        '**Hazine** binasını kur (Ana Han 3, Ambar 3): ambar doluyken kervandan, yağmadan ve ödüllerden gelenler çöpe gitmez, Hazine\'ye girer ve ambarda yer açıldıkça kendiliğinden ambara geçer. Hazine yağmalanamaz; seviyesi arttıkça daha çok alır. Hazine yoksa ambar doluyken gelenler kaybolur.',
+        '**Hazine** binasını kur (Ana Han 3, Ambar 3): ambar doluyken kervandan, yağmadan ve ödüllerden gelenler çöpe gitmez, Hazine\'ye girer ve ambarda yer açıldıkça kendiliğinden ambara geçer. Hazine yağmalanamaz; seviyesi arttıkça daha çok alır. **Kervanın eve getirdiği** altın ve mallar (ve oyuncu pazarından gelen ödemeler) hiç kaybolmaz: Hazine\'ye sığmayan kısım ambar sınırının üstünde bekler; o kaynakta üretim durur ve bu fazlalık yağmalanabilir. Yağmadan ve ödüllerden gelenler ise Hazine yoksa ya da doluysa kaybolur.',
         '**Nüfus**: Koğuş nüfus sınırını belirler (1. seviyede 120, 30. seviyede yaklaşık 50.000). Her birim nüfus kullanır (katır 1, mızraklı 1, akıncı 3, koçbaşı 5, mancınık 8, Kervanbaşı 40, Vali 100). Sınır dolunca asker eğitemezsin.',
         '**Mallar** (tuz, ipek, baharat, halı, kehribar, cam, kürk, yağ): sadece ticaret içindir. Bir şehirde ucuz alınır, başka şehirde pahalı satılır.',
         '**Mücevher**: inşaatı hızlandırmak ve Premium almak için kullanılır. **Sarraf**\'ta (Menü → Sarraf) hammaddeyle alınıp satılabilir.'],
@@ -4487,13 +4489,13 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         '**Kervan defteri** (Menü → Kervan defteri): son 40 seferin yazar: nereye gitti, ne sattı, ne aldı, eve ne getirdi, yolda saldırı yedi mi.',
         '**Geri çağırma**: yoldaki kervanı köy resmindeki **deve** düğmesinin penceresinden **Geri çağır** ile olduğu yerden eve döndürebilirsin (iki kez basarak onaylarsın). Mallar satılmadan geri gelir. Geri dönen kervana daha önce gönderilmiş saldırılar onu bulamaz.',
         '**İtibar**: aynı şehirle ticaret yaptıkça itibarın artar (Yabancı → Tanıdık → Dost → Saygın → Onurlu). Her seviye satışta +%3, alışta −%3, siparişte +%10 kazandırır.',
-        'Her satılan mal o şehirde fiyatı biraz düşürür (yarım saat içinde eski haline döner). Çok mal satmak yine de **hep daha çok altın** getirir, ama bir şehre bir seferde dökülen dev yük, o malın o anki fiyatının en fazla 4.000 katını getirir. Bu yüzden büyük yükü **birkaç şehre bölmek** ya da araya zaman koymak daha kârlıdır. Malı **üretildiği şehirde satma**: orada en ucuzdur. Katır 50, deve 150 yük taşır.',
+        'Kervan, **gönderdiğin anda tabloda yazan fiyattan** satar ve alır; yük ne kadar büyük olursa olsun birim fiyat aynıdır ve kervan yoldayken fiyat değişse de o fiyat geçerli kalır (tehlikeli yolun primi ve itibar ayrıca eklenir). Satıştan sonra o şehirde o malın fiyatı düşer, alıştan sonra yükselir (yarım saat içinde eski haline döner). Bu yüzden aynı şehre arka arkaya yük dökmek yerine **birkaç şehre bölmek** ya da araya zaman koymak daha kârlıdır. Malı **üretildiği şehirde satma**: orada en ucuzdur. Katır 50, deve 150 yük taşır.',
         'Kervanla **erzak ve malzeme** de alabilirsin: ormanlık kuzeyde malzeme, bozkırda ve baharat kıyısında erzak ucuzdur.',
         'Aynı anda yolda olabilecek kervan sayısı **Pazar seviyen** kadardır.',
         'Kervanlar normal hızdan %40 hızlı gider. Gönderdikten sonraki 2 dakika içinde köy resmindeki deve düğmesinin penceresinden iptal edebilirsin.'],
       '## Yol tehlikesi',
       'Her şehrin yolunun bir tehlike seviyesi vardır; kervan ekranında ve şehir ekranında yazar. Tehlike arttıkça kazanç artar ama kervanın daha kolay soyulur. Haydut yoktur; tehlike rakip oyunculardan gelir.',
-      ['**Güvenli yol**: satış −%10. Kervandaki her casus 3, rakibin her casusu yarım sayılır.',
+      ['**Güvenli yol**: normal satış (tablodaki fiyat). Kervandaki her casus 3, rakibin her casusu yarım sayılır.',
         '**Az tehlikeli**: normal satış. Kervandaki her casus 2, rakibin her casusu 0,75 sayılır.',
         '**Tehlikeli**: satış +%25. Casuslar eşit güçtedir; kimin casusu çoksa o kazanır, eşitlikte kervan kazanır.',
         '**Çok tehlikeli**: satış +%60. Kervan haritada herkese açıktır: yükü, muhafızları ve gittiği yer casus göndermeden görünür, rakipler doğrudan saldırabilir.',
@@ -4715,7 +4717,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         '**Materials** (the Materials building): used for buildings, troops, rams and catapults. Cities sell them too.',
         '**Gold** (the Gold building): part of every cost and the only way to buy goods with caravans. Gold from trade is never lost, even with full storage.',
         'The **Storehouse** sets how much of each resource you can keep. When it is full, production stops, so spend.',
-        'Build the **Treasury** (Main Hall 3, Storehouse 3): while the storehouse is full, what comes from caravans, loot and rewards is not thrown away; it goes into the Treasury and flows into the storehouse by itself as room appears. It cannot be looted and holds more at higher levels. Without it, what arrives while the storehouse is full is lost.',
+        'Build the **Treasury** (Main Hall 3, Storehouse 3): while the storehouse is full, what comes from caravans, loot and rewards is not thrown away; it goes into the Treasury and flows into the storehouse by itself as room appears. It cannot be looted and holds more at higher levels. **What a caravan brings home** (and payments from the player market) is never lost: the part the Treasury cannot take waits over the storehouse limit; production of that resource stops meanwhile and the extra can be raided. Loot and rewards, though, are lost without a Treasury or when it is full.',
         '**Population**: the Lodgings set the limit (120 at level 1, about 50,000 at level 30). Every unit uses some (mule 1, spearman 1, raider 3, ram 5, catapult 8, Caravan Master 40, Governor 100).',
         '**Goods** (salt, silk, spice, carpet, amber, glass, fur, oil) are only for trade: buy cheap in one city, sell dear in another.',
         '**Gems** speed up building and buy Premium. You can also trade them for resources at the **Money Changer** (Menu → Money Changer).'],
@@ -4734,13 +4736,13 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         '**Caravan ledger** (Menu → Caravan ledger): your last 40 trips: where they went, what they sold and bought, what came home, and whether they were attacked.',
         '**Calling back**: use **Call back** in the window of the **camel** button on the village picture to turn a caravan around where it is (tap twice to confirm). The goods come home unsold. Attacks sent before it turned cannot find it.',
         '**Reputation**: trading with the same city raises your standing (Stranger → Known → Friend → Respected → Honoured). Each level gives +3% selling, −3% buying, +10% on orders.',
-        'Every unit you sell lowers the price in that city a little (it comes back within half an hour). Selling more still **always brings more gold**, but a huge load dumped on one city at once brings at most 4,000 times that good\'s current price. So it pays to **split a big load between cities** or to space the sales out. Do not sell a good **in the city that makes it**: it is cheapest there. A mule carries 50, a camel 150.',
+        'A caravan sells and buys **at the price in the table when you send it**: every unit at the same price, however big the load, and that price holds even if the table changes while it travels (a dangerous road\'s bonus and your reputation come on top). After a sale that good\'s price drops in that city, after a purchase it rises (it comes back within half an hour). So rather than dumping load after load on the same city, it pays to **split between cities** or to space the trips out. Do not sell a good **in the city that makes it**: it is cheapest there. A mule carries 50, a camel 150.',
         'Caravans can also buy **provisions and materials**: materials are cheap in the northern woods, provisions on the steppe and the spice coast.',
         'You can run as many caravans at once as your **Market level**.',
         'Caravans travel 40% faster than the base pace. You can cancel within 2 minutes from the window of the camel button on the village picture.'],
       '## Road danger',
       'Every road to a city has a danger level, shown on the trade screen and the city screen. More danger pays more, but your caravan is easier to rob. There are no bandits; the danger comes from rival players.',
-      ['**Safe road**: sales −10%. Each spy with the caravan counts as 3, each enemy spy as half.',
+      ['**Safe road**: normal sale (the price in the table). Each spy with the caravan counts as 3, each enemy spy as half.',
         '**Low risk**: normal sales. Each spy with the caravan counts as 2, each enemy spy as 0.75.',
         '**Dangerous**: sales +25%. Spies are equal; whoever has more wins, a tie goes to the caravan.',
         '**Very dangerous**: sales +60%. The caravan is open to everyone on the map: cargo, guards and destination show without spying, and rivals can attack it directly.',
@@ -4961,7 +4963,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     { ic: 'store', c: 'infra', t: 'Ambar\'ı ve Ana Han\'ı büyüt', q: ['store3', 'main3'], b: [
       '**Ambar** ne kadar kaynak saklayacağını belirler; dolunca üretim durur. **Ana Han** her seviyede bütün inşaatları %4 hızlandırır.',
       ['**Yap:** **Ambar**\'a dokun ve 3. seviyeye çıkar.',
-        '**Ana Han**\'a dokun, açılan genel bakışın en üstündeki düğmeyle onu da 3. seviyeye çıkar.',
+        '**Ana Han**\'ı da köy ekranının altındaki **Binalar** listesinden, satırındaki ↑ düğmesiyle 3. seviyeye çıkar.',
         'İpucu: uzun inşaatları yatmadan önce başlat, sen yokken biter.']],
       go: { act: 'b', k: 'store', l: 'Ambar\'a git' } },
     { ic: 'mule', c: 'trade', t: 'Ahır kur, katır eğit', q: ['stable1', 'mule10'], b: [
@@ -5023,7 +5025,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     { ic: 'store', c: 'infra', t: 'Grow the Storehouse and the Main Hall', q: ['store3', 'main3'], b: [
       'The **Storehouse** sets how much you can keep; when it is full, production stops. Every level of the **Main Hall** speeds up all construction by 4%.',
       ['**Do:** tap the **Storehouse** and bring it to level 3.',
-        'Tap the **Main Hall** and, with the button at the top of the overview that opens, bring it to level 3 too.',
+        'Bring the **Main Hall** to level 3 too, with the ↑ button on its row in the **Buildings** list below your village.',
         'Tip: start long constructions before you sleep; they finish while you are away.']],
       go: { act: 'b', k: 'store', l: 'Go to the Storehouse' } },
     { ic: 'mule', c: 'trade', t: 'Build a Stable, train mules', q: ['stable1', 'mule10'], b: [
@@ -9594,6 +9596,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   }
   // the menu fits the screen between the header and the tab bar: it never moves up or down, pages swipe sideways
   // clan chat: the message list fills the space down to the bottom bar, so the newest messages and the box show without scrolling the page
+  // Android phones draw much slower than iPhones: there the purely decorative endless animations are left out
+  if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add('lite');
   // ---------- Başlangıç rehberi: separate from the guidebook; step by step it tells a new player what to do next and takes them there
   const SG = () => ((window.KBOOK && window.KBOOK.start && (window.KBOOK.start[ui.lang] || window.KBOOK.start.tr)) || []).filter(x => x.chk !== 'clan' || SRVMODE);
   const sgKey = () => 'kv_sg_' + ((K && K.uid) || 'x');
@@ -10038,9 +10042,13 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     for (let tier = 0; tier < 6; tier++) for (const ai of [0, 1]) for (const v of [0, 1]) if (need.has(`${tier}_${ai}_${v}`) !== !!rest) jobs.push(() => window.KVIL.get(tier, !!ai, v));
     return jobs;
   }
-  function warmStep() {
+  // heavy painting runs only in the page's idle moments, so the frames never wait for it (Android phones are slow at it)
+  const idle = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 400 }) : f => setTimeout(() => f({ timeRemaining: () => 8 }), 0);
+  const mapMoving = () => { const c = $('#mapcanvas'); return !!(c && c.classList.contains('mov')); };
+  function warmStep(dl) {
     if (WARM.done) { WARM.run = false; return; }
-    const onMap = ui.view === 'map', budget = onMap ? 60 : 16, t0 = performance.now();
+    if (mapMoving()) { setTimeout(warmStep, 150); return; }
+    const onMap = ui.view === 'map', budget = Math.max(4, Math.min(onMap ? 24 : 12, dl && dl.timeRemaining ? dl.timeRemaining() : 12)), t0 = performance.now();
     try {
       if (!WARM.arts) WARM.arts = warmArts(false);
       if (WARM.arts.length) {
@@ -10060,9 +10068,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         if (!WARM.rest.length) { WARM.done = true; WARM.run = false; artStore(); return; }
       }
     } catch (e) { console.error(e); WARM.done = true; WARM.run = false; return; }
-    setTimeout(warmStep, onMap ? 0 : 16);
+    idle(warmStep);
   }
-  function warmKick() { if (WARM.run || WARM.done) return; WARM.run = true; setTimeout(warmStep, 0); }
+  function warmKick() { if (WARM.run || WARM.done) return; WARM.run = true; idle(warmStep); }
   async function warmStart() { await warmLoad(); warmKick(); }
   // close-up terrain: the visible part is painted again in tiles at the screen's own resolution
   const HT = 12, HI = { tiles: new Map(), queue: [], busy: false, t: 0, S: 0 }; window.KHI = HI;
@@ -10075,10 +10083,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   function hiNeed() {
     if (!window.KMAP || !window.KMAP.M || !TERR) return;
     const el = hiLayer(); if (!el) return;
-    const z = ui.mz, dpr = Math.min(3, window.devicePixelRatio || 1), need = K0 * z.s * dpr;
+    const z = ui.mz, dpr = Math.min(1.5, window.devicePixelRatio || 1), need = K0 * z.s * dpr;
     if (need <= 18) { el.style.display = 'none'; HI.queue = []; return; }
     el.style.display = '';
-    const S = need <= 26 ? 24 : need <= 38 ? 36 : need <= 50 ? 48 : need <= 62 ? 60 : 72; HI.S = S;
+    const S = need <= 26 ? 24 : need <= 38 ? 36 : 48; HI.S = S;
     const [vw, vh] = viewSize(), u = K0 * z.s, fx0 = -z.tx / u, fy0 = -z.ty / u, fx1 = fx0 + vw / u, fy1 = fy0 + vh / u;
     const tx0 = Math.max(0, Math.floor(fx0 / HT)), tx1 = Math.min(Math.ceil(D.W / HT) - 1, Math.floor(fx1 / HT)), ty0 = Math.max(0, Math.floor(fy0 / HT)), ty1 = Math.min(Math.ceil(D.H / HT) - 1, Math.floor(fy1 / HT));
     if ((tx1 - tx0 + 1) * (ty1 - ty0 + 1) > 36) { el.style.display = 'none'; HI.queue = []; return; }
@@ -10095,20 +10103,21 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     const [tx, ty, S] = it, x0 = tx * HT, y0 = ty * HT, fw = Math.min(HT, D.W - x0), fh = Math.min(HT, D.H - y0);
     let gen = null; try { gen = window.KMAP.tileGen(x0, y0, fw, fh, S); } catch (e) { console.error(e); }
     if (!gen) { HI.busy = false; return; }
-    const slice = () => {
+    const slice = dl => {
       if (S !== HI.S || $('#mapcanvas') == null) return hiStep(); // no longer wanted
-      const t0 = performance.now(); let r;
-      try { do { r = gen.next(); } while (!r.done && performance.now() - t0 < 9); } catch (e) { console.error(e); return hiStep(); }
-      if (!r.done) return void setTimeout(slice, 0);
+      if (mapMoving()) return void setTimeout(slice, 150);        // the finger is moving the map: wait till it stops
+      const t0 = performance.now(), bud = Math.max(3, Math.min(10, dl && dl.timeRemaining ? dl.timeRemaining() : 8)); let r;
+      try { do { r = gen.next(); } while (!r.done && performance.now() - t0 < bud); } catch (e) { console.error(e); return hiStep(); }
+      if (!r.done) return void idle(slice);
       const c = r.value, el = hiLayer();
       if (c && el) {
         c.className = 'ht'; c.style.left = (x0 * K0) + 'px'; c.style.top = (y0 * K0) + 'px'; c.style.width = (fw * K0) + 'px'; c.style.height = (fh * K0) + 'px';
         const k = tx + ',' + ty, old = HI.tiles.get(k); el.appendChild(c); if (old) old.c.remove();
         HI.tiles.set(k, { c, S, tx, ty });
       }
-      setTimeout(hiStep, 0);
+      idle(hiStep);
     };
-    setTimeout(slice, 0);
+    idle(slice);
   }
   function mapStatic() {
     const svg = $('#map'); if (!svg) return;
@@ -10118,10 +10127,15 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     h += `<g id="places"></g><g id="mv"></g><g id="dyn"></g>`;
     svg.innerHTML = h;
     ensureTerrain();
-    placesLayer(); updDyn(); applyZ();
+    placesLayer(true); updDyn(); applyZ();
   }
-  function placesLayer() {
+  // the villages layer is costly to build (hundreds of drawings): it is built again only when something on it changed
+  let placesSig = '';
+  function placesLayer(force) {
     const g = document.getElementById('places'); if (!g) return;
+    const Tn = now(), sig = [ui.lang, S.cur, (S.prot || 0) > Tn, S.bases.length].concat(S.bases.map(b => mapHidden(b) ? '' : b.id + ',' + relOf(b) + ',' + ptsOf(b) + ',' + (b.pname || '') + ',' + (b.uid ? tagTxt(b.uid) : '') + ',' + JSON.stringify(markOf(b) || 0) + ',' + (b.owner !== 'me' && b.uid && !b.bd && K && K.prot(b.uid) > 0 ? 1 : 0) + ',' + (b.name || '') + ',' + (b.lvl || 0) + ',' + b.xy)).join('|');
+    if (!force && sig === placesSig && g.childElementCount) return;
+    placesSig = sig;
     const FL = { me: '#f2c200', clan: '#2f7be0', al: '#17b6c9', nap: '#9a5ad6', en: '#d4145a', pl: '#c8402f', ai: '#3a3a3a' };
     const items = D.CORDER.map(c => ({ y: G.CXY[c][1], h: (() => { const C = D.CITIES[c], p = G.CXY[c], A = window.KVIL.city(D.REGIONS[C.r].c); return `<g class="city" data-act="city" data-id="${c}" transform="translate(${p[0]},${p[1]})"><circle r="${(A.r * 0.9).toFixed(2)}" cy="-.4" class="hit"/>${artImg(A)}${mbanner(A.flag[0], A.flag[1], A.flag[2], A.flag[3], D.REGIONS[C.r].c)}</g>`; })() }));
     for (const b of S.bases) {
@@ -10316,14 +10330,15 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     for (const k of marks) {
       seen.add(k.k);
       let el = L.querySelector(`[data-k="${k.k}"]`);
-      if (!el) { el = document.createElement('button'); el.type = 'button'; el.dataset.k = k.k; el.dataset.act = k.act; if (k.id != null) el.dataset.id = String(k.id); el.innerHTML = CV_SVG; L.appendChild(el); }
+      if (!el) { el = document.createElement('button'); el.type = 'button'; el.dataset.k = k.k; el.dataset.act = k.act; if (k.id != null) el.dataset.id = String(k.id); el.innerHTML = '<span class="cvb">' + CV_SVG + '</span>'; L.appendChild(el); }
+      // only what changed is written: touching a caravan's class or style every second made the phone restyle all of them
       const dx = k.q[0] - k.p[0], lf = Math.abs(dx) > 1e-4 ? dx < 0 : el.classList.contains('lf');
-      el.className = `cvk ${k.cls}${k.slow ? ' slow' : ''}${lf ? ' lf' : ''}`;
-      el.setAttribute('aria-label', k.n);
+      const cn2 = `cvk ${k.cls}${k.slow ? ' slow' : ''}${lf ? ' lf' : ''}`; if (el.className !== cn2) el.className = cn2;
+      if (el.getAttribute('aria-label') !== k.n) el.setAttribute('aria-label', k.n);
       const x = z.tx + k.p[0] * K0 * z.s, y = z.ty + k.p[1] * K0 * z.s, vis = x > -50 && x < vw + 50 && y > -50 && y < vh + 50;
-      el.style.display = vis ? '' : 'none';
+      const dsp = vis ? '' : 'none'; if (el.style.display !== dsp) el.style.display = dsp;
       if (!vis) continue;
-      el.style.transition = moving && el.dataset.on ? 'transform 1s linear' : 'none';
+      const tr = moving && el.dataset.on ? 'transform 1s linear' : 'none'; if (el.style.transition !== tr) el.style.transition = tr;
       el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${sc.toFixed(2)})`;
       el.dataset.on = '1';
     }
@@ -10710,7 +10725,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   }
   function guideSteps(k) {
     const b = cur(), sh = ui.sheet ? ui.sheet.type : null, f = ui.form;
-    const bld = x => (b.bq.some(q => q.k === x) ? { v: 'home', wait: true, s: ['#qcard .qi'] } : { v: 'home', s: [`#sheetBody [data-act=up][data-k=${x}]`, `#vview .bld[data-k=${x}]`] });
+    // the Ana Han in the village picture opens the overview, not its upgrade: for it the finger goes to the ↑ button of its row in the
+    // Binalar list (or, with the overview open, to its Ana Han line)
+    const bld = x => (b.bq.some(q => q.k === x) ? { v: 'home', wait: true, s: ['#qcard .qi'] } : { v: 'home', s: x === 'main' ? ['#sheetBody [data-act=up][data-k=main]', '#sheetBody .ovmain', '#view .br [data-act=up][data-k=main]'] : [`#sheetBody [data-act=up][data-k=${x}]`, `#vview .bld[data-k=${x}]`] });
     const train = u => {
       const U = D.U[u], k = U.bld, inSheet = sh === 'b' && ui.sheet.k === k;
       if ((b.rq[k] || []).some(it => it.u === u)) return { v: 'home', wait: true, s: [] };
@@ -10874,6 +10891,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // update notes: every new version shows its notes once; Settings keeps the last 5
   // srv: true = only shown once the game runs on its own server (that note gets the next free id and its date on release day)
   const CHANGELOG_ALL = [
+    { id: 83, d: '2026-12-28', tr: ['Ticaret düzeldi: kervan artık gönderdiğin anda tabloda yazan fiyattan satıyor ve alıyor. Yük ne kadar büyük olursa olsun birim fiyat aynı; kervan yoldayken fiyat değişse de o fiyat geçerli. Güvenli yoldaki %10 satış kesintisi kalktı; tehlikeli yolun primi ve itibar indirimi aynen geçerli.', 'Kervanın eve getirdiği altın ve mallar artık kaybolmuyor: ambara ve Hazine\'ye sığmayan kısım ambar sınırının üstünde bekliyor (o kaynakta üretim duruyor, fazlası yağmalanabilir). Oyuncu pazarından gelen ödemeler de aynı şekilde.', 'Ana Han görevinde rehber parmağı artık Binalar listesindeki Ana Han\'ın yükseltme düğmesini gösteriyor.', 'Android telefonlarda harita çok daha akıcı: köyler yalnızca değişince yeniden çiziliyor, yakın arazi dokusu telefonun boş anlarında hazırlanıyor ve harita kaydırılırken duruyor; kervanların ve kalkan kubbesinin animasyonları hafifledi.'],
+      en: ['Trade fixed: a caravan now sells and buys at the price in the table when you send it. Every unit at the same price however big the load, and that price holds even if the table changes while it travels. The 10% cut on safe roads is gone; a dangerous road\'s bonus and the reputation discount stay.', 'What a caravan brings home is no longer lost: the part the storehouse and the Treasury cannot take waits over the limit (production of that resource stops, the extra can be raided). Payments from the player market work the same way.', 'In the Main Hall quest the guide\'s finger now points at the Main Hall\'s upgrade button in the Buildings list.', 'The map runs much more smoothly on Android phones: villages are drawn again only when something changes, the close-up terrain is prepared in the phone\'s idle moments and pauses while you move the map, and the caravan and shield animations are lighter.'] },
     { id: 82, d: '2026-12-27', tr: ['Yeni: Başlangıç rehberi. Oyunu bilmeyenlere sırayla ne yapacaklarını söyler: kaynak binaları, ilk görev ödülü, Ambar ve Ana Han, Ahır ve katırlar, ilk kervan, Kışla ve savunma, ilk yağma ve klan. Her adımdaki düğme doğru ekrana götürür, yapılan adımlara ✓ gelir. Yeni oyunculara kendiliğinden açılır; Görevler sekmesinin üstündeki karttan, Hesap sekmesinden ya da Danışman\'a "nasıl başlarım" yazarak da açılır.'],
       en: ['New: the Beginner guide. It tells players who do not know the game what to do, one step at a time: resource buildings, the first quest reward, Storehouse and Main Hall, Stable and mules, the first caravan, Barracks and defence, the first raid and a clan. Each step\'s button takes you to the right screen and finished steps get a ✓. It opens by itself for new players; you can also open it from the card at the top of the Quests tab, from the Account tab, or by asking the Advisor "how do I start".'] },
     { id: 81, d: '2026-12-27', tr: ['Birim güçleri dengelendi: baltacının saldırı gücü yeniden 40 oldu, akıncının saldırısı 120\'den 130\'a, atlı okçunun saldırısı 110\'dan 120\'ye çıktı. Diğer birimlerin saldırı ve savunma değerleri aynı.', 'Savunma birimlerinin maliyeti değişti: mızraklı 50/30/10, kılıçlı 30/30/70, okçu 100/30/60 (erzak/malzeme/altın).'],

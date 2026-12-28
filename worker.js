@@ -1,5 +1,5 @@
-// Kervan Savaşları game server, built 20261227-204936 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
-globalThis.KV_BUILD = "20261227-204936";
+// Kervan Savaşları game server, built 20261228-174319 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
+globalThis.KV_BUILD = "20261228-174319";
 /* Kervan Savaşları — translations. Add fr, de, es, ru, nl, pt as new objects with the same keys and set on:true in LANGS. */
 (function (root) {
   const LANGS = [
@@ -725,7 +725,7 @@ globalThis.KV_BUILD = "20261227-204936";
   //   def = power of each spy riding with the caravan, att = power of each enemy spy, sell = sale price factor
   //   open = the caravan is visible to everyone (cargo, guards, destination) without spying
   G.DNG = [
-    { def: 3, att: 0.5, sell: 0.9 },
+    { def: 3, att: 0.5, sell: 1 },          // safe roads sell at the price in the table (they used to sell 10% under it)
     { def: 2, att: 0.75, sell: 1 },
     { def: 1, att: 1, sell: 1.25 },
     { def: 1, att: 1, sell: 1.6, open: true }
@@ -951,7 +951,10 @@ globalThis.KV_BUILD = "20261227-204936";
       if (q > 0 && base.owner === 'me') { const d = depot(base); d[i] = Math.min(dc, d[i] + q); }
     }
   }
-  const addResFree = addRes;
+  // what a caravan or a player's payment brings home is never lost: it all goes in, even over the limit; the Treasury
+  // takes the part over the limit as far as it has room (kept safe), the rest stays over the limit (production of it
+  // stops, and raids can take it) until it is spent
+  function addResFree(base, arr) { for (let i = 0; i < 3; i++) base.res[i] += Math.max(0, arr[i] || 0); flowDepot(base); }
   function addGoods(base, goods) {
     let room = Math.max(0, G.cap(base) - G.goodsTotal(base)), droom = Math.max(0, G.depCap(base) - G.depotGoods(base));
     for (const g of D.GORDER) {
@@ -960,15 +963,18 @@ globalThis.KV_BUILD = "20261227-204936";
       if (q > 0 && base.owner === 'me' && droom > 0) { const k = Math.min(droom, q), dg = dgoods(base); dg[g] = (dg[g] || 0) + k; droom -= k; }
     }
   }
-  const addGoodsFree = addGoods;
+  function addGoodsFree(base, goods) {
+    for (const g of D.GORDER) { const q = Math.floor((goods || {})[g] || 0); if (q > 0) base.goods[g] = (base.goods[g] || 0) + q; }
+    flowDepot(base);
+  }
   function flowDepot(b) {
     const cap = G.cap(b);
     for (let i = 0; i < 3; i++) {
-      if (b.res[i] > cap + 0.5) { const d = depot(b); d[i] += b.res[i] - cap; b.res[i] = cap; } // older saves kept trade income above the limit
+      if (b.res[i] > cap + 0.5) { const d = depot(b), mv = Math.min(b.res[i] - cap, Math.max(0, G.depCap(b) - d[i])); if (mv > 0) { d[i] += mv; b.res[i] -= mv; } }   // over the limit: into the Treasury as far as it has room
       else if (b.depot && b.depot[i] > 0 && b.res[i] < cap) { const mv = Math.min(b.depot[i], cap - b.res[i]); b.res[i] += mv; b.depot[i] -= mv; if (b.depot[i] < 1e-6) b.depot[i] = 0; }
     }
     let tot = G.goodsTotal(b);
-    if (tot > cap) { const dg = dgoods(b); for (const g of D.GORDER.slice().reverse()) { if (tot <= cap) break; const n = Math.min(b.goods[g] || 0, Math.ceil(tot - cap)); if (n > 0) { b.goods[g] -= n; if (b.goods[g] <= 0) delete b.goods[g]; dg[g] = (dg[g] || 0) + n; tot -= n; } } }
+    if (tot > cap) { const dg = dgoods(b); let droom = Math.max(0, G.depCap(b) - G.depotGoods(b)); for (const g of D.GORDER.slice().reverse()) { if (tot <= cap || droom <= 0) break; const n = Math.min(b.goods[g] || 0, Math.ceil(tot - cap), droom); if (n > 0) { droom -= n; b.goods[g] -= n; if (b.goods[g] <= 0) delete b.goods[g]; dg[g] = (dg[g] || 0) + n; tot -= n; } } }
     else if (b.dgoods) for (const g of D.GORDER) { const n = Math.min(b.dgoods[g] || 0, Math.floor(cap - tot)); if (n > 0) { b.goods[g] = (b.goods[g] || 0) + n; b.dgoods[g] -= n; tot += n; if (b.dgoods[g] <= 0) delete b.dgoods[g]; } }
   }
   const clean = units => { for (const u in units) if (!(units[u] > 0)) delete units[u]; return units; };
@@ -980,11 +986,10 @@ globalThis.KV_BUILD = "20261227-204936";
   const drift = (c, g, t) => 1 + 0.12 * Math.sin(t / 21600 * 2 * Math.PI + (hash(c + g) % 1000) / 1000 * 2 * Math.PI);
   const priceAt = (s, c, g, p) => D.GOODS[g] * mult(c, g) * drift(c, g, s.t) * Math.exp(-p / 4000);
   G.price = (s, c, g) => priceAt(s, c, g, s.press[c][g]);
-  // what a whole load sells for / costs: every unit moves the price a little (the exact sum, so selling more never brings less
-  // gold: a huge load brings at most 4,000 × today's price, and buying a huge load costs more and more)
-  const sumDown = q => 4000 * (1 - Math.exp(-q / 4000)), sumUp = q => 4000 * (Math.exp(Math.min(q, 200000) / 4000) - 1);
-  G.sellValue = (s, c, g, q) => (q > 0 ? priceAt(s, c, g, s.press[c][g]) * sumDown(q) : 0);
-  const buyCost = (s, c, g, q) => (q > 0 ? priceAt(s, c, g, s.press[c][g]) * sumUp(q) : 0);
+  // a load sells and buys at the price in the table for every unit, whatever its size (a caravan keeps the prices shown when
+  // it left); afterwards the city's price moves (s.press: down after a sale, up after a purchase) and comes back within about
+  // half an hour
+  G.sellValue = (s, c, g, q) => (q > 0 ? priceAt(s, c, g, s.press[c][g]) * q : 0);
   G.trend = (c, g) => mult(c, g);
 
   // ---------- city reputation: trading with a city earns standing, standing gives better prices
@@ -999,7 +1004,6 @@ globalThis.KV_BUILD = "20261227-204936";
   const rpressOf = (s, c) => { s.rpress = s.rpress || {}; return (s.rpress[c] = s.rpress[c] || [0, 0]); };
   const rprAt = (s, c, i, p) => (RMULT[D.CITIES[c].r] || [1, 1])[i] * drift(c, 'res' + i, s.t) * Math.exp(-p / 4000);
   G.rprice = (s, c, i) => rprAt(s, c, i, rpressOf(s, c)[i]) * G.repBuy(s, c);
-  const rbuyCost = (s, c, i, q) => (q > 0 ? rprAt(s, c, i, rpressOf(s, c)[i]) * sumUp(q) * G.repBuy(s, c) : 0);
   G.isRes = k => k === 'r0' || k === 'r1';
   G.buyPrice = (s, c, k) => (G.isRes(k) ? G.rprice(s, c, +k[1]) : G.price(s, c, k) * G.repBuy(s, c));
 
@@ -1529,7 +1533,9 @@ globalThis.KV_BUILD = "20261227-204936";
     for (const g in p.cargo) { base.goods[g] -= p.cargo[g]; if (base.goods[g] <= 0) delete base.goods[g]; }
     base.res[2] -= p.gold;
     s.moves.push({ id: s.nid++, kind: 'trade', home: baseId, tgt: { t: 'city', id: c }, units: p.units, cargo: p.cargo, gold: p.gold, buy: typeof buy === 'string' ? buy : (G.buyList(buy).length ? Object.fromEntries(G.buyList(buy)) : null),
-      path: p.path.pts, segs: p.path.segs, L: p.path.L, pts: p.path.pts, spd: p.spd, legT0: now, t0: now, t1: now + p.oneWay, t2: null, phase: 'out', amb: rollAmbush(s, p.path.segs, p.spd, now), dng: p.danger });
+      path: p.path.pts, segs: p.path.segs, L: p.path.L, pts: p.path.pts, spd: p.spd, legT0: now, t0: now, t1: now + p.oneWay, t2: null, phase: 'out', amb: rollAmbush(s, p.path.segs, p.spd, now), dng: p.danger,
+      sp: Object.fromEntries(Object.keys(p.cargo).map(g => [g, G.price(s, c, g)])),   // the load sells at the prices shown when it left
+      bp: Object.fromEntries(G.buyList(buy).map(([k]) => [k, G.buyPrice(s, c, k)])) });   // and buys at them
     s.stats.trades++;
     const mv = s.moves[s.moves.length - 1];
     led(s, mv, { t0: now, home: baseId, city: c, dng: mvDng(mv), out: Object.assign({}, p.cargo), gold0: p.gold, units: snap(p.units), st: 'road' });
@@ -1905,7 +1911,7 @@ globalThis.KV_BUILD = "20261227-204936";
     const dk = G.dng(mvDng(m)).sell, sb = G.repSell(s, c) * dk;
     for (const g in m.cargo) {
       const q = Math.floor(m.cargo[g]);
-      if (q > 0) { const v = G.sellValue(s, c, g, q) * sb; s.press[c][g] += q; rev += v; sold[g] = { q, v: Math.round(v) }; }
+      if (q > 0) { const v = (m.sp && m.sp[g] > 0 ? m.sp[g] * q : G.sellValue(s, c, g, q)) * sb; s.press[c][g] += q; rev += v; sold[g] = { q, v: Math.round(v) }; }
     }
     m.cargo = {};
     let gold = (m.gold || 0) + rev + (order ? order.gold : 0) + (big ? big.pay + (big.gold || 0) : 0), bought = null, spent = 0;
@@ -1915,17 +1921,13 @@ globalThis.KV_BUILD = "20261227-204936";
     let room = cap;
     for (const [k, w] of want) {
       if (room <= 0 || gold <= 0) break;
-      if (G.isRes(k)) {
-        const i = +k[1], pr = G.rprice(s, c, i);
-        let q = Math.min(room, w, Math.floor(gold / pr));
-        while (q > 0 && rbuyCost(s, c, i, q) > gold) q = Math.floor(q * 0.97);
-        if (q > 0) { const cost = rbuyCost(s, c, i, q); rpressOf(s, c)[i] -= q; gold -= cost; spent += cost; room -= q; m.rcargo = m.rcargo || [0, 0, 0]; m.rcargo[i] += q; got.push({ r: i, q, cost: Math.round(cost) }); }
-      } else if (D.GOODS[k]) {
-        const bk = G.repBuy(s, c);
-        let q = Math.min(room, w, Math.floor(gold / (G.price(s, c, k) * bk)));
-        while (q > 0 && buyCost(s, c, k, q) * bk > gold) q = Math.floor(q * 0.97);
-        if (q > 0) { const cost = buyCost(s, c, k, q) * bk; s.press[c][k] -= q; gold -= cost; spent += cost; room -= q; m.cargo[k] = (m.cargo[k] || 0) + q; got.push({ g: k, q, cost: Math.round(cost) }); }
-      }
+      if (!G.isRes(k) && !D.GOODS[k]) continue;
+      const pr = m.bp && m.bp[k] > 0 ? m.bp[k] : G.buyPrice(s, c, k);   // the price shown when the caravan left, every unit alike
+      const q = Math.min(room, w, Math.floor(gold / pr)); if (q <= 0) continue;
+      const cost = pr * q;
+      if (G.isRes(k)) { const i = +k[1]; rpressOf(s, c)[i] -= q; m.rcargo = m.rcargo || [0, 0, 0]; m.rcargo[i] += q; got.push({ r: i, q, cost: Math.round(cost) }); }
+      else { s.press[c][k] -= q; m.cargo[k] = (m.cargo[k] || 0) + q; got.push({ g: k, q, cost: Math.round(cost) }); }
+      gold -= cost; spent += cost; room -= q;
     }
     if (got.length) bought = got;
     m.gold = Math.floor(gold);
