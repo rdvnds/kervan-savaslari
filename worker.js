@@ -1,5 +1,5 @@
-// Kervan Savaşları game server, built 20261228-174319 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
-globalThis.KV_BUILD = "20261228-174319";
+// Kervan Savaşları game server, built 20261228-225122 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
+globalThis.KV_BUILD = "20261228-225122";
 /* Kervan Savaşları — translations. Add fr, de, es, ru, nl, pt as new objects with the same keys and set on:true in LANGS. */
 (function (root) {
   const LANGS = [
@@ -148,7 +148,7 @@ globalThis.KV_BUILD = "20261228-174319";
     gemsWhere: 'Where do gems come from?', gemsEarn: 'You start with 150 gems. Once the game is in the app stores, gems can be bought.',
     gameName: 'Caravan Wars', mapLoading: 'Preparing the map…', sideQuests: 'Side quests', mainQuests: 'Main quests', vhint: 'Drag to move · pinch to zoom',
     'sq.builds': 'Complete {n} constructions', 'sq.trained': 'Train {n} units', 'sq.trades': 'Make {n} trade runs', 'sq.profit': 'Earn {n} gold from trade',
-    'sq.baseRaids': 'Plunder {n} bandit caravanserais', 'sq.spies': 'Send spies {n} times', 'sq.cvRaids': 'Attack {n} rival caravans', 'sq.looted': 'Loot {n} resources',
+    'sq.baseRaids': 'Plunder {n} merchant caravanserais', 'sq.spies': 'Send spies {n} times', 'sq.cvRaids': 'Attack {n} rival caravans', 'sq.looted': 'Loot {n} resources',
     names: 'Names', realHistory: 'In real history', 'lg.me': 'You', 'lg.ai': 'Bandits', 'lg.city': 'City', 'lg.cv': 'Caravan', 'lg.prot': 'Shielded',
     'sea.north': 'Northern Sea', 'sea.mid': 'Middle Sea', 'sea.south': 'Southern Sea',
     deals: 'Best deals', dealsHint: 'The most profitable buy-and-sell runs right now. Prices change over time.', buyAt: 'Buy', sellAt: 'Sell', perUnit: '/unit',
@@ -213,7 +213,7 @@ globalThis.KV_BUILD = "20261228-174319";
     h2t: 'Buy low, sell high', h2: 'Send caravans from Menu → Market. Each city sells some goods cheaply and pays well for others.',
     h3t: 'Guard your caravan', h3: 'Other players can spy on your caravan and raid it. Send guards along with your caravan.',
     h4t: 'Caravan hunting', h4: 'The walking camels on the map are rival caravans. Plunder them or hijack them with a Caravan Master; spy first to see the guards and slow the caravan down.',
-    h5t: 'Conquer', h5: 'Raise Governors in the Council Hall and take over bandit caravanserais. Keep walls and guards at home against raids.',
+    h5t: 'Conquer', h5: 'Raise Governors in the Council Hall and take over merchant caravanserais. Keep walls and guards at home against raids.',
     proto: 'This world is our own: the cities are invented, but each is inspired by a real place in history. Your friends and bandit strongholds share the map. Your progress is saved to your account.', start: 'Start',
     awayTitle: 'While you were away', awayFor: 'Your caravanserai kept working for {t}', awayFull: 'Your storehouse is full ({c}). Production stops when it is full; upgrade it or spend resources.', awayFullN: 'The storehouse is full in {n} of your villages. Production stops when it is full.', awayStoreUp: 'Upgrade storehouse', awayBuilt: 'Finished building', awayTrained: 'Trained', gained: 'Produced', newReports: 'New reports', continue: 'Continue',
     arrival: 'Arrival', spyOdds: 'Spies at the target raise the risk of being caught.', load: 'Load', estSale: 'Estimated sale', estBuy: 'Estimated purchase',
@@ -256,7 +256,7 @@ globalThis.KV_BUILD = "20261228-174319";
     'g.silk': 'Silk', 'g.spice': 'Spices', 'g.carpet': 'Carpets', 'g.oil': 'Olive oil', 'g.salt': 'Salt',
     'q.farm2': 'Upgrade the Provisions building to level 2', 'q.lumber2': 'Upgrade the Materials building to level 2', 'q.inn2': 'Upgrade the Gold building to level 2',
     'q.trade1': 'Send your first trade caravan (Menu → New caravan)', 'q.main3': 'Upgrade the Main Hall to level 3', 'q.dorm5': 'Upgrade the Lodgings to level 5', 'q.res5': 'Upgrade the Provisions, Materials and Gold buildings to level 5', 'q.wall3': 'Upgrade the Walls to level 3', 'q.axe30': 'Own 30 axemen', 'q.store10': 'Upgrade the Storehouse to level 10', 'q.res10': 'Upgrade the Provisions, Materials and Gold buildings to level 10', 'q.main10': 'Upgrade the Main Hall to level 10', 'q.dorm10': 'Upgrade the Lodgings to level 10', 'q.army100': 'Own 100 soldiers (spearmen, swordsmen, axemen, archers, raiders and horse archers)', 'q.market10': 'Upgrade the Market to level 10', 'q.res15': 'Upgrade the Provisions, Materials and Gold buildings to level 15', 'q.store20': 'Upgrade the Storehouse to level 20 (room for a Governor)', 'q.main20': 'Upgrade the Main Hall to level 20', 'q.lumber20': 'Upgrade the Materials building to level 20', 'q.gov1': 'Train a Governor', 'q.store3': 'Upgrade the Storehouse to level 3', 'q.trade2': 'Complete your first trade (your caravan reaches the city)', 'q.stable1': 'Build a Stable', 'q.mule10': 'Own 10 mules', 'q.barracks1': 'Build the Barracks',
-    'q.spear15': 'Own 15 spearmen', 'q.raid1': 'Plunder a bandit caravanserai', 'q.spies1': 'Build the Spy Guild', 'q.spy1': 'Send spies',
+    'q.spear15': 'Own 15 spearmen', 'q.raid1': 'Plunder a merchant caravanserai', 'q.spies1': 'Build the Spy Guild', 'q.spy1': 'Send spies',
     'q.cvraid1': 'Plunder a rival caravan', 'q.store6': 'Upgrade the Storehouse to level 6', 'q.leader1': 'Train a Caravan Master', 'q.hijack1': 'Hijack a caravan',
     'q.divan1': 'Build the Council Hall', 'q.conquer1': 'Conquer a caravanserai with a Governor'
   };
@@ -279,7 +279,7 @@ globalThis.KV_BUILD = "20261228-174319";
     incTitle: '{n} saldırı geliyor!', incTip: 'Kervansarayında asker tut, surunu yükselt ya da kaynaklarını harca ki yağmalanmasın.',
     pricesPick: 'Bir şehre dokununca varış yeri olur.', qDoneN: '{n} görev tamamlandı', qShow: 'Göster', qHide: 'Gizle',
     vmvCvT: 'Kervan hareketleri', vmvArT: 'Asker hareketleri', vmvGo: 'Gidenler', vmvBack: 'Dönenler', vmvInc: 'Köyüne gelen saldırılar', vmvIncC: 'Kervanlarına gelen saldırılar', vmvCvNone: 'Yolda kervanın yok.', vmvArNone: 'Yolda askerin yok.',
-    protTitle: 'Yeni oyuncu koruması', protShort: 'Korumadasın: bitene kadar sana saldırılamaz. Bir oyuncu köyüne saldırırsan biter.', protText: 'Koruma bitene kadar sana saldırılamaz. Bir oyuncu köyüne saldırırsan ya da casus gönderirsen koruman hemen biter; haydut köylerine ve kervanlara saldırmak korumanı bitirmez.', protAskT: 'Emin misin? Koruma kalkanın kalkacak.', protAskD: 'Bu bir oyuncu köyü. Saldırırsan yeni oyuncu koruman hemen biter (kalan süre: {t}) ve artık sana da saldırılabilir. Haydut köylerine ve kervanlara saldırmak korumanı bitirmez.', protYes: 'Evet, saldır', protNo: 'Hayır', protAskS: 'Bu bir oyuncu köyü. Casus gönderirsen yeni oyuncu koruman hemen biter (kalan süre: {t}) ve artık sana da saldırılabilir. Haydut köylerine ve kervanlara casus göndermek korumanı bitirmez.', protYesS: 'Evet, casus gönder',
+    protTitle: 'Yeni oyuncu koruması', protShort: 'Korumadasın: bitene kadar sana saldırılamaz. Bir oyuncu köyüne ya da kervanına saldırırsan biter.', protText: 'Koruma bitene kadar sana saldırılamaz. Bir oyuncu köyüne ya da oyuncu kervanına saldırırsan ya da bir oyuncu köyüne casus gönderirsen koruman hemen biter; haydut köylerine ve tüccar kervanlarına saldırmak korumanı bitirmez.', protAskT: 'Emin misin? Koruma kalkanın kalkacak.', protAskD: 'Bu bir oyuncu köyü. Saldırırsan yeni oyuncu koruman hemen biter (kalan süre: {t}) ve artık sana da saldırılabilir. Haydut köylerine ve tüccar kervanlarına saldırmak korumanı bitirmez.', protAskC: 'Bu bir oyuncu kervanı. Saldırırsan yeni oyuncu koruman hemen biter (kalan süre: {t}) ve artık sana da saldırılabilir. Haydut köylerine ve tüccar kervanlarına saldırmak korumanı bitirmez.', protYes: 'Evet, saldır', protNo: 'Hayır', protAskS: 'Bu bir oyuncu köyü. Casus gönderirsen yeni oyuncu koruman hemen biter (kalan süre: {t}) ve artık sana da saldırılabilir. Haydut köylerine ve kervanlara casus göndermek korumanı bitirmez.', protYesS: 'Evet, casus gönder',
     'lg.clan': 'Klan', 'lg.pl': 'Oyuncu',
     pMarket: 'Oyuncu pazarı', pMarketJoin: 'Diğer oyuncularla takas yapmak için dünyaya katıl.', pMarketHint: 'Teklifler diğer oyunculardan. Kabul edince mallar katırla yola çıkar; varış süresi uzaklığa bağlı.',
     yourOffer: 'Senin teklifin', acceptOffer: 'Kabul et', noOffers: 'Şu an teklif yok. İlk teklifi sen ver!', myOffers: 'Tekliflerim', deliveries: 'Yoldaki teslimatlar',
@@ -336,7 +336,7 @@ globalThis.KV_BUILD = "20261228-174319";
     incTitle: '{n} attack(s) incoming!', incTip: 'Keep soldiers at home, raise your wall or spend your resources so they cannot be plundered.',
     pricesPick: 'Tap a city to make it the destination.', qDoneN: '{n} quests done', qShow: 'Show', qHide: 'Hide',
     vmvCvT: 'Caravan movements', vmvArT: 'Troop movements', vmvGo: 'On the way', vmvBack: 'Returning', vmvInc: 'Attacks coming at your village', vmvIncC: 'Attacks coming at your caravans', vmvCvNone: 'No caravans on the road.', vmvArNone: 'No troops on the road.',
-    protTitle: 'New-player protection', protShort: 'You are shielded: nobody can attack you until it ends. Attacking a player\'s village ends it.', protText: 'Nobody can attack you until it ends. If you attack or spy on a player\'s village, it ends at once; attacking bandit villages and caravans does not end it.', protAskT: 'Are you sure? Your shield will drop.', protAskD: 'This is a player\'s village. If you attack, your new-player protection ends at once (time left: {t}) and others can attack you too. Attacking bandit villages and caravans does not end it.', protYes: 'Yes, attack', protNo: 'No', protAskS: 'This is a player\'s village. If you send spies, your new-player protection ends at once (time left: {t}) and others can attack you too. Spying on bandit villages and caravans does not end it.', protYesS: 'Yes, send spies',
+    protTitle: 'New-player protection', protShort: 'You are shielded: nobody can attack you until it ends. Attacking a player\'s village or caravan ends it.', protText: 'Nobody can attack you until it ends. If you attack a player\'s village or caravan, or spy on a player\'s village, it ends at once; attacking bandit villages and merchant caravans does not end it.', protAskT: 'Are you sure? Your shield will drop.', protAskD: 'This is a player\'s village. If you attack, your new-player protection ends at once (time left: {t}) and others can attack you too. Attacking bandit villages and merchant caravans does not end it.', protAskC: 'This is a player\'s caravan. If you attack, your new-player protection ends at once (time left: {t}) and others can attack you too. Attacking bandit villages and merchant caravans does not end it.', protYes: 'Yes, attack', protNo: 'No', protAskS: 'This is a player\'s village. If you send spies, your new-player protection ends at once (time left: {t}) and others can attack you too. Spying on bandit villages and caravans does not end it.', protYesS: 'Yes, send spies',
     'lg.clan': 'Clan', 'lg.pl': 'Player',
     pMarket: 'Player market', pMarketJoin: 'Join the world to trade with other players.', pMarketHint: 'Offers from other players. Once accepted, the goods travel by mule; the time depends on distance.',
     yourOffer: 'Your offer', acceptOffer: 'Accept', noOffers: 'No offers right now. Post the first one!', myOffers: 'My offers', deliveries: 'Deliveries on the road',
@@ -1553,6 +1553,9 @@ globalThis.KV_BUILD = "20261228-174319";
   G.ledger = s => s.ledger || [];
 
   const hitErr = o => (o && o.uid && G.hooks.canHit ? G.hooks.canHit(o.uid) : null);
+  // a caravan of another (real) player: attacking it ends the attacker's new-player shield (clan convoys and bandit caravans do not)
+  const plCv = cv => !!(cv && cv.remote && cv.uid && !cv.ccv);
+  G.plCv = plCv;
   function march(s, m, o) {
     if (!o || !o.uid) return;
     m.pvp = o.uid;
@@ -1628,8 +1631,9 @@ globalThis.KV_BUILD = "20261228-174319";
     if (tgt.t === 'cv') { const cv0 = G.cv(s, tgt.id); if (cv0 && cv0.remote) m.cvrc = cv0.rc || 0; }
     s.moves.push(m);
     march(s, m, tgt.t === 'cv' ? G.cv(s, tgt.id) : G.base(s, tgt.id));
-    // only an attack on another player's village ends the new-player shield; bandit villages and caravans do not
+    // an attack on another player's village or caravan ends the new-player shield; bandit villages and bandit caravans do not
     if (tgt.t === 'base') { const o = G.base(s, tgt.id); if (o && o.uid && !o.bd) { s.prot = 0; bump(s, 'pAtks', 1); } }
+    if (tgt.t === 'cv' && plCv(G.cv(s, tgt.id))) s.prot = 0;
     return { ok: true };
   };
 
@@ -1677,6 +1681,7 @@ globalThis.KV_BUILD = "20261228-174319";
       march(s, m, obj);
     });
     if (tgt.t === 'base' && obj && obj.uid && !obj.bd) { s.prot = 0; bump(s, 'pAtks', P.n); }
+    if (tgt.t === 'cv' && plCv(obj)) s.prot = 0;
     return { ok: true, n: P.n };
   };
 
