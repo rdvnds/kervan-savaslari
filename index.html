@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261229-221314">
+<meta name="kv-build" content="20261229-232218">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1544,8 +1544,9 @@ label.li.chk input{width:20px;height:20px;flex:none}
   #view[data-v=home]>.vfix{grid-column:1;grid-row:1/span 60;position:sticky;top:110px;margin:10px 0}
   /* other screens: cards side by side, a lone card uses the whole width */
   #view:not(.mapmode):not(.menumode):not([data-v=home]){display:flex;flex-wrap:wrap;column-gap:14px;align-items:flex-start;align-content:flex-start}
-  #view:not(.mapmode):not(.menumode):not([data-v=home])>*{flex:1 1 480px;min-width:0}
-  #view:not(.mapmode):not(.menumode):not([data-v=home])>.vback,#view:not(.mapmode):not(.menumode):not([data-v=home])>.quest{flex-basis:100%}
+  /* cards share a row; anything else (back bar, tab rows, quest strip, notes) takes a whole row */
+  #view:not(.mapmode):not(.menumode):not([data-v=home])>*{flex:1 1 100%;min-width:0}
+  #view:not(.mapmode):not(.menumode):not([data-v=home])>.card{flex:1 1 480px}
   /* the menu: 6 icons a row */
   #view.menumode .mpage{grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(2,1fr)}
   #view.menumode .menuv{max-width:1200px;margin:0 auto;width:100%}
@@ -1560,6 +1561,8 @@ label.li.chk input{width:20px;height:20px;flex:none}
 @media (min-width:1000px){
   .mdots button{width:12px;height:12px;cursor:pointer}
 }
+/* the ranking list is a column like every list (the small .rk resource chip shares the name) */
+.list.rk{display:flex}
 
 </style>
 </head>
@@ -4443,7 +4446,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     'dipWarn.a': 'Dikkat: bu oyuncunun klanı müttefikiniz.', 'dipWarn.n': 'Dikkat: bu oyuncunun klanıyla saldırmazlık anlaşmanız var.',
     'dipSet.a': '{n} müttefik olarak eklendi.', 'dipSet.n': '{n} ile saldırmazlık anlaşması eklendi.', 'dipSet.e': '{n} düşman ilan edildi.', dipRemoved: 'Kaldırıldı.', dipPick: 'Önce bir klan seç.', dipMax: 'En fazla 60 klan işaretleyebilirsin.',
     'lg.al': 'Müttefik', 'lg.nap': 'Saldırmazlık', 'lg.en': 'Düşman',
-    'rk.pts': 'Puan', 'rk.clan': 'Klanlar', 'rk.pr': 'Tüccar', 'rk.lo': 'Yağmacı', 'rk.cv': 'Kervan avcısı', 'rk.sp': 'Casus', 'rk.cq': 'Fatih',
+    'rk.pts': 'Puan', 'rk.clan': 'Klanlar', 'rk.dom': 'Dünya hakimiyeti', 'rk.pr': 'Tüccar', 'rk.lo': 'Yağmacı', 'rk.cv': 'Kervan avcısı', 'rk.sp': 'Casus', 'rk.cq': 'Fatih',
     'rk.od': 'Rakip yenme', 'od.o': 'Toplam', 'od.a': 'Saldırı', 'od.d': 'Savunma', 'od.s': 'Destek',
     'odT.o': 'En çok rakip yenenler', 'odT.a': 'Saldırıda en çok rakip yenenler', 'odT.d': 'Savunmada en çok rakip yenenler', 'odT.s': 'Destekte en çok rakip yenenler',
     'odh.o': 'Saldırı, savunma ve destekte yenilen düşman birliklerinin toplam puanı.', 'odh.a': 'Saldırdığın köylerde ve kervanlarda öldürdüğün savunma birlikleri. Mızraklı 4, kılıçlı 5, baltacı 1, okçu 5, akıncı 5, atlı okçu 6, koçbaşı 4, mancınık 12, casus 1, Kervanbaşı 40, Vali 200 puan.',
@@ -4646,7 +4649,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     'dipWarn.a': 'Careful: this player\'s clan is your ally.', 'dipWarn.n': 'Careful: you have a non-aggression pact with this player\'s clan.',
     'dipSet.a': '{n} added as ally.', 'dipSet.n': 'Pact with {n} added.', 'dipSet.e': '{n} declared an enemy.', dipRemoved: 'Removed.', dipPick: 'Pick a clan first.', dipMax: 'You can mark at most 60 clans.',
     'lg.al': 'Ally', 'lg.nap': 'Pact', 'lg.en': 'Enemy',
-    'rk.pts': 'Points', 'rk.clan': 'Clans', 'rk.pr': 'Trader', 'rk.lo': 'Plunderer', 'rk.cv': 'Caravan hunter', 'rk.sp': 'Spy', 'rk.cq': 'Conqueror',
+    'rk.pts': 'Points', 'rk.clan': 'Clans', 'rk.dom': 'World domination', 'rk.pr': 'Trader', 'rk.lo': 'Plunderer', 'rk.cv': 'Caravan hunter', 'rk.sp': 'Spy', 'rk.cq': 'Conqueror',
     'rk.od': 'Opponents defeated', 'od.o': 'Total', 'od.a': 'Attacking', 'od.d': 'Defending', 'od.s': 'Supporting',
     'odT.o': 'Most opponents defeated', 'odT.a': 'Most opponents defeated attacking', 'odT.d': 'Most opponents defeated defending', 'odT.s': 'Most opponents defeated supporting',
     'odh.o': 'Total points for enemy units defeated in attack, defence and support.', 'odh.a': 'Defending units you killed in villages and caravans you attacked. Spearman 4, swordsman 5, axeman 1, archer 5, raider 5, horse archer 6, ram 4, catapult 12, spy 1, Caravan Master 40, Governor 200 points.',
@@ -4892,7 +4895,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         '**Destek askeri**: klan arkadaşının köyüne dokunup **Destek gönder** dersen askerlerin orada durur ve saldırı gelirse savunur. Oradan saldıramazlar. İçtima meydanından geri çağırırsın; köy sahibi de geri gönderebilir. Başka oyunculardan yalnızca klan arkadaşlarına destek gider. **Kendi köylerin arasında** da destek gönderebilirsin: Menü → **İçtima meydanı** → **Köylerime destek gönder**; askerin hangi köyden gideceğini pencerenin üstünden seçersin.',
         '**Sıralamalar** Menü → Sıralama\'da: puan, **rakip yenme**, klanlar, tüccar, yağmacı, kervan avcısı, casus ve fatih. Klanlar puana ya da rakip yenmeye göre sıralanır.',
         '**Klan konvoyu** (Menü → Pazar): klandan biri bir şehre konvoy açar, toplanma süresinde herkes katır, deve, muhafız ve mal ekler. Konvoy tek büyük kervan olarak gider, muhafızlar birlikte savunur. Şehirde herkes kendi malını kendi fiyatıyla satar; altın ve sağ kalan hayvanlar sahiplerine döner. Başka bir klan konvoyu soyarsa ganimet o klanın saldıranları arasında eşit bölünür.',
-        '**Dünya hakimiyeti**: bir klan bütün oyuncu köylerinin **%70**\'ini **14 gün** elinde tutarsa dünyayı kazanır. Durum Menü → Sıralama\'nın üstünde yazar. Yarış dünyada 20 oyuncu köyü olunca başlar.',
+        '**Dünya hakimiyeti**: bir klan bütün oyuncu köylerinin **%70**\'ini **14 gün** elinde tutarsa dünyayı kazanır. Durum Menü → Sıralama\'daki **Dünya hakimiyeti** sekmesinde yazar (bir klan kazanınca bütün sıralama sekmelerinin üstünde de görünür). Yarış dünyada 20 oyuncu köyü olunca başlar.',
         '**Klan kalesi** (Menü → Klan → Kale sekmesi): lider kaleyi kurar. Kale 20 seviyedir ve 6 geliştirmesi vardır: üretim, inşaat hızı, eğitim hızı, kervan hızı, yağma ve fetih. Her geliştirme seviyesi bütün üyelere +%1 verir, kalenin seviyesini geçemez. Kale ve geliştirmeler kale ambarındaki mallarla ödenir; maliyetteki bir malın simgesine dokununca adı yazar.',
         '**Kale kervanı**: lider açar, toplanma süresinde üyeler katır, deve, muhafız ve mal ekler. Vardığında mallar kale ambarına girer, hayvanlar ve askerler sahiplerine döner. Yolda soyulabilir; soyan klanın ganimeti üyeleri arasında bölünür. Aynı anda klanın tek kervanı (konvoy ya da kale kervanı) olabilir.',
         'Klan kervanları (konvoy ve kale kervanı) ağır yürür: bir kareyi en az **48 saniyede** geçer. Kalenin kervan hızı bonusu bunu en fazla **43 saniyeye** indirir. En hızlı atlılar bir kareyi 40 saniyede geçtiği için klan kervanını arkadan kovalayıp yakalayabilirler.',
@@ -5147,7 +5150,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         '**Support troops**: tap a clanmate\'s village and choose **Send support**; your troops stand there and defend it if it is attacked. They cannot attack from there. Call them back from the Rally point; the owner can also send them back. Support only goes to clanmates. Among other players, support only goes to clan mates. You can also send support **between your own villages**: Menu → **Rally point** → **Send support to my villages**; pick at the top of the window which village the troops come from.',
         '**Rankings** are in Menu → Rankings: points, **opponents defeated**, clans, trader, plunderer, caravan hunter, spy and conqueror. Clans rank by points or by opponents defeated.',
         '**Clan convoy** (Menu → Market): someone opens a convoy to a city; while it gathers everyone adds mules, camels, guards and goods. It travels as one big caravan and the guards defend it together. At the city everyone sells their own goods at their own prices; the gold and the animals that survived go back to their owners. If another clan robs the convoy, the loot is shared equally among that clan\'s attackers.',
-        '**World domination**: a clan that holds **70%** of all player villages for **14 days** wins the world. The standing shows at the top of Menu → Rankings. The race starts once the world has 20 player villages.',
+        '**World domination**: a clan that holds **70%** of all player villages for **14 days** wins the world. The standing shows in the **World domination** tab of Menu → Rankings (once a clan has won, it also shows on top of every rankings tab). The race starts once the world has 20 player villages.',
         '**Clan castle** (Menu → Clan → Castle tab): the leader founds it. It has 20 levels and 6 upgrades: production, building speed, training speed, caravan speed, plunder and conquest. Each upgrade level gives every member +1% and cannot pass the castle level. The castle and its upgrades are paid with goods from the castle store; tap a good in a cost to see its name.',
         '**Castle caravan**: the leader opens it; while it gathers members add mules, camels, guards and goods. When it arrives the goods go into the castle store and the animals and troops go back to their owners. It can be robbed on the way; the robbing clan shares the loot among its members. A clan has one caravan out at a time (convoy or castle caravan).',
         'Clan caravans (convoys and castle caravans) move slowly: they take at least **48 seconds** per field. The castle\'s caravan-speed bonus brings that down to **43 seconds** at most. The fastest horsemen take 40 seconds per field, so they can chase a clan caravan down from behind.',
@@ -11429,6 +11432,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // update notes: every new version shows its notes once; Settings keeps the last 5
   // srv: true = only shown once the game runs on its own server (that note gets the next free id and its date on release day)
   const CHANGELOG_ALL = [
+    { id: 93, d: '2026-12-29', tr: ['Sıralama: Dünya hakimiyeti artık ayrı bir sekme (Klanlar\'ın yanında); öteki sıralamaların üstünde durmuyor. Bilgisayarda sekmeler listenin üstünde tam sıra olarak duruyor ve sıralama listesi kartın bütün genişliğini kullanıyor.'], en: ['Rankings: World domination is now a tab of its own (next to Clans) and no longer sits on top of the other rankings. On computers the tabs are a full row above the list and the ranking list uses the whole width of its card.'] },
     { id: 92, d: '2026-12-29', tr: ['Bilgisayarda tam ekran: oyun tarayıcıda artık ortada dar bir şerit değil, bütün ekranı kullanıyor. Köy resmi solda, binalar sağda; harita bütün ekranı kaplıyor, menüde 6 simge yan yana, öteki ekranlarda kartlar yan yana diziliyor, pencereler ekranın ortasında açılıyor. Telefonda hiçbir şey değişmedi.'], en: ['Full screen on computers: in a browser the game no longer sits in a narrow strip in the middle but uses the whole screen. The village picture on the left, the buildings on the right; the map fills the screen, the menu shows 6 icons a row, cards on other screens sit side by side and windows open in the middle of the screen. Nothing changed on phones.'] },
     { id: 91, d: '2026-12-29', tr: ['Klan desteği: son 30 günde aynı internet bağlantısını (aynı Wi-Fi ya da hat) kullanan klan arkadaşları birbirine destek gönderemez. Önceden bu durumda yanlışlıkla “yalnızca klan arkadaşlarına destek gönderebilirsin” yazıyordu; artık köy kartında asıl neden yazar. Ayrı kişiyseniz Hata bildir\'den yazın, onaylanınca engel kalkar.'], en: ['Clan support: clan mates who used the same internet connection (the same Wi-Fi or line) in the last 30 days cannot support each other. Before, the game wrongly said "you can only support clan mates" in this case; now the village card gives the real reason. If you are two different people, write to us with Report a bug; once approved the block is lifted.'] },
     { id: 90, d: '2026-12-29', tr: ['Köy casusluğu yenilendi: artık şans yok. Köyde sadece casuslar casuslarla karşılaşır ve köydeki her casus iki casus sayılır. Gönderdiğin casuslar köydekilerin 2 katından fazla değilse hepsi yakalanır; fazlaysa bir kısmı yakalanır, gerisi döner. Köyün casusları hiç ölmez.', 'Ne kadar çok casus dönerse o kadar çok şey görülür: birlikler, yarısı dönerse kaynaklar, %70\'i dönerse binalar, sur ve sadakat, %90\'ından fazlası dönerse dışarıdaki birlikler. Raporda kaç casusun yakalandığı yazar.', 'Köyün casuslandığında her zaman rapor gelir: kim kaç casus gönderdi, seninkiler kaçını yakaladı ve neler görüldü. Yakaladığın her casus 2 rakip yenme puanı verir.'], en: ['Village spying is new: no more luck. In a village only spies meet spies, and each spy in the village counts as two. If you send no more than twice the village\'s spies, all are caught; if you send more, some are caught and the rest come back. The village never loses spies.', 'The more spies come back, the more they see: troops; resources if half come back; buildings, wall and loyalty at 70%; troops away from home over 90%. The report shows how many were caught.', 'When your village is spied on you always get a report: who sent how many spies, how many yours caught and what was seen. Every spy you catch gives 2 opponents-defeated points.'] },
@@ -11617,7 +11621,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       ${us.length ? `<section class="card"><h3>${t('dipUs')}</h3><div class="list">${us.map(x => `<div class="li"><i class="dipdot ${DIPR[x.r]}"></i><span class="grow"><b>${esc(K.C[x.c].n)} [${esc(K.C[x.c].tag)}]</b><small>${t('dipThey.' + x.r)}</small></span></div>`).join('')}</div></section>` : ''}`;
   }
   // rankings live in the Profile tab: points, clans and one list per playing style
-  const RK_CATS = ['pts', 'od', 'clan', 'pr', 'lo', 'cv', 'sp', 'cq'];
+  const RK_CATS = ['pts', 'od', 'clan', 'dom', 'pr', 'lo', 'cv', 'sp', 'cq'];
   // opponents defeated: o = all, a = attacking, d = defending, s = supporting
   const OD_K = ['o', 'a', 'd', 's'];
   const odVal = (rs, k) => { rs = rs || {}; const a = Math.max(0, +rs.oa || 0), d = Math.max(0, +rs.od || 0), s2 = Math.max(0, +rs.os || 0); return k === 'a' ? a : k === 'd' ? d : k === 's' ? s2 : a + d + s2; };
@@ -11627,10 +11631,11 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (!K || K.st !== 'on' || !K.loaded.players) return `<section class="card"><p class="mut">${ico('globe')} ${t(K && K.st === 'wait' ? 'connecting' : 'offText')}</p></section>`;
     const cat = RK_CATS.includes(ui.rcat) ? ui.rcat : 'pts', cid = K.myClan();
     const chips = `<div class="rkc" role="tablist">${RK_CATS.map(c => `<button class="rkchip${c === cat ? ' on' : ''}" data-act="rcat" data-c="${c}" role="tab" aria-selected="${c === cat}">${t('rk.' + c)}</button>`).join('')}</div>`;
-    if (cat === 'clan') {
-      return worldCard() + chips + clanRankHTML(cid);
-    }
-    return rankPlayersHTML(cat, chips);
+    // world domination has its own tab; a finished world (a clan won) is still shown on top of every tab
+    const won = K.world && K.world().winner ? worldCard() : '';
+    if (cat === 'dom') return chips + worldCard(20);
+    if (cat === 'clan') return won + chips + clanRankHTML(cid);
+    return won + rankPlayersHTML(cat, chips);
   }
   function clanRankHTML(cid) {
     {
@@ -11642,11 +11647,11 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     }
   }
   // world victory: how close the strongest clans are to holding 70% of all player villages for 14 days
-  function worldCard() {
+  function worldCard(n) {
     if (!K || !K.world) return '';
     const w = K.world(), T = now();
     if (w.winner) { const C = K.C[w.winner.c]; return `<section class="card wonc"><h3>${bdg('crown', 'gem')}${t('wWonT')}</h3><p><b>${esc(t('wWon', { n: C.n + ' [' + C.tag + ']' }))}</b></p><p class="mut sm">${when(w.winner.won)}</p></section>`; }
-    const top = w.rows.slice(0, 3);
+    const top = w.rows.slice(0, n || 3);
     return `<section class="card worldc"><h3>${bdg('globe', 'trade')}${t('wT')}</h3><p class="mut sm">${t('wRule', { p: Math.round(K.WIN_SHARE * 100), d: K.WIN_DAYS })}</p>
       ${!w.ready ? `<p class="mut sm">${t('wNotYet', { n: w.total, m: K.WIN_MIN })}</p>` : ''}
       ${top.map(r => { const C = K.C[r.c], pct = Math.round(r.share * 100), left = r.dom ? Math.max(0, r.dom + K.WIN_DAYS * 86400 - T) : 0; return `<div class="wrow"><div class="row"><b class="grow">${esc(C.n)} [${esc(C.tag)}]</b><small>${fmt(r.v)} ${t('basesN')} · %${pct}</small></div><div class="bigbar wbar"><i style="width:${Math.min(100, pct / (K.WIN_SHARE * 100) * 100)}%"></i><span>%${pct} / %${Math.round(K.WIN_SHARE * 100)}</span></div>${r.dom ? `<small class="okp">${t('wHolding', { t: dur(left) })}</small>` : ''}</div>`; }).join('') || `<p class="mut sm">${t('noClans')}</p>`}</section>`;
@@ -11660,7 +11665,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     const ps = K.players().sort((a, b) => (has(b) - has(a)) || (val(b) - val(a)));
     const top = ps.slice(0, 100), mi = ps.indexOf(K.uid);
     const li = (u, i) => `<button class="li${u === K.uid ? ' curq' : ''}" data-act="player" data-u="${esc(u)}"><b class="no">${i + 1}</b>${onDot(u)}<span class="grow"><b>${esc(K.nameOf(u))}${esc(tagTxt(u))}</b><small>${cat === 'pts' ? `${fmt((K.P[u].bases || []).length)} ${t('basesN')}` : !has(u) ? t('rkOld') : cat === 'od' ? t('odd.' + odSub()) : t('rkd.' + cat)}</small></span><b>${has(u) ? fmt(val(u)) : '—'}</b></button>`;
-    return worldCard() + chips + `<section class="card"><h3>${bdg('rank', 'trade')}${t(cat === 'od' ? 'odT.' + odSub() : 'rkT.' + cat)}</h3><p class="mut sm">${t(cat === 'od' ? 'odh.' + odSub() : 'rkh.' + cat)}</p><div class="list rk">${top.map(li).join('') || `<p class="mut sm">${t('rkEmpty')}</p>`}${mi >= 100 ? `<p class="mut sm rkgap">⋯</p>${li(K.uid, mi)}` : ''}</div></section>`;
+    return chips + `<section class="card"><h3>${bdg('rank', 'trade')}${t(cat === 'od' ? 'odT.' + odSub() : 'rkT.' + cat)}</h3><p class="mut sm">${t(cat === 'od' ? 'odh.' + odSub() : 'rkh.' + cat)}</p><div class="list rk">${top.map(li).join('') || `<p class="mut sm">${t('rkEmpty')}</p>`}${mi >= 100 ? `<p class="mut sm rkgap">⋯</p>${li(K.uid, mi)}` : ''}</div></section>`;
   }
   // ---------- clan forum
   const frKey = () => 'kv_fr_' + (K && K.uid ? K.uid : '');

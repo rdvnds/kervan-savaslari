@@ -1,5 +1,5 @@
-// Kervan Savaşları game server, built 20261229-221314 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
-globalThis.KV_BUILD = "20261229-221314";
+// Kervan Savaşları game server, built 20261229-232219 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
+globalThis.KV_BUILD = "20261229-232219";
 /* Kervan Savaşları — translations. Add fr, de, es, ru, nl, pt as new objects with the same keys and set on:true in LANGS. */
 (function (root) {
   const LANGS = [
@@ -2844,7 +2844,7 @@ globalThis.KV_BUILD = "20261229-221314";
     'dipWarn.a': 'Dikkat: bu oyuncunun klanı müttefikiniz.', 'dipWarn.n': 'Dikkat: bu oyuncunun klanıyla saldırmazlık anlaşmanız var.',
     'dipSet.a': '{n} müttefik olarak eklendi.', 'dipSet.n': '{n} ile saldırmazlık anlaşması eklendi.', 'dipSet.e': '{n} düşman ilan edildi.', dipRemoved: 'Kaldırıldı.', dipPick: 'Önce bir klan seç.', dipMax: 'En fazla 60 klan işaretleyebilirsin.',
     'lg.al': 'Müttefik', 'lg.nap': 'Saldırmazlık', 'lg.en': 'Düşman',
-    'rk.pts': 'Puan', 'rk.clan': 'Klanlar', 'rk.pr': 'Tüccar', 'rk.lo': 'Yağmacı', 'rk.cv': 'Kervan avcısı', 'rk.sp': 'Casus', 'rk.cq': 'Fatih',
+    'rk.pts': 'Puan', 'rk.clan': 'Klanlar', 'rk.dom': 'Dünya hakimiyeti', 'rk.pr': 'Tüccar', 'rk.lo': 'Yağmacı', 'rk.cv': 'Kervan avcısı', 'rk.sp': 'Casus', 'rk.cq': 'Fatih',
     'rk.od': 'Rakip yenme', 'od.o': 'Toplam', 'od.a': 'Saldırı', 'od.d': 'Savunma', 'od.s': 'Destek',
     'odT.o': 'En çok rakip yenenler', 'odT.a': 'Saldırıda en çok rakip yenenler', 'odT.d': 'Savunmada en çok rakip yenenler', 'odT.s': 'Destekte en çok rakip yenenler',
     'odh.o': 'Saldırı, savunma ve destekte yenilen düşman birliklerinin toplam puanı.', 'odh.a': 'Saldırdığın köylerde ve kervanlarda öldürdüğün savunma birlikleri. Mızraklı 4, kılıçlı 5, baltacı 1, okçu 5, akıncı 5, atlı okçu 6, koçbaşı 4, mancınık 12, casus 1, Kervanbaşı 40, Vali 200 puan.',
@@ -3047,7 +3047,7 @@ globalThis.KV_BUILD = "20261229-221314";
     'dipWarn.a': 'Careful: this player\'s clan is your ally.', 'dipWarn.n': 'Careful: you have a non-aggression pact with this player\'s clan.',
     'dipSet.a': '{n} added as ally.', 'dipSet.n': 'Pact with {n} added.', 'dipSet.e': '{n} declared an enemy.', dipRemoved: 'Removed.', dipPick: 'Pick a clan first.', dipMax: 'You can mark at most 60 clans.',
     'lg.al': 'Ally', 'lg.nap': 'Pact', 'lg.en': 'Enemy',
-    'rk.pts': 'Points', 'rk.clan': 'Clans', 'rk.pr': 'Trader', 'rk.lo': 'Plunderer', 'rk.cv': 'Caravan hunter', 'rk.sp': 'Spy', 'rk.cq': 'Conqueror',
+    'rk.pts': 'Points', 'rk.clan': 'Clans', 'rk.dom': 'World domination', 'rk.pr': 'Trader', 'rk.lo': 'Plunderer', 'rk.cv': 'Caravan hunter', 'rk.sp': 'Spy', 'rk.cq': 'Conqueror',
     'rk.od': 'Opponents defeated', 'od.o': 'Total', 'od.a': 'Attacking', 'od.d': 'Defending', 'od.s': 'Supporting',
     'odT.o': 'Most opponents defeated', 'odT.a': 'Most opponents defeated attacking', 'odT.d': 'Most opponents defeated defending', 'odT.s': 'Most opponents defeated supporting',
     'odh.o': 'Total points for enemy units defeated in attack, defence and support.', 'odh.a': 'Defending units you killed in villages and caravans you attacked. Spearman 4, swordsman 5, axeman 1, archer 5, raider 5, horse archer 6, ram 4, catapult 12, spy 1, Caravan Master 40, Governor 200 points.',
