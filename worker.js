@@ -1,5 +1,5 @@
-// Kervan Savaşları game server, built 20261229-145707 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
-globalThis.KV_BUILD = "20261229-145707";
+// Kervan Savaşları game server, built 20261229-213811 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
+globalThis.KV_BUILD = "20261229-213811";
 /* Kervan Savaşları — translations. Add fr, de, es, ru, nl, pt as new objects with the same keys and set on:true in LANGS. */
 (function (root) {
   const LANGS = [
@@ -65,7 +65,7 @@ globalThis.KV_BUILD = "20261229-145707";
     cvGone: 'Bu kervan artık yolda değil.', arrives: 'Şehre varış', size: 'Büyüklük', cargo: 'Yük', guards: 'Muhafızlar ve hayvanlar',
     rumorText: 'Bu kervanın kimin olduğunu ve nereye gittiğini görüyorsun ama ne taşıdığını ve kaç muhafızı olduğunu bilmiyorsun. Casus gönderirsen içini görürsün ve kervan ürküp yavaşlar. İstersen casussuz da yağmalayabilir ya da kaçırabilirsin.',
     hijackHint: 'Yağma yükün bir kısmını alır. Kaçırmada her Kervanbaşı sadakati düşürür; sıfırlanınca hayvanlar ve tüm yük senin olur.',
-    spyIntro: 'Casuslar hedefe ulaşıp bilgi toplar. Ne kadar çok casus, o kadar yüksek başarı şansı. Yakalanırlarsa geri dönmezler.',
+    spyIntro: 'Casuslar hedefe ulaşıp bilgi toplar. Köylerde sadece casuslar casuslarla karşılaşır: köydeki her casus iki casus sayılır. Yakalananlar geri dönmez; ne kadar çok casus dönerse o kadar çok şey görülür.',
     all: 'Tümü', sendSpies: 'Casusları gönder', 'actHint.raid': 'Kazanırsan taşıyabildiğin kadarını alırsın.',
     'actHint.hijack': 'Kazanırsan her Kervanbaşı sadakati 25–40 düşürür. Sadakat sıfırlanırsa kervan senin olur; bir Kervanbaşı ona liderlik etmek için kalır.',
     'actHint.conquer': 'Kazanırsan sadakat 20–35 düşer. Bir saldırıda kaç Vali olursa olsun yalnız biri sayılır; Valileri ayrı dalgalarla gönder (4 dalga çoğu zaman yeter, 5 dalga kesin fetih). Sıfırlanınca kervansaray senin olur; bir Vali orada kalır.',
@@ -189,7 +189,7 @@ globalThis.KV_BUILD = "20261229-145707";
     cvGone: 'This caravan is no longer on the road.', arrives: 'Reaches the city in', size: 'Size', cargo: 'Cargo', guards: 'Guards and animals',
     rumorText: 'You can see whose caravan this is and where it is heading, but not what it carries or how many guards it has. Spies show what is inside and spook it so it slows down. You can also plunder or hijack it without spying.',
     hijackHint: 'Plunder takes part of the cargo. When hijacking, each Caravan Master lowers loyalty; at zero, the animals and all the cargo are yours.',
-    spyIntro: 'Spies reach the target and gather information. More spies mean better odds. Caught spies don\'t come back.',
+    spyIntro: 'Spies reach the target and gather information. In villages only spies meet spies: each spy in the village counts as two. Caught spies don\'t come back; the more come back, the more they see.',
     all: 'All', sendSpies: 'Send the spies', 'actHint.raid': 'If you win, you take as much as you can carry.',
     'actHint.hijack': 'If you win, each Caravan Master lowers loyalty by 25–40. At zero the caravan is yours; one Caravan Master stays to lead it.',
     'actHint.conquer': 'If you win, loyalty drops by 20–35. However many Governors ride in one attack, only one counts; send them in separate waves (4 waves usually do it, 5 always conquer). At zero the caravanserai is yours; one Governor stays there.',
@@ -2040,15 +2040,27 @@ globalThis.KV_BUILD = "20261229-145707";
   }
 
   // village spying: chance that n spies get past es defending spies
-  G.spyOdds = (n, es) => (n > 0 ? n / (n + es * 1.2 + 0.6) : 0);
+  G.spyOdds = (n, es) => (n > 0 ? n / (n + es * 1.2 + 0.6) : 0);   // old rule, kept only for old saves' tools
+  // spying a village: only spies fight spies. Each spy in the village counts double; if the spies coming in are not more than
+  // that, all of them die. Otherwise n x (2 x village spies / n)^1.5 of them die. The village never loses spies.
+  // What the ones left see: at least one, the troops in the village; 50% or more, also the resources; 70% or more, also the
+  // buildings (wall and loyalty with them); over 90%, also the troops away from the village
+  G.spyLoss = (n, es) => {
+    n = Math.max(0, Math.floor(n || 0)); es = Math.max(0, Math.floor(es || 0));
+    if (!n || !es) return 0;
+    if (n <= 2 * es) return n;
+    return Math.min(n, Math.round(n * Math.pow(2 * es / n, 1.5)));
+  };
+  G.spyLv = (n, left) => { if (!(left > 0) || !(n > 0)) return 0; const q = left / n; return q > 0.9 ? 4 : q >= 0.7 ? 3 : q >= 0.5 ? 2 : 1; };
   function spyArrive(s, m) {
     const isCv = m.tgt.t === 'cv';
     const obj = isCv ? G.cv(s, m.tgt.id) : G.base(s, m.tgt.id);
     if (!obj || (!isCv && obj.owner === 'me')) { report(s, { type: 'spy', home: m.home, tgt: m.tgt, ok: false, gone: true }); return goBack(s, m); }
     const n = m.units.spy;
     const es = isCv ? (obj.spies || 0) : Math.floor(obj.units.spy || 0);
+    if (!isCv) return spyVillage(s, m, obj, n, es);
     // caravans: the road decides how strong each side's spies count, and the stronger side wins
-    const won = isCv ? G.spyCvWin(n, es, obj.dng) : rnd(s) < G.spyOdds(n, es);
+    const won = G.spyCvWin(n, es, obj.dng);
     if (won) {
       let info;
       if (isCv) {
@@ -2068,6 +2080,24 @@ globalThis.KV_BUILD = "20261229-145707";
       if (obj.uid) outbox(s, { type: 'hit', to: obj.uid, at: s.t, k: 'spyc', bid: obj.bid != null ? obj.bid : null, mid: obj.mid != null ? obj.mid : null, n, from: m.home });
       s.moves.splice(s.moves.indexOf(m), 1);
     }
+  }
+
+  function spyVillage(s, m, obj, n, es) {
+    const lost = G.spyLoss(n, es), left = n - lost, lv = G.spyLv(n, left);
+    if (obj.uid) outbox(s, { type: 'hit', to: obj.uid, at: s.t, k: 'spied', bid: obj.bid != null ? obj.bid : null, n, lost, lv, from: m.home });
+    if (left <= 0) {
+      report(s, { type: 'spy', home: m.home, tgt: m.tgt, ok: false, lost: n, sent: n, es, name: obj.name, pname: obj.pname || null });
+      s.moves.splice(s.moves.indexOf(m), 1);
+      return;
+    }
+    const info = { units: snap(obj.units), t: s.t, lv };
+    if (lv >= 2) info.res = obj.res.map(Math.floor);
+    if (lv >= 3) { info.wall = obj.b.wall; info.loy = Math.floor(obj.loy); info.b = Object.assign({}, obj.b); }
+    if (obj.uid) { if (lv >= 4) info.away = snap(obj.away || {}); else info.awayHid = true; }
+    obj.intel = info;
+    m.units.spy = left;
+    report(s, { type: 'spy', home: m.home, tgt: m.tgt, ok: true, info, sent: n, lost, es, name: obj.name, pname: obj.pname || null });
+    goBack(s, m);
   }
 
   function atkArrive(s, m) {
@@ -2306,6 +2336,14 @@ globalThis.KV_BUILD = "20261229-145707";
       return true;
     }
     if (h.k === 'spyc') { report(s, { type: 'pspy', from: fromN, n: Math.floor(h.n || 0), home: h.bid || null }); return true; }
+    // my village was spied: I always hear of it; my spies killed some or all of theirs (mine never die)
+    if (h.k === 'spied') {
+      const n = Math.max(0, Math.floor(h.n || 0)), lost = Math.max(0, Math.min(n, Math.floor(h.lost || 0))), lv = Math.max(0, Math.min(4, Math.floor(h.lv || 0)));
+      const odd = odAdd(s, 'odd', lost * (G.OD_D.spy || 0));
+      const b = G.base(s, h.bid);
+      report(s, { type: 'spied', from: fromN, n, lost, lv, home: b && b.owner === 'me' ? b.id : null, bname: b ? b.name : '', odd: odd || undefined });
+      return true;
+    }
     if (h.k === 'pay') {
       const b = G.base(s, h.bid) && G.base(s, h.bid).owner === 'me' ? G.base(s, h.bid) : G.myBases(s)[0];
       const it = h.items || {}, res = [0, 0, 0], goods = {};
@@ -2718,6 +2756,13 @@ globalThis.KV_BUILD = "20261229-145707";
     'rd.L': 'Bütün yetkiler: üyelere yetki ve unvan da verir.', 'rd.d': 'Müttefik, saldırmazlık ve düşman belirler, savaş ilan eder.', 'rd.i': 'Davet gönderir, başvuruları kabul ve ret eder.', 'rd.k': 'Üyeleri klandan çıkarır.',
     'rd.c': 'Bütün klana tek mesajla yazar.', 'rd.f': 'Bölüm açar ve siler, konuları sabitler, kilitler, taşır, siler, mesajları düzenler.', 'rd.g': 'Gizli forum bölümlerini görür ve yazar.', 'rd.p': 'Klan açıklamasını ve açık/kapalı ayarını değiştirir.', 'rd.e': 'Klan kalesini kurar ve yükseltir, bonusları seçer, klan konvoyu başlatır.',
     rTitle: 'Unvan', rTitlePh: 'ör. Savunma komutanı', rSaved: 'Yetkiler kaydedildi.', crGone: 'Bu oyuncu artık klanda değil.',
+    spyBack: 'Dönecek casus', spyAllDie: 'Hepsi ölür: en az {n} casus gönder (köydeki casusların 2 katından fazlası).', spySees1: 'Dönenler köydeki birlikleri görür.', spySees2: 'Dönenler birlikleri ve kaynakları görür.', spySees3: 'Dönenler birlikleri, kaynakları ve binaları görür.', spySees4: 'Dönenler her şeyi, dışarıdaki birlikleri de görür.',
+    spyNoRes: 'Kaynakları görmek için casusların en az yarısı dönmeli.', spyNoBld: 'Binaları, suru ve sadakati görmek için casusların en az %70\'i dönmeli.',
+    spyLossText: '{n} casus gönderdin: {l} tanesi köydeki casuslara yakalandı, {k} tanesi döndü (köyde {e} casus vardı).', spyDieText: 'Köyde {e} casus vardı: {n} casusunun hepsi yakalandı. Köydeki her casus iki casus sayılır; başarılı olmak için en az {k} casus gönder.',
+    'rp.spied': 'Köyün gözetlendi · {from}', 'rp.spiedNo': 'Casuslar yakalandı · {from}',
+    spiedText: '{from} oyuncusu {b} köyüne {n} casus gönderdi; senin casusların {l} tanesini yakaladı. Senin casusların hiç ölmez.', spiedNone: 'Hepsi yakalandı: hiçbir şey göremediler.',
+    spiedSaw1: 'Kaçanlar köydeki birliklerini gördü.', spiedSaw2: 'Kaçanlar birliklerini ve kaynaklarını gördü.', spiedSaw3: 'Kaçanlar birliklerini, kaynaklarını ve binalarını gördü.', spiedSaw4: 'Kaçanlar her şeyi, dışarıdaki birliklerini de gördü.',
+    spiedTip: 'Köyündeki her casus, gelen iki casusu durdurur: köyünü gözlerden saklamak için gelenlerin yarısından fazla casus tut.',
     'mv.scav': 'Kaynak toplamada · {n}', rtU: 'Birlikler', rtS: 'Kaynak toplama', svS: 'kaynak toplama',
     'sv.0': 'Tembel toplayıcılar', 'sv.1': 'Mütevazı taşıyıcılar', 'sv.2': 'Becerikli toplayıcılar', 'sv.3': 'Büyük toplayıcılar',
     svIntro: 'Köyde boş duran askerlerini çevreye kaynak toplamaya gönder. Kimse onlara saldıramaz; dönünce erzak, malzeme ve altını yaklaşık eşit getirirler. Getirdikleri, taşıma güçlerinin seçeneğin payı kadarıdır: %10, %25, %50, %75. Pay büyüdükçe sefer uzar.',
@@ -2810,7 +2855,7 @@ globalThis.KV_BUILD = "20261229-145707";
     blindCv: 'Casussuz saldırıda kervanın muhafızlarını bilmeden gidersin. Kaybedersen kervanın içini göremezsin.',
     moraleWarn: 'Moral %{n}: bu oyuncu senden çok küçük, askerlerin gücünün sadece %{n} kadarıyla vurur.', moraleRep: 'Moral %{n}: hedef senden çok küçük olduğu için askerlerin %{n} güçle vurdu.', morale: 'Moral',
     lpL: 'Önce yağmalanacak kaynak', lpEven: 'Eşit paylaştır',
-    spyChance: 'Başarı ihtimali', spyOddsUnknown: 'Köyde kaç casus olduğunu bilmiyorsun; daha çok casus göndermek şansını artırır.', spyOddsFrom: 'Son casus raporuna göre köyde {n} casus var ({a}).',
+    spyChance: 'Başarı ihtimali', spyOddsUnknown: 'Köyde kaç casus olduğunu bilmiyorsun. Köydeki her casus iki casus sayılır: gönderdiklerin onların 2 katından fazlaysa bir kısmı döner.', spyOddsFrom: 'Son casus raporuna göre köyde {n} casus var ({a}).',
     simMix: 'Saldırı türü', clsI: 'piyade', clsC: 'süvari', clsA: 'okçu', simMixHint: 'Savunanlar bu oranlara göre piyade, süvari ve okçu savunmalarıyla karşı koyar.', simOldIntel: 'Casus bilgisi {a} alındı; köy o zamandan beri değişmiş olabilir. Sonuç tahminidir.',
     cvUnknown: 'Kervan', cvGoingTo: 'Gidiyor:', aVillage: 'bir köy',
     pnameLeft: 'İsmini en fazla 2 kez değiştirebilirsin. Kalan hakkın: {n}', 'err.pnameMax': 'İsmini zaten 2 kez değiştirdin.',
@@ -2821,7 +2866,7 @@ globalThis.KV_BUILD = "20261229-145707";
     rallyT: 'İçtima meydanı', supIn: '{n} köyünden gelen destek', supOut: 'Birliklerin {n} köyünde duruyor', supBack: 'Geri gönder', supCall: 'Geri çağır',
     supHint: 'Destek birlikleri durdukları köyü savunur ama saldırıda ve yağmada kullanılamaz. Geri gönderirsen geldikleri köye dönerler.', supSent: 'Birlikler {n} köyüne dönüyor.', supMerged: 'Birliklerin geldiği köy artık senin değil; birlikler bu köye katıldı.',
     stayedText: 'Fetheden birlikler {n} köyünde destek olarak kaldı. Genel bakıştaki İçtima meydanından geri gönderebilirsin:',
-    spyAway: 'Dışarıdaki birlikler', spyAwayNone: 'Dışarıda birliği yok.', spyAwayHid: 'Dışarıdaki birlikleri görmek için köydeki casusların en az 2 katı kadar casus gönder.',
+    spyAway: 'Dışarıdaki birlikler', spyAwayNone: 'Dışarıda birliği yok.', spyAwayHid: 'Dışarıdaki birlikleri görmek için casusların %90\'ından fazlası dönmeli.',
     exMaxN: 'Çubuğun en sağı: {n} mücevher', exResGive: 'Ya da vereceğin {r} miktarını yaz', exResGet: 'Ya da almak istediğin {r} miktarını yaz', exTooLittle: 'Bu kadar {r} 1 mücevher etmez; 1 mücevher için en az {n} gerekir.', tipGoods: 'Ticaret malları (toplam)',
     exT: 'Sarraf', exIntro: 'Hammaddeni mücevhere, mücevherini hammaddeye anında çevir.', exSellS: 'Satış:', exBuyS: 'Alış:', exPer: 'Rakamlar 1 mücevherin kaç kaynak ettiğini gösterir.', exOpen: 'Sarrafa git',
     exSell: 'Hammadde sat', exBuy: 'Hammadde al', exNow: 'Şu anki fiyat', exRateSell: '1 mücevher için {n} {r}', exRateBuy: '1 mücevhere {n} {r}', exGemsGet: 'Kaç mücevher almak istiyorsun?', exGemsPay: 'Kaç mücevher harcamak istiyorsun?',
@@ -2914,6 +2959,13 @@ globalThis.KV_BUILD = "20261229-145707";
     'rd.L': 'Every right: also gives members rights and titles.', 'rd.d': 'Sets allies, non-aggression pacts and enemies, declares war.', 'rd.i': 'Sends invitations, accepts and rejects applications.', 'rd.k': 'Removes members from the clan.',
     'rd.c': 'Writes to the whole clan in one message.', 'rd.f': 'Opens and deletes sections, pins, locks, moves and deletes threads, edits posts.', 'rd.g': 'Sees and writes in hidden forum sections.', 'rd.p': 'Changes the clan description and open/closed setting.', 'rd.e': 'Founds and upgrades the clan castle, picks bonuses, starts clan convoys.',
     rTitle: 'Title', rTitlePh: 'e.g. Defence commander', rSaved: 'Rights saved.', crGone: 'This player is no longer in the clan.',
+    spyBack: 'Spies coming back', spyAllDie: 'All of them die: send at least {n} spies (more than twice the village\'s spies).', spySees1: 'Those back see the troops in the village.', spySees2: 'Those back see the troops and resources.', spySees3: 'Those back see the troops, resources and buildings.', spySees4: 'Those back see everything, troops away too.',
+    spyNoRes: 'At least half of the spies must come back to see the resources.', spyNoBld: 'At least 70% of the spies must come back to see buildings, wall and loyalty.',
+    spyLossText: 'You sent {n} spies: {l} were caught by the village\'s spies, {k} came back (the village had {e} spies).', spyDieText: 'The village had {e} spies: all {n} of your spies were caught. Each spy in a village counts as two; send at least {k} spies to get through.',
+    'rp.spied': 'Your village was spied on · {from}', 'rp.spiedNo': 'Spies caught · {from}',
+    spiedText: '{from} sent {n} spies to {b}; your spies caught {l} of them. Your own spies never die.', spiedNone: 'All caught: they saw nothing.',
+    spiedSaw1: 'Those who got away saw the troops in the village.', spiedSaw2: 'Those who got away saw your troops and resources.', spiedSaw3: 'Those who got away saw your troops, resources and buildings.', spiedSaw4: 'Those who got away saw everything, your troops away too.',
+    spiedTip: 'Each spy in your village stops two coming in: keep more than half as many spies as come at you to stay hidden.',
     'mv.scav': 'Scavenging · {n}', rtU: 'Troops', rtS: 'Scavenging', svS: 'scavenging',
     'sv.0': 'Lazy gatherers', 'sv.1': 'Humble haulers', 'sv.2': 'Skilled gatherers', 'sv.3': 'Great gatherers',
     svIntro: 'Send the idle troops of your village to gather resources around it. Nobody can attack them; when they come back they bring provisions, materials and gold in almost equal shares. What they bring is their carry capacity times the share of the option: 10%, 25%, 50%, 75%. The bigger the share, the longer the trip.',
@@ -3006,7 +3058,7 @@ globalThis.KV_BUILD = "20261229-145707";
     blindCv: 'Without spying you go in blind to the guards. If you lose, you will not see inside the caravan.',
     moraleWarn: 'Morale {n}%: this player is much smaller than you, so your troops hit with only {n}% of their strength.', moraleRep: 'Morale {n}%: the target is much smaller than you, so your troops hit with {n}% strength.', morale: 'Morale',
     lpL: 'Resource to plunder first', lpEven: 'Share equally',
-    spyChance: 'Chance of success', spyOddsUnknown: 'You do not know how many spies the village has; more spies raise your chances.', spyOddsFrom: 'Your last spy report saw {n} spies there ({a}).',
+    spyChance: 'Chance of success', spyOddsUnknown: 'You do not know how many spies the village has. Each spy in a village counts as two: send more than twice as many and some come back.', spyOddsFrom: 'Your last spy report saw {n} spies there ({a}).',
     simMix: 'Attack type', clsI: 'infantry', clsC: 'cavalry', clsA: 'archers', simMixHint: 'Defenders resist with their infantry, cavalry and archer defence in these shares.', simOldIntel: 'The spy report is from {a}; the village may have changed since. The result is an estimate.',
     cvUnknown: 'Caravan', cvGoingTo: 'Heading to:', aVillage: 'a village',
     pnameLeft: 'You can change your name at most twice. Changes left: {n}', 'err.pnameMax': 'You have already changed your name twice.',
@@ -3017,7 +3069,7 @@ globalThis.KV_BUILD = "20261229-145707";
     rallyT: 'Rally point', supIn: 'Support from {n}', supOut: 'Your troops standing in {n}', supBack: 'Send back', supCall: 'Call back',
     supHint: 'Support troops defend the village they stand in but cannot attack or raid from it. Send them back and they return to their home village.', supSent: 'The troops are heading back to {n}.', supMerged: 'Their home village is no longer yours; the troops joined this village.',
     stayedText: 'The troops that took {n} stay there as support. You can send them back from the Rally point in the overview:',
-    spyAway: 'Troops away from home', spyAwayNone: 'No troops away from home.', spyAwayHid: 'To see troops away from home, send at least twice as many spies as the village has.',
+    spyAway: 'Troops away from home', spyAwayNone: 'No troops away from home.', spyAwayHid: 'To see troops away from home, more than 90% of the spies must come back.',
     exMaxN: 'Slider all the way right: {n} gems', exResGive: 'Or type how much {r} to give', exResGet: 'Or type how much {r} you want', exTooLittle: 'That much {r} is not worth 1 gem; 1 gem needs at least {n}.', tipGoods: 'Trade goods (total)',
     exT: 'Money Changer', exIntro: 'Turn your resources into gems, or gems into resources, at once.', exSellS: 'Sell:', exBuyS: 'Buy:', exPer: 'The numbers show how many resources 1 gem is worth.', exOpen: 'Visit the money changer',
     exSell: 'Sell resources', exBuy: 'Buy resources', exNow: 'Current price', exRateSell: '{n} {r} for 1 gem', exRateBuy: '1 gem buys {n} {r}', exGemsGet: 'How many gems do you want?', exGemsPay: 'How many gems do you want to spend?',
@@ -5309,6 +5361,10 @@ class World {
         else two('atk', { t: '🏴 Haydutlar köyünü yağmaladı', b: b + ' köyüne gelen haydutlar kazandı.' }, { t: '🏴 Bandits plundered your village', b: 'The bandits who raided ' + be + ' won.' }, 'def-' + r.id);
       } else if (r.type === 'pspy') {
         two('atk', { t: '🔍 Casus görüldü', b: f + ' köyünü gözetledi.' }, { t: '🔍 Spies seen', b: f + ' spied on your village.' }, 'pspy-' + r.id);
+      } else if (r.type === 'spied') {
+        const b = r.bname || bn(r.home, 'tr'), be = r.bname || bn(r.home, 'en'), n = Math.floor(num(r.n, 0)), l = Math.floor(num(r.lost, 0));
+        if (l >= n) two('atk', { t: '🔍 Casuslar yakalandı', b: f + ' ' + b + ' köyüne ' + n + ' casus gönderdi; hepsini yakaladın.' }, { t: '🔍 Spies caught', b: f + ' sent ' + n + ' spies to ' + be + '; you caught them all.' }, 'spied-' + r.id);
+        else two('atk', { t: '🔍 Köyün gözetlendi', b: f + ' ' + b + ' köyüne ' + n + ' casus gönderdi; ' + l + ' tanesini yakaladın.' }, { t: '🔍 Village spied on', b: f + ' sent ' + n + ' spies to ' + be + '; you caught ' + l + '.' }, 'spied-' + r.id);
       } else if (r.type === 'trade') {
         two('cv', { t: '🐪 Kervan şehre vardı', b: 'Kervanın ' + cn(r.city, 'tr') + ' şehrine vardı' + (r.rev ? ', ' + fmtN(r.rev) + ' altınlık satış yaptı.' : '.') }, { t: '🐪 Caravan arrived', b: 'Your caravan reached ' + cn(r.city, 'en') + (r.rev ? ' and sold for ' + fmtN(r.rev) + ' gold.' : '.') }, 'trade-' + r.id);
       } else if (r.type === 'ambush') {
