@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261229-232218">
+<meta name="kv-build" content="20261230-002807">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1563,6 +1563,10 @@ label.li.chk input{width:20px;height:20px;flex:none}
 }
 /* the ranking list is a column like every list (the small .rk resource chip shares the name) */
 .list.rk{display:flex}
+/* my spies on the map: a purple badge with the spy sign (same size at every zoom, like caravans) */
+.cvk.spym{width:30px;height:30px;margin:-15px 0 0 -15px;transform-origin:15px 15px}
+.cvk.spym .spyb{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#8a4fd1;border:2px solid #fff;box-sizing:border-box;box-shadow:0 1px 3px rgba(30,18,6,.6)}
+.cvk.spym .spyb svg{width:18px;height:18px;color:#fff;filter:none}
 
 </style>
 </head>
@@ -1867,7 +1871,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     admin: 'Yönetici paneli', adminOpen: 'Yönetici panelini aç', adminSub: 'Sadece oyunun sahibi görür',
     aMax: 'Binaları fulle', aBlds: 'Binalar', aBldsD: 'Her binanın seviyesini ayrı ayrı seç.', aBldT: 'Bina seviyeleri', aBldS: 'istediğin binaya yeni seviyesini yaz', aBldGo: 'Seviyeleri uygula', aBldDone: '{n} binanın seviyesi değişti.', aMaxAll: 'Hepsi en üst seviye', aUnits: 'Ordu ekle / sil', aUnitsD: 'Her birimden istediğin kadar ekle ya da sil.', aUnT: 'Ordu ekle / sil', aUnS: 'miktarları yaz, sonra Ekle ya da Sil', aUnDef: 'Savunma birimleri', aUnOff: 'Saldırı birimleri', aUnSpec: 'Özel birimler', aUnPack: 'Yük hayvanları', aUnHome: 'Köyde {n}', aUnAll: 'Hepsi', aUnAdd: 'Ekle', aUnDel: 'Sil', aUnAdded: '{n} birim türü eklendi.', aUnDeleted: '{n} birim türü silindi.', 'err.adNone': 'Hiçbir şey değişmedi: önce miktar ya da seviye yaz.', aMaxD: 'Bu kervansaraydaki tüm binalar en üst seviyeye çıkar.', aMaxOD: 'Seçili kervansaraylardaki tüm binalar en üst seviyeye çıkar.', aRes: 'Ambarları doldur', aResD: 'Erzak, malzeme, altın ve mallar ambar kapasitesine kadar dolar.', aGems: '+1.000 mücevher', aGemsD: 'Hızlandırmaları denemek için.',
     aArmy: 'Ordu ekle', aArmyD: 'Her birimden asker, casus, Kervanbaşı, Vali, katır ve deve gelir.', aUnitsH: 'Asker ekle', aUeach: 'Her seçili kervansaraya: {u}', aUdef: 'Savunma birlikleri', aUoff: 'Saldırı birlikleri', aUspy: 'Casus', aUgov: 'Vali', aUlead: 'Kervanbaşı', aUpack: 'Katır ve deve', aQueue: 'Sırayı bitir', aQueueD: 'İnşaat ve asker sıraları anında tamamlanır.', aProt: 'Korumamı kaldır', aProtD: 'Yeni oyuncu korumanı bitirir; sana saldırılabilir.',
-    aDone: 'Tamam!', testTag: 'test', bSkip: 'Atla', bReplay: 'Tekrar izle', bVictory: 'ZAFER!', bDefeat: 'YENİLGİ', bAttWon: '{n} kazandı', bDefWon: '{n} dayandı', bAria: 'Savaş sahnesi', sim: 'Savaş simülatörü', simSub: 'İki orduyu gir, sonucu gör', simNoIntel: 'Bu hedefin casus raporu yok: savunmayı tahmin edip kendin gir ya da önce casus gönder.', simOpen: 'Simülatör', simCard: 'Saldırmadan önce kimin kazanacağını, kayıpları ve ganimeti gör.', simBase: 'Kervansaraya', simCv: 'Kervana', simHome: 'Evdeki askerlerim', simIntel: 'Casus raporundan', simClear: 'Temizle', simGo: 'Bu orduyla saldır', simNote: 'Simülatör ortalamayı gösterir; gerçek savaşta kayıplar ±1 asker oynayabilir. Savunanların bilgisi casus raporu kadar günceldir.', simEmpty: 'Saldıran tarafa asker gir.', simWin: 'Saldıran kazanır', simLose: 'Savunan kazanır', simCarry: 'Taşınabilecek ganimet', simNeed: 'Kazanmak için en az', simWhich: 'Savunanlar {k} saldırısına karşı savunma değerleriyle sayıldı.', 'cls.i': 'piyade', 'cls.c': 'atlı', 'cls.a': 'okçu', you: 'Sen', attPow: 'Saldırı', defPow: 'Savunma', whyAtt: 'Saldırı gücü ({a}) savunmadan ({d}) büyüktü, saldıran kazandı. Savunanların hepsi düştü; saldıranlar güçler birbirine ne kadar yakınsa o kadar kayıp verdi ve taşıyabildikleri kadar ganimet aldı.', whyDef: 'Savunma gücü ({d}) saldırıdan ({a}) büyüktü, savunan kazandı. Saldıran birliklerin hepsi düştü; savunanlar güçler birbirine ne kadar yakınsa o kadar kayıp verdi. Ganimet yok.', wallNote: 'Sur seviyesi {n}: savunmaya %{p} ekledi.', renameP: 'Adını değiştir', today: 'Bugün', yesterday: 'Dün', pBase: '{n} kervansarayı', playerTag: 'oyuncu', arrAt: 'varış {t}', cvTo: '{c} kervanın',
+    adRecT: 'Yoldaki askerlerim', adRecD: 'Gönderdiğin saldırı, casus ya da destek henüz varmadıysa buradan askerleri hemen köye çekebilirsin: hiç yola çıkmamış gibi olur, hedefe hiçbir şey ulaşmaz ve hedefin gelen saldırı uyarısı kalkar. Dönüş yolundakiler burada görünmez.', adRecBtn: 'Hemen köye çek', adRecDone: 'Askerler köye döndü.', adRecNone: 'Yolda giden askerin yok.', 'err.adNoMove': 'Bu hareket artık yolda değil (vardı ya da dönüyor).', aDone: 'Tamam!', testTag: 'test', bSkip: 'Atla', bReplay: 'Tekrar izle', bVictory: 'ZAFER!', bDefeat: 'YENİLGİ', bAttWon: '{n} kazandı', bDefWon: '{n} dayandı', bAria: 'Savaş sahnesi', sim: 'Savaş simülatörü', simSub: 'İki orduyu gir, sonucu gör', simNoIntel: 'Bu hedefin casus raporu yok: savunmayı tahmin edip kendin gir ya da önce casus gönder.', simOpen: 'Simülatör', simCard: 'Saldırmadan önce kimin kazanacağını, kayıpları ve ganimeti gör.', simBase: 'Kervansaraya', simCv: 'Kervana', simHome: 'Evdeki askerlerim', simIntel: 'Casus raporundan', simClear: 'Temizle', simGo: 'Bu orduyla saldır', simNote: 'Simülatör ortalamayı gösterir; gerçek savaşta kayıplar ±1 asker oynayabilir. Savunanların bilgisi casus raporu kadar günceldir.', simEmpty: 'Saldıran tarafa asker gir.', simWin: 'Saldıran kazanır', simLose: 'Savunan kazanır', simCarry: 'Taşınabilecek ganimet', simNeed: 'Kazanmak için en az', simWhich: 'Savunanlar {k} saldırısına karşı savunma değerleriyle sayıldı.', 'cls.i': 'piyade', 'cls.c': 'atlı', 'cls.a': 'okçu', you: 'Sen', attPow: 'Saldırı', defPow: 'Savunma', whyAtt: 'Saldırı gücü ({a}) savunmadan ({d}) büyüktü, saldıran kazandı. Savunanların hepsi düştü; saldıranlar güçler birbirine ne kadar yakınsa o kadar kayıp verdi ve taşıyabildikleri kadar ganimet aldı.', whyDef: 'Savunma gücü ({d}) saldırıdan ({a}) büyüktü, savunan kazandı. Saldıran birliklerin hepsi düştü; savunanlar güçler birbirine ne kadar yakınsa o kadar kayıp verdi. Ganimet yok.', wallNote: 'Sur seviyesi {n}: savunmaya %{p} ekledi.', renameP: 'Adını değiştir', today: 'Bugün', yesterday: 'Dün', pBase: '{n} kervansarayı', playerTag: 'oyuncu', arrAt: 'varış {t}', cvTo: '{c} kervanın',
     pIncoming: '{from} saldırıyor → {base}', pCvIncoming: '{from} kervanına saldırıyor → {base}', 'mv.pinc': '{from} saldırıyor',
     connecting: 'Dünyaya bağlanılıyor…', roTitle: 'Sadece izleyebiliyorsun', roText: 'Oyunu online oynamak için oyunun sahibi seni e-postanla "Düzenleyici" olarak davet etmeli. O zamana kadar tek başına oynarsın.',
     joinTitle: 'Online dünyaya katıl', joinText: 'Arkadaşlarınla aynı haritada oyna: kervanlar, saldırılar, takas ve klanlar.', joinBtn: 'Dünyaya katıl',
@@ -1924,7 +1928,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     admin: 'Admin panel', adminOpen: 'Open admin panel', adminSub: 'Only the game owner sees this',
     aMax: 'Max all buildings', aBlds: 'Buildings', aBldsD: 'Pick each building\'s level one by one.', aBldT: 'Building levels', aBldS: 'write the new level for the buildings you want', aBldGo: 'Apply levels', aBldDone: '{n} buildings changed level.', aMaxAll: 'All to the top level', aUnits: 'Add / remove troops', aUnitsD: 'Add or remove as many of each unit as you like.', aUnT: 'Add / remove troops', aUnS: 'write the amounts, then Add or Remove', aUnDef: 'Defence units', aUnOff: 'Attack units', aUnSpec: 'Special units', aUnPack: 'Pack animals', aUnHome: 'At home {n}', aUnAll: 'All', aUnAdd: 'Add', aUnDel: 'Remove', aUnAdded: '{n} unit types added.', aUnDeleted: '{n} unit types removed.', 'err.adNone': 'Nothing changed: write an amount or a level first.', aMaxD: 'Every building in this caravanserai goes to its top level.', aMaxOD: 'Every building in the picked caravanserais goes to its top level.', aRes: 'Fill the stores', aResD: 'Provisions, materials, gold and goods fill up to capacity.', aGems: '+1,000 gems', aGemsD: 'To try speed-ups.',
     aArmy: 'Add an army', aArmyD: 'Troops of every kind, spies, a Caravan Master, a Governor, mules and camels.', aUnitsH: 'Add troops', aUeach: 'To each picked caravanserai: {u}', aUdef: 'Defensive troops', aUoff: 'Attack troops', aUspy: 'Spies', aUgov: 'Governor', aUlead: 'Caravan Master', aUpack: 'Mules and camels', aQueue: 'Finish queues', aQueueD: 'Building and training queues complete at once.', aProt: 'Remove my protection', aProtD: 'Ends your new-player protection; you can be attacked.',
-    aDone: 'Done!', testTag: 'test', bSkip: 'Skip', bReplay: 'Replay', bVictory: 'VICTORY!', bDefeat: 'DEFEAT', bAttWon: '{n} won', bDefWon: '{n} held', bAria: 'Battle scene', sim: 'Battle simulator', simSub: 'Enter both armies, see the result', simNoIntel: 'No spy report for this target: guess the defence yourself or send spies first.', simOpen: 'Simulator', simCard: 'See who wins, the losses and the loot before you attack.', simBase: 'Caravanserai', simCv: 'Caravan', simHome: 'My troops at home', simIntel: 'From spy report', simClear: 'Clear', simGo: 'Attack with this army', simNote: 'The simulator shows the average; in a real battle losses can differ by ±1 unit. Defender data is only as fresh as your spy report.', simEmpty: 'Enter troops for the attacker.', simWin: 'Attacker wins', simLose: 'Defender wins', simCarry: 'Loot it can carry', simNeed: 'To win you need at least', simWhich: 'Defenders counted with their defence against {k} attacks.', 'cls.i': 'infantry', 'cls.c': 'cavalry', 'cls.a': 'archer', you: 'You', attPow: 'Attack', defPow: 'Defence', whyAtt: 'Attack power ({a}) beat defence ({d}), so the attacker won. All defenders fell; the attackers lost more the closer the two powers were, and carried off as much loot as they could.', whyDef: 'Defence power ({d}) beat attack ({a}), so the defender won. All attacking units fell; the defenders lost more the closer the two powers were. No loot.', wallNote: 'Wall level {n}: added {p}% to the defence.', renameP: 'Change name', today: 'Today', yesterday: 'Yesterday', pBase: "{n}'s caravanserai", playerTag: 'player', arrAt: 'arrives {t}', cvTo: 'your caravan to {c}',
+    adRecT: 'My troops on the way', adRecD: 'If an attack, spies or support you sent has not arrived yet, you can bring the troops home at once here: as if they never left, nothing reaches the target and the target\'s incoming warning goes away. Troops already on their way back are not listed.', adRecBtn: 'Bring home now', adRecDone: 'The troops are back home.', adRecNone: 'You have no troops on the way.', 'err.adNoMove': 'This is no longer on the way (it arrived or is coming back).', aDone: 'Done!', testTag: 'test', bSkip: 'Skip', bReplay: 'Replay', bVictory: 'VICTORY!', bDefeat: 'DEFEAT', bAttWon: '{n} won', bDefWon: '{n} held', bAria: 'Battle scene', sim: 'Battle simulator', simSub: 'Enter both armies, see the result', simNoIntel: 'No spy report for this target: guess the defence yourself or send spies first.', simOpen: 'Simulator', simCard: 'See who wins, the losses and the loot before you attack.', simBase: 'Caravanserai', simCv: 'Caravan', simHome: 'My troops at home', simIntel: 'From spy report', simClear: 'Clear', simGo: 'Attack with this army', simNote: 'The simulator shows the average; in a real battle losses can differ by ±1 unit. Defender data is only as fresh as your spy report.', simEmpty: 'Enter troops for the attacker.', simWin: 'Attacker wins', simLose: 'Defender wins', simCarry: 'Loot it can carry', simNeed: 'To win you need at least', simWhich: 'Defenders counted with their defence against {k} attacks.', 'cls.i': 'infantry', 'cls.c': 'cavalry', 'cls.a': 'archer', you: 'You', attPow: 'Attack', defPow: 'Defence', whyAtt: 'Attack power ({a}) beat defence ({d}), so the attacker won. All defenders fell; the attackers lost more the closer the two powers were, and carried off as much loot as they could.', whyDef: 'Defence power ({d}) beat attack ({a}), so the defender won. All attacking units fell; the defenders lost more the closer the two powers were. No loot.', wallNote: 'Wall level {n}: added {p}% to the defence.', renameP: 'Change name', today: 'Today', yesterday: 'Yesterday', pBase: "{n}'s caravanserai", playerTag: 'player', arrAt: 'arrives {t}', cvTo: 'your caravan to {c}',
     pIncoming: '{from} is attacking → {base}', pCvIncoming: '{from} is attacking your caravan → {base}', 'mv.pinc': '{from} is attacking',
     connecting: 'Connecting to the world…', roTitle: 'You can only watch', roText: 'To play online, the game owner must invite you by email as an "Editor". Until then you play on your own.',
     joinTitle: 'Join the online world', joinText: 'Play on the same map as your friends: caravans, attacks, trading and clans.', joinBtn: 'Join the world',
@@ -3413,6 +3417,22 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     return { ok: true, back: el };
   };
 
+  // admin (the game's owner only): an army, spies or support of mine still on the way out is taken back home at once,
+  // as if it had never left. Nothing reaches the target; the target's warning of it goes away.
+  G.adminCanRecall = m => !!m && m.phase === 'out' && (m.kind === 'atk' || m.kind === 'spy');
+  G.adminRecall = (s, id, now) => {
+    G.advance(s, now);
+    const i = s.moves.findIndex(x => x.id === id), m = s.moves[i];
+    if (!G.adminCanRecall(m)) return { ok: false, err: 'adNoMove' };
+    const home = G.base(s, m.home); if (!home || home.owner !== 'me') return { ok: false, err: 'adNoMove' };
+    for (const u in m.units || {}) { const n = Math.floor(m.units[u] || 0); if (n > 0) home.units[u] = Math.floor(home.units[u] || 0) + n; }
+    if (m.action === 'ship' && Array.isArray(m.ship)) for (let r = 0; r < 3; r++) home.res[r] = (home.res[r] || 0) + Math.max(0, Math.floor(m.ship[r] || 0));
+    if (m.kind === 'spy' && s.stats.spies > 0) s.stats.spies--;
+    if (m.pvp) outbox(s, { type: 'unmarch', mid: m.id });
+    s.moves.splice(i, 1);
+    return { ok: true, units: snap(m.units) };
+  };
+
   // ---------- siege: rams knock the wall down, catapults a chosen building (levels fall one by one, each costs more machines)
   const SIEGE_MIN = { main: 1, farm: 1, lumber: 1, inn: 1, store: 1, dorm: 1, treasury: 0 };
   G.SIEGE_MIN = SIEGE_MIN;
@@ -4870,7 +4890,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Kervanlarda şans yoktur: yolun tehlikesine göre güçler hesaplanır, güçlü taraf kazanır. Kervanlara casus katarak onları koruyabilirsin.',
         'Oyuncu köyünde dışarıdaki birlikler (kervanlarda ve saldırıda olan askerler) sayı olarak görünür, nerede oldukları görünmez. Köyüne casus koyan oyuncu dışarıdaki birliklerini gizlemiş olur.',
         'Kervanlara saldırmak için casus bilgisi şarttır (çok tehlikeli yoldakiler hariç).',
-        'Başarılı casus kervanı ürkütür: kervan o yolun kalanını yarı hızla gider.']
+        'Başarılı casus kervanı ürkütür: kervan o yolun kalanını yarı hızla gider.',
+        'Yoldaki casusların haritada **mor, casus simgeli** bir rozetle görünür; mor kesik çizgi gittikleri yeri gösterir. Rozete dokununca Genel bakış açılır, yoldaki casuslar orada yazar.']
     ] },
     { ic: 'warn', t: 'Haydutlar', s: 'Haydut kaleleri', b: [
       ['Haritadaki **haydut kaleleri** (puan kutulu, gri köyler) yağmalanabilir ve fethedilebilir. Güçlendikçe daha çok asker tutarlar.',
@@ -5125,7 +5146,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'At caravans there is no luck: the road sets each side\'s power and the stronger side wins. Send spies with your caravans to protect them.',
         'In a player\'s village the troops away (in caravans and attacks) show as numbers; where they are does not. A player who keeps spies at home hides the troops that are away.',
         'You need spy information before attacking a caravan (except on very dangerous roads).',
-        'A successful spy spooks a caravan: it moves at half speed for the rest of that road.']
+        'A successful spy spooks a caravan: it moves at half speed for the rest of that road.',
+        'Your spies on the way show on the map as a **purple badge with the spy sign**; a purple dashed line shows where they are heading. Tap the badge to open the Overview, where your spies on the way are listed.']
     ] },
     { ic: 'warn', t: 'Bandits', s: 'Bandit forts', b: [
       ['**Bandit forts** on the map (the grey villages with point boxes) can be raided and conquered. They hold more troops as they grow.',
@@ -10789,7 +10811,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       if (m.kind === 'scav') continue;
       if (m.kind === 'raid') { const tb = G.base(S, m.tgt.id); if (!tb || tb.owner !== 'me') continue; }
       const p = G.movePos(m, T), e = m.pts[m.pts.length - 1];
-      h += `<g class="mvg ${m.kind}"><line x1="${p[0].toFixed(2)}" y1="${p[1].toFixed(2)}" x2="${e[0].toFixed(2)}" y2="${e[1].toFixed(2)}"/>${m.kind === 'trade' ? '' : `<circle cx="${p[0].toFixed(2)}" cy="${p[1].toFixed(2)}" r=".7"/>`}</g>`;
+      // caravans and spies get their own marker (updCv); the line shows where they are going
+      h += `<g class="mvg ${m.kind}"><line x1="${p[0].toFixed(2)}" y1="${p[1].toFixed(2)}" x2="${e[0].toFixed(2)}" y2="${e[1].toFixed(2)}"/>${m.kind === 'trade' || m.kind === 'spy' ? '' : `<circle cx="${p[0].toFixed(2)}" cy="${p[1].toFixed(2)}" r=".7"/>`}</g>`;
     }
     for (const x of pIncoming()) {
       const tb = x.tb != null ? G.base(S, x.tb) : null, m = x.tc != null ? S.moves.find(y => y.id === x.tc) : null;
@@ -10832,11 +10855,13 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     const marks = [];
     for (const c of S.cvs) if (mapF().cv !== 0 && !(mapF().mk)) marks.push({ k: 'c' + c.id, p: G.cvPos(c, T), q: G.cvPos(c, T + 60), cls: c.ccv ? 'cl' : c.rev > T ? 'sp' : 'un', slow: G.isSlow(c, T), act: 'cv', id: c.id, n: cvOwner(c) + ' → ' + cvDest(c) });
     for (const m of S.moves) if (m.kind === 'trade' && m.pts) marks.push({ k: 'm' + m.id, p: G.movePos(m, T), q: G.movePos(m, T + 60), cls: 'me', slow: !!(m.sl && G.isSlow(m, T)), act: 'ovw', n: t('caravan') + ' → ' + cn(m.tgt.id) });
+    // my spies on the way: a purple badge with the spy sign
+    for (const m of S.moves) if (m.kind === 'spy' && m.pts) marks.push({ k: 's' + m.id, p: G.movePos(m, T), q: G.movePos(m, T + 60), cls: 'spym', slow: false, act: 'ovw', n: t('mv.spy') + ' · ' + fmt(Math.floor((m.units && m.units.spy) || 0)), html: '<span class="spyb">' + ico('spy') + '</span>' });
     const seen = new Set();
     for (const k of marks) {
       seen.add(k.k);
       let el = L.querySelector(`[data-k="${k.k}"]`);
-      if (!el) { el = document.createElement('button'); el.type = 'button'; el.dataset.k = k.k; el.dataset.act = k.act; if (k.id != null) el.dataset.id = String(k.id); el.innerHTML = '<span class="cvb">' + CV_SVG + '</span>'; L.appendChild(el); }
+      if (!el) { el = document.createElement('button'); el.type = 'button'; el.dataset.k = k.k; el.dataset.act = k.act; if (k.id != null) el.dataset.id = String(k.id); el.innerHTML = k.html || '<span class="cvb">' + CV_SVG + '</span>'; L.appendChild(el); }
       // only what changed is written: touching a caravan's class or style every second made the phone restyle all of them
       const dx = k.q[0] - k.p[0], lf = Math.abs(dx) > 1e-4 ? dx < 0 : el.classList.contains('lf');
       const cn2 = `cvk ${k.cls}${k.slow ? ' slow' : ''}${lf ? ' lf' : ''}`; if (el.className !== cn2) el.className = cn2;
@@ -11432,6 +11457,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // update notes: every new version shows its notes once; Settings keeps the last 5
   // srv: true = only shown once the game runs on its own server (that note gets the next free id and its date on release day)
   const CHANGELOG_ALL = [
+    { id: 94, d: '2026-12-30', tr: ['Haritada yoldaki casusların artık küçük bir nokta değil, mor bir rozet içinde casus simgesiyle görünüyor; mor kesik çizgi gittikleri yeri gösteriyor. Rozet her yakınlıkta aynı boyutta kalır.'], en: ['Your spies on the way now show on the map as a purple badge with the spy sign instead of a small dot; a purple dashed line shows where they are heading. The badge keeps its size at every zoom.'] },
     { id: 93, d: '2026-12-29', tr: ['Sıralama: Dünya hakimiyeti artık ayrı bir sekme (Klanlar\'ın yanında); öteki sıralamaların üstünde durmuyor. Bilgisayarda sekmeler listenin üstünde tam sıra olarak duruyor ve sıralama listesi kartın bütün genişliğini kullanıyor.'], en: ['Rankings: World domination is now a tab of its own (next to Clans) and no longer sits on top of the other rankings. On computers the tabs are a full row above the list and the ranking list uses the whole width of its card.'] },
     { id: 92, d: '2026-12-29', tr: ['Bilgisayarda tam ekran: oyun tarayıcıda artık ortada dar bir şerit değil, bütün ekranı kullanıyor. Köy resmi solda, binalar sağda; harita bütün ekranı kaplıyor, menüde 6 simge yan yana, öteki ekranlarda kartlar yan yana diziliyor, pencereler ekranın ortasında açılıyor. Telefonda hiçbir şey değişmedi.'], en: ['Full screen on computers: in a browser the game no longer sits in a narrow strip in the middle but uses the whole screen. The village picture on the left, the buildings on the right; the map fills the screen, the menu shows 6 icons a row, cards on other screens sit side by side and windows open in the middle of the screen. Nothing changed on phones.'] },
     { id: 91, d: '2026-12-29', tr: ['Klan desteği: son 30 günde aynı internet bağlantısını (aynı Wi-Fi ya da hat) kullanan klan arkadaşları birbirine destek gönderemez. Önceden bu durumda yanlışlıkla “yalnızca klan arkadaşlarına destek gönderebilirsin” yazıyordu; artık köy kartında asıl neden yazar. Ayrı kişiyseniz Hata bildir\'den yazın, onaylanınca engel kalkar.'], en: ['Clan support: clan mates who used the same internet connection (the same Wi-Fi or line) in the last 30 days cannot support each other. Before, the game wrongly said "you can only support clan mates" in this case; now the village card gives the real reason. If you are two different people, write to us with Report a bug; once approved the block is lifted.'] },
@@ -12790,6 +12816,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
           ${S.news ? `<p class="okp sm">${esc(t('newsLive', { t: when(S.news.t) }))}</p>` : ''}` : ''}
         <h4>${t('adminMe')}</h4>
         <div class="list">${[['ablds', 'up', 'aBlds'], ['ares', 'r1', 'aRes'], ['agems', 'gem', 'aGems'], ['aunits', 'atk', 'aUnits'], ['aqueue', 'clock', 'aQueue'], ['aprot', 'def', 'aProt']].map(([a, i, k]) => `<button class="li" data-act="${a}">${ico(i)}<span class="grow"><b>${t(k)}</b><small>${t(k + 'D')}</small></span></button>`).join('')}</div>
+        ${(() => { const T = now(), ms = S.moves.filter(G.adminCanRecall).sort((x, y) => x.t1 - y.t1); return `<h4>${t('adRecT')}</h4><p class="mut sm">${t('adRecD')}</p>${ms.length ? `<div class="list">${ms.map(m => { const tb = m.tgt && m.tgt.t === 'base' ? G.base(S, m.tgt.id) : null, cv = m.tgt && m.tgt.t === 'cv' ? G.cv(S, m.tgt.id) : null; const to = tb ? baseName(tb) + (tb.pname ? ' · ' + tb.pname : '') : cv ? t('caravan') + ' · ' + cvOwner(cv) : '?'; const what = m.kind === 'spy' ? t('mv.spy') : m.action === 'sup' ? t('supSendT') : m.action === 'ship' ? t('massRes') : t('mv.' + (m.action || 'raid')); return `<div class="li">${ico(m.kind === 'spy' ? 'spy' : m.action === 'sup' ? 'def' : 'atk')}<span class="grow"><b>${esc(what)} → ${esc(to)}</b><small>${esc(Object.keys(m.units).map(u => fmt(m.units[u]) + ' ' + un(u)).join(', '))} · ${t('arrAt', { t: clk(m.t1) })} · ${dur(Math.max(0, m.t1 - T))}</small></span><button class="btn sm" data-act="arecall" data-id="${m.id}">${ico('home')}${t('adRecBtn')}</button></div>`; }).join('')}</div>` : `<p class="mut sm">${t('adRecNone')}</p>`}`; })()}
         ${K && K.st === 'on' && S.pname ? (() => { const ps = K.players().filter(u => u !== K.uid).sort((a, b) => (K.P[b].pts || 0) - (K.P[a].pts || 0)); return `<h4>${t('adminOthers')}</h4><p class="mut sm">${t('adminOthersD')}</p>
           <div class="list">${ps.length ? `<button class="li" data-act="adminp" data-u="*">${ico('globe')}<span class="grow"><b>${t('adminAll')}</b><small>${ps.length} ${t('playersN')}</small></span></button>` : ''}${ps.map(u => `<button class="li" data-act="adminp" data-u="${esc(u)}">${onDot(u)}<span class="grow"><b>${esc(K.nameOf(u))}${esc(tagTxt(u))}</b><small>${fmt(K.P[u].pts || 0)} ${t('points')}</small></span></button>`).join('') || `<p class="mut sm">${t('noPlayers')}</p>`}</div>`; })() : ''}`;
     },
@@ -13869,6 +13896,12 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         if (a === 'ablgo') { for (const k in pay) { b.b[k] = Math.max(k === 'main' ? 1 : 0, Math.min(D.B[k].max, pay[k])); b.bq = b.bq.filter(q => q.k !== k); } }
         else for (const u in pay) b.units[u] = a === 'aunadd' ? Math.floor(b.units[u] || 0) + pay[u] : Math.max(0, Math.floor(b.units[u] || 0) - pay[u]);
         save(); done(Object.keys(pay).length); if (K) K.publish(S, true); break;
+      }
+      case 'arecall': {
+        if (!ui.isOwner) break;
+        const id = +d.id, ok = r => { toast(r && r.ok ? t('adRecDone') : t('err.' + ((r && r.err) || 'net')), r && r.ok ? 'ok' : 'bad'); render(); if (ui.sub) renderSub(); renderSheet(); };
+        if (K && K.net) { NET.rpc('A.self', ['arecall', id]).then(ok); break; }
+        S.admin = true; const r = G.adminRecall(S, id, now()); if (r.ok) { save(); if (K) K.flush(S); } ok(r); break;
       }
       case 'amax': case 'ares': case 'agems': case 'aarmy': case 'aqueue': case 'aprot': {
         if (!ui.isOwner) break;
