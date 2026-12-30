@@ -1,5 +1,5 @@
-// Kervan Savaşları game server, built 20261230-002807 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
-globalThis.KV_BUILD = "20261230-002807";
+// Kervan Savaşları game server, built 20261230-124610 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
+globalThis.KV_BUILD = "20261230-124610";
 /* Kervan Savaşları — translations. Add fr, de, es, ru, nl, pt as new objects with the same keys and set on:true in LANGS. */
 (function (root) {
   const LANGS = [
@@ -779,7 +779,10 @@ globalThis.KV_BUILD = "20261230-002807";
     if (!tb || tb.id === baseId) return { ok: false, err: 'gone' };
     // players on the same internet connection may not support each other (the admin can allow a pair)
     if (tb.owner === 'pl' && tb.uid && G.hooks.sameIp && G.hooks.sameIp(tb.uid)) return { ok: false, err: 'sameip' };
-    if (tb.owner !== 'me' && !(tb.owner === 'pl' && tb.uid && G.hooks.canSup && G.hooks.canSup(tb.uid))) return { ok: false, err: 'supClan' };
+    // a bandit village (left behind by a player who started again) takes spy support from anyone, and spies only
+    const bd = tb.owner === 'pl' && tb.uid && tb.bd;
+    if (bd && Object.keys(units).some(u => u !== 'spy' && Math.floor(units[u] || 0) > 0)) return { ok: false, err: 'supBdSpy' };
+    if (tb.owner !== 'me' && !bd && !(tb.owner === 'pl' && tb.uid && G.hooks.canSup && G.hooks.canSup(tb.uid))) return { ok: false, err: 'supClan' };
     const spd = G.speed(units) * G.ATK_SPD;
     return { ok: true, t1: now + Math.max(1, dist(base.xy, tb.xy) * spd), spd, units };
   };
@@ -802,7 +805,7 @@ globalThis.KV_BUILD = "20261230-002807";
       report(s, { type: 'sup', home: m.home, to: tb.id, name: tb.name, units, ok: true });
       return;
     }
-    if (tb && tb.owner === 'pl' && tb.uid && (!G.hooks.canSup || G.hooks.canSup(tb.uid))) {
+    if (tb && tb.owner === 'pl' && tb.uid && (tb.bd || !G.hooks.canSup || G.hooks.canSup(tb.uid))) {
       const sid = m.home + ':' + m.id + ':' + Math.floor(s.t);
       outbox(s, { type: 'hit', to: tb.uid, at: s.t, k: 'sup', bid: tb.bid != null ? tb.bid : tb.id, sid, units, from: m.home });
       (s.psup = s.psup || []).push({ sid, uid: tb.uid, bid: tb.bid != null ? tb.bid : tb.id, home: m.home, units, name: tb.name || '', pn: tb.pname || '', xy: tb.xy.slice(), t: s.t });
@@ -2357,9 +2360,24 @@ globalThis.KV_BUILD = "20261230-002807";
     // my village was spied: I always hear of it; my spies killed some or all of theirs (mine never die)
     if (h.k === 'spied') {
       const n = Math.max(0, Math.floor(h.n || 0)), lost = Math.max(0, Math.min(n, Math.floor(h.lost || 0))), lv = Math.max(0, Math.min(4, Math.floor(h.lv || 0)));
-      const odd = odAdd(s, 'odd', lost * (G.OD_D.spy || 0));
-      const b = G.base(s, h.bid);
-      report(s, { type: 'spied', from: fromN, n, lost, lv, home: b && b.owner === 'me' ? b.id : null, bname: b ? b.name : '', odd: odd || undefined });
+      // the caught spies' points are shared by the spies standing in the village: mine, and other players' support spies
+      // (who also hear what happened)
+      const b = G.base(s, h.bid), P = lost * (G.OD_D.spy || 0);
+      const own = b ? Math.floor((b.units && b.units.spy) || 0) : 0, gs = b ? (b.sup || []).map(g => ({ g, n: Math.floor((g.units && g.units.spy) || 0) })).filter(x => x.n > 0) : [];
+      let tot = own; for (const x of gs) tot += x.n;
+      let mine = own;
+      for (const x of gs) {
+        if (!x.g.uid) { mine += x.n; continue; }
+        outbox(s, { type: 'hit', to: x.g.uid, at: s.t, k: 'spiedsup', bid: h.bid, bn: (b && b.name) || '', an: fromN, n, lost, lv, pts: tot > 0 ? Math.round(P * x.n / tot) : 0 });
+      }
+      const odd = odAdd(s, 'odd', tot > 0 ? Math.round(P * mine / tot) : P);
+      if (!s.bandit) report(s, { type: 'spied', from: fromN, n, lost, lv, home: b && b.owner === 'me' ? b.id : null, bname: b ? b.name : '', odd: odd || undefined });
+      return true;
+    }
+    if (h.k === 'spiedsup') {   // my support spies in someone's village caught spies
+      const n = Math.max(0, Math.floor(h.n || 0)), lost = Math.max(0, Math.min(n, Math.floor(h.lost || 0))), lv = Math.max(0, Math.min(4, Math.floor(h.lv || 0)));
+      const ods = odAdd(s, 'ods', Math.max(0, Math.min(1e7, Math.floor(+h.pts || 0))));
+      report(s, { type: 'spied', sup: true, from: String(h.an || '?').slice(0, 24), host: fromN, n, lost, lv, bname: String(h.bn || '').slice(0, 30), ods: ods || undefined });
       return true;
     }
     if (h.k === 'pay') {
@@ -2846,7 +2864,7 @@ globalThis.KV_BUILD = "20261230-002807";
     ldSold: 'Satılan:', ldCarried: 'Götürülen:', ldBought: 'Alınan:', ldOrder: 'Sipariş: {q} {g} → {n} altın', ldHome: 'Eve getirilen: {n} altın', ldCapt: '{from} kervanı kaçırdı', ldHeld: '{from} saldırdı, kervan dayandı', ldRobbed: '{from} kervanı yağmaladı',
     rcBtn: 'Geri çağır', rcSure: 'Emin misin?', rcAsk: 'Kervan olduğu yerden geri döner, malları satmadan eve getirir. Onaylamak için bir daha bas.', rcDone: 'Kervan geri dönüyor, eve varışı {t}.', 'err.noRecall': 'Bu kervan artık geri çağrılamaz.', 'mv.recalled': 'Geri çağrıldı',
     'rp.turned': 'Kervan geri dönmüş', turnedText: 'Ordun vardığında kervan geri çağrılmış ve yolunu değiştirmişti; onu bulamadı ve eve dönüyor.',
-    supSendT: 'Destek gönder', supSendBtn: 'Desteği gönder', supSendHint: 'Askerlerin bu köyde durur ve saldırı gelirse savunur. Oradan saldıramaz, yağma yapamazlar. İstediğin zaman İçtima meydanından geri çağırırsın; köy sahibi de geri gönderebilir.', supOnlyClan: 'Destek askeri yalnızca klan arkadaşlarına gönderilebilir.',
+    supSendT: 'Destek gönder', supSpyT: 'Casus desteği gönder', supBdHint: 'Casusların bu haydut köyünde durur: buraya casus gönderen herkes köydeki casuslarla karşılaşır (köydeki her casus iki casus sayılır), yakalanan casusların puanını casus sayına göre sen alırsın ve rapor gelir. Haydut köylerine sadece casus gönderilebilir; istediğin zaman İçtima meydanından geri çağırırsın.', 'err.supBdSpy': 'Haydut köylerine sadece casus desteği gönderilebilir.', 'rp.spiedSup': 'Casusların yakaladı · {from} → {b}', spiedSupText: '{from} oyuncusu, casuslarının destek olarak durduğu {b} köyüne ({h}) {n} casus gönderdi; köydeki casuslar {l} tanesini yakaladı. Senin casusların hiç ölmez.', supSendBtn: 'Desteği gönder', supSendHint: 'Askerlerin bu köyde durur ve saldırı gelirse savunur. Oradan saldıramaz, yağma yapamazlar. İstediğin zaman İçtima meydanından geri çağırırsın; köy sahibi de geri gönderebilir.', supOnlyClan: 'Destek askeri yalnızca klan arkadaşlarına gönderilebilir.',
     supInP: '{n} oyuncusunun desteği', supOutP: 'Birliklerin {p} oyuncusunun {n} köyünde', supSentP: 'Destek sahibine geri gönderildi.', 'err.supClan': 'Yalnızca kendi köylerine ve klan arkadaşlarına destek gönderebilirsin.', 'err.supPack': 'Katır ve deve destek olarak gönderilemez.',
     'rp.sup': 'Destek vardı: {n}', 'rp.supNo': 'Destek varamadı: {n}', 'rp.supin': '{from} destek gönderdi', 'rp.supleft': '{from} desteğini geri çağırdı', 'rp.suploss': 'Destek kayıp verdi: {n}', 'rp.supret': 'Destek geri gönderildi: {n}',
     'rpb.sup': 'Askerlerin {n} köyüne vardı ve orayı savunuyor.', 'rpb.supNo': 'Askerlerin {n} köyüne destek veremedi (köy değişti ya da artık klan arkadaşın değil) ve geri dönüyor.', 'rpb.supin': '{from} köyüne destek gönderdi. Bu askerler köyünü savunur.', 'rpb.supleft': '{from} köyündeki desteğini geri çağırdı.', 'rpb.suploss': '{n} köyündeki destek askerlerin saldırıda kayıp verdi:', 'rpb.supret': '{n} köyündeki askerlerin geri gönderildi, eve dönüyorlar.',
@@ -2866,7 +2884,7 @@ globalThis.KV_BUILD = "20261230-002807";
     'odh.o': 'Saldırı, savunma ve destekte yenilen düşman birliklerinin toplam puanı.', 'odh.a': 'Saldırdığın köylerde ve kervanlarda öldürdüğün savunma birlikleri. Mızraklı 4, kılıçlı 5, baltacı 1, okçu 5, akıncı 5, atlı okçu 6, koçbaşı 4, mancınık 12, casus 1, Kervanbaşı 40, Vali 200 puan.',
     'odh.d': 'Köyünde ve kervanında öldürülen saldıran birlikler. Mızraklı 1, kılıçlı 2, baltacı 4, okçu 2, akıncı 13, atlı okçu 12, koçbaşı 8, mancınık 10, casus 2, Kervanbaşı 20, Vali 200 puan. Köydeki destek askerleri payını alır.', 'odh.s': 'Başka oyuncuların köylerinde duran destek askerlerinin öldürdüğü saldıranlar: köydeki birlikler arasındaki payın kadar.',
     'odd.o': 'toplam puan', 'odd.a': 'saldırı puanı', 'odd.d': 'savunma puanı', 'odd.s': 'destek puanı', odClans: 'Rakip yenme: klanlar',
-    odT: 'Rakip yenme', odLine: 'Saldırı {a} · Savunma {d} · Destek {s}', odRepA: 'Rakip yenme (saldırı): +{n} puan', odRepD: 'Rakip yenme (savunma): +{n} puan',
+    odT: 'Rakip yenme', odLine: 'Saldırı {a} · Savunma {d} · Destek {s}', odRepA: 'Rakip yenme (saldırı): +{n} puan', odRepD: 'Rakip yenme (savunma): +{n} puan', odRepS: 'Rakip yenme (destek): +{n} puan',
     'rkT.pts': 'En iyi oyuncular', 'rkT.pr': 'En iyi tüccarlar', 'rkT.lo': 'En büyük yağmacılar', 'rkT.cv': 'Kervan avcıları', 'rkT.sp': 'Casuslar', 'rkT.cq': 'Fatihler',
     'rkh.pts': 'Bina seviyelerinden gelen puan.', 'rkh.pr': 'Kervan ticaretinden kazanılan toplam kâr.', 'rkh.lo': 'Köylerden ve kervanlardan yağmalanan toplam mal ve kaynak.', 'rkh.cv': 'Yağmalanan ve kaçırılan kervan sayısı.', 'rkh.sp': 'Gönderilen casus sayısı.', 'rkh.cq': 'Fethedilen köy sayısı.',
     'rkd.pr': 'altın kâr', 'rkd.lo': 'yağma', 'rkd.cv': 'kervan', 'rkd.sp': 'casus görevi', 'rkd.cq': 'fetih', rkEmpty: 'Bu sıralamada henüz kimse yok.',
@@ -3049,7 +3067,7 @@ globalThis.KV_BUILD = "20261230-002807";
     ldSold: 'Sold:', ldCarried: 'Carried:', ldBought: 'Bought:', ldOrder: 'Order: {q} {g} → {n} gold', ldHome: 'Brought home: {n} gold', ldCapt: '{from} hijacked the caravan', ldHeld: '{from} attacked, the caravan held', ldRobbed: '{from} plundered the caravan',
     rcBtn: 'Call back', rcSure: 'Sure?', rcAsk: 'The caravan turns around where it is and brings the goods home unsold. Tap again to confirm.', rcDone: 'The caravan is coming back, home in {t}.', 'err.noRecall': 'This caravan can no longer be called back.', 'mv.recalled': 'Called back',
     'rp.turned': 'The caravan had turned back', turnedText: 'When your army arrived the caravan had been called back and changed its route; your army could not find it and is heading home.',
-    supSendT: 'Send support', supSendBtn: 'Send the support', supSendHint: 'Your troops stand in this village and defend it if it is attacked. They cannot attack or raid from there. Call them back any time from the Rally point; the owner can also send them back.', supOnlyClan: 'Support can only be sent to clan mates.',
+    supSendT: 'Send support', supSpyT: 'Send spy support', supBdHint: 'Your spies stand in this bandit village: anyone who sends spies here meets the spies in the village (each spy in the village counts as two), you get points for the caught spies by your share of the spies, and a report. Bandit villages take spies only; call them back whenever you like from the rally point.', 'err.supBdSpy': 'Bandit villages take spy support only.', 'rp.spiedSup': 'Your spies caught · {from} → {b}', spiedSupText: '{from} sent {n} spies to {b} ({h}), where your spies stand as support; the spies in the village caught {l} of them. Your own spies never die.', supSendBtn: 'Send the support', supSendHint: 'Your troops stand in this village and defend it if it is attacked. They cannot attack or raid from there. Call them back any time from the Rally point; the owner can also send them back.', supOnlyClan: 'Support can only be sent to clan mates.',
     supInP: 'Support from {n}', supOutP: 'Your troops in {p}\'s village {n}', supSentP: 'The support was sent back to its owner.', 'err.supClan': 'You can only support your own villages and clan mates.', 'err.supPack': 'Mules and camels cannot be sent as support.',
     'rp.sup': 'Support arrived: {n}', 'rp.supNo': 'Support could not arrive: {n}', 'rp.supin': '{from} sent support', 'rp.supleft': '{from} called their support back', 'rp.suploss': 'Support took losses: {n}', 'rp.supret': 'Support sent back: {n}',
     'rpb.sup': 'Your troops reached {n} and are defending it.', 'rpb.supNo': 'Your troops could not support {n} (the village changed or they are no longer your clan mate) and are heading home.', 'rpb.supin': '{from} sent support to your village. These troops defend it.', 'rpb.supleft': '{from} called back their support from your village.', 'rpb.suploss': 'Your support troops in {n} took losses in an attack:', 'rpb.supret': 'Your troops in {n} were sent back and are heading home.',
@@ -3069,7 +3087,7 @@ globalThis.KV_BUILD = "20261230-002807";
     'odh.o': 'Total points for enemy units defeated in attack, defence and support.', 'odh.a': 'Defending units you killed in villages and caravans you attacked. Spearman 4, swordsman 5, axeman 1, archer 5, raider 5, horse archer 6, ram 4, catapult 12, spy 1, Caravan Master 40, Governor 200 points.',
     'odh.d': 'Attacking units killed at your villages and caravans. Spearman 1, swordsman 2, axeman 4, archer 2, raider 13, horse archer 12, ram 8, catapult 10, spy 2, Caravan Master 20, Governor 200 points. Support troops in the village take their share.', 'odh.s': 'Attackers killed by your support troops standing in other players\' villages: your share of the troops in the village.',
     'odd.o': 'total points', 'odd.a': 'attack points', 'odd.d': 'defence points', 'odd.s': 'support points', odClans: 'Opponents defeated: clans',
-    odT: 'Opponents defeated', odLine: 'Attacking {a} · Defending {d} · Supporting {s}', odRepA: 'Opponents defeated (attack): +{n} points', odRepD: 'Opponents defeated (defence): +{n} points',
+    odT: 'Opponents defeated', odLine: 'Attacking {a} · Defending {d} · Supporting {s}', odRepA: 'Opponents defeated (attack): +{n} points', odRepD: 'Opponents defeated (defence): +{n} points', odRepS: 'Opponents defeated (support): +{n} points',
     'rkT.pts': 'Top players', 'rkT.pr': 'Top traders', 'rkT.lo': 'Top plunderers', 'rkT.cv': 'Caravan hunters', 'rkT.sp': 'Spies', 'rkT.cq': 'Conquerors',
     'rkh.pts': 'Points from building levels.', 'rkh.pr': 'Total profit from caravan trade.', 'rkh.lo': 'Total goods and resources plundered from villages and caravans.', 'rkh.cv': 'Caravans plundered and hijacked.', 'rkh.sp': 'Spy missions sent.', 'rkh.cq': 'Villages conquered.',
     'rkd.pr': 'gold profit', 'rkd.lo': 'plundered', 'rkd.cv': 'caravans', 'rkd.sp': 'missions', 'rkd.cq': 'conquests', rkEmpty: 'Nobody in this ranking yet.',
@@ -5382,7 +5400,8 @@ class World {
         two('atk', { t: '🔍 Casus görüldü', b: f + ' köyünü gözetledi.' }, { t: '🔍 Spies seen', b: f + ' spied on your village.' }, 'pspy-' + r.id);
       } else if (r.type === 'spied') {
         const b = r.bname || bn(r.home, 'tr'), be = r.bname || bn(r.home, 'en'), n = Math.floor(num(r.n, 0)), l = Math.floor(num(r.lost, 0));
-        if (l >= n) two('atk', { t: '🔍 Casuslar yakalandı', b: f + ' ' + b + ' köyüne ' + n + ' casus gönderdi; hepsini yakaladın.' }, { t: '🔍 Spies caught', b: f + ' sent ' + n + ' spies to ' + be + '; you caught them all.' }, 'spied-' + r.id);
+        if (r.sup) two('atk', { t: '🔍 Casusların yakaladı', b: f + ', destek casuslarının durduğu ' + (r.bname || 'haydut') + ' köyüne ' + n + ' casus gönderdi; ' + l + ' tanesi yakalandı.' }, { t: '🔍 Your spies caught', b: f + ' sent ' + n + ' spies to ' + (r.bname || 'the bandit village') + ' where your spies stand; ' + l + ' were caught.' }, 'spied-' + r.id);
+        else if (l >= n) two('atk', { t: '🔍 Casuslar yakalandı', b: f + ' ' + b + ' köyüne ' + n + ' casus gönderdi; hepsini yakaladın.' }, { t: '🔍 Spies caught', b: f + ' sent ' + n + ' spies to ' + be + '; you caught them all.' }, 'spied-' + r.id);
         else two('atk', { t: '🔍 Köyün gözetlendi', b: f + ' ' + b + ' köyüne ' + n + ' casus gönderdi; ' + l + ' tanesini yakaladın.' }, { t: '🔍 Village spied on', b: f + ' sent ' + n + ' spies to ' + be + '; you caught ' + l + '.' }, 'spied-' + r.id);
       } else if (r.type === 'trade') {
         two('cv', { t: '🐪 Kervan şehre vardı', b: 'Kervanın ' + cn(r.city, 'tr') + ' şehrine vardı' + (r.rev ? ', ' + fmtN(r.rev) + ' altınlık satış yaptı.' : '.') }, { t: '🐪 Caravan arrived', b: 'Your caravan reached ' + cn(r.city, 'en') + (r.rev ? ' and sold for ' + fmtN(r.rev) + ' gold.' : '.') }, 'trade-' + r.id);
