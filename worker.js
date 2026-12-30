@@ -1,5 +1,5 @@
-// Kervan Savaşları game server, built 20261230-133333 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
-globalThis.KV_BUILD = "20261230-133333";
+// Kervan Savaşları game server, built 20261230-174350 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
+globalThis.KV_BUILD = "20261230-174350";
 /* Kervan Savaşları — translations. Add fr, de, es, ru, nl, pt as new objects with the same keys and set on:true in LANGS. */
 (function (root) {
   const LANGS = [
@@ -782,10 +782,9 @@ globalThis.KV_BUILD = "20261230-133333";
     if (!tb || tb.id === baseId) return { ok: false, err: 'gone' };
     // players on the same internet connection may not support each other (the admin can allow a pair)
     if (tb.owner === 'pl' && tb.uid && G.hooks.sameIp && G.hooks.sameIp(tb.uid)) return { ok: false, err: 'sameip' };
-    // a bandit village (left behind by a player who started again) takes spy support from anyone, and spies only
-    const bd = tb.owner === 'pl' && tb.uid && tb.bd;
-    if (bd && Object.keys(units).some(u => u !== 'spy' && Math.floor(units[u] || 0) > 0)) return { ok: false, err: 'supBdSpy' };
-    if (tb.owner !== 'me' && !bd && !(tb.owner === 'pl' && tb.uid && G.hooks.canSup && G.hooks.canSup(tb.uid))) return { ok: false, err: 'supClan' };
+    // support may set out for any player's or bandit village: who holds the village when it arrives decides (supArrive),
+    // so it can follow a Governor to a village that a clan mate is taking. (The offline game's own forts take none.)
+    if (tb.owner !== 'me' && !(tb.owner === 'pl' && tb.uid)) return { ok: false, err: 'supClan' };
     const spd = G.speed(units) * G.ATK_SPD;
     return { ok: true, t1: now + Math.max(1, dist(base.xy, tb.xy) * spd), spd, units };
   };
@@ -799,7 +798,10 @@ globalThis.KV_BUILD = "20261230-133333";
     return { ok: true, t1: p.t1 };
   };
   function supArrive(s, m) {
-    const tb = G.base(s, m.tgt.id), units = snap(m.units);
+    let tb = G.base(s, m.tgt.id); const units = snap(m.units);
+    // the village may have changed hands on the way (conquered): whoever holds that spot now is who the support meets
+    const at = m.pts && m.pts.length ? m.pts[m.pts.length - 1] : null;
+    if (at) { const here = s.bases.find(b => dist(b.xy, at) < 0.5); if (here) tb = here; }
     if (tb && tb.owner === 'me') {
       tb.sup = tb.sup || [];
       const g = tb.sup.find(x => x.from === m.home && !x.uid);
@@ -808,15 +810,21 @@ globalThis.KV_BUILD = "20261230-133333";
       report(s, { type: 'sup', home: m.home, to: tb.id, name: tb.name, units, ok: true });
       return;
     }
-    if (tb && tb.owner === 'pl' && tb.uid && (tb.bd || !G.hooks.canSup || G.hooks.canSup(tb.uid))) {
-      const sid = m.home + ':' + m.id + ':' + Math.floor(s.t);
-      outbox(s, { type: 'hit', to: tb.uid, at: s.t, k: 'sup', bid: tb.bid != null ? tb.bid : tb.id, sid, units, from: m.home });
-      (s.psup = s.psup || []).push({ sid, uid: tb.uid, bid: tb.bid != null ? tb.bid : tb.id, home: m.home, units, name: tb.name || '', pn: tb.pname || '', xy: tb.xy.slice(), t: s.t });
-      s.moves.splice(s.moves.indexOf(m), 1);
-      report(s, { type: 'sup', home: m.home, name: tb.name, pname: tb.pname || null, units, ok: true });
-      return;
+    if (tb && tb.owner === 'pl' && tb.uid) {
+      // a clan mate's village takes all of it; a bandit village keeps only the spies; anyone else's sends it all home unharmed
+      const same = !!(G.hooks.sameIp && G.hooks.sameIp(tb.uid)), mate = !same && (!G.hooks.canSup || G.hooks.canSup(tb.uid));
+      const stay = mate ? units : tb.bd && !same && units.spy > 0 ? { spy: units.spy } : null;
+      if (stay) {
+        const sid = m.home + ':' + m.id + ':' + Math.floor(s.t), back = {};
+        for (const u in units) if (!stay[u]) back[u] = units[u];
+        outbox(s, { type: 'hit', to: tb.uid, at: s.t, k: 'sup', bid: tb.bid != null ? tb.bid : tb.id, sid, units: stay, from: m.home });
+        (s.psup = s.psup || []).push({ sid, uid: tb.uid, bid: tb.bid != null ? tb.bid : tb.id, home: m.home, units: stay, name: tb.name || '', pn: tb.pname || '', xy: tb.xy.slice(), t: s.t });
+        report(s, { type: 'sup', home: m.home, name: tb.name, pname: tb.pname || null, units: stay, back: Object.keys(back).length ? back : undefined, ok: true });
+        if (Object.keys(back).length) { m.units = back; goBack(s, m); } else s.moves.splice(s.moves.indexOf(m), 1);
+        return;
+      }
     }
-    report(s, { type: 'sup', home: m.home, name: tb ? tb.name : '', units, ok: false });
+    report(s, { type: 'sup', home: m.home, name: tb ? tb.name : '', pname: tb && tb.pname || null, units, ok: false, why: !tb ? 'gone' : tb.owner === 'pl' && tb.uid ? 'notMate' : 'gone' });
     goBack(s, m);
   }
   // a march home from where a group stood (my village, or a clan mate's)
@@ -2869,10 +2877,10 @@ globalThis.KV_BUILD = "20261230-133333";
     ldSold: 'Satılan:', ldCarried: 'Götürülen:', ldBought: 'Alınan:', ldOrder: 'Sipariş: {q} {g} → {n} altın', ldHome: 'Eve getirilen: {n} altın', ldCapt: '{from} kervanı kaçırdı', ldHeld: '{from} saldırdı, kervan dayandı', ldRobbed: '{from} kervanı yağmaladı',
     rcBtn: 'Geri çağır', rcSure: 'Emin misin?', rcAsk: 'Kervan olduğu yerden geri döner, malları satmadan eve getirir. Onaylamak için bir daha bas.', rcDone: 'Kervan geri dönüyor, eve varışı {t}.', 'err.noRecall': 'Bu kervan artık geri çağrılamaz.', 'mv.recalled': 'Geri çağrıldı',
     'rp.turned': 'Kervan geri dönmüş', turnedText: 'Ordun vardığında kervan geri çağrılmış ve yolunu değiştirmişti; onu bulamadı ve eve dönüyor.',
-    supSendT: 'Destek gönder', supSpyT: 'Casus desteği gönder', supBdHint: 'Casusların burada durur: buraya casus gönderen herkes köydeki casuslarla karşılaşır (köydeki her casus iki casus sayılır), yakalanan casusların puanını casus sayına göre sen alırsın ve rapor gelir. Haydut köylerine sadece casus gönderilebilir; istediğin zaman İçtima meydanından geri çağırırsın.', 'err.supBdSpy': 'Haydut köylerine sadece casus desteği gönderilebilir.', 'rp.spiedSup': 'Casusların yakaladı · {from} → {b}', spiedSupText: '{from} oyuncusu, casuslarının destek olarak durduğu {b} köyüne ({h}) {n} casus gönderdi; köydeki casuslar {l} tanesini yakaladı. Senin casusların hiç ölmez.', supSendBtn: 'Desteği gönder', supSendHint: 'Askerlerin bu köyde durur ve saldırı gelirse savunur. Oradan saldıramaz, yağma yapamazlar. İstediğin zaman İçtima meydanından geri çağırırsın; köy sahibi de geri gönderebilir.', supOnlyClan: 'Destek askeri yalnızca klan arkadaşlarına gönderilebilir.',
+    supSendT: 'Destek gönder', supSpyT: 'Casus desteği gönder', supBdHint: 'Destek vardığında köy hâlâ haydut köyüyse sadece casuslar kalır: buraya casus gönderen herkes köydeki casuslarla karşılaşır (köydeki her casus iki casus sayılır), yakalanan casusların puanını casus sayına göre sen alırsın ve rapor gelir; öteki askerler savaşmadan geri döner. O zamana kadar köyü sen ya da bir klan arkadaşın fethederse hepsi köye girer. Destekleri İçtima meydanından istediğin zaman geri çağırırsın.', supArrNote: 'Destek, vardığı anda köy senin ya da bir klan arkadaşının olursa köye girer (fethe giden Valinin arkasından gönderebilirsin); değilse savaşmadan geri döner.', supBackT: 'Geri dönenler', supBackBd: 'Köy haydut köyü olduğu için sadece casuslar kaldı, öteki askerler geri dönüyor.', 'err.supBdSpy': 'Haydut köylerine sadece casus desteği gönderilebilir.', 'rp.spiedSup': 'Casusların yakaladı · {from} → {b}', spiedSupText: '{from} oyuncusu, casuslarının destek olarak durduğu {b} köyüne ({h}) {n} casus gönderdi; köydeki casuslar {l} tanesini yakaladı. Senin casusların hiç ölmez.', supSendBtn: 'Desteği gönder', supSendHint: 'Askerlerin bu köyde durur ve saldırı gelirse savunur. Oradan saldıramaz, yağma yapamazlar. İstediğin zaman İçtima meydanından geri çağırırsın; köy sahibi de geri gönderebilir.', supOnlyClan: 'Destek askeri yalnızca klan arkadaşlarına gönderilebilir.',
     supInP: '{n} oyuncusunun desteği', supOutP: 'Birliklerin {p} oyuncusunun {n} köyünde', supSentP: 'Destek sahibine geri gönderildi.', 'err.supClan': 'Yalnızca kendi köylerine ve klan arkadaşlarına destek gönderebilirsin.', 'err.supPack': 'Katır ve deve destek olarak gönderilemez.',
     'rp.sup': 'Destek vardı: {n}', 'rp.supNo': 'Destek varamadı: {n}', 'rp.supin': '{from} destek gönderdi', 'rp.supleft': '{from} desteğini geri çağırdı', 'rp.suploss': 'Destek kayıp verdi: {n}', 'rp.supret': 'Destek geri gönderildi: {n}',
-    'rpb.sup': 'Askerlerin {n} köyüne vardı ve orayı savunuyor.', 'rpb.supNo': 'Askerlerin {n} köyüne destek veremedi (köy değişti ya da artık klan arkadaşın değil) ve geri dönüyor.', 'rpb.supin': '{from} köyüne destek gönderdi. Bu askerler köyünü savunur.', 'rpb.supleft': '{from} köyündeki desteğini geri çağırdı.', 'rpb.suploss': '{n} köyündeki destek askerlerin saldırıda kayıp verdi:', 'rpb.supret': '{n} köyündeki askerlerin geri gönderildi, eve dönüyorlar.',
+    'rpb.sup': 'Askerlerin {n} köyüne vardı ve orayı savunuyor.', 'rpb.supNoMate': 'Destek vardığında köy {n} kişisindeydi (senin ya da bir klan arkadaşının değildi); askerler savaşmadan geri dönüyor.', 'rpb.supNo': 'Askerlerin {n} köyüne destek veremedi (köy değişti ya da artık klan arkadaşın değil) ve geri dönüyor.', 'rpb.supin': '{from} köyüne destek gönderdi. Bu askerler köyünü savunur.', 'rpb.supleft': '{from} köyündeki desteğini geri çağırdı.', 'rpb.suploss': '{n} köyündeki destek askerlerin saldırıda kayıp verdi:', 'rpb.supret': '{n} köyündeki askerlerin geri gönderildi, eve dönüyorlar.',
     noTroops: 'Gönderecek askerin yok.',
     dipTab: 'Diplomasi', dipT: 'Klan diplomasisi', dipText: 'Klan lideri diğer klanları müttefik, saldırmazlık anlaşması ya da düşman olarak işaretler. İşaretler haritada renkle görünür: müttefik turkuaz, saldırmazlık mor, düşman pembe-kırmızı. İşaret tek taraflıdır; karşı klan da kendi listesini tutar.',
     dipNoClan: 'Diplomasi için önce bir klana katıl.', dipAdd: 'Klan ekle', dipClan: 'Klan', dipRemove: 'Kaldır', dipNone: 'Henüz yok.', dipNoOther: 'Eklenecek başka klan yok.',
@@ -3072,10 +3080,10 @@ globalThis.KV_BUILD = "20261230-133333";
     ldSold: 'Sold:', ldCarried: 'Carried:', ldBought: 'Bought:', ldOrder: 'Order: {q} {g} → {n} gold', ldHome: 'Brought home: {n} gold', ldCapt: '{from} hijacked the caravan', ldHeld: '{from} attacked, the caravan held', ldRobbed: '{from} plundered the caravan',
     rcBtn: 'Call back', rcSure: 'Sure?', rcAsk: 'The caravan turns around where it is and brings the goods home unsold. Tap again to confirm.', rcDone: 'The caravan is coming back, home in {t}.', 'err.noRecall': 'This caravan can no longer be called back.', 'mv.recalled': 'Called back',
     'rp.turned': 'The caravan had turned back', turnedText: 'When your army arrived the caravan had been called back and changed its route; your army could not find it and is heading home.',
-    supSendT: 'Send support', supSpyT: 'Send spy support', supBdHint: 'Your spies stand here: anyone who sends spies here meets the spies in the village (each spy in the village counts as two), you get points for the caught spies by your share of the spies, and a report. Bandit villages take spies only; call them back whenever you like from the rally point.', 'err.supBdSpy': 'Bandit villages take spy support only.', 'rp.spiedSup': 'Your spies caught · {from} → {b}', spiedSupText: '{from} sent {n} spies to {b} ({h}), where your spies stand as support; the spies in the village caught {l} of them. Your own spies never die.', supSendBtn: 'Send the support', supSendHint: 'Your troops stand in this village and defend it if it is attacked. They cannot attack or raid from there. Call them back any time from the Rally point; the owner can also send them back.', supOnlyClan: 'Support can only be sent to clan mates.',
+    supSendT: 'Send support', supSpyT: 'Send spy support', supBdHint: 'If it is still a bandit village when the support arrives, only the spies stay: anyone who sends spies here meets the spies in the village (each spy in the village counts as two), you get points for the caught spies by your share of the spies, and a report; the other troops come back without fighting. If you or a clan mate conquer the village before then, all of it goes in. Call your support back from the rally point whenever you like.', supArrNote: 'Support goes into the village if, when it arrives, the village is yours or a clan mate\'s (you can send it behind a Governor); otherwise it comes back without fighting.', supBackT: 'Coming back', supBackBd: 'The village is a bandit village, so only the spies stayed; the other troops are coming back.', 'err.supBdSpy': 'Bandit villages take spy support only.', 'rp.spiedSup': 'Your spies caught · {from} → {b}', spiedSupText: '{from} sent {n} spies to {b} ({h}), where your spies stand as support; the spies in the village caught {l} of them. Your own spies never die.', supSendBtn: 'Send the support', supSendHint: 'Your troops stand in this village and defend it if it is attacked. They cannot attack or raid from there. Call them back any time from the Rally point; the owner can also send them back.', supOnlyClan: 'Support can only be sent to clan mates.',
     supInP: 'Support from {n}', supOutP: 'Your troops in {p}\'s village {n}', supSentP: 'The support was sent back to its owner.', 'err.supClan': 'You can only support your own villages and clan mates.', 'err.supPack': 'Mules and camels cannot be sent as support.',
     'rp.sup': 'Support arrived: {n}', 'rp.supNo': 'Support could not arrive: {n}', 'rp.supin': '{from} sent support', 'rp.supleft': '{from} called their support back', 'rp.suploss': 'Support took losses: {n}', 'rp.supret': 'Support sent back: {n}',
-    'rpb.sup': 'Your troops reached {n} and are defending it.', 'rpb.supNo': 'Your troops could not support {n} (the village changed or they are no longer your clan mate) and are heading home.', 'rpb.supin': '{from} sent support to your village. These troops defend it.', 'rpb.supleft': '{from} called back their support from your village.', 'rpb.suploss': 'Your support troops in {n} took losses in an attack:', 'rpb.supret': 'Your troops in {n} were sent back and are heading home.',
+    'rpb.sup': 'Your troops reached {n} and are defending it.', 'rpb.supNoMate': 'When the support arrived the village belonged to {n} (not you or a clan mate); the troops are coming back without fighting.', 'rpb.supNo': 'Your troops could not support {n} (the village changed or they are no longer your clan mate) and are heading home.', 'rpb.supin': '{from} sent support to your village. These troops defend it.', 'rpb.supleft': '{from} called back their support from your village.', 'rpb.suploss': 'Your support troops in {n} took losses in an attack:', 'rpb.supret': 'Your troops in {n} were sent back and are heading home.',
     noTroops: 'You have no troops to send.',
     dipTab: 'Diplomacy', dipT: 'Clan diplomacy', dipText: 'The clan leader marks other clans as ally, non-aggression pact or enemy. The marks show as colours on the map: ally turquoise, pact purple, enemy pink-red. Marks are one-sided; the other clan keeps its own list.',
     dipNoClan: 'Join a clan to use diplomacy.', dipAdd: 'Add a clan', dipClan: 'Clan', dipRemove: 'Remove', dipNone: 'None yet.', dipNoOther: 'There is no other clan to add.',
@@ -4935,6 +4943,8 @@ class World {
     this.syncFor(uid);
     this.asUser(uid, () => G.advance(S, t));
     this.flushOutbox(uid, S);
+    // what this player now holds (a village just conquered) must be what the next ones in this round meet
+    this.refreshPub(uid, S, true);
     this.dirty.add(uid); for (const q of tg) this.dirty.add(q);
   }
   queueHit(h) {
@@ -4951,6 +4961,7 @@ class World {
     if (h.at > S.t) this.advanceHeld(h.to, h.at);
     this.asUser(h.to, () => G.applyHit(S, h));
     this.flushOutbox(h.to, S);
+    this.refreshPub(h.to, S, true);   // a village lost to a conquest leaves the map for the rest of this round too
     this.dirty.add(h.to);
   }
   // what the engine wants to tell other players (online.js K.flush, done here)

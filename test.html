@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261230-133333">
+<meta name="kv-build" content="20261230-174350">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -2386,10 +2386,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (!tb || tb.id === baseId) return { ok: false, err: 'gone' };
     // players on the same internet connection may not support each other (the admin can allow a pair)
     if (tb.owner === 'pl' && tb.uid && G.hooks.sameIp && G.hooks.sameIp(tb.uid)) return { ok: false, err: 'sameip' };
-    // a bandit village (left behind by a player who started again) takes spy support from anyone, and spies only
-    const bd = tb.owner === 'pl' && tb.uid && tb.bd;
-    if (bd && Object.keys(units).some(u => u !== 'spy' && Math.floor(units[u] || 0) > 0)) return { ok: false, err: 'supBdSpy' };
-    if (tb.owner !== 'me' && !bd && !(tb.owner === 'pl' && tb.uid && G.hooks.canSup && G.hooks.canSup(tb.uid))) return { ok: false, err: 'supClan' };
+    // support may set out for any player's or bandit village: who holds the village when it arrives decides (supArrive),
+    // so it can follow a Governor to a village that a clan mate is taking. (The offline game's own forts take none.)
+    if (tb.owner !== 'me' && !(tb.owner === 'pl' && tb.uid)) return { ok: false, err: 'supClan' };
     const spd = G.speed(units) * G.ATK_SPD;
     return { ok: true, t1: now + Math.max(1, dist(base.xy, tb.xy) * spd), spd, units };
   };
@@ -2403,7 +2402,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     return { ok: true, t1: p.t1 };
   };
   function supArrive(s, m) {
-    const tb = G.base(s, m.tgt.id), units = snap(m.units);
+    let tb = G.base(s, m.tgt.id); const units = snap(m.units);
+    // the village may have changed hands on the way (conquered): whoever holds that spot now is who the support meets
+    const at = m.pts && m.pts.length ? m.pts[m.pts.length - 1] : null;
+    if (at) { const here = s.bases.find(b => dist(b.xy, at) < 0.5); if (here) tb = here; }
     if (tb && tb.owner === 'me') {
       tb.sup = tb.sup || [];
       const g = tb.sup.find(x => x.from === m.home && !x.uid);
@@ -2412,15 +2414,21 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       report(s, { type: 'sup', home: m.home, to: tb.id, name: tb.name, units, ok: true });
       return;
     }
-    if (tb && tb.owner === 'pl' && tb.uid && (tb.bd || !G.hooks.canSup || G.hooks.canSup(tb.uid))) {
-      const sid = m.home + ':' + m.id + ':' + Math.floor(s.t);
-      outbox(s, { type: 'hit', to: tb.uid, at: s.t, k: 'sup', bid: tb.bid != null ? tb.bid : tb.id, sid, units, from: m.home });
-      (s.psup = s.psup || []).push({ sid, uid: tb.uid, bid: tb.bid != null ? tb.bid : tb.id, home: m.home, units, name: tb.name || '', pn: tb.pname || '', xy: tb.xy.slice(), t: s.t });
-      s.moves.splice(s.moves.indexOf(m), 1);
-      report(s, { type: 'sup', home: m.home, name: tb.name, pname: tb.pname || null, units, ok: true });
-      return;
+    if (tb && tb.owner === 'pl' && tb.uid) {
+      // a clan mate's village takes all of it; a bandit village keeps only the spies; anyone else's sends it all home unharmed
+      const same = !!(G.hooks.sameIp && G.hooks.sameIp(tb.uid)), mate = !same && (!G.hooks.canSup || G.hooks.canSup(tb.uid));
+      const stay = mate ? units : tb.bd && !same && units.spy > 0 ? { spy: units.spy } : null;
+      if (stay) {
+        const sid = m.home + ':' + m.id + ':' + Math.floor(s.t), back = {};
+        for (const u in units) if (!stay[u]) back[u] = units[u];
+        outbox(s, { type: 'hit', to: tb.uid, at: s.t, k: 'sup', bid: tb.bid != null ? tb.bid : tb.id, sid, units: stay, from: m.home });
+        (s.psup = s.psup || []).push({ sid, uid: tb.uid, bid: tb.bid != null ? tb.bid : tb.id, home: m.home, units: stay, name: tb.name || '', pn: tb.pname || '', xy: tb.xy.slice(), t: s.t });
+        report(s, { type: 'sup', home: m.home, name: tb.name, pname: tb.pname || null, units: stay, back: Object.keys(back).length ? back : undefined, ok: true });
+        if (Object.keys(back).length) { m.units = back; goBack(s, m); } else s.moves.splice(s.moves.indexOf(m), 1);
+        return;
+      }
     }
-    report(s, { type: 'sup', home: m.home, name: tb ? tb.name : '', units, ok: false });
+    report(s, { type: 'sup', home: m.home, name: tb ? tb.name : '', pname: tb && tb.pname || null, units, ok: false, why: !tb ? 'gone' : tb.owner === 'pl' && tb.uid ? 'notMate' : 'gone' });
     goBack(s, m);
   }
   // a march home from where a group stood (my village, or a clan mate's)
@@ -4475,10 +4483,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     ldSold: 'Satılan:', ldCarried: 'Götürülen:', ldBought: 'Alınan:', ldOrder: 'Sipariş: {q} {g} → {n} altın', ldHome: 'Eve getirilen: {n} altın', ldCapt: '{from} kervanı kaçırdı', ldHeld: '{from} saldırdı, kervan dayandı', ldRobbed: '{from} kervanı yağmaladı',
     rcBtn: 'Geri çağır', rcSure: 'Emin misin?', rcAsk: 'Kervan olduğu yerden geri döner, malları satmadan eve getirir. Onaylamak için bir daha bas.', rcDone: 'Kervan geri dönüyor, eve varışı {t}.', 'err.noRecall': 'Bu kervan artık geri çağrılamaz.', 'mv.recalled': 'Geri çağrıldı',
     'rp.turned': 'Kervan geri dönmüş', turnedText: 'Ordun vardığında kervan geri çağrılmış ve yolunu değiştirmişti; onu bulamadı ve eve dönüyor.',
-    supSendT: 'Destek gönder', supSpyT: 'Casus desteği gönder', supBdHint: 'Casusların burada durur: buraya casus gönderen herkes köydeki casuslarla karşılaşır (köydeki her casus iki casus sayılır), yakalanan casusların puanını casus sayına göre sen alırsın ve rapor gelir. Haydut köylerine sadece casus gönderilebilir; istediğin zaman İçtima meydanından geri çağırırsın.', 'err.supBdSpy': 'Haydut köylerine sadece casus desteği gönderilebilir.', 'rp.spiedSup': 'Casusların yakaladı · {from} → {b}', spiedSupText: '{from} oyuncusu, casuslarının destek olarak durduğu {b} köyüne ({h}) {n} casus gönderdi; köydeki casuslar {l} tanesini yakaladı. Senin casusların hiç ölmez.', supSendBtn: 'Desteği gönder', supSendHint: 'Askerlerin bu köyde durur ve saldırı gelirse savunur. Oradan saldıramaz, yağma yapamazlar. İstediğin zaman İçtima meydanından geri çağırırsın; köy sahibi de geri gönderebilir.', supOnlyClan: 'Destek askeri yalnızca klan arkadaşlarına gönderilebilir.',
+    supSendT: 'Destek gönder', supSpyT: 'Casus desteği gönder', supBdHint: 'Destek vardığında köy hâlâ haydut köyüyse sadece casuslar kalır: buraya casus gönderen herkes köydeki casuslarla karşılaşır (köydeki her casus iki casus sayılır), yakalanan casusların puanını casus sayına göre sen alırsın ve rapor gelir; öteki askerler savaşmadan geri döner. O zamana kadar köyü sen ya da bir klan arkadaşın fethederse hepsi köye girer. Destekleri İçtima meydanından istediğin zaman geri çağırırsın.', supArrNote: 'Destek, vardığı anda köy senin ya da bir klan arkadaşının olursa köye girer (fethe giden Valinin arkasından gönderebilirsin); değilse savaşmadan geri döner.', supBackT: 'Geri dönenler', supBackBd: 'Köy haydut köyü olduğu için sadece casuslar kaldı, öteki askerler geri dönüyor.', 'err.supBdSpy': 'Haydut köylerine sadece casus desteği gönderilebilir.', 'rp.spiedSup': 'Casusların yakaladı · {from} → {b}', spiedSupText: '{from} oyuncusu, casuslarının destek olarak durduğu {b} köyüne ({h}) {n} casus gönderdi; köydeki casuslar {l} tanesini yakaladı. Senin casusların hiç ölmez.', supSendBtn: 'Desteği gönder', supSendHint: 'Askerlerin bu köyde durur ve saldırı gelirse savunur. Oradan saldıramaz, yağma yapamazlar. İstediğin zaman İçtima meydanından geri çağırırsın; köy sahibi de geri gönderebilir.', supOnlyClan: 'Destek askeri yalnızca klan arkadaşlarına gönderilebilir.',
     supInP: '{n} oyuncusunun desteği', supOutP: 'Birliklerin {p} oyuncusunun {n} köyünde', supSentP: 'Destek sahibine geri gönderildi.', 'err.supClan': 'Yalnızca kendi köylerine ve klan arkadaşlarına destek gönderebilirsin.', 'err.supPack': 'Katır ve deve destek olarak gönderilemez.',
     'rp.sup': 'Destek vardı: {n}', 'rp.supNo': 'Destek varamadı: {n}', 'rp.supin': '{from} destek gönderdi', 'rp.supleft': '{from} desteğini geri çağırdı', 'rp.suploss': 'Destek kayıp verdi: {n}', 'rp.supret': 'Destek geri gönderildi: {n}',
-    'rpb.sup': 'Askerlerin {n} köyüne vardı ve orayı savunuyor.', 'rpb.supNo': 'Askerlerin {n} köyüne destek veremedi (köy değişti ya da artık klan arkadaşın değil) ve geri dönüyor.', 'rpb.supin': '{from} köyüne destek gönderdi. Bu askerler köyünü savunur.', 'rpb.supleft': '{from} köyündeki desteğini geri çağırdı.', 'rpb.suploss': '{n} köyündeki destek askerlerin saldırıda kayıp verdi:', 'rpb.supret': '{n} köyündeki askerlerin geri gönderildi, eve dönüyorlar.',
+    'rpb.sup': 'Askerlerin {n} köyüne vardı ve orayı savunuyor.', 'rpb.supNoMate': 'Destek vardığında köy {n} kişisindeydi (senin ya da bir klan arkadaşının değildi); askerler savaşmadan geri dönüyor.', 'rpb.supNo': 'Askerlerin {n} köyüne destek veremedi (köy değişti ya da artık klan arkadaşın değil) ve geri dönüyor.', 'rpb.supin': '{from} köyüne destek gönderdi. Bu askerler köyünü savunur.', 'rpb.supleft': '{from} köyündeki desteğini geri çağırdı.', 'rpb.suploss': '{n} köyündeki destek askerlerin saldırıda kayıp verdi:', 'rpb.supret': '{n} köyündeki askerlerin geri gönderildi, eve dönüyorlar.',
     noTroops: 'Gönderecek askerin yok.',
     dipTab: 'Diplomasi', dipT: 'Klan diplomasisi', dipText: 'Klan lideri diğer klanları müttefik, saldırmazlık anlaşması ya da düşman olarak işaretler. İşaretler haritada renkle görünür: müttefik turkuaz, saldırmazlık mor, düşman pembe-kırmızı. İşaret tek taraflıdır; karşı klan da kendi listesini tutar.',
     dipNoClan: 'Diplomasi için önce bir klana katıl.', dipAdd: 'Klan ekle', dipClan: 'Klan', dipRemove: 'Kaldır', dipNone: 'Henüz yok.', dipNoOther: 'Eklenecek başka klan yok.',
@@ -4678,10 +4686,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     ldSold: 'Sold:', ldCarried: 'Carried:', ldBought: 'Bought:', ldOrder: 'Order: {q} {g} → {n} gold', ldHome: 'Brought home: {n} gold', ldCapt: '{from} hijacked the caravan', ldHeld: '{from} attacked, the caravan held', ldRobbed: '{from} plundered the caravan',
     rcBtn: 'Call back', rcSure: 'Sure?', rcAsk: 'The caravan turns around where it is and brings the goods home unsold. Tap again to confirm.', rcDone: 'The caravan is coming back, home in {t}.', 'err.noRecall': 'This caravan can no longer be called back.', 'mv.recalled': 'Called back',
     'rp.turned': 'The caravan had turned back', turnedText: 'When your army arrived the caravan had been called back and changed its route; your army could not find it and is heading home.',
-    supSendT: 'Send support', supSpyT: 'Send spy support', supBdHint: 'Your spies stand here: anyone who sends spies here meets the spies in the village (each spy in the village counts as two), you get points for the caught spies by your share of the spies, and a report. Bandit villages take spies only; call them back whenever you like from the rally point.', 'err.supBdSpy': 'Bandit villages take spy support only.', 'rp.spiedSup': 'Your spies caught · {from} → {b}', spiedSupText: '{from} sent {n} spies to {b} ({h}), where your spies stand as support; the spies in the village caught {l} of them. Your own spies never die.', supSendBtn: 'Send the support', supSendHint: 'Your troops stand in this village and defend it if it is attacked. They cannot attack or raid from there. Call them back any time from the Rally point; the owner can also send them back.', supOnlyClan: 'Support can only be sent to clan mates.',
+    supSendT: 'Send support', supSpyT: 'Send spy support', supBdHint: 'If it is still a bandit village when the support arrives, only the spies stay: anyone who sends spies here meets the spies in the village (each spy in the village counts as two), you get points for the caught spies by your share of the spies, and a report; the other troops come back without fighting. If you or a clan mate conquer the village before then, all of it goes in. Call your support back from the rally point whenever you like.', supArrNote: 'Support goes into the village if, when it arrives, the village is yours or a clan mate\'s (you can send it behind a Governor); otherwise it comes back without fighting.', supBackT: 'Coming back', supBackBd: 'The village is a bandit village, so only the spies stayed; the other troops are coming back.', 'err.supBdSpy': 'Bandit villages take spy support only.', 'rp.spiedSup': 'Your spies caught · {from} → {b}', spiedSupText: '{from} sent {n} spies to {b} ({h}), where your spies stand as support; the spies in the village caught {l} of them. Your own spies never die.', supSendBtn: 'Send the support', supSendHint: 'Your troops stand in this village and defend it if it is attacked. They cannot attack or raid from there. Call them back any time from the Rally point; the owner can also send them back.', supOnlyClan: 'Support can only be sent to clan mates.',
     supInP: 'Support from {n}', supOutP: 'Your troops in {p}\'s village {n}', supSentP: 'The support was sent back to its owner.', 'err.supClan': 'You can only support your own villages and clan mates.', 'err.supPack': 'Mules and camels cannot be sent as support.',
     'rp.sup': 'Support arrived: {n}', 'rp.supNo': 'Support could not arrive: {n}', 'rp.supin': '{from} sent support', 'rp.supleft': '{from} called their support back', 'rp.suploss': 'Support took losses: {n}', 'rp.supret': 'Support sent back: {n}',
-    'rpb.sup': 'Your troops reached {n} and are defending it.', 'rpb.supNo': 'Your troops could not support {n} (the village changed or they are no longer your clan mate) and are heading home.', 'rpb.supin': '{from} sent support to your village. These troops defend it.', 'rpb.supleft': '{from} called back their support from your village.', 'rpb.suploss': 'Your support troops in {n} took losses in an attack:', 'rpb.supret': 'Your troops in {n} were sent back and are heading home.',
+    'rpb.sup': 'Your troops reached {n} and are defending it.', 'rpb.supNoMate': 'When the support arrived the village belonged to {n} (not you or a clan mate); the troops are coming back without fighting.', 'rpb.supNo': 'Your troops could not support {n} (the village changed or they are no longer your clan mate) and are heading home.', 'rpb.supin': '{from} sent support to your village. These troops defend it.', 'rpb.supleft': '{from} called back their support from your village.', 'rpb.suploss': 'Your support troops in {n} took losses in an attack:', 'rpb.supret': 'Your troops in {n} were sent back and are heading home.',
     noTroops: 'You have no troops to send.',
     dipTab: 'Diplomacy', dipT: 'Clan diplomacy', dipText: 'The clan leader marks other clans as ally, non-aggression pact or enemy. The marks show as colours on the map: ally turquoise, pact purple, enemy pink-red. Marks are one-sided; the other clan keeps its own list.',
     dipNoClan: 'Join a clan to use diplomacy.', dipAdd: 'Add a clan', dipClan: 'Clan', dipRemove: 'Remove', dipNone: 'None yet.', dipNoOther: 'There is no other clan to add.',
@@ -4915,7 +4923,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Kervanlara saldırmak için casus bilgisi şarttır (çok tehlikeli yoldakiler hariç).',
         'Başarılı casus kervanı ürkütür: kervan o yolun kalanını yarı hızla gider.',
         'Yoldaki casusların haritada **mor, casus simgeli** bir rozetle görünür; mor kesik çizgi gittikleri yeri gösterir. Rozete dokununca Genel bakış açılır, yoldaki casuslar orada yazar.',
-        '**Haydut köylerine casus desteği**: haydut kalelerine ve başlamayı yeniden seçen ya da hesabını silen oyuncuların bıraktığı haydut köylerine herkes casus desteği gönderebilir (kartındaki **Casus desteği gönder**; oraya sadece casus gider). Casusların orada durur: o köye casus gönderen herkes onlarla karşılaşır, köydeki her casus iki casus sayılır ve yakalananlar geri dönmez. Yakalanan her casus için casus sayına göre rakip yenme (destek) puanı alırsın ve rapor gelir. Casuslarını İçtima meydanından istediğin zaman geri çağırırsın; köy ya da kale fethedilirse eve döner.']
+        '**Haydut köylerine casus desteği**: haydut kalelerine ve başlamayı yeniden seçen ya da hesabını silen oyuncuların bıraktığı haydut köylerine herkes destek gönderebilir (kartındaki **Destek gönder**); köy vardığında hâlâ haydutlardaysa orada sadece casuslar kalır. Casusların orada durur: o köye casus gönderen herkes onlarla karşılaşır, köydeki her casus iki casus sayılır ve yakalananlar geri dönmez. Yakalanan her casus için casus sayına göre rakip yenme (destek) puanı alırsın ve rapor gelir. Casuslarını İçtima meydanından istediğin zaman geri çağırırsın; köy ya da kale fethedilirse eve döner.']
     ] },
     { ic: 'warn', t: 'Haydutlar', s: 'Haydut kaleleri', b: [
       ['Haritadaki **haydut kaleleri** (puan kutulu, gri köyler) yağmalanabilir ve fethedilebilir. Güçlendikçe daha çok asker tutarlar.',
@@ -4938,7 +4946,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Klan arkadaşlarının köyleri haritada mavi görünür.',
         '**Diplomasi** (Menü → Klan → Diplomasi sekmesi): lider diğer klanları **müttefik**, **saldırmazlık** ya da **düşman** olarak işaretler. Haritada müttefikler turkuaz, saldırmazlık mor, düşmanlar pembe-kırmızı görünür. Bu işaretler saldırıyı engellemez; saldırı ekranı uyarır.',
         '**Savaş ilanı**: lider Diplomasi\'de bir klanı seçip **Savaş ilan et**\'e basar (iki kez basarak onaylar). O klanın bütün üyelerine bildiri gider ve iki taraf da haritada birbirini düşman renginde görür. **Savaşı bitir** ile kaldırılır.',
-        '**Destek askeri**: klan arkadaşının köyüne dokunup **Destek gönder** dersen askerlerin orada durur ve saldırı gelirse savunur. Oradan saldıramazlar. İçtima meydanından geri çağırırsın; köy sahibi de geri gönderebilir. Başka oyunculardan yalnızca klan arkadaşlarına destek gider; tek istisna **haydut köyleridir** (aşağıda, Casusluk). **Kendi köylerin arasında** da destek gönderebilirsin: Menü → **İçtima meydanı** → **Köylerime destek gönder**; askerin hangi köyden gideceğini pencerenin üstünden seçersin.',
+        '**Destek askeri**: klan arkadaşının köyüne dokunup **Destek gönder** dersen askerlerin orada durur ve saldırı gelirse savunur. Oradan saldıramazlar. İçtima meydanından geri çağırırsın; köy sahibi de geri gönderebilir. Destek her köye yola çıkabilir; **vardığı anda köyün kimin olduğuna bakılır**: senin ya da bir klan arkadaşının köyüyse girer, haydut köyü ya da kalesiyse sadece casuslar kalır (öteki askerler geri döner), başka birinin köyüyse savaşmadan geri döner. Böylece fethe giden Valinin arkasından destek gönderebilirsin: köy yolda fethedilirse destek yeni sahibine girer. **Kendi köylerin arasında** da destek gönderebilirsin: Menü → **İçtima meydanı** → **Köylerime destek gönder**; askerin hangi köyden gideceğini pencerenin üstünden seçersin.',
         '**Sıralamalar** Menü → Sıralama\'da: puan, **rakip yenme**, klanlar, tüccar, yağmacı, kervan avcısı, casus ve fatih. Klanlar puana ya da rakip yenmeye göre sıralanır.',
         '**Klan konvoyu** (Menü → Pazar): klandan biri bir şehre konvoy açar, toplanma süresinde herkes katır, deve, muhafız ve mal ekler. Konvoy tek büyük kervan olarak gider, muhafızlar birlikte savunur. Şehirde herkes kendi malını kendi fiyatıyla satar; altın ve sağ kalan hayvanlar sahiplerine döner. Başka bir klan konvoyu soyarsa ganimet o klanın saldıranları arasında eşit bölünür.',
         '**Dünya hakimiyeti**: bir klan bütün oyuncu köylerinin **%70**\'ini **14 gün** elinde tutarsa dünyayı kazanır. Durum Menü → Sıralama\'daki **Dünya hakimiyeti** sekmesinde yazar (bir klan kazanınca bütün sıralama sekmelerinin üstünde de görünür). Yarış dünyada 20 oyuncu köyü olunca başlar.',
@@ -5173,7 +5181,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'You need spy information before attacking a caravan (except on very dangerous roads).',
         'A successful spy spooks a caravan: it moves at half speed for the rest of that road.',
         'Your spies on the way show on the map as a **purple badge with the spy sign**; a purple dashed line shows where they are heading. Tap the badge to open the Overview, where your spies on the way are listed.',
-        '**Spy support to bandit villages**: anyone can send spy support to bandit forts and to the bandit villages left behind by players who started again or deleted their account (**Send spy support** on the card; only spies go there). Your spies stand there: anyone who spies on that village meets them, each spy in the village counts as two and caught spies do not come back. For every caught spy you get opponents-defeated (support) points by your share of the spies, and a report. Call your spies back from the rally point whenever you like; if the village or fort is conquered they come home.']
+        '**Spy support to bandit villages**: anyone can send support to bandit forts and to the bandit villages left behind by players who started again or deleted their account (**Send support** on the card); if it still belongs to the bandits when it arrives, only the spies stay there. Your spies stand there: anyone who spies on that village meets them, each spy in the village counts as two and caught spies do not come back. For every caught spy you get opponents-defeated (support) points by your share of the spies, and a report. Call your spies back from the rally point whenever you like; if the village or fort is conquered they come home.']
     ] },
     { ic: 'warn', t: 'Bandits', s: 'Bandit forts', b: [
       ['**Bandit forts** on the map (the grey villages with point boxes) can be raided and conquered. They hold more troops as they grow.',
@@ -5196,7 +5204,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Clanmates\' villages show in blue on the map.',
         '**Diplomacy** (Menu → Clan → Diplomacy tab): the leader marks other clans as **ally**, **pact** or **enemy**. On the map allies show turquoise, pacts purple and enemies pink-red. The marks do not block attacks; the attack screen warns you.',
         '**Declaring war**: the leader picks a clan in Diplomacy and taps **Declare war** (tap twice to confirm). Every member of that clan is told, and both sides see each other in the enemy colour on the map. **End the war** removes it.',
-        '**Support troops**: tap a clanmate\'s village and choose **Send support**; your troops stand there and defend it if it is attacked. They cannot attack from there. Call them back from the Rally point; the owner can also send them back. Among other players, support only goes to clan mates; the one exception is **bandit villages** (see Spying). You can also send support **between your own villages**: Menu → **Rally point** → **Send support to my villages**; pick at the top of the window which village the troops come from.',
+        '**Support troops**: tap a clanmate\'s village and choose **Send support**; your troops stand there and defend it if it is attacked. They cannot attack from there. Call them back from the Rally point; the owner can also send them back. Support may set out for any village; **who holds the village when it arrives decides**: yours or a clan mate\'s, it goes in; a bandit village or fort keeps only the spies (the other troops come back); anyone else\'s, it comes back without fighting. So you can send support behind a Governor: if the village is conquered on the way, the support goes in for its new owner. You can also send support **between your own villages**: Menu → **Rally point** → **Send support to my villages**; pick at the top of the window which village the troops come from.',
         '**Rankings** are in Menu → Rankings: points, **opponents defeated**, clans, trader, plunderer, caravan hunter, spy and conqueror. Clans rank by points or by opponents defeated.',
         '**Clan convoy** (Menu → Market): someone opens a convoy to a city; while it gathers everyone adds mules, camels, guards and goods. It travels as one big caravan and the guards defend it together. At the city everyone sells their own goods at their own prices; the gold and the animals that survived go back to their owners. If another clan robs the convoy, the loot is shared equally among that clan\'s attackers.',
         '**World domination**: a clan that holds **70%** of all player villages for **14 days** wins the world. The standing shows in the **World domination** tab of Menu → Rankings (once a clan has won, it also shows on top of every rankings tab). The race starts once the world has 20 player villages.',
@@ -11485,6 +11493,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // update notes: every new version shows its notes once; Settings keeps the last 5
   // srv: true = only shown once the game runs on its own server (that note gets the next free id and its date on release day)
   const CHANGELOG_ALL = [
+    { id: 95, d: '2026-12-30', tr: ['Destek artık vardığı anda köyün kimin olduğuna bakar. Köy yolda el değiştirirse destek yeni sahibine göre davranır: sana ya da bir klan arkadaşına geçtiyse köye girer, başkasına geçtiyse savaşmadan geri döner.', 'Böylece fethe giden Valinin arkasından destek gönderebilirsin: klan arkadaşın köyü fethettikten sonra varan destek onun yeni köyüne girer. Klanda olmayan bir oyuncunun köyüne de destek yola çıkabilir; vardığında klan arkadaşın değilse geri döner.'], en: ['Support now looks at who holds the village when it arrives. If the village changes hands on the way, the support follows its new owner: if it is now yours or a clan mate\'s, it goes in; if it is someone else\'s, it comes back without fighting.', 'So you can send support behind a Governor: support arriving after your clan mate has conquered the village goes into his new village. Support may also set out for the village of a player outside your clan; if he is not your clan mate when it arrives, it comes back.'] },
     { id: 94, d: '2026-12-30', tr: ['Haritada yoldaki casusların artık küçük bir nokta değil, mor bir rozet içinde casus simgesiyle görünüyor; mor kesik çizgi gittikleri yeri gösteriyor. Rozet her yakınlıkta aynı boyutta kalır.'], en: ['Your spies on the way now show on the map as a purple badge with the spy sign instead of a small dot; a purple dashed line shows where they are heading. The badge keeps its size at every zoom.'] },
     { id: 93, d: '2026-12-29', tr: ['Sıralama: Dünya hakimiyeti artık ayrı bir sekme (Klanlar\'ın yanında); öteki sıralamaların üstünde durmuyor. Bilgisayarda sekmeler listenin üstünde tam sıra olarak duruyor ve sıralama listesi kartın bütün genişliğini kullanıyor.'], en: ['Rankings: World domination is now a tab of its own (next to Clans) and no longer sits on top of the other rankings. On computers the tabs are a full row above the list and the ranking list uses the whole width of its card.'] },
     { id: 92, d: '2026-12-29', tr: ['Bilgisayarda tam ekran: oyun tarayıcıda artık ortada dar bir şerit değil, bütün ekranı kullanıyor. Köy resmi solda, binalar sağda; harita bütün ekranı kaplıyor, menüde 6 simge yan yana, öteki ekranlarda kartlar yan yana diziliyor, pencereler ekranın ortasında açılıyor. Telefonda hiçbir şey değişmedi.'], en: ['Full screen on computers: in a browser the game no longer sits in a narrow strip in the middle but uses the whole screen. The village picture on the left, the buildings on the right; the map fills the screen, the menu shows 6 icons a row, cards on other screens sit side by side and windows open in the middle of the screen. Nothing changed on phones.'] },
@@ -12092,7 +12101,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       </div>
       ${hasSpy ? '' : `<p class="mut sm">${t('needSpies')}</p>`}${tb.lastBase ? `<p class="mut sm">${t('lastBaseHint')}</p>` : hasGov ? '' : `<p class="mut sm">${t('needGov')}</p>`}
       <button class="btn wide" data-act="sim" data-tt="base" data-id="${esc(tb.id)}">${ico('atk')}${t('simOpen')}</button>
-      ${rel === 'clan' ? (K && K.sameIp && K.sameIp(uid) ? `<p class="warnp sm">${t('err.sameip')}</p>` : `<button class="btn wide" data-act="supsend" data-id="${esc(tb.id)}">${ico('def')}${t('supSendT')}</button>`) : `<p class="mut sm">${t('supOnlyClan')}</p>`}
+      ${K && K.sameIp && K.sameIp(uid) ? `<p class="warnp sm">${t('err.sameip')}</p>` : `<button class="btn wide" data-act="supsend" data-id="${esc(tb.id)}">${ico('def')}${t('supSendT')}</button>${rel === 'clan' ? '' : `<p class="mut sm">${t('supArrNote')}</p>`}`}
       <button class="btn wide" data-act="player" data-u="${esc(uid)}">${ico('scroll')}${t('playerProfile')}</button>
       ${markHTML(tb)}`;
   }
@@ -12115,7 +12124,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         <button class="btn" data-act="atk" data-tt="base" data-id="${esc(tb.id)}" data-a="conquer" ${hasGov ? '' : 'aria-disabled="true"'}>${ico('gov')}${t('act.conquer')}</button>
       </div>
       ${hasGov ? '' : `<p class="mut sm">${t('needGov')}</p>`}
-      <button class="btn wide" data-act="supsend" data-id="${esc(tb.id)}" ${hasSpy ? '' : 'aria-disabled="true"'}>${ico('spy')}${t('supSpyT')}</button>
+      <button class="btn wide" data-act="supsend" data-id="${esc(tb.id)}">${ico('def')}${t('supSendT')}</button>
       <button class="btn wide" data-act="sim" data-tt="base" data-id="${esc(tb.id)}">${ico('atk')}${t('simOpen')}</button>
       ${markHTML(tb)}`;
   }
@@ -12334,12 +12343,12 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
           <div id="pv" class="pv"></div>${ui.protAsk ? protBox(true) : `<button class="btn pri wide" data-act="send" id="sendBtn">${ico('spy')}${t('sendSpies')}</button>`}`;
       }
       if (p.mode === 'sup') {
-        const bdT = !!(G.base(S, p.id) && G.base(S, p.id).owner === 'pl' && G.base(S, p.id).bd);   // a bandit village takes spies only (not one I have taken)
-        const av = D.UORDER.filter(u => !D.U[u].pack && (b.units[u] || 0) >= 1 && (!bdT || u === 'spy'));
+        const tbS = G.base(S, p.id), bdT = !!(tbS && tbS.owner === 'pl' && tbS.bd), farT = !!(tbS && tbS.owner === 'pl' && !tbS.bd && K && K.rel && K.rel(tbS.uid) !== 'clan');
+        const av = D.UORDER.filter(u => !D.U[u].pack && (b.units[u] || 0) >= 1);
         const srcs = G.myBases(S).filter(x => x.id !== p.id);
-        return `<div class="sh-h">${ico(bdT ? 'spy' : 'def', 'big')}<div><h2>${t(bdT ? 'supSpyT' : 'supSendT')}</h2><small>${esc(tname)}</small></div></div>
+        return `<div class="sh-h">${ico('def', 'big')}<div><h2>${t('supSendT')}</h2><small>${esc(tname)}</small></div></div>
           ${srcs.length > 1 || (srcs.length && b.id === p.id) ? `<label class="fl">${t('supFrom')}</label><div class="ovpick">${srcs.map(x => `<button class="${x.id === b.id ? 'on' : ''}" data-act="supfrom" data-id="${esc(x.id)}">${esc(baseName(x))}</button>`).join('')}</div>` : `<p class="sm">${t('supFromOne', { n: baseName(b) })}</p>`}
-          <p class="mut sm">${t(bdT ? 'supBdHint' : 'supSendHint')}</p>
+          <p class="mut sm">${t(bdT ? 'supBdHint' : 'supSendHint')}</p>${farT ? `<p class="mut sm">${t('supArrNote')}</p>` : ''}
           ${av.length ? av.map(u => `<div class="ua"><label for="s_u_${u}">${pu(u, 'sm')}${esc(un(u))} <small>(${fmt(b.units[u])})</small></label><input type="number" inputmode="numeric" min="0" id="s_u_${u}" data-f="s_u_${u}" value="${esc(ui.form['s_u_' + u] || '')}" placeholder="0"><button class="btn sm" data-act="all" data-k="s_u_${u}" data-n="${Math.floor(b.units[u])}">${t('all')}</button></div>`).join('') : `<p class="mut">${t('noTroops')}</p>`}
           <div id="pv" class="pv"></div><button class="btn pri wide" data-act="send" id="sendBtn">${ico('def')}${t('supSendBtn')}</button>`;
       }
@@ -12439,7 +12448,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       } else if (r.type === 'pspy') body = `<p>${t('pspyText', { from: r.from, n: r.n })}</p>`;
       else if (r.type === 'spied' && r.sup) body = `<p>${t('spiedSupText', { from: r.from, b: r.bname || t('bdVil'), h: r.host || '', n: r.n, l: r.lost })}</p><p>${r.lv ? t('spiedSaw' + r.lv) : t('spiedNone')}</p>${r.ods ? `<p class="odr">${t('odRepS', { n: fmt(r.ods) })}</p>` : ''}`;
       else if (r.type === 'spied') body = `<p>${t('spiedText', { from: r.from, b: r.bname || '', n: r.n, l: r.lost })}</p><p>${r.lv ? t('spiedSaw' + r.lv) : t('spiedNone')}</p>${r.lv ? `<p class="mut sm">${t('spiedTip')}</p>` : ''}`;
-      else if (r.type === 'sup' || r.type === 'supin' || r.type === 'supleft' || r.type === 'supret') body = `<p>${t('rpb.' + r.type + (r.type === 'sup' && !r.ok ? 'No' : ''), { n: r.pname || r.name || r.bname || '', from: r.from || '' })}</p>${unitList(r.units || {})}`;
+      else if (r.type === 'sup' || r.type === 'supin' || r.type === 'supleft' || r.type === 'supret') body = `<p>${t('rpb.' + r.type + (r.type === 'sup' && !r.ok ? (r.why === 'notMate' ? 'NoMate' : 'No') : ''), { n: r.pname || r.name || r.bname || '', from: r.from || '' })}</p>${unitList(r.units || {})}${r.back ? `<h4>${t('supBackT')}</h4><p class="mut sm">${t('supBackBd')}</p>${unitList(r.back)}` : ''}`;
       else if (r.type === 'war') body = `<p>${t('warText', { n: r.cn + (r.tag ? ' [' + r.tag + ']' : ''), by: r.from || '?' })}</p><button class="btn wide" data-act="nav" data-v="clan">${ico('flag')}${t('dipTab')}</button>`;
       else if (r.type === 'ccvret' && r.castle && !r.cancel) body = `<p>${t('cskDoneText')}</p>${goodsList(r.goods || {})}<h4>${t('cvyBack')}</h4>${unitList(r.back || {})}${Object.keys(r.lost || {}).length ? `<h4>${t('lost')}</h4>${unitList(r.lost)}` : ''}`;
       else if (r.type === 'ccvret') body = r.cancel ? `<p>${t('cvyCancelText')}</p>${unitList(r.back || {})}${goodsList(r.goods || {})}` : `<p>${t('cvyDoneText', { c: r.city && D.CITIES[r.city] ? cn(r.city) : '' })}</p>${r.sold && Object.keys(r.sold).length ? `<h4>${t('sold')}</h4><div class="list">${Object.keys(r.sold).map(g => `<div class="li">${bdg(g, g, 'sm')}<span class="grow">${esc(gn(g))} × ${fmt(r.sold[g].q)}</span><b>+${fmt(r.sold[g].v)}</b>${ico('r2')}</div>`).join('')}</div>` : ''}<div class="kv"><span>${t('saleIncome')}</span><b class="okp">+${fmt(r.rev || 0)} ${ico('r2')}</b></div><h4>${t('cvyBack')}</h4>${unitList(r.back || {})}${Object.keys(r.lost || {}).length ? `<h4>${t('lost')}</h4>${unitList(r.lost)}` : ''}`;
