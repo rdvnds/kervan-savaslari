@@ -1,5 +1,5 @@
-// Kervan Savaşları game server, built 20261230-214315 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
-globalThis.KV_BUILD = "20261230-214315";
+// Kervan Savaşları game server, built 20261230-234046 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
+globalThis.KV_BUILD = "20261230-234046";
 /* Kervan Savaşları — translations. Add fr, de, es, ru, nl, pt as new objects with the same keys and set on:true in LANGS. */
 (function (root) {
   const LANGS = [
@@ -53,7 +53,7 @@ globalThis.KV_BUILD = "20261230-214315";
     'rp.defWin': 'Baskın püskürtüldü', 'rp.defLose': 'Kervansarayın yağmalandı', victory: 'Zafer', defeat: 'Yenilgi',
     reports: 'Raporlar', quests: 'Görevler', readAll: 'Hepsini okundu say', noReports: 'Henüz rapor yok.', close: 'Kapat',
     'ef.main': 'İnşaat süresi −%{p}', 'ef.prod': '{r}: {n}/saat', 'ef.store': 'Her kaynaktan {n}', 'ef.dorm': 'Nüfus sınırı {n}',
-    'ef.market': '{n} kervan aynı anda yolda', 'ef.wall': 'Savunma +%{p}, temel savunma {n}', 'ef.train': 'Eğitim süresi −%{p}', 'ef.none': 'Henüz etkisi yok',
+    'ef.slaughter': 'Katır {m}, deve {c} sürede kesilir', 'ef.market': '{n} kervan aynı anda yolda', 'ef.wall': 'Savunma +%{p}, temel savunma {n}', 'ef.train': 'Eğitim süresi −%{p}', 'ef.none': 'Henüz etkisi yok',
     requires: 'Gerekli', costFor: '{n}. seviye maliyeti', duration: 'Süre', upgradeTo: '{n}. seviyeye yükselt', goTrain: 'Birlik eğit',
     now: 'Şimdi', next: 'Sonraki', building: 'İnşa ediliyor',
     cityMarket: 'Şehir pazarı', route: 'Yol', muleTime: 'Katırla {t}', sellsCheap: 'ucuza satar', buysDear: 'pahalıya alır', sendHere: 'Buraya kervan gönder',
@@ -105,7 +105,7 @@ globalThis.KV_BUILD = "20261230-214315";
     'err.intel': 'Saldırmadan önce casus gönderip kervanı bulmalısın.', 'err.noAtt': 'Saldırı gücü olan birlik seç.',
     'err.needLeader': 'Kaçırmak için en az 1 Kervanbaşı gerekli.', 'err.needGov': 'Fetih için en az 1 Vali gerekli.', 'err.x': 'Olmadı.',
     'b.main': 'Ana Han', 'b.farm': 'Erzak', 'b.lumber': 'Malzeme', 'b.inn': 'Altın', 'b.store': 'Ambar', 'b.treasury': 'Hazine', 'b.dorm': 'Koğuş',
-    'b.market': 'Pazar', 'b.stable': 'Ahır', 'b.barracks': 'Kışla', 'b.wall': 'Sur', 'b.spies': 'Casus Loncası', 'b.divan': 'Divanhane',
+    'b.market': 'Pazar', 'b.stable': 'Ahır', 'b.slaughter': 'Kesimhane', 'b.barracks': 'Kışla', 'b.wall': 'Sur', 'b.spies': 'Casus Loncası', 'b.divan': 'Divanhane',
     'bs.main': 'Han', 'bs.farm': 'Erzak', 'bs.lumber': 'Malzeme', 'bs.inn': 'Altın', 'bs.store': 'Ambar', 'bs.treasury': 'Hazine', 'bs.dorm': 'Koğuş',
     'bs.market': 'Pazar', 'bs.stable': 'Ahır', 'bs.barracks': 'Kışla', 'bs.wall': 'Sur', 'bs.spies': 'Casuslar', 'bs.divan': 'Divan',
     'bd.main': 'Kervansarayın kalbi. Seviyesi arttıkça inşaatlar hızlanır ve yeni binalar açılır.',
@@ -118,6 +118,7 @@ globalThis.KV_BUILD = "20261230-214315";
     'bd.dorm': 'Askerlerin ve katırcıların kaldığı yer. Nüfus sınırını belirler.',
     'bd.market': 'Her seviye, aynı anda yolda olabilecek bir ticaret kervanı daha demek.',
     'bd.stable': 'Katır ve deve yetiştirir. Akıncılar için de gereklidir.',
+    'bd.slaughter': 'Katır ve deveyi keser, karşılığında et verir. Et şehirlerde satılır ya da Kaynak dönüştür ile erzağa veya altına çevrilir. Kesilen hayvanın Koğuştaki yeri açılır.',
     'bd.barracks': 'Muhafızları, akıncıları ve kervanbaşılarını eğitir.',
     'bd.wall': 'Kervansarayın savunmasını güçlendirir; haydut baskınlarına karşı ilk kalkan.',
     'bd.spies': 'Rakip kervanların rotasını ve yükünü öğrenecek casusları yetiştirir.',
@@ -129,7 +130,7 @@ globalThis.KV_BUILD = "20261230-214315";
     'ud.raider': 'Hızlı süvari; yağmanın ustası, çok yük taşır.', 'ud.harcher': 'Hızlı okçu saldırısı; süvari savunmasını aşar.',
     'ud.spy': 'Hedefin askerlerini, yükünü ve rotasını öğrenir.', 'ud.leader': 'Kazanılan saldırıda kervanın sadakatini düşürür.',
     'ud.gov': 'Kazanılan saldırıda kervansarayın sadakatini düşürür.',
-    'g.silk': 'İpek', 'g.spice': 'Baharat', 'g.carpet': 'Halı', 'g.oil': 'Zeytinyağı', 'g.salt': 'Tuz',
+    'g.silk': 'İpek', 'g.spice': 'Baharat', 'g.carpet': 'Halı', 'g.oil': 'Zeytinyağı', 'g.salt': 'Tuz', 'g.meat': 'Et',
     'q.farm2': 'Erzak binasını 2. seviyeye yükselt', 'q.lumber2': 'Malzeme binasını 2. seviyeye yükselt', 'q.inn2': 'Altın binasını 2. seviyeye yükselt',
     'q.trade1': 'İlk ticaret kervanını gönder (Menü → Kervan seferi)', 'q.main3': 'Ana Han\'ı 3. seviyeye yükselt', 'q.dorm5': 'Koğuşu 5. seviyeye yükselt', 'q.res5': 'Erzak, Malzeme ve Altın binalarını 5. seviyeye yükselt', 'q.wall3': 'Suru 3. seviyeye yükselt', 'q.axe30': '30 baltacıya ulaş', 'q.store10': 'Ambarı 10. seviyeye yükselt', 'q.res10': 'Erzak, Malzeme ve Altın binalarını 10. seviyeye yükselt', 'q.main10': 'Ana Han\'ı 10. seviyeye yükselt', 'q.dorm10': 'Koğuşu 10. seviyeye yükselt', 'q.army100': '100 askere ulaş (mızraklı, kılıçlı, baltacı, okçu, akıncı ve atlı okçu)', 'q.market10': 'Pazarı 10. seviyeye yükselt', 'q.res15': 'Erzak, Malzeme ve Altın binalarını 15. seviyeye yükselt', 'q.store20': 'Ambarı 20. seviyeye yükselt (Vali için yer açılır)', 'q.main20': 'Ana Han\'ı 20. seviyeye yükselt', 'q.lumber20': 'Malzeme binasını 20. seviyeye yükselt', 'q.gov1': 'Bir Vali eğit', 'q.store3': 'Ambarı 3. seviyeye yükselt', 'q.trade2': 'İlk ticaretini tamamla (kervanın şehre varsın)', 'q.stable1': 'Ahır inşa et', 'q.mule10': '10 katıra ulaş', 'q.barracks1': 'Kışla inşa et',
     'q.spear15': '15 mızraklıya ulaş', 'q.raid1': 'Bir haydut kervansarayını yağmala', 'q.spies1': 'Casus Loncası inşa et', 'q.spy1': 'Casus gönder',
@@ -177,7 +178,7 @@ globalThis.KV_BUILD = "20261230-214315";
     'rp.defWin': 'Raid beaten off', 'rp.defLose': 'Your caravanserai was plundered', victory: 'Victory', defeat: 'Defeat',
     reports: 'Reports', quests: 'Quests', readAll: 'Mark all read', noReports: 'No reports yet.', close: 'Close',
     'ef.main': 'Build time −{p}%', 'ef.prod': '{r}: {n}/hour', 'ef.store': '{n} of each resource', 'ef.dorm': 'Population limit {n}',
-    'ef.market': '{n} caravans on the road at once', 'ef.wall': 'Defence +{p}%, base defence {n}', 'ef.train': 'Training time −{p}%', 'ef.none': 'No effect yet',
+    'ef.slaughter': 'A mule takes {m}, a camel {c}', 'ef.market': '{n} caravans on the road at once', 'ef.wall': 'Defence +{p}%, base defence {n}', 'ef.train': 'Training time −{p}%', 'ef.none': 'No effect yet',
     requires: 'Requires', costFor: 'Cost for level {n}', duration: 'Time', upgradeTo: 'Upgrade to level {n}', goTrain: 'Train units',
     now: 'Now', next: 'Next', building: 'Building',
     cityMarket: 'City market', route: 'Road', muleTime: '{t} by mule', sellsCheap: 'sells cheap', buysDear: 'pays well', sendHere: 'Send a caravan here',
@@ -229,7 +230,7 @@ globalThis.KV_BUILD = "20261230-214315";
     'err.intel': 'Send spies to find this caravan before you attack.', 'err.noAtt': 'Choose units with attack power.',
     'err.needLeader': 'Hijacking needs at least 1 Caravan Master.', 'err.needGov': 'Conquest needs at least 1 Governor.', 'err.x': 'That didn\'t work.',
     'b.main': 'Main Hall', 'b.farm': 'Provisions', 'b.lumber': 'Materials', 'b.inn': 'Gold', 'b.store': 'Storehouse', 'b.treasury': 'Treasury', 'b.dorm': 'Lodgings',
-    'b.market': 'Market', 'b.stable': 'Stable', 'b.barracks': 'Barracks', 'b.wall': 'Walls', 'b.spies': 'Spy Guild', 'b.divan': 'Council Hall',
+    'b.market': 'Market', 'b.stable': 'Stable', 'b.slaughter': 'Slaughterhouse', 'b.barracks': 'Barracks', 'b.wall': 'Walls', 'b.spies': 'Spy Guild', 'b.divan': 'Council Hall',
     'bs.main': 'Hall', 'bs.farm': 'Provisions', 'bs.lumber': 'Materials', 'bs.inn': 'Gold', 'bs.store': 'Store', 'bs.treasury': 'Treasury', 'bs.dorm': 'Lodging',
     'bs.market': 'Market', 'bs.stable': 'Stable', 'bs.barracks': 'Barracks', 'bs.wall': 'Walls', 'bs.spies': 'Spies', 'bs.divan': 'Council',
     'bd.main': 'The heart of your caravanserai. Higher levels build faster and unlock new buildings.',
@@ -242,6 +243,7 @@ globalThis.KV_BUILD = "20261230-214315";
     'bd.dorm': 'Where soldiers and drivers sleep. Sets your population limit.',
     'bd.market': 'Each level lets one more trade caravan be on the road at once.',
     'bd.stable': 'Breeds mules and camels. Raiders need it too.',
+    'bd.slaughter': 'Slaughters mules and camels for meat. Meat sells in the cities or turns into provisions or gold (Convert resources). A slaughtered animal frees its room in the Dormitory.',
     'bd.barracks': 'Trains guards, raiders and caravan masters.',
     'bd.wall': 'Strengthens your caravanserai\'s defence: the first shield against bandit raids.',
     'bd.spies': 'Trains spies who find out where rival caravans go and what they carry.',
@@ -253,7 +255,7 @@ globalThis.KV_BUILD = "20261230-214315";
     'ud.raider': 'Fast cavalry; master of plunder, carries a lot.', 'ud.harcher': 'Fast archer attack; gets past cavalry defence.',
     'ud.spy': 'Learns a target\'s troops, cargo and route.', 'ud.leader': 'Lowers a caravan\'s loyalty after a won battle.',
     'ud.gov': 'Lowers a caravanserai\'s loyalty after a won battle.',
-    'g.silk': 'Silk', 'g.spice': 'Spices', 'g.carpet': 'Carpets', 'g.oil': 'Olive oil', 'g.salt': 'Salt',
+    'g.silk': 'Silk', 'g.spice': 'Spices', 'g.carpet': 'Carpets', 'g.oil': 'Olive oil', 'g.salt': 'Salt', 'g.meat': 'Meat',
     'q.farm2': 'Upgrade the Provisions building to level 2', 'q.lumber2': 'Upgrade the Materials building to level 2', 'q.inn2': 'Upgrade the Gold building to level 2',
     'q.trade1': 'Send your first trade caravan (Menu → New caravan)', 'q.main3': 'Upgrade the Main Hall to level 3', 'q.dorm5': 'Upgrade the Lodgings to level 5', 'q.res5': 'Upgrade the Provisions, Materials and Gold buildings to level 5', 'q.wall3': 'Upgrade the Walls to level 3', 'q.axe30': 'Own 30 axemen', 'q.store10': 'Upgrade the Storehouse to level 10', 'q.res10': 'Upgrade the Provisions, Materials and Gold buildings to level 10', 'q.main10': 'Upgrade the Main Hall to level 10', 'q.dorm10': 'Upgrade the Lodgings to level 10', 'q.army100': 'Own 100 soldiers (spearmen, swordsmen, axemen, archers, raiders and horse archers)', 'q.market10': 'Upgrade the Market to level 10', 'q.res15': 'Upgrade the Provisions, Materials and Gold buildings to level 15', 'q.store20': 'Upgrade the Storehouse to level 20 (room for a Governor)', 'q.main20': 'Upgrade the Main Hall to level 20', 'q.lumber20': 'Upgrade the Materials building to level 20', 'q.gov1': 'Train a Governor', 'q.store3': 'Upgrade the Storehouse to level 3', 'q.trade2': 'Complete your first trade (your caravan reaches the city)', 'q.stable1': 'Build a Stable', 'q.mule10': 'Own 10 mules', 'q.barracks1': 'Build the Barracks',
     'q.spear15': 'Own 15 spearmen', 'q.raid1': 'Plunder a merchant caravanserai', 'q.spies1': 'Build the Spy Guild', 'q.spy1': 'Send spies',
@@ -393,12 +395,13 @@ globalThis.KV_BUILD = "20261230-214315";
     dorm:     { max: 30, cost: [50, 60, 40],       f: 1.28,  t: 22,  req: {}, cat: 'infra' },
     market:   { max: 20, cost: [100, 100, 100],    f: 1.27,  t: 40,  req: {}, cat: 'trade' },
     stable:   { max: 20, cost: [150, 120, 80],     f: 1.26,  t: 45,  req: { main: 2 }, cat: 'mil' },
+    slaughter: { max: 10, cost: [120, 150, 60],    f: 1.3,   t: 40,  req: { stable: 2 }, cat: 'eco' },
     barracks: { max: 25, cost: [200, 170, 90],     f: 1.26,  t: 60,  req: { main: 3 }, cat: 'mil' },
     wall:     { max: 20, cost: [60, 120, 30],      f: 1.26,  t: 50,  req: { barracks: 1 }, cat: 'mil' },
     spies:    { max: 10, cost: [220, 180, 240],    f: 1.3,   t: 80,  req: { main: 4 }, cat: 'intel' },
     divan:    { max: 3,  cost: [15000, 25000, 10000], f: 2,  t: 7200, req: { main: 20, lumber: 20, market: 10 }, cat: 'intel' }
   };
-  const BORDER = ['main', 'farm', 'lumber', 'inn', 'store', 'treasury', 'dorm', 'market', 'stable', 'barracks', 'wall', 'spies', 'divan'];
+  const BORDER = ['main', 'farm', 'lumber', 'inn', 'store', 'treasury', 'dorm', 'market', 'stable', 'slaughter', 'barracks', 'wall', 'spies', 'divan'];
 
   // att: attack, cls: i infantry / c cavalry / a archer, def: [vs inf, vs cav, vs archer]
   // carry: load, spd: seconds per field (lower = faster), t: training seconds
@@ -427,8 +430,8 @@ globalThis.KV_BUILD = "20261230-214315";
   const MIL = ['spear', 'sword', 'axe', 'archer', 'raider', 'harcher'];
 
   // Base price per unit in gold
-  const GOODS = { silk: 6, spice: 5, carpet: 4.5, amber: 4, glass: 3.5, fur: 3, oil: 2, salt: 1.5 };
-  const GORDER = ['silk', 'spice', 'carpet', 'amber', 'glass', 'fur', 'oil', 'salt'];
+  const GOODS = { silk: 6, spice: 5, carpet: 4.5, amber: 4, glass: 3.5, fur: 3, meat: 2.5, oil: 2, salt: 1.5 };
+  const GORDER = ['silk', 'spice', 'carpet', 'amber', 'glass', 'fur', 'meat', 'oil', 'salt'];
 
   const REGIONS = {
     north:    { n: { tr: 'Buzul Kıyısı', en: 'Frost Coast' },     c: '#3f7fd6', l: [56, 40] },
@@ -489,7 +492,7 @@ globalThis.KV_BUILD = "20261230-214315";
       ins: { tr: 'Venedik', en: 'Venice' },
       h: { tr: 'Venedik, 1291\'de yangın tehlikesi yüzünden cam ustalarını Murano adasına taşıdı. Murano camı bugün hâlâ ünlü.',
            en: 'In 1291 Venice moved its glassmakers to the island of Murano because of the fire risk. Murano glass is still famous.' } },
-    incense: { p: [130, 146], r: 'sands', n: { tr: 'Tütsü Vahası', en: 'Incense Oasis' }, exp: ['spice'], imp: ['glass', 'oil'],
+    incense: { p: [130, 146], r: 'sands', n: { tr: 'Tütsü Vahası', en: 'Incense Oasis' }, exp: ['spice'], imp: ['glass', 'oil', 'meat'],
       ins: { tr: 'Petra (Ürdün)', en: 'Petra (Jordan)' },
       h: { tr: 'Petra, Nebatilerin başkentiydi ve Arabistan\'dan günlük ile mür taşıyan kervanların durağıydı.',
            en: 'Petra was the Nabataean capital and a stop for caravans carrying frankincense and myrrh from Arabia.' } },
@@ -501,11 +504,11 @@ globalThis.KV_BUILD = "20261230-214315";
       ins: { tr: 'Timbuktu (Mali)', en: 'Timbuktu (Mali)' },
       h: { tr: 'Timbuktu, Mali İmparatorluğu döneminde Sahra ötesi altın ve tuz ticaretinin merkeziydi. Mansa Musa 1324\'teki hac yolculuğunda Kahire\'de o kadar çok altın harcadı ki altının değeri düştü.',
            en: 'Under the Mali Empire, Timbuktu was a hub of the trans-Saharan gold and salt trade. On his 1324 pilgrimage, Mansa Musa spent so much gold in Cairo that its value fell.' } },
-    salt: { p: [54, 140], r: 'saltroad', n: { tr: 'Tuz Ocakları', en: 'Salt Pans' }, exp: ['salt'], imp: ['oil', 'carpet'],
+    salt: { p: [54, 140], r: 'saltroad', n: { tr: 'Tuz Ocakları', en: 'Salt Pans' }, exp: ['salt'], imp: ['oil', 'carpet', 'meat'],
       ins: { tr: 'Taghaza (Sahra)', en: 'Taghaza (Sahara)' },
       h: { tr: 'Sahra\'daki Taghaza tuz madenlerinde evler bile tuz bloklarından yapılırdı; İbn Battuta 1352\'de burayı böyle anlattı.',
            en: 'At the Taghaza salt mines in the Sahara even the houses were built of salt blocks, as Ibn Battuta described in 1352.' } },
-    pepper: { p: [203, 140], r: 'spice', n: { tr: 'Biber Limanı', en: 'Pepper Port' }, exp: ['spice'], imp: ['glass', 'salt'],
+    pepper: { p: [203, 140], r: 'spice', n: { tr: 'Biber Limanı', en: 'Pepper Port' }, exp: ['spice'], imp: ['glass', 'salt', 'meat'],
       ins: { tr: 'Kalikut (Hindistan)', en: 'Calicut (India)' },
       h: { tr: 'Kalikut, Malabar kıyısının büyük karabiber limanıydı; Vasco da Gama 1498\'de buraya ulaştı.',
            en: 'Calicut was the great pepper port of the Malabar Coast; Vasco da Gama reached it in 1498.' } }
@@ -599,6 +602,31 @@ globalThis.KV_BUILD = "20261230-214315";
     return pts[pts.length - 1].slice();
   }
   G.dist = dist; G.pointAt = pointAt;
+  // ---------- day and night on the map: Istanbul's real sunrise and sunset (the game clock is Istanbul time).
+  // G.sun(ts) → [sunrise, sunset] of that Istanbul day (seconds); G.night(ts) → 0 by day, 1 at night, and a 10-minute
+  // change in between: it gets light in the 10 minutes before sunrise and dark in the 10 minutes after sunset
+  G.NIGHT_FADE = 600;
+  const sunMemo = {};
+  G.sun = ts => {
+    const day = Math.floor((ts + 3 * 3600) / 86400);
+    if (sunMemo[day]) return sunMemo[day];
+    const R = Math.PI / 180, lat = 41.01, lon = 28.98, noon = day * 86400 - 3 * 3600 + 12 * 3600;
+    const n = Math.round(noon / 86400 + 2440587.5 - 2451545.0 + 0.0008), J = n - lon / 360;
+    const M = (357.5291 + 0.98560028 * J) % 360, C = 1.9148 * Math.sin(M * R) + 0.02 * Math.sin(2 * M * R) + 0.0003 * Math.sin(3 * M * R);
+    const L = (M + C + 180 + 102.9372) % 360, Jt = 2451545.0 + J + 0.0053 * Math.sin(M * R) - 0.0069 * Math.sin(2 * L * R);
+    const sd = Math.sin(L * R) * Math.sin(23.44 * R), cd = Math.cos(Math.asin(sd));
+    const w = Math.acos((Math.sin(-0.833 * R) - Math.sin(lat * R) * sd) / (Math.cos(lat * R) * cd)) / R;
+    const toTs = j => (j - 2440587.5) * 86400;
+    const keys = Object.keys(sunMemo); if (keys.length > 6) delete sunMemo[keys[0]];
+    return (sunMemo[day] = [toTs(Jt - w / 360), toTs(Jt + w / 360)]);
+  };
+  G.night = ts => {
+    const [up, down] = G.sun(ts), F = G.NIGHT_FADE;
+    if (ts < up - F || ts > down + F) return 1;
+    if (ts < up) return (up - ts) / F;
+    if (ts > down) return (ts - down) / F;
+    return 0;
+  };
   // every village keeps a zone around it (7 fields across, 10 up and down) that no other village may stand in:
   // the village pictures and names on the map need the room
   G.ZONE = [7, 10];
@@ -665,7 +693,7 @@ globalThis.KV_BUILD = "20261230-214315";
 
   // ---------- bases
   const EMPTYB = () => { const b = {}; for (const k of D.BORDER) b[k] = 0; return b; };
-  const EMPTYRQ = () => ({ stable: [], barracks: [], spies: [], divan: [], lumber: [], market: [] });
+  const EMPTYRQ = () => ({ stable: [], barracks: [], spies: [], divan: [], lumber: [], market: [], slaughter: [] });
   function mkBase(id, owner, p, name, b, res, units) {
     return { id, owner, xy: p.slice(), name, b: Object.assign(EMPTYB(), b), res: res.slice(), goods: {}, units: Object.assign({}, units), bq: [], rq: EMPTYRQ(), loy: 100, lvl: 0, gmax: null, intel: null };
   }
@@ -955,7 +983,7 @@ globalThis.KV_BUILD = "20261230-214315";
   const kindSpd = (k, b) => (k === 'trade' ? G.tradeF(b) : k === 'atk' ? G.ATK_SPD : 1);
   G.unitPts = units => Object.keys(units).reduce((a, u) => a + D.U[u].pts * Math.floor(units[u] || 0), 0);
   // points come from buildings only: every building has its own value for every level (cumulative table)
-  const BPW = { main: 14, farm: 5, lumber: 5, inn: 5, store: 6, treasury: 8, dorm: 5, market: 12, stable: 12, barracks: 10, wall: 12, spies: 40, divan: 300 };
+  const BPW = { main: 14, farm: 5, lumber: 5, inn: 5, store: 6, treasury: 8, dorm: 5, market: 12, stable: 12, slaughter: 10, barracks: 10, wall: 12, spies: 40, divan: 300 };
   const BPT = {};
   for (const k of D.BORDER) { const a = [0]; let c = 0; for (let l = 1; l <= 40; l++) { c += Math.max(1, Math.round((BPW[k] || 5) * Math.pow(1.12, l - 1))); a.push(c); } BPT[k] = a; }
   G.bPts = (k, l) => (BPT[k] ? BPT[k][Math.max(0, Math.min(40, Math.floor(l || 0)))] : 0);
@@ -1021,12 +1049,30 @@ globalThis.KV_BUILD = "20261230-214315";
   }
   const clean = units => { for (const u in units) if (!(units[u] > 0)) delete units[u]; return units; };
 
+  // ---------- weather: rain comes and goes region by region, the same for everybody (worked out from the time alone).
+  // The day is cut in 2-hour spells, each region's spells start at its own minute; a spell is rainy by chance
+  // (more often in the north and the woods, hardly ever in the sands). In a rainy region goods cost and fetch 15% more,
+  // and a caravan sent to a city there walks 20% slower all the way (the weather when it leaves decides)
+  G.RAIN_SLOW = 1.25;
+  G.RAIN_PRICE = 1.15;
+  G.RAIN_SLOT = 7200;
+  G.RAIN_P = { north: 0.3, woods: 0.3, marble: 0.25, silk: 0.2, middle: 0.22, steppe: 0.15, saltroad: 0.12, spice: 0.2, sands: 0.06 };
+  const mix32 = x => { x = Math.imul(x ^ (x >>> 16), 0x45d9f3b); x = Math.imul(x ^ (x >>> 16), 0x45d9f3b); return (x ^ (x >>> 16)) >>> 0; };
+  const rainOff = r => hash('rain:' + r) % G.RAIN_SLOT;
+  const rainSlot = (r, t) => Math.floor((t + rainOff(r)) / G.RAIN_SLOT);
+  const slotWet = (r, k) => mix32((hash(r) ^ Math.imul(k, 0x9e3779b1)) >>> 0) / 4294967296 < (G.RAIN_P[r] || 0);
+  G.rain = (r, t) => slotWet(r, rainSlot(r, t));
+  G.cityRain = (c, t) => !!D.CITIES[c] && G.rain(D.CITIES[c].r, t);
+  // when the rain stops (if it rains now) or when the next rain comes (if dry): looked for up to two days ahead
+  G.rainEnd = (r, t) => { let k = rainSlot(r, t); for (let i = 0; i < 24 && slotWet(r, k); i++) k++; return k * G.RAIN_SLOT - rainOff(r); };
+  G.rainNext = (r, t) => { let k = rainSlot(r, t); for (let i = 0; i < 24 && !slotWet(r, k); i++) k++; return slotWet(r, k) ? k * G.RAIN_SLOT - rainOff(r) : null; };
+  G.rainNow = t => Object.keys(D.REGIONS).filter(r => G.rain(r, t));
   // ---------- prices
   // importers pay more than before so a well-loaded caravan is worth the trip (and worth robbing)
   G.IMP_MULT = 2.1;
   const mult = (c, g) => { const C = D.CITIES[c]; return C.mx && C.mx[g] ? (C.mx[g] > 1 ? C.mx[g] * G.IMP_MULT / 1.7 : C.mx[g]) : C.exp.includes(g) ? 0.55 : C.imp.includes(g) ? G.IMP_MULT : 1; };
   const drift = (c, g, t) => 1 + 0.12 * Math.sin(t / 21600 * 2 * Math.PI + (hash(c + g) % 1000) / 1000 * 2 * Math.PI);
-  const priceAt = (s, c, g, p) => D.GOODS[g] * mult(c, g) * drift(c, g, s.t) * Math.exp(-p / 4000);
+  const priceAt = (s, c, g, p) => D.GOODS[g] * mult(c, g) * drift(c, g, s.t) * Math.exp(-p / 4000) * (G.cityRain(c, s.t) ? G.RAIN_PRICE : 1);
   G.price = (s, c, g) => priceAt(s, c, g, s.press[c][g]);
   // a load sells and buys at the price in the table for every unit, whatever its size (a caravan keeps the prices shown when
   // it left); afterwards the city's price moves (s.press: down after a sale, up after a purchase) and comes back within about
@@ -1154,7 +1200,7 @@ globalThis.KV_BUILD = "20261230-214315";
   }
   G.advance = function (s, now) {
     let n = 0;
-    for (const b of s.bases) { if (b.rq && !b.rq.lumber) b.rq.lumber = []; if (b.rq && !b.rq.market) b.rq.market = []; if (b.b && b.b.treasury == null) b.b.treasury = 0; }
+    for (const b of s.bases) { if (b.rq && !b.rq.lumber) b.rq.lumber = []; if (b.rq && !b.rq.market) b.rq.market = []; if (b.rq && !b.rq.slaughter) b.rq.slaughter = []; if (b.b && b.b.treasury == null) b.b.treasury = 0; if (b.b && b.b.slaughter == null) b.b.slaughter = 0; }
     // a village I took from the bandits is an ordinary village of mine (older conquests kept the bandit mark)
     if (!s.bandit) for (const b of s.bases) if (b.owner === 'me' && (b.bd || b.fort)) { delete b.bd; delete b.fort; }
     if (!G.BANDIT_RAIDS && s.moves.some(m => m.kind === 'raid')) s.moves = s.moves.filter(m => m.kind !== 'raid');
@@ -1184,6 +1230,13 @@ globalThis.KV_BUILD = "20261230-214315";
   }
   function finishUnit(s, b, k) {
     const q = b.rq[k], it = q[0];
+    if (k === 'slaughter') {   // one animal done: its meat goes to the store, its room in the Dormitory opens
+      const g = (G.KILL[it.u] || { meat: 0 }).meat;
+      b.goods.meat = (b.goods.meat || 0) + g; it.done++;
+      if (it.done >= it.n) q.shift();
+      if (b.owner === 'me') { bump(s, 'killed', 1); bump(s, 'meat', g); }
+      return;
+    }
     if (b.owner === 'me') bump(s, 'trained', 1);
     b.units[it.u] = (b.units[it.u] || 0) + 1; it.done++;
     if (it.done >= it.n) q.shift();
@@ -1290,6 +1343,16 @@ globalThis.KV_BUILD = "20261230-214315";
     if (now != null) G.advance(s, now);
     const b = G.base(s, baseId); if (!b || b.owner !== 'me') return { ok: false, err: 'bad' };
     from = +from; to = +to;
+    if (from === 3) {   // meat from the slaughterhouse → provisions or gold
+      if (to !== 0 && to !== 2) return { ok: false, err: 'bad' };
+      const want = Math.floor(+n || 0); if (!(want > 0)) return { ok: false, err: 'convNone' };
+      const room = Math.floor((G.cap(b) - b.res[to]) / G.MEAT_CONV), have = Math.floor(b.goods.meat || 0);
+      if (room <= 0) return { ok: false, err: 'convFull' };
+      const q = Math.min(want, have, room); if (q <= 0) return { ok: false, err: 'convNone' };
+      b.goods.meat -= q; if (b.goods.meat <= 0) delete b.goods.meat;
+      b.res[to] += q * G.MEAT_CONV;
+      return { ok: true, n: q, from, to, got: q * G.MEAT_CONV };
+    }
     if (![0, 1, 2].includes(from) || ![0, 1, 2].includes(to)) return { ok: false, err: 'bad' };
     if (from === to) return { ok: false, err: 'convSame' };
     const want = Math.floor(+n || 0); if (!(want > 0)) return { ok: false, err: 'convNone' };
@@ -1299,7 +1362,7 @@ globalThis.KV_BUILD = "20261230-214315";
     b.res[from] -= q; b.res[to] += q;
     return { ok: true, n: q, from, to };
   };
-  G.convMax = (b, from, to) => (from === to ? 0 : Math.max(0, Math.min(Math.floor(b.res[from]), Math.floor(G.cap(b) - b.res[to]))));
+  G.convMax = (b, from, to) => (from === 3 ? (to === 1 ? 0 : Math.max(0, Math.min(Math.floor(b.goods.meat || 0), Math.floor((G.cap(b) - b.res[to]) / G.MEAT_CONV)))) : from === to ? 0 : Math.max(0, Math.min(Math.floor(b.res[from]), Math.floor(G.cap(b) - b.res[to]))));
   // a teleport for the Heybe (every player gets one free when they start)
   G.buyTele = (s, now) => {
     if (now != null) G.advance(s, now);
@@ -1483,11 +1546,35 @@ globalThis.KV_BUILD = "20261230-214315";
     if (!q || !q.length) return { ok: false };
     const it = q[q.length - 1];
     const back = left => (it.paid ? it.paid.map(c => Math.floor(c * left / it.n)) : D.U[it.u].cost.map(c => c * left));
-    if (q.length === 1) { addRes(base, back(it.n - it.done)); q.pop(); }
-    else { addRes(base, back(it.n)); q.pop(); }
+    const left = q.length === 1 ? it.n - it.done : it.n;
+    addRes(base, back(left)); q.pop();
+    if (it.kill) base.units[it.u] = (base.units[it.u] || 0) + left;
     return { ok: true };
   };
 
+  // ---------- the slaughterhouse (Kesimhane): mules and camels become meat, a trade good. Each animal costs materials and
+  // takes its time (10% faster each level); it leaves the village's animals at once and its room in the Dormitory opens
+  // when it is done. Meat sells in the cities like silk or salt, or turns into provisions or gold (Convert resources)
+  G.KILL = { mule: { t: 60, m: 8, meat: 15 }, camel: { t: 120, m: 15, meat: 40 } };
+  G.MEAT_CONV = 2;   // 1 meat = 2 provisions or 2 gold
+  G.killTime = (u, base) => Math.max(2, Math.round(G.KILL[u].t * Math.pow(0.9, Math.max(0, (base.b.slaughter || 1) - 1))));
+  G.killMax = (base, u) => (!G.KILL[u] || !(base.b.slaughter > 0) ? 0 : Math.max(0, Math.min(Math.floor(base.units[u] || 0), Math.floor(base.res[1] / G.KILL[u].m))));
+  G.slaughter = (s, baseId, u, n, now) => {
+    G.advance(s, now);
+    const base = G.base(s, baseId);
+    if (!base || base.owner !== 'me' || !G.KILL[u]) return { ok: false, why: 'bad' };
+    if (!(base.b.slaughter > 0)) return { ok: false, why: 'req' };
+    n = Math.floor(n);
+    if (!(n >= 1)) return { ok: false, why: 'num' };
+    if (n > Math.floor(base.units[u] || 0)) return { ok: false, why: 'killUnits' };
+    const m = G.KILL[u].m * n;
+    if (base.res[1] < m) return { ok: false, why: 'res' };
+    base.res[1] -= m; base.units[u] -= n; if (!(base.units[u] > 0)) delete base.units[u];
+    const q = base.rq.slaughter || (base.rq.slaughter = []), last = q[q.length - 1];
+    const start = last ? last.start + last.per * last.n : now;
+    q.push({ u, n, done: 0, per: G.killTime(u, base), start, paid: [0, m, 0], kill: 1 });
+    return { ok: true };
+  };
   // ---------- movements
   // spooked caravans: sl = [from, until, f] — between from and until the caravan moves f times slower
   G.SPY_SLOW = 2;
@@ -1556,11 +1643,11 @@ globalThis.KV_BUILD = "20261230-214315";
     if (out.used > out.cap) return Object.assign(out, { err: 'cap' });
     if (gold > base.res[2]) return Object.assign(out, { err: 'gold' });
     if (G.activeTrades(s, base) >= G.tradeSlots(base)) return Object.assign(out, { err: 'slots' });
-    const path = G.pathToCity(base, c), spd = G.speed(units) * G.tradeF(base);
+    const wet = G.cityRain(c, s.t), path = G.pathToCity(base, c), spd = G.speed(units) * G.tradeF(base) * (wet ? G.RAIN_SLOW : 1);
     const danger = G.segsDng(path.segs);
     let est = 0; for (const g in cargo) est += G.sellValue(s, c, g, cargo[g]);
     est *= G.dng(danger).sell;
-    return Object.assign(out, { ok: true, path, spd, oneWay: path.L * spd, danger, est, units, cargo, gold });
+    return Object.assign(out, { ok: true, path, spd, oneWay: path.L * spd, danger, est, units, cargo, gold, rain: wet });
   };
   // a caravan's shopping list: { key: amount } in the order the player filled it (a lone key from older saves = as much as fits)
   G.buyList = buy => {
@@ -1577,7 +1664,7 @@ globalThis.KV_BUILD = "20261230-214315";
     for (const g in p.cargo) { base.goods[g] -= p.cargo[g]; if (base.goods[g] <= 0) delete base.goods[g]; }
     base.res[2] -= p.gold;
     s.moves.push({ id: s.nid++, kind: 'trade', home: baseId, tgt: { t: 'city', id: c }, units: p.units, cargo: p.cargo, gold: p.gold, buy: typeof buy === 'string' ? buy : (G.buyList(buy).length ? Object.fromEntries(G.buyList(buy)) : null),
-      path: p.path.pts, segs: p.path.segs, L: p.path.L, pts: p.path.pts, spd: p.spd, legT0: now, t0: now, t1: now + p.oneWay, t2: null, phase: 'out', amb: rollAmbush(s, p.path.segs, p.spd, now), dng: p.danger,
+      path: p.path.pts, segs: p.path.segs, L: p.path.L, pts: p.path.pts, spd: p.spd, legT0: now, t0: now, t1: now + p.oneWay, t2: null, phase: 'out', amb: rollAmbush(s, p.path.segs, p.spd, now), dng: p.danger, rain: p.rain ? 1 : 0,
       sp: Object.fromEntries(Object.keys(p.cargo).map(g => [g, G.price(s, c, g)])),   // the load sells at the prices shown when it left
       bp: Object.fromEntries(G.buyList(buy).map(([k]) => [k, G.buyPrice(s, c, k)])) });   // and buys at them
     s.stats.trades++;
@@ -2440,7 +2527,7 @@ globalThis.KV_BUILD = "20261230-214315";
     const ex = D.CITIES[a].exp.length ? D.CITIES[a].exp : D.GORDER.filter(x => !D.CITIES[a].imp.includes(x));
     const g = pick(s, ex);
     const q = Math.floor(G.cargoCap(units) * (0.6 + 0.4 * rnd(s)));
-    const spd = G.speed(units);
+    const spd = G.speed(units) * (G.cityRain(b, now) ? G.RAIN_SLOW : 1);   // merchants heading into the rain walk slower too
     const t0 = initial ? now - path.L * spd * rnd(s) * 0.7 : now;
     const dng = G.segsDng(path.segs), t1 = t0 + path.L * spd;
     s.cvs.push({ id: s.nid++, a, b, pts: path.pts, L: path.L, spd, t0, t1, units, cargo: { [g]: q }, spies: ri(s, 0, tier > 2 ? 3 : 1), loy: 100, rev: G.dng(dng).open ? t1 : 0, dng, jx: (rnd(s) - 0.5) * 8, jy: (rnd(s) - 0.5) * 8, tier, name: pick(s, MERCHANTS) });
@@ -2850,7 +2937,7 @@ globalThis.KV_BUILD = "20261230-214315";
     teleT: 'Işınlanma', teleD: 'Köyünü yeni bir yere taşır. Sadece tek köyün varken, dışarıda askerin ya da kervanın yokken ve sana saldırı gelmiyorken kullanılır.', teleShopD: 'Heybene 1 ışınlanma konur.', teleHave: 'Heybende {n} ışınlanma var', teleUse: 'Işınlan', teleBuy: '{n} mücevherle al', teleBought: 'Heybene bir ışınlanma kondu.',
     'teleMode.dir': 'Yön seç', 'teleMode.near': 'Arkadaşının yanına', 'teleMode.clan': 'Klanının yakınına',
     teleDirH: 'Köyün dünyanın o tarafında, yeni oyuncuların geldiği kenarda boş bir yere taşınır.', teleNearH: 'Köyün seçtiğin oyuncunun köyünün 7-11 kare yakınına, onun köy alanının hemen dışına taşınır.', teleClanH: 'Köyün klan arkadaşlarının köylerinin ortasına yakın boş bir yere taşınır.', teleClanN: '{n} klan arkadaşı',
-    teleSearch: 'Oyuncu ara', teleSure: 'Emin misin? Köyün taşınacak; bu geri alınamaz. Heybenden 1 ışınlanma gider.', teleYes: 'Evet, ışınlan', teleDone: 'Köyün taşındı: {x}|{y}', teleRep: 'Köyün {a} konumundan {b} konumuna taşındı.', spreadRep: 'Köyün başka bir köyle iç içe ya da bir dağın üstünde duruyordu; haritada rahat görünsün diye {a} konumundan en yakın uygun boş yer olan {b} konumuna taşındı. Binaların, askerlerin ve kaynakların aynen duruyor.', 'rp.tele': 'Köyün ışınlandı', 'rp.spread': 'Köyün yer değiştirdi',
+    teleSearch: 'Oyuncu ara', teleSure: 'Emin misin? Köyün taşınacak; bu geri alınamaz. Heybenden 1 ışınlanma gider.', teleYes: 'Evet, ışınlan', teleDone: 'Köyün taşındı: {x}|{y}', teleRep: 'Köyün {a} konumundan {b} konumuna taşındı.', killQ: '{n} × {u} kesiliyor', killNext: 'sıradaki', killAll: 'hepsi', killHome: 'köyde {n}', killBtn: 'Kes', killing: '{n} {u} kesimhaneye gitti', killCancelled: 'Kesim iptal edildi; hayvanlar ve malzeme geri geldi.', killUse: 'Et, Kervan seferi ile şehirlerde satılır ya da Pazar → Kaynak dönüştür ile 1 et = {n} erzak veya {n} altın olur. Kesilen hayvanın Koğuştaki yeri kesim bitince açılır.', killSell: 'Kervanla sat', 'err.killUnits': 'Köyde o kadar hayvan yok (yoldakiler kesilemez).', convMeat: '1 et = {n} erzak ya da {n} altın.', convMeatDone: '{n} et, {m} {b} oldu.', wxT: 'Hava', wxTag: 'yağmurda, %20 yavaş', wxRain: 'Yağmur yağıyor', wxRainNow: 'Bu bölgede yağmur yağıyor', wxUntil: '{t} sularında diner', wxFx: 'Buradaki mallar %15 pahalı alınır ve satılır; buraya giden kervan %20 yavaş gider.', wxDry: 'Açık', wxNext: 'sonraki yağmur {t}', wxLeg: 'Yağmur: fiyatlar %15 yüksek, kervan %20 yavaş', wxSend: '{c} bölgesinde yağmur yağıyor: kervan yol boyunca %20 yavaş gider, mallar şimdiki %15 yüksek fiyattan satılır ve alınır.', spreadRep: 'Köyün başka bir köyle iç içe ya da bir dağın üstünde duruyordu; haritada rahat görünsün diye {a} konumundan en yakın uygun boş yer olan {b} konumuna taşındı. Binaların, askerlerin ve kaynakların aynen duruyor.', 'rp.tele': 'Köyün ışınlandı', 'rp.spread': 'Köyün yer değiştirdi',
     'err.teleNone': 'Heybende ışınlanma yok.', 'err.teleOne': 'Işınlanma sadece tek köyün varken kullanılabilir.', 'err.teleMoves': 'Dışarıda askerin, destek birliğin ya da kervanın varken ışınlanamazsın.', 'err.teleInc': 'Sana saldırı gelirken ışınlanamazsın.', 'err.teleClan': 'Klanında başka oyuncu yok.', 'err.teleSpot': 'Orada boş yer bulunamadı; başka bir seçenek dene.',
     'dir.n': 'Kuzey', 'dir.ne': 'Kuzeydoğu', 'dir.e': 'Doğu', 'dir.se': 'Güneydoğu', 'dir.s': 'Güney', 'dir.sw': 'Güneybatı', 'dir.w': 'Batı', 'dir.nw': 'Kuzeybatı', 'dir.rnd': 'Rastgele',
     'dirS.n': 'K', 'dirS.ne': 'KD', 'dirS.e': 'D', 'dirS.se': 'GD', 'dirS.s': 'G', 'dirS.sw': 'GB', 'dirS.w': 'B', 'dirS.nw': 'KB',
@@ -3053,7 +3140,7 @@ globalThis.KV_BUILD = "20261230-214315";
     teleT: 'Teleport', teleD: 'Moves your village to a new place. Only while you have one village, nothing of yours is out and no attack is coming.', teleShopD: 'Puts 1 teleport in your Saddlebag.', teleHave: '{n} teleports in your Saddlebag', teleUse: 'Teleport', teleBuy: 'Buy for {n} gems', teleBought: 'A teleport went into your Saddlebag.',
     'teleMode.dir': 'Pick a direction', 'teleMode.near': 'Next to a friend', 'teleMode.clan': 'Near your clan',
     teleDirH: 'Your village moves to a free spot on that side of the world, at the edge where new players arrive.', teleNearH: 'Your village moves 7-11 fields from the player you pick, just outside their village\'s area.', teleClanH: 'Your village moves to a free spot near the middle of your clanmates\' villages.', teleClanN: '{n} clanmates',
-    teleSearch: 'Search players', teleSure: 'Are you sure? Your village will move and this cannot be undone. 1 teleport leaves your Saddlebag.', teleYes: 'Yes, teleport', teleDone: 'Your village moved: {x}|{y}', teleRep: 'Your village moved from {a} to {b}.', spreadRep: 'Your village stood inside another village or on a mountain, so it moved from {a} to the nearest good free spot, {b}, where it can be seen clearly on the map. Your buildings, troops and resources are all still there.', 'rp.tele': 'Your village teleported', 'rp.spread': 'Your village moved a little',
+    teleSearch: 'Search players', teleSure: 'Are you sure? Your village will move and this cannot be undone. 1 teleport leaves your Saddlebag.', teleYes: 'Yes, teleport', teleDone: 'Your village moved: {x}|{y}', teleRep: 'Your village moved from {a} to {b}.', killQ: '{n} × {u} being slaughtered', killNext: 'next', killAll: 'all', killHome: '{n} at home', killBtn: 'Slaughter', killing: '{n} {u} went to the slaughterhouse', killCancelled: 'Slaughter cancelled; the animals and materials came back.', killUse: 'Meat sells in the cities with a caravan, or turns into provisions or gold in Market → Convert resources: 1 meat = {n} provisions or {n} gold. A slaughtered animal frees its room in the Dormitory when it is done.', killSell: 'Sell by caravan', 'err.killUnits': 'There are not that many animals at home (the ones on the road cannot be slaughtered).', convMeat: '1 meat = {n} provisions or {n} gold.', convMeatDone: '{n} meat became {m} {b}.', wxT: 'Weather', wxTag: 'in the rain, 20% slower', wxRain: 'Raining', wxRainNow: 'It is raining in this region', wxUntil: 'stops around {t}', wxFx: 'Goods here cost and fetch 15% more; a caravan sent here walks 20% slower.', wxDry: 'Clear', wxNext: 'next rain {t}', wxLeg: 'Rain: prices 15% higher, caravans 20% slower', wxSend: 'It is raining in {c}\'s region: the caravan walks 20% slower all the way, and goods sell and buy at today\'s 15% higher price.', spreadRep: 'Your village stood inside another village or on a mountain, so it moved from {a} to the nearest good free spot, {b}, where it can be seen clearly on the map. Your buildings, troops and resources are all still there.', 'rp.tele': 'Your village teleported', 'rp.spread': 'Your village moved a little',
     'err.teleNone': 'No teleport in your Saddlebag.', 'err.teleOne': 'You can only teleport while you have one village.', 'err.teleMoves': 'You cannot teleport while troops, support or caravans of yours are out.', 'err.teleInc': 'You cannot teleport while an attack is coming.', 'err.teleClan': 'There is nobody else in your clan.', 'err.teleSpot': 'No free spot there; try another choice.',
     'dir.n': 'North', 'dir.ne': 'North-east', 'dir.e': 'East', 'dir.se': 'South-east', 'dir.s': 'South', 'dir.sw': 'South-west', 'dir.w': 'West', 'dir.nw': 'North-west', 'dir.rnd': 'Random',
     'dirS.n': 'N', 'dirS.ne': 'NE', 'dirS.e': 'E', 'dirS.se': 'SE', 'dirS.s': 'S', 'dirS.sw': 'SW', 'dirS.w': 'W', 'dirS.nw': 'NW',
@@ -4500,6 +4587,7 @@ const GCMD = {
   cancelBuild: ['bid', 'now'],
   speedBuild: ['bid', 'word', 'now'],
   recruit: ['bid', 'ukey', 'int', 'now'],
+  slaughter: ['bid', 'ukey', 'int', 'now'],
   cancelRecruit: ['bid', 'word', 'now'],
   buyPrem: ['int', 'now'],
   exTrade: ['bid', 'int', 'word', 'int', 'now'],
@@ -5465,7 +5553,7 @@ class World {
     const mk = { rid: S.reports.reduce((a, r) => Math.max(a, r.id || 0), 0), bq: [], rq: [], tm: {}, rd: [] };
     for (const b of S.bases) if (b.owner === 'me') {
       for (const q of b.bq || []) mk.bq.push([b.id, q.k, q.l, q.end]);
-      for (const k in b.rq || {}) for (const q of b.rq[k] || []) mk.rq.push([b.id, q.u, q.start, q.n, q.start + q.per * q.n]);
+      for (const k in b.rq || {}) for (const q of b.rq[k] || []) mk.rq.push([b.id, q.u, q.start, q.n, q.start + q.per * q.n, q.kill ? 1 : 0]);
     }
     for (const m of S.moves) {
       if (m.kind === 'trade') mk.tm[m.id] = [m.phase, m.tgt && m.tgt.id, m.t2 || 0];
@@ -5492,6 +5580,7 @@ class World {
     }
     const nowR = new Set(S.pn.rq.map(x => x.join('|')));
     for (const x of old.rq) if (!nowR.has(x.join('|')) && x[4] <= S.t + 1) {
+      if (x[5]) { const m = fmtN(x[3] * ((G.KILL[x[1]] || { meat: 0 }).meat)); two('bld', { t: '🍖 Kesim bitti', b: bn(x[0], 'tr') + ': ' + fmtN(x[3]) + ' ' + L('tr', 'u.' + x[1]) + ' kesildi, ' + m + ' et ambarda' }, { t: '🍖 Slaughter finished', b: bn(x[0], 'en') + ': ' + fmtN(x[3]) + ' ' + L('en', 'u.' + x[1]) + ' slaughtered, ' + m + ' meat in the store' }, 'kill-' + x[0]); continue; }
       two('bld', { t: '⚔️ Eğitim bitti', b: bn(x[0], 'tr') + ': ' + fmtN(x[3]) + ' ' + L('tr', 'u.' + x[1]) + ' hazır' }, { t: '⚔️ Training finished', b: bn(x[0], 'en') + ': ' + fmtN(x[3]) + ' ' + L('en', 'u.' + x[1]) + ' ready' }, 'trn-' + x[0]);
     }
     // caravans that came home
