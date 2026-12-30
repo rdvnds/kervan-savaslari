@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261230-213050">
+<meta name="kv-build" content="20261230-214315">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -2203,9 +2203,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     return pts[pts.length - 1].slice();
   }
   G.dist = dist; G.pointAt = pointAt;
-  // every village keeps a zone around it (7 fields across, 5 up and down) that no other village may stand in:
+  // every village keeps a zone around it (7 fields across, 10 up and down) that no other village may stand in:
   // the village pictures and names on the map need the room
-  G.ZONE = [7, 5];
+  G.ZONE = [7, 10];
   G.crowd = (p, q) => Math.abs(p[0] - q[0]) < G.ZONE[0] && Math.abs(p[1] - q[1]) < G.ZONE[1];
   // a move aimed at another player's village or caravan, or a clan caravan: the server settles these
   G.remoteMove = (m, s) => {
@@ -4455,8 +4455,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     'mn.heybe': 'Heybe', heybeS: 'Eşyaların ve sancakların', heyItems: 'Eşyalar', heybeShop: 'Mağazadan sandık ya da ışınlanma al', shopHeybe: 'Heybe için',
     teleT: 'Işınlanma', teleD: 'Köyünü yeni bir yere taşır. Sadece tek köyün varken, dışarıda askerin ya da kervanın yokken ve sana saldırı gelmiyorken kullanılır.', teleShopD: 'Heybene 1 ışınlanma konur.', teleHave: 'Heybende {n} ışınlanma var', teleUse: 'Işınlan', teleBuy: '{n} mücevherle al', teleBought: 'Heybene bir ışınlanma kondu.',
     'teleMode.dir': 'Yön seç', 'teleMode.near': 'Arkadaşının yanına', 'teleMode.clan': 'Klanının yakınına',
-    teleDirH: 'Köyün dünyanın o tarafında, yeni oyuncuların geldiği kenarda boş bir yere taşınır.', teleNearH: 'Köyün seçtiğin oyuncunun köyünün 5-9 kare yakınına, onun köy alanının hemen dışına taşınır.', teleClanH: 'Köyün klan arkadaşlarının köylerinin ortasına yakın boş bir yere taşınır.', teleClanN: '{n} klan arkadaşı',
-    teleSearch: 'Oyuncu ara', teleSure: 'Emin misin? Köyün taşınacak; bu geri alınamaz. Heybenden 1 ışınlanma gider.', teleYes: 'Evet, ışınlan', teleDone: 'Köyün taşındı: {x}|{y}', teleRep: 'Köyün {a} konumundan {b} konumuna taşındı.', spreadRep: 'Köyün başka bir köyle iç içe duruyordu; haritada ikisi de rahat görünsün diye {a} konumundan en yakın boş yer olan {b} konumuna taşındı. Binaların, askerlerin ve kaynakların aynen duruyor.', 'rp.tele': 'Köyün ışınlandı', 'rp.spread': 'Köyün yer değiştirdi',
+    teleDirH: 'Köyün dünyanın o tarafında, yeni oyuncuların geldiği kenarda boş bir yere taşınır.', teleNearH: 'Köyün seçtiğin oyuncunun köyünün 7-11 kare yakınına, onun köy alanının hemen dışına taşınır.', teleClanH: 'Köyün klan arkadaşlarının köylerinin ortasına yakın boş bir yere taşınır.', teleClanN: '{n} klan arkadaşı',
+    teleSearch: 'Oyuncu ara', teleSure: 'Emin misin? Köyün taşınacak; bu geri alınamaz. Heybenden 1 ışınlanma gider.', teleYes: 'Evet, ışınlan', teleDone: 'Köyün taşındı: {x}|{y}', teleRep: 'Köyün {a} konumundan {b} konumuna taşındı.', spreadRep: 'Köyün başka bir köyle iç içe ya da bir dağın üstünde duruyordu; haritada rahat görünsün diye {a} konumundan en yakın uygun boş yer olan {b} konumuna taşındı. Binaların, askerlerin ve kaynakların aynen duruyor.', 'rp.tele': 'Köyün ışınlandı', 'rp.spread': 'Köyün yer değiştirdi',
     'err.teleNone': 'Heybende ışınlanma yok.', 'err.teleOne': 'Işınlanma sadece tek köyün varken kullanılabilir.', 'err.teleMoves': 'Dışarıda askerin, destek birliğin ya da kervanın varken ışınlanamazsın.', 'err.teleInc': 'Sana saldırı gelirken ışınlanamazsın.', 'err.teleClan': 'Klanında başka oyuncu yok.', 'err.teleSpot': 'Orada boş yer bulunamadı; başka bir seçenek dene.',
     'dir.n': 'Kuzey', 'dir.ne': 'Kuzeydoğu', 'dir.e': 'Doğu', 'dir.se': 'Güneydoğu', 'dir.s': 'Güney', 'dir.sw': 'Güneybatı', 'dir.w': 'Batı', 'dir.nw': 'Kuzeybatı', 'dir.rnd': 'Rastgele',
     'dirS.n': 'K', 'dirS.ne': 'KD', 'dirS.e': 'D', 'dirS.se': 'GD', 'dirS.s': 'G', 'dirS.sw': 'GB', 'dirS.w': 'B', 'dirS.nw': 'KB',
@@ -4658,8 +4658,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     'mn.heybe': 'Saddlebag', heybeS: 'Your items and banners', heyItems: 'Items', heybeShop: 'Buy chests or teleports in the shop', shopHeybe: 'For your Saddlebag',
     teleT: 'Teleport', teleD: 'Moves your village to a new place. Only while you have one village, nothing of yours is out and no attack is coming.', teleShopD: 'Puts 1 teleport in your Saddlebag.', teleHave: '{n} teleports in your Saddlebag', teleUse: 'Teleport', teleBuy: 'Buy for {n} gems', teleBought: 'A teleport went into your Saddlebag.',
     'teleMode.dir': 'Pick a direction', 'teleMode.near': 'Next to a friend', 'teleMode.clan': 'Near your clan',
-    teleDirH: 'Your village moves to a free spot on that side of the world, at the edge where new players arrive.', teleNearH: 'Your village moves 5-9 fields from the player you pick, just outside their village\'s area.', teleClanH: 'Your village moves to a free spot near the middle of your clanmates\' villages.', teleClanN: '{n} clanmates',
-    teleSearch: 'Search players', teleSure: 'Are you sure? Your village will move and this cannot be undone. 1 teleport leaves your Saddlebag.', teleYes: 'Yes, teleport', teleDone: 'Your village moved: {x}|{y}', teleRep: 'Your village moved from {a} to {b}.', spreadRep: 'Your village stood inside another village, so it moved from {a} to the nearest free spot, {b}, and both can be seen clearly on the map. Your buildings, troops and resources are all still there.', 'rp.tele': 'Your village teleported', 'rp.spread': 'Your village moved a little',
+    teleDirH: 'Your village moves to a free spot on that side of the world, at the edge where new players arrive.', teleNearH: 'Your village moves 7-11 fields from the player you pick, just outside their village\'s area.', teleClanH: 'Your village moves to a free spot near the middle of your clanmates\' villages.', teleClanN: '{n} clanmates',
+    teleSearch: 'Search players', teleSure: 'Are you sure? Your village will move and this cannot be undone. 1 teleport leaves your Saddlebag.', teleYes: 'Yes, teleport', teleDone: 'Your village moved: {x}|{y}', teleRep: 'Your village moved from {a} to {b}.', spreadRep: 'Your village stood inside another village or on a mountain, so it moved from {a} to the nearest good free spot, {b}, where it can be seen clearly on the map. Your buildings, troops and resources are all still there.', 'rp.tele': 'Your village teleported', 'rp.spread': 'Your village moved a little',
     'err.teleNone': 'No teleport in your Saddlebag.', 'err.teleOne': 'You can only teleport while you have one village.', 'err.teleMoves': 'You cannot teleport while troops, support or caravans of yours are out.', 'err.teleInc': 'You cannot teleport while an attack is coming.', 'err.teleClan': 'There is nobody else in your clan.', 'err.teleSpot': 'No free spot there; try another choice.',
     'dir.n': 'North', 'dir.ne': 'North-east', 'dir.e': 'East', 'dir.se': 'South-east', 'dir.s': 'South', 'dir.sw': 'South-west', 'dir.w': 'West', 'dir.nw': 'North-west', 'dir.rnd': 'Random',
     'dirS.n': 'N', 'dirS.ne': 'NE', 'dirS.e': 'E', 'dirS.se': 'SE', 'dirS.s': 'S', 'dirS.sw': 'SW', 'dirS.w': 'W', 'dirS.nw': 'NW',
@@ -4993,8 +4993,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       'Sancak kazanmanın yolları: savaşta düşman birliği yenmek (şansla, ne kadar çok düşman yenersen o kadar olası), **Vali yetiştirmek** (her Vali için bir sancak), **başarımlar** (her başarım seviyesi bir sancak) ve Mağazadaki **sandıklar**: sıradan sandık kısa bir reklam izleyerek, günde en fazla 5 kez (seviye 1-2); değerli sandık 150 mücevher (seviye 3-5). Sandıktan çıkan tür rastgeledir. Seviyelerin çıkma ihtimali Mağazada her sandığın altında yazar: sıradan sandıkta seviye 1 %75, seviye 2 %25; değerli sandıkta seviye 3 %60, seviye 4 %30, seviye 5 %10.',
       '**Özel sancaklar** başarım ödülüdür ve birleşmez. **Akıncı Sancağı**: oyunculara 100 saldırı yapınca (Akıncı Beyi başarımı) kazanılır; bu köyden çıkan saldırılarda Baltacı ve Akıncı saldırı gücü +%15.',
       '## Işınlanma',
-      'Işınlanma köyünü yeni bir yere taşır. Dünyaya gelen her oyuncuya **1 ışınlanma bedava** verilir; sonrası Mağazadan **300 mücevher**. Üç seçenek var: **yön seçerek** (kuzey, kuzeydoğu... dünyanın o tarafındaki kenarda boş bir yer), **arkadaşının yanına** (seçtiğin oyuncunun köyünün 5-9 kare yakını) ve **klanının yakınına** (klan arkadaşlarının köylerinin ortasına yakın).',
-      'Her köyün çevresinde bir **köy alanı** vardır: sağa sola 7, yukarı aşağı 5 kare. Başka hiçbir köy bu alanın içine kurulamaz ve ışınlanamaz; böylece haritada köyler iç içe girmez, isimleri okunur. Işınlanma seni arkadaşının alanının hemen dışına koyar. Daha önceden iç içe kalmış köylerden küçük olanı en yakın boş yere birkaç kare taşınır (büyük olan yerinde kalır); yolda askeri ya da kervanı olan köy onlar dönene kadar bekler. Taşınan köyün sahibine rapor gelir; binalar, askerler ve kaynaklar aynen kalır.',
+      'Işınlanma köyünü yeni bir yere taşır. Dünyaya gelen her oyuncuya **1 ışınlanma bedava** verilir; sonrası Mağazadan **300 mücevher**. Üç seçenek var: **yön seçerek** (kuzey, kuzeydoğu... dünyanın o tarafındaki kenarda boş bir yer), **arkadaşının yanına** (seçtiğin oyuncunun köyünün 7-11 kare yakını) ve **klanının yakınına** (klan arkadaşlarının köylerinin ortasına yakın).',
+      'Her köyün çevresinde bir **köy alanı** vardır: sağa sola 7, yukarı aşağı 10 kare. Başka hiçbir köy bu alanın içine kurulamaz ve ışınlanamaz; böylece haritada köyler iç içe girmez, isimleri okunur. Köyler **dağların üstüne de kurulmaz**: dağ sırtından en az 7,5 kare uzakta durur. Işınlanma seni arkadaşının alanının hemen dışına koyar. Daha önceden iç içe kalmış köylerden küçük olanı en yakın uygun boş yere taşınır (büyük olan yerinde kalır), dağın üstünde kalmış köyler de dağın dışına taşınır; yolda askeri ya da kervanı olan köy onlar dönene kadar bekler. Taşınan köyün sahibine rapor gelir; binalar, askerler ve kaynaklar aynen kalır.',
       'Haritada isimler birbirinin üstüne binmez: yer yetmezse önce kendi köylerin, şehirler, klan ve müttefik köyleri, işaretlediğin köyler ve büyük köyler yazılır; ötekilerin ismi haritayı yaklaştırınca çıkar.',
       'Işınlanma sadece **tek köyün varken**, dışarıda askerin, destek birliğin ya da kervanın yokken ve **sana saldırı gelmiyorken** kullanılır.',
       '## Yeniden başla',
@@ -5254,8 +5254,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       'Ways to win banners: defeating enemy troops in battle (by chance; the more you defeat, the likelier), **training Governors** (a banner for each Governor), **achievements** (a banner for every achievement tier) and the **chests** in the shop: the plain chest comes from watching a short ad, up to 5 times a day (level 1-2); the fine chest costs 150 gems (level 3-5). The kind from a chest is random. The chance of each level is written under every chest in the shop: plain chest level 1 75%, level 2 25%; fine chest level 3 60%, level 4 30%, level 5 10%.',
       '**Special banners** are achievement rewards and do not combine. **Raider Banner**: won for 100 attacks on players (the Raider Lord achievement); attacks from its village get +15% Axemen and Raider attack.',
       '## Teleport',
-      'A teleport moves your village to a new place. Every player who comes into the world gets **1 teleport free**; after that it costs **300 gems** in the shop. There are three choices: **a direction** (north, north-east... a free spot at the edge on that side of the world), **next to a friend** (5-9 fields from the player you pick) and **near your clan** (near the middle of your clanmates\' villages).',
-      'Every village has a **village area** around it: 7 fields to each side and 5 up and down. No other village can be founded or teleported inside it, so villages never stand inside each other on the map and their names can be read. A teleport puts you just outside your friend\'s area. Of villages that were left inside each other from before, the smaller one moves a few fields to the nearest free spot (the bigger one stays); a village with troops or caravans on the road waits until they are home. The owner of a moved village gets a report; buildings, troops and resources all stay.',
+      'A teleport moves your village to a new place. Every player who comes into the world gets **1 teleport free**; after that it costs **300 gems** in the shop. There are three choices: **a direction** (north, north-east... a free spot at the edge on that side of the world), **next to a friend** (7-11 fields from the player you pick) and **near your clan** (near the middle of your clanmates\' villages).',
+      'Every village has a **village area** around it: 7 fields to each side and 10 up and down. No other village can be founded or teleported inside it, so villages never stand inside each other on the map and their names can be read. Villages are **not put on mountains** either: they stay at least 7.5 fields from a mountain ridge. A teleport puts you just outside your friend\'s area. Of villages that were left inside each other from before, the smaller one moves to the nearest good free spot (the bigger one stays), and villages left on a mountain move off it; a village with troops or caravans on the road waits until they are home. The owner of a moved village gets a report; buildings, troops and resources all stay.',
       'Names on the map never cover each other: when there is not room, your own villages, the cities, clan and allied villages, villages you marked and big villages are written first; the others\' names appear when you zoom in.',
       'You can teleport only while you have **one village**, nothing of yours (troops, support or caravans) is out and **no attack is coming** at you.',
       '## Start again',
@@ -5629,7 +5629,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     for (const uid in K.P) if (uid !== K.uid) for (const b of (K.P[uid].bases || [])) { const x = +b.x, y = +b.y; if (isFinite(x) && isFinite(y)) taken.push([x, y]); }
     const forts = D.AIB.map(a => [a[0], a[1]]);   // the fort spots are fixed (shared forts are not in the player's own state)
     const cities = D.CORDER.map(c => D.CITIES[c].p);
-    const ok = p => p[0] > 6 && p[0] < D.W - 6 && p[1] > 6 && p[1] < D.H - 6 && K.isLand(p) && forts.every(q => G.dist(p, q) >= 7) && cities.every(q => G.dist(p, q) >= 5) && K.isLand([p[0] + 2, p[1]]) && K.isLand([p[0] - 2, p[1]]) && K.isLand([p[0], p[1] + 2]) && K.isLand([p[0], p[1] - 2]);
+    const ok = p => K.spotOk(p);
     const near = p => forts.filter(q => G.dist(p, q) <= 15).length;
     if (!taken.length) {
       const c = D.PLAYER; let best = null;
@@ -5670,10 +5670,30 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
 
 
   // ---------- where a village may stand: on land, away from bandit forts and cities, not on top of another village
-  // the ground itself: on land with land around, inside the map edge, away from the fort spots and the cities
+  // the mountain ranges as the map draws them (the same smooth curve as maprender.js), and how far a village keeps from
+  // their ridge: the peaks stand up to 1.3 fields off it and are tall, the village picture reaches about 3.6 fields to each side
+  K.MTN_GAP = 7.5;
+  let ridges = null;
+  const ridgeLines = () => ridges || (ridges = D.MOUNTAINS.map(pts => {
+    const n = pts.length, Q = i => pts[Math.max(0, Math.min(n - 1, i))], out = [];
+    for (let i = 0; i < n - 1; i++) {
+      const p0 = Q(i - 1), p1 = Q(i), p2 = Q(i + 1), p3 = Q(i + 2);
+      for (let k = 0; k < 4; k++) {
+        const t = k / 4, t2 = t * t, t3 = t2 * t;
+        out.push([0, 1].map(j => 0.5 * ((2 * p1[j]) + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2 + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3)));
+      }
+    }
+    out.push(pts[n - 1]);
+    return out;
+  }));
+  const segD = (p, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy, t = L ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L)) : 0; return Math.hypot(p[0] - a[0] - dx * t, p[1] - a[1] - dy * t); };
+  K.mtnDist = p => { let d = 1e9; for (const rg of ridgeLines()) for (let k = 1; k < rg.length; k++) d = Math.min(d, segD(p, rg[k - 1], rg[k])); return d; };
+  // a village on a mountain (or in the water) does not belong there
+  K.badGround = p => !K.isLand(p) || K.mtnDist(p) < K.MTN_GAP;
+  // the ground itself: on land with land around, off the mountains, inside the map edge, away from the fort spots and the cities
   K.spotOk = p => {
     const forts = D.AIB, cities = D.CORDER;   // the fort spots are fixed (shared forts are not in the player's own state)
-    return p[0] > 6 && p[0] < D.W - 6 && p[1] > 6 && p[1] < D.H - 6 && K.isLand(p) && forts.every(a => G.dist(p, a) >= 7) && cities.every(c => G.dist(p, D.CITIES[c].p) >= 5) && K.isLand([p[0] + 2, p[1]]) && K.isLand([p[0] - 2, p[1]]) && K.isLand([p[0], p[1] + 2]) && K.isLand([p[0], p[1] - 2]);
+    return p[0] > 6 && p[0] < D.W - 6 && p[1] > 6 && p[1] < D.H - 6 && K.isLand(p) && forts.every(a => G.dist(p, a) >= 7) && cities.every(c => G.dist(p, D.CITIES[c].p) >= 5) && K.isLand([p[0] + 2, p[1]]) && K.isLand([p[0] - 2, p[1]]) && K.isLand([p[0], p[1] + 2]) && K.isLand([p[0], p[1] - 2]) && K.mtnDist(p) >= K.MTN_GAP;
   };
   function spotEnv(S) {
     const taken = [];
@@ -5731,13 +5751,13 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (mode === 'dir') { if (!K.DIRS[arg]) return { ok: false, err: 'bad' }; p = K.spotDir(S, arg); }
     else if (mode === 'near') {
       const P = K.P[arg]; if (!P || arg === K.uid || !Array.isArray(P.bases) || !P.bases.length) return { ok: false, err: 'noPlayer' };
-      const pb = P.bases.slice().sort((a, b) => num(b.pts, 0) - num(a.pts, 0))[0]; p = K.spotNear(S, [num(pb.x, 0), num(pb.y, 0)], 5, 9);
+      const pb = P.bases.slice().sort((a, b) => num(b.pts, 0) - num(a.pts, 0))[0]; p = K.spotNear(S, [num(pb.x, 0), num(pb.y, 0)], 7, 11);
     } else if (mode === 'clan') {
       const cid = K.myClan(); if (!cid) return { ok: false, err: 'noclan' };
       const pts = []; for (const u of K.members(cid)) if (u !== K.uid && K.P[u]) for (const b of K.P[u].bases || []) pts.push([num(b.x, 0), num(b.y, 0)]);
       if (!pts.length) return { ok: false, err: 'teleClan' };
       const c = [pts.reduce((a, q) => a + q[0], 0) / pts.length, pts.reduce((a, q) => a + q[1], 0) / pts.length];
-      p = K.spotNear(S, c, 5, 11);
+      p = K.spotNear(S, c, 7, 13);
     } else return { ok: false, err: 'bad' };
     if (!p) return { ok: false, err: 'teleSpot' };
     const b = mine[0], from = b.xy.slice();
@@ -11582,6 +11602,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // update notes: every new version shows its notes once; Settings keeps the last 5
   // srv: true = only shown once the game runs on its own server (that note gets the next free id and its date on release day)
   const CHANGELOG_ALL = [
+    { id: 98, d: '2026-12-30', tr: ['Köy alanı büyüdü: artık sağa sola 7, yukarı aşağı 10 kare. Köyler alt alta da birbirine girmiyor, isimleri rahat okunuyor. Arkadaşının yanına ışınlanınca 7-11 kare yakınına gidiyorsun.', 'Köyler artık dağların üstüne kurulmuyor ve ışınlanmıyor. Dağın üstünde kalmış köyler dağın dışındaki en yakın uygun yere taşındı; yeni alana göre fazla yakın kalan köyler de ayrıldı. Köyü taşınan oyuncuya rapor geldi, binalar, askerler ve kaynaklar aynen duruyor.'], en: ['The village area grew: now 7 fields to each side and 10 up and down. Villages no longer run into each other one above the other either, and their names are easy to read. Teleporting next to a friend puts you 7-11 fields away.', 'Villages are no longer founded or teleported on mountains. Villages that stood on a mountain moved to the nearest good spot off it, and villages too close for the new area were moved apart. Owners of moved villages got a report; buildings, troops and resources are all still there.'] },
     { id: 97, d: '2026-12-30', tr: ['Haritada köyler artık iç içe girmiyor. Her köyün çevresinde bir köy alanı var (sağa sola 7, yukarı aşağı 5 kare); ışınlanma ve yeni köyler bu alanın içine konmuyor. Arkadaşının yanına ışınlanınca onun alanının hemen dışına, 5-9 kare yakınına gidiyorsun.', 'Daha önce iç içe kalmış köyler birbirinden ayrıldı: küçük olan en yakın boş yere birkaç kare taşındı, büyük olan yerinde kaldı. Köyü taşınan oyuncuya rapor geldi; binalar, askerler ve kaynaklar aynen duruyor. Yolda askeri ya da kervanı olan köy onlar dönünce taşınıyor.', 'Haritada isimler artık birbirinin üstüne binmiyor: yer yetmezse önce kendi köylerin, şehirler, klan ve müttefik köyleri ve büyük köyler yazılıyor, ötekiler haritayı yaklaştırınca çıkıyor.'], en: ['Villages on the map no longer stand inside each other. Every village has a village area around it (7 fields to each side, 5 up and down); teleports and new villages are never put inside it. Teleporting next to a friend puts you just outside their area, 5-9 fields away.', 'Villages that were already inside each other were moved apart: the smaller one moved a few fields to the nearest free spot and the bigger one stayed. Owners of moved villages got a report; buildings, troops and resources are all still there. A village with troops or caravans on the road moves when they are home.', 'Names on the map no longer cover each other: when there is not room, your own villages, the cities, clan and allied villages and big villages are written first; the others appear when you zoom in.'] },
     { id: 96, d: '2026-12-30', tr: ['Köyün canlandı: gölün iskelesinde oltasıyla balık tutan bir balıkçı ve yanında köpeği, gölde yüzen ördekler, tarlada çapa yapan bir çiftçi ve tepesinde karga olan sevimli bir korkuluk geldi.', 'Tarlanın önünde koyunlar otluyor, saman yığınlarının yanında tavuklar dolaşıyor.'], en: ['Your village came alive: a fisherman with his rod and his dog on the pond\'s jetty, ducks swimming on the pond, a farmer hoeing the field and a cute scarecrow with a crow on top.', 'Sheep graze in front of the field and hens wander by the haystacks.'] },
     { id: 95, d: '2026-12-30', tr: ['Destek artık vardığı anda köyün kimin olduğuna bakar. Köy yolda el değiştirirse destek yeni sahibine göre davranır: sana ya da bir klan arkadaşına geçtiyse köye girer, başkasına geçtiyse savaşmadan geri döner.', 'Böylece fethe giden Valinin arkasından destek gönderebilirsin: klan arkadaşın köyü fethettikten sonra varan destek onun yeni köyüne girer. Klanda olmayan bir oyuncunun köyüne de destek yola çıkabilir; vardığında klan arkadaşın değilse geri döner.'], en: ['Support now looks at who holds the village when it arrives. If the village changes hands on the way, the support follows its new owner: if it is now yours or a clan mate\'s, it goes in; if it is someone else\'s, it comes back without fighting.', 'So you can send support behind a Governor: support arriving after your clan mate has conquered the village goes into his new village. Support may also set out for the village of a player outside your clan; if he is not your clan mate when it arrives, it comes back.'] },
