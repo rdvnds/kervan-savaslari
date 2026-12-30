@@ -1,5 +1,5 @@
-// Kervan Savaşları game server, built 20261230-124610 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
-globalThis.KV_BUILD = "20261230-124610";
+// Kervan Savaşları game server, built 20261230-133333 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
+globalThis.KV_BUILD = "20261230-133333";
 /* Kervan Savaşları — translations. Add fr, de, es, ru, nl, pt as new objects with the same keys and set on:true in LANGS. */
 (function (root) {
   const LANGS = [
@@ -693,14 +693,17 @@ globalThis.KV_BUILD = "20261230-124610";
     return s;
   };
 
-  G.mkBase = mkBase; G.EMPTYRQ = EMPTYRQ;
+  G.mkBase = mkBase; G.EMPTYRQ = EMPTYRQ; G.aiBase = aiBase;
+  // a bandit fort (the computer's caravanserai): its own (offline game, owner 'ai') or, with the server, one shared fort that a hidden
+  // holder keeps for everybody (b.fort = its level). Forts make 60% of the resources and their troops grow back in half an hour.
+  G.isFort = b => !!b && (b.owner === 'ai' || !!b.fort);
   G.base = (s, id) => s.bases.find(b => b.id === id);
   G.myBases = s => s.bases.filter(b => b.owner === 'me');
   G.aiBases = s => s.bases.filter(b => b.owner === 'ai');
 
   // ---------- economy
   const prodLvl = l => (l <= 0 ? 2 : 8 * Math.pow(1.165, l - 1)) / 60;
-  G.prod = b => [prodLvl(b.b.farm), prodLvl(b.b.lumber), prodLvl(b.b.inn)].map(x => x * (b.owner === 'ai' ? 0.6 : b.owner === 'me' ? 1 + G.PERK.prod + G.scVal(b, 'prod') + G.PREM : 1));
+  G.prod = b => [prodLvl(b.b.farm), prodLvl(b.b.lumber), prodLvl(b.b.inn)].map(x => x * (b.owner === 'ai' || b.fort ? 0.6 : b.owner === 'me' ? 1 + G.PERK.prod + G.scVal(b, 'prod') + G.PREM : 1));
   G.cap = b => Math.round(1000 * Math.pow(1.23, Math.max(1, b.b.store) - 1));
   // Lodgings: 120 people at level 1, about 50,000 at level 30
   G.popCap = b => Math.round(120 * Math.pow(1.2313, Math.max(1, b.b.dorm) - 1) * (1 + G.scVal(b, 'pop')));
@@ -1105,7 +1108,7 @@ globalThis.KV_BUILD = "20261230-124610";
       if (b.owner === 'me') flowDepot(b);
       const p = G.prod(b), cap = G.cap(b);
       for (let i = 0; i < 3; i++) if (b.res[i] < cap) b.res[i] = Math.min(cap, b.res[i] + p[i] * dt);
-      if (b.owner === 'ai' && b.gmax) {
+      if ((b.owner === 'ai' || b.fort) && b.gmax) {
         for (const u in b.gmax) { const mx = b.gmax[u], n = b.units[u] || 0; if (n < mx) b.units[u] = Math.min(mx, n + mx / 1800 * dt); }
       }
       b.loy = Math.min(100, b.loy + dt / 360);
@@ -1140,6 +1143,8 @@ globalThis.KV_BUILD = "20261230-124610";
   G.advance = function (s, now) {
     let n = 0;
     for (const b of s.bases) { if (b.rq && !b.rq.lumber) b.rq.lumber = []; if (b.rq && !b.rq.market) b.rq.market = []; if (b.b && b.b.treasury == null) b.b.treasury = 0; }
+    // a village I took from the bandits is an ordinary village of mine (older conquests kept the bandit mark)
+    if (!s.bandit) for (const b of s.bases) if (b.owner === 'me' && (b.bd || b.fort)) { delete b.bd; delete b.fort; }
     if (!G.BANDIT_RAIDS && s.moves.some(m => m.kind === 'raid')) s.moves = s.moves.filter(m => m.kind !== 'raid');
     if (!G.AMBUSH) for (const m of s.moves) if (m.amb && m.amb.length) m.amb = [];
     if (s.qv !== 3) G.questMigrate(s);
@@ -2190,7 +2195,7 @@ globalThis.KV_BUILD = "20261230-124610";
           obj.loy -= drop; rep.loyFrom = Math.round(obj.loy + drop); rep.loyTo = Math.max(0, Math.round(obj.loy));
           if (obj.loy <= 0 && pvp && obj.lastBase) { obj.loy = 1; rep.loyTo = 1; }   // a player's last village cannot be taken
           else if (obj.loy <= 0) {
-            obj.owner = 'me'; obj.loy = 25; obj.units = {}; obj.sup = []; obj.gmax = null; obj.bq = []; obj.rq = EMPTYRQ(); obj.intel = null;
+            obj.owner = 'me'; obj.loy = 25; obj.units = {}; obj.sup = []; obj.gmax = null; obj.bq = []; obj.rq = EMPTYRQ(); obj.intel = null; delete obj.fort; delete obj.bd;
             if (pvp) { delete obj.uid; delete obj.bid; delete obj.pname; delete obj.lastBase; obj.goods = {}; }
             m.units.gov -= 1; clean(m.units);
             rep.conquered = true; s.stats.conquests++;
@@ -2843,7 +2848,7 @@ globalThis.KV_BUILD = "20261230-124610";
     scRule: 'Her köye bir sancak takılır. Takılan sancak 24 saat sonra çıkarılabilir ya da yerine başkası takılabilir. Aynı türden ve seviyeden 3 sancak birleşip bir üst seviye olur (en fazla 9). Özel sancaklar birleşmez.',
     scPutTo: 'Hangi köye?', scSwap: 'Bu köyde şu an {n} var; yerine takarsan o Heybene döner.', scPutDone: 'Sancak {n} köyüne takıldı.', scTakeDone: 'Sancak Heybene kondu.', scMergeDone: 'Birleşti: {n}',
     scFound: 'Savaş meydanında bir sancak buldun!', 'scWhy.gov': 'Yeni bir Vali yetiştirdin; Divan sana bir sancak verdi.', 'scWhy.ach': 'Başarımların için sancak kazandın:', 'rp.scGov': 'Vali sancağı kazandın', 'rp.scAch': 'Başarım sancağı kazandın',
-    bdVil: 'Terk edilmiş köy', bdOwner: 'Haydut köyü', bdHint: 'Bu köyün sahibi oyunu baştan başlattı ve köy haydutlara kaldı. Binaları ve ambarındaki kaynaklar duruyor, içinde asker yok. Yağmalayabilir ya da Vali ile fethedebilirsin.',
+    fortShared: 'Bu kale bütün oyuncular için aynıdır: biri yağmalarsa herkes için boşalır, askerleri yarım saatte yeniden toplanır. Casus desteği de gönderilebilir.', bdVil: 'Terk edilmiş köy', bdOwner: 'Haydut köyü', bdHint: 'Bu köyün sahibi oyunu baştan başlattı ve köy haydutlara kaldı. Binaları ve ambarındaki kaynaklar duruyor, içinde asker yok. Yağmalayabilir ya da Vali ile fethedebilirsin.',
     chestA: 'Sıradan sancak sandığı', chestAD: 'Rastgele bir sancak · seviye 1-2 · kısa bir reklam izleyerek, günde en fazla {n} kez', chestG: 'Değerli sancak sandığı', chestGD: 'Rastgele bir sancak · seviye 3-5', chestGot: 'Sandıktan çıktı: {n}', chestOdds: 'Çıkma ihtimali: {s}', chestPct: '%{n}', convT: 'Kaynak dönüştür', convD: 'Erzak, malzeme ve altını birbirine 1\'e 1 oranla, anında çevir. En fazla, alacağın kaynağın ambardaki boş yeri kadar çevrilir.', convGet: 'Alıyorum', convRoom: 'Ambarda {r} için boş yer: {n}', convMax: 'En fazla', convBtn: 'Dönüştür', convDone: '{n} {a}, {n} {b} oldu.', 'err.convNone': 'Çevrilecek kaynak yok. Bir miktar yaz.', 'err.convFull': 'Ambarda o kaynağa yer yok.', 'err.convSame': 'İki farklı kaynak seç.',
     'err.scNone': 'Bu sancak Heybende yok.', 'err.scLock': 'Takılan sancak 24 saat dolmadan çıkarılamaz ve değiştirilemez ({t} kaldı).', 'err.scPop': 'Köyünün nüfusu yetersiz olduğu için sancak çıkarılamaz: sancaksız nüfus sınırı {cap}, köyde {used} nüfus var. Önce askerlerini azalt ya da Koğuş\'u yükselt.', scPopW: 'Nüfus yetersiz: sancaksız sınır {cap}, köyde {used} nüfus var. Bu sancak şimdilik çıkarılamaz.', scLockSwap: 'Bu köydeki sancak 24 saat dolmadan değiştirilemez ({t} kaldı).', 'err.scMerge': 'Birleştirmek için aynı türden ve seviyeden 3 sancak gerekir.', 'err.adDay': 'Bugünkü {n} reklam hakkını kullandın. Gece yarısı yenilenir.', adWatch: 'Reklam izle', adLeft: 'Bugün {n}/{m} hakkın var', adNone: 'Şu an gösterilecek reklam yok. Biraz sonra tekrar dene.', adSkip: 'Reklam bitmeden kapatıldı, sandık verilmedi.',
     ovSc: 'Sancak', ovScNone: 'Bu köyde sancak takılı değil', ovScHint: 'Heybe\'den bu köye sancak takabilirsin.', 'scn.prod': 'Bereket Sancağı', 'scn.train': 'Talim Sancağı', 'scn.att': 'Hücum Sancağı', 'scn.def': 'Müdafaa Sancağı', 'scn.pop': 'Yurt Sancağı', 'scn.carry': 'Ganimet Sancağı', 'scn.cvspd': 'Yol Sancağı', 'scn.gov': 'Divan Sancağı', 'scn.axraid': 'Akıncı Sancağı',
@@ -2864,7 +2869,7 @@ globalThis.KV_BUILD = "20261230-124610";
     ldSold: 'Satılan:', ldCarried: 'Götürülen:', ldBought: 'Alınan:', ldOrder: 'Sipariş: {q} {g} → {n} altın', ldHome: 'Eve getirilen: {n} altın', ldCapt: '{from} kervanı kaçırdı', ldHeld: '{from} saldırdı, kervan dayandı', ldRobbed: '{from} kervanı yağmaladı',
     rcBtn: 'Geri çağır', rcSure: 'Emin misin?', rcAsk: 'Kervan olduğu yerden geri döner, malları satmadan eve getirir. Onaylamak için bir daha bas.', rcDone: 'Kervan geri dönüyor, eve varışı {t}.', 'err.noRecall': 'Bu kervan artık geri çağrılamaz.', 'mv.recalled': 'Geri çağrıldı',
     'rp.turned': 'Kervan geri dönmüş', turnedText: 'Ordun vardığında kervan geri çağrılmış ve yolunu değiştirmişti; onu bulamadı ve eve dönüyor.',
-    supSendT: 'Destek gönder', supSpyT: 'Casus desteği gönder', supBdHint: 'Casusların bu haydut köyünde durur: buraya casus gönderen herkes köydeki casuslarla karşılaşır (köydeki her casus iki casus sayılır), yakalanan casusların puanını casus sayına göre sen alırsın ve rapor gelir. Haydut köylerine sadece casus gönderilebilir; istediğin zaman İçtima meydanından geri çağırırsın.', 'err.supBdSpy': 'Haydut köylerine sadece casus desteği gönderilebilir.', 'rp.spiedSup': 'Casusların yakaladı · {from} → {b}', spiedSupText: '{from} oyuncusu, casuslarının destek olarak durduğu {b} köyüne ({h}) {n} casus gönderdi; köydeki casuslar {l} tanesini yakaladı. Senin casusların hiç ölmez.', supSendBtn: 'Desteği gönder', supSendHint: 'Askerlerin bu köyde durur ve saldırı gelirse savunur. Oradan saldıramaz, yağma yapamazlar. İstediğin zaman İçtima meydanından geri çağırırsın; köy sahibi de geri gönderebilir.', supOnlyClan: 'Destek askeri yalnızca klan arkadaşlarına gönderilebilir.',
+    supSendT: 'Destek gönder', supSpyT: 'Casus desteği gönder', supBdHint: 'Casusların burada durur: buraya casus gönderen herkes köydeki casuslarla karşılaşır (köydeki her casus iki casus sayılır), yakalanan casusların puanını casus sayına göre sen alırsın ve rapor gelir. Haydut köylerine sadece casus gönderilebilir; istediğin zaman İçtima meydanından geri çağırırsın.', 'err.supBdSpy': 'Haydut köylerine sadece casus desteği gönderilebilir.', 'rp.spiedSup': 'Casusların yakaladı · {from} → {b}', spiedSupText: '{from} oyuncusu, casuslarının destek olarak durduğu {b} köyüne ({h}) {n} casus gönderdi; köydeki casuslar {l} tanesini yakaladı. Senin casusların hiç ölmez.', supSendBtn: 'Desteği gönder', supSendHint: 'Askerlerin bu köyde durur ve saldırı gelirse savunur. Oradan saldıramaz, yağma yapamazlar. İstediğin zaman İçtima meydanından geri çağırırsın; köy sahibi de geri gönderebilir.', supOnlyClan: 'Destek askeri yalnızca klan arkadaşlarına gönderilebilir.',
     supInP: '{n} oyuncusunun desteği', supOutP: 'Birliklerin {p} oyuncusunun {n} köyünde', supSentP: 'Destek sahibine geri gönderildi.', 'err.supClan': 'Yalnızca kendi köylerine ve klan arkadaşlarına destek gönderebilirsin.', 'err.supPack': 'Katır ve deve destek olarak gönderilemez.',
     'rp.sup': 'Destek vardı: {n}', 'rp.supNo': 'Destek varamadı: {n}', 'rp.supin': '{from} destek gönderdi', 'rp.supleft': '{from} desteğini geri çağırdı', 'rp.suploss': 'Destek kayıp verdi: {n}', 'rp.supret': 'Destek geri gönderildi: {n}',
     'rpb.sup': 'Askerlerin {n} köyüne vardı ve orayı savunuyor.', 'rpb.supNo': 'Askerlerin {n} köyüne destek veremedi (köy değişti ya da artık klan arkadaşın değil) ve geri dönüyor.', 'rpb.supin': '{from} köyüne destek gönderdi. Bu askerler köyünü savunur.', 'rpb.supleft': '{from} köyündeki desteğini geri çağırdı.', 'rpb.suploss': '{n} köyündeki destek askerlerin saldırıda kayıp verdi:', 'rpb.supret': '{n} köyündeki askerlerin geri gönderildi, eve dönüyorlar.',
@@ -3046,7 +3051,7 @@ globalThis.KV_BUILD = "20261230-124610";
     scRule: 'Each village flies one banner. A banner put up can come down, or be swapped, after 24 hours. Three banners of the same kind and level combine into one of the next level (up to 9). Special banners do not combine.',
     scPutTo: 'Which village?', scSwap: 'This village flies {n} now; it goes back to your Saddlebag if you swap.', scPutDone: 'The banner is up in {n}.', scTakeDone: 'The banner went into your Saddlebag.', scMergeDone: 'Combined: {n}',
     scFound: 'You found a banner on the battlefield!', 'scWhy.gov': 'You trained a new Governor; the Divan gave you a banner.', 'scWhy.ach': 'Banners won for your achievements:', 'rp.scGov': 'Governor banner won', 'rp.scAch': 'Achievement banner won',
-    bdVil: 'Abandoned village', bdOwner: 'Bandit village', bdHint: 'The owner of this village started again and left it to the bandits. Its buildings and stored resources are still there, with no troops inside. You can plunder it or take it with a Governor.',
+    fortShared: 'This fort is the same for every player: if someone plunders it, it is empty for everyone, and its troops gather again in half an hour. It also takes spy support.', bdVil: 'Abandoned village', bdOwner: 'Bandit village', bdHint: 'The owner of this village started again and left it to the bandits. Its buildings and stored resources are still there, with no troops inside. You can plunder it or take it with a Governor.',
     chestA: 'Plain banner chest', chestAD: 'A random banner · level 1-2 · by watching a short ad, up to {n} times a day', chestG: 'Fine banner chest', chestGD: 'A random banner · level 3-5', chestGot: 'From the chest: {n}', chestOdds: 'Chances: {s}', chestPct: '{n}%', convT: 'Convert resources', convD: 'Turn provisions, materials and gold into each other, 1 for 1, at once. You can convert up to the free room in the storehouse for the resource you get.', convGet: 'I get', convRoom: 'Free room in the storehouse for {r}: {n}', convMax: 'Max', convBtn: 'Convert', convDone: '{n} {a} became {n} {b}.', 'err.convNone': 'Nothing to convert. Type an amount.', 'err.convFull': 'No room in the storehouse for that resource.', 'err.convSame': 'Pick two different resources.',
     'err.scNone': 'That banner is not in your Saddlebag.', 'err.scLock': 'A banner put up cannot come down or be swapped before 24 hours ({t} left).', 'err.scPop': 'Your village does not have enough population room, so the banner cannot come down: the limit without it is {cap} and the village has {used}. Cut your troops or upgrade the Lodgings first.', scPopW: 'Not enough population room: the limit without it is {cap}, the village has {used}. This banner cannot come down for now.', scLockSwap: 'The banner in this village cannot be swapped before 24 hours ({t} left).', 'err.scMerge': 'Combining needs 3 banners of the same kind and level.', 'err.adDay': 'You have used today\'s {n} ads. They come back at midnight.', adWatch: 'Watch ad', adLeft: '{n}/{m} left today', adNone: 'No ad to show right now. Try again shortly.', adSkip: 'The ad was closed before the end; no chest this time.',
     ovSc: 'Banner', ovScNone: 'No banner in this village', ovScHint: 'You can put up a banner here from the Saddlebag.', 'scn.prod': 'Banner of Plenty', 'scn.train': 'Banner of Drill', 'scn.att': 'Banner of Assault', 'scn.def': 'Banner of Defence', 'scn.pop': 'Banner of Hearth', 'scn.carry': 'Banner of Plunder', 'scn.cvspd': 'Banner of the Road', 'scn.gov': 'Banner of the Divan', 'scn.axraid': 'Raider Banner',
@@ -3067,7 +3072,7 @@ globalThis.KV_BUILD = "20261230-124610";
     ldSold: 'Sold:', ldCarried: 'Carried:', ldBought: 'Bought:', ldOrder: 'Order: {q} {g} → {n} gold', ldHome: 'Brought home: {n} gold', ldCapt: '{from} hijacked the caravan', ldHeld: '{from} attacked, the caravan held', ldRobbed: '{from} plundered the caravan',
     rcBtn: 'Call back', rcSure: 'Sure?', rcAsk: 'The caravan turns around where it is and brings the goods home unsold. Tap again to confirm.', rcDone: 'The caravan is coming back, home in {t}.', 'err.noRecall': 'This caravan can no longer be called back.', 'mv.recalled': 'Called back',
     'rp.turned': 'The caravan had turned back', turnedText: 'When your army arrived the caravan had been called back and changed its route; your army could not find it and is heading home.',
-    supSendT: 'Send support', supSpyT: 'Send spy support', supBdHint: 'Your spies stand in this bandit village: anyone who sends spies here meets the spies in the village (each spy in the village counts as two), you get points for the caught spies by your share of the spies, and a report. Bandit villages take spies only; call them back whenever you like from the rally point.', 'err.supBdSpy': 'Bandit villages take spy support only.', 'rp.spiedSup': 'Your spies caught · {from} → {b}', spiedSupText: '{from} sent {n} spies to {b} ({h}), where your spies stand as support; the spies in the village caught {l} of them. Your own spies never die.', supSendBtn: 'Send the support', supSendHint: 'Your troops stand in this village and defend it if it is attacked. They cannot attack or raid from there. Call them back any time from the Rally point; the owner can also send them back.', supOnlyClan: 'Support can only be sent to clan mates.',
+    supSendT: 'Send support', supSpyT: 'Send spy support', supBdHint: 'Your spies stand here: anyone who sends spies here meets the spies in the village (each spy in the village counts as two), you get points for the caught spies by your share of the spies, and a report. Bandit villages take spies only; call them back whenever you like from the rally point.', 'err.supBdSpy': 'Bandit villages take spy support only.', 'rp.spiedSup': 'Your spies caught · {from} → {b}', spiedSupText: '{from} sent {n} spies to {b} ({h}), where your spies stand as support; the spies in the village caught {l} of them. Your own spies never die.', supSendBtn: 'Send the support', supSendHint: 'Your troops stand in this village and defend it if it is attacked. They cannot attack or raid from there. Call them back any time from the Rally point; the owner can also send them back.', supOnlyClan: 'Support can only be sent to clan mates.',
     supInP: 'Support from {n}', supOutP: 'Your troops in {p}\'s village {n}', supSentP: 'The support was sent back to its owner.', 'err.supClan': 'You can only support your own villages and clan mates.', 'err.supPack': 'Mules and camels cannot be sent as support.',
     'rp.sup': 'Support arrived: {n}', 'rp.supNo': 'Support could not arrive: {n}', 'rp.supin': '{from} sent support', 'rp.supleft': '{from} called their support back', 'rp.suploss': 'Support took losses: {n}', 'rp.supret': 'Support sent back: {n}',
     'rpb.sup': 'Your troops reached {n} and are defending it.', 'rpb.supNo': 'Your troops could not support {n} (the village changed or they are no longer your clan mate) and are heading home.', 'rpb.supin': '{from} sent support to your village. These troops defend it.', 'rpb.supleft': '{from} called back their support from your village.', 'rpb.suploss': 'Your support troops in {n} took losses in an attack:', 'rpb.supret': 'Your troops in {n} were sent back and are heading home.',
@@ -3235,7 +3240,7 @@ globalThis.KV_BUILD = "20261230-124610";
     rnd = rnd || Math.random;
     const taken = [];
     for (const uid in K.P) if (uid !== K.uid) for (const b of (K.P[uid].bases || [])) { const x = +b.x, y = +b.y; if (isFinite(x) && isFinite(y)) taken.push([x, y]); }
-    const forts = (S ? S.bases.filter(b => b.owner === 'ai').map(b => b.xy) : D.AIB.map(a => [a[0], a[1]]));
+    const forts = D.AIB.map(a => [a[0], a[1]]);   // the fort spots are fixed (shared forts are not in the player's own state)
     const cities = D.CORDER.map(c => D.CITIES[c].p);
     const ok = p => p[0] > 6 && p[0] < D.W - 6 && p[1] > 6 && p[1] < D.H - 6 && K.isLand(p) && forts.every(q => G.dist(p, q) >= 7) && cities.every(q => G.dist(p, q) >= 5) && K.isLand([p[0] + 2, p[1]]) && K.isLand([p[0] - 2, p[1]]) && K.isLand([p[0], p[1] + 2]) && K.isLand([p[0], p[1] - 2]);
     const near = p => forts.filter(q => G.dist(p, q) <= 15).length;
@@ -3281,7 +3286,7 @@ globalThis.KV_BUILD = "20261230-124610";
   function spotEnv(S) {
     const taken = [];
     for (const uid in K.P) if (uid !== K.uid) for (const b of (K.P[uid].bases || [])) { const x = +b.x, y = +b.y; if (isFinite(x) && isFinite(y)) taken.push([x, y]); }
-    const forts = (S ? S.bases.filter(b => b.owner === 'ai').map(b => b.xy) : D.AIB.map(a => [a[0], a[1]]));
+    const forts = D.AIB.map(a => [a[0], a[1]]);   // the fort spots are fixed (shared forts are not in the player's own state)
     const cities = D.CORDER.map(c => D.CITIES[c].p);
     const ok = p => p[0] > 6 && p[0] < D.W - 6 && p[1] > 6 && p[1] < D.H - 6 && K.isLand(p) && forts.every(q => G.dist(p, q) >= 7) && cities.every(q => G.dist(p, q) >= 5) && K.isLand([p[0] + 2, p[1]]) && K.isLand([p[0] - 2, p[1]]) && K.isLand([p[0], p[1] + 2]) && K.isLand([p[0], p[1] - 2]);
     return { taken, ok };
@@ -3506,7 +3511,7 @@ globalThis.KV_BUILD = "20261230-124610";
       news: S.news && S.news.id ? { id: num(S.news.id, 0), t: num(S.news.t, 0), title: str(S.news.title, 80), text: String(S.news.text || '').replace(/[\u0000-\u0009\u000b-\u001f]/g, '').slice(0, 2400) } : null,
       bd: S.bandit ? 1 : undefined,   // a bandit village holder (the villages a player left behind when starting again)
       av: str(S.av || '', 20), bio: root.KSOC ? root.KSOC.clean(str(S.bio || '', 160)) : str(S.bio || '', 160), ach: root.KSOC ? root.KSOC.achPub(S, G) : {}, days: S.days || 1,
-      bases: G.myBases(S).map(b => ({ id: b.id, n: str(b.name, 24), x: r2(b.xy)[0], y: r2(b.xy)[1], b: Object.assign({}, b.b), u: snapU(G.defUnits(b)), a: snapU(G.awayUnits(S, b.id)), r: b.res.map(Math.floor), loy: Math.round(b.loy * 100) / 100, pts: G.basePts(b), sc: b.sc ? { k: str(b.sc.k, 12), l: Math.floor(num(b.sc.l, 0)) } : null })),
+      bases: G.myBases(S).map(b => ({ id: b.id, n: str(b.name, 24), x: r2(b.xy)[0], y: r2(b.xy)[1], b: Object.assign({}, b.b), u: snapU(G.defUnits(b)), a: snapU(G.awayUnits(S, b.id)), r: b.res.map(Math.floor), loy: Math.round(b.loy * 100) / 100, pts: G.basePts(b), fl: b.fort ? Math.floor(b.fort) : undefined, sc: b.sc ? { k: str(b.sc.k, 12), l: Math.floor(num(b.sc.l, 0)) } : null })),
       cvs: S.moves.filter(m => m.kind === 'trade' && m.phase !== 'done').map(cvPub),
       rs: rankStats(S),
       ev: (S.wev || []).filter(e => tsNow() - num(e.t, 0) < 86400).slice(-10).map(e => ({ t: num(e.t, 0), k: e.k === 'capt' ? 'capt' : 'raid', x: num(e.x, 0), y: num(e.y, 0), vic: str(e.vic, 30), pl: !!e.pl, city: D.CITIES[e.city] ? e.city : null }))
@@ -3623,7 +3628,7 @@ globalThis.KV_BUILD = "20261230-124610";
         if (!isFinite(xy[0]) || !isFinite(xy[1]) || mineIds.has(id)) continue;
         if (mine.some(b => G.dist(b.xy, xy) < 1)) continue;
         const b = G.mkBase(id, 'pl', xy, str(pb.n, 24), cleanB(pb.b), [0, 0, 0], cleanU(pb.u));
-        b.uid = uid; b.bid = str(pb.id, 40); b.pname = pname; if (p.bd) b.bd = true; if (pb.sc && G.scOk(G.scKey(str(pb.sc.k, 12), num(pb.sc.l, 0)))) b.sc = { k: str(pb.sc.k, 12), l: num(pb.sc.l, 0) }; b.lastBase = !p.bd && p.bases.length <= 1; b.pts = num(pb.pts, 0); b.ppts = num(p.pts, 0); b.away = cleanU(pb.a);
+        b.uid = uid; b.bid = str(pb.id, 40); b.pname = pname; if (p.bd) b.bd = true; if (p.bd && num(pb.fl, 0) > 0) { b.fort = Math.min(20, Math.floor(num(pb.fl, 0))); b.lvl = b.fort; } if (pb.sc && G.scOk(G.scKey(str(pb.sc.k, 12), num(pb.sc.l, 0)))) b.sc = { k: str(pb.sc.k, 12), l: num(pb.sc.l, 0) }; b.lastBase = !p.bd && p.bases.length <= 1; b.pts = num(pb.pts, 0); b.ppts = num(p.pts, 0); b.away = cleanU(pb.a);
         const prod = G.prod(b), cap = G.cap(b), r = Array.isArray(pb.r) ? pb.r : [];
         b.res = [0, 1, 2].map(i => Math.min(cap, Math.max(0, num(r[i], 0)) + prod[i] * dt));
         b.loy = Math.min(100, Math.max(0, num(pb.loy, 100)) + dt / 360);
@@ -3941,7 +3946,8 @@ globalThis.KV_BUILD = "20261230-124610";
   K.WIN_SHARE = 0.7; K.WIN_DAYS = 14; K.WIN_MIN = 20;
   K.world = () => {
     let total = 0; const by = {};
-    for (const u in K.P) { const n = (K.P[u].bases || []).length; if (!n) continue; total += n; const c = K.clanOf(u); if (c) by[c] = (by[c] || 0) + n; }
+    // the shared bandit forts are nobody's villages: they do not count
+    for (const u in K.P) { const n = (K.P[u].bases || []).length; if (!n || (K.P[u].bd && K.P[u].bases.some(b => b.fl))) continue; total += n; const c = K.clanOf(u); if (c) by[c] = (by[c] || 0) + n; }
     const rows = Object.keys(by).map(c => ({ c, v: by[c], share: total ? by[c] / total : 0, dom: num(K.C[c].dom, 0), won: num(K.C[c].won, 0) })).sort((a, b) => b.v - a.v);
     const winner = rows.find(r => r.won > 0) || null;
     return { total, rows, winner, ready: total >= K.WIN_MIN };
@@ -4436,6 +4442,7 @@ const OWNERS_DEF = ['0PqAFEJWXthQ0Li7p6dvs34LOuF3'];
 const PROJECT_DEF = 'kervan-savaslari';
 const ORIGINS_DEF = ['https://rdvnds.github.io', 'https://kervansavaslari.com', 'https://www.kervansavaslari.com'];
 const IP_DAYS = 30;            // two accounts that used the same internet address in the last 30 days may not deal with each other
+const FORT_ID = 'hdforts';     // the hidden holder of the shared bandit forts (a bandit holder: its id starts with hd)
 const MAINT_S = 3600;          // housekeeping at least every hour (clan caravans, world victory clock)
 
 const nowS = () => Date.now() / 1000;
@@ -4688,6 +4695,9 @@ class World {
     G.hooks.myClan = () => K.myClan();
     if (!kv.protfix1) { this.fixProt(nowS()); sql.exec('INSERT OR REPLACE INTO kv (k, v) VALUES (?, ?)', 'protfix1', '1'); }
     for (const uid in this.ps) this.refreshPub(uid, this.ps[uid], true);
+    this.ensureForts(nowS());
+    for (const uid in this.ps) if (this.noForts(this.ps[uid])) this.dirty.add(uid);
+    for (const uid of [...this.dirty]) this.saveState(uid);   // the move to shared forts is kept at once
     if (!kv.gift200a && this.giftOnce(nowS()) >= 0) sql.exec('INSERT OR REPLACE INTO kv (k, v) VALUES (?, ?)', 'gift200a', '1');
     this.loaded = true;
   }
@@ -4866,7 +4876,32 @@ class World {
   // bring the copies of other players' villages and caravans into this player's state (online.js K.sync)
   syncFor(uid) {
     const S = this.ps[uid]; if (!S) return;
+    if (this.noForts(S)) this.dirty.add(uid);
     this.asUser(uid, () => K.sync(S));
+  }
+  // ---------- the computer's bandit forts: one shared copy for everybody, kept by a hidden holder (like the villages left
+  // behind by players who started again), so a raid, a spy, spy support or a conquest there is the same for every player.
+  ensureForts(T) {
+    if (this.ps[FORT_ID]) return;
+    const taken = []; for (const u in this.ps) { const S = this.ps[u]; if (S) for (const b of G.myBases(S)) taken.push(b.xy); }
+    const B = G.newGame(T, {});
+    Object.assign(B, { bandit: 1, aiw: 1, pname: 'Haydutlar', prot: 0, gems: 0, inv: { tele: 0, sc: {} }, cvs: [], moves: [], reports: [], quest: 99, nextSpawn: T + 1e9, nextRaid: T + 1e9 });
+    // a fort somebody has already taken is a player's village now: it is not set up again
+    B.bases = D.AIB.map((a, i) => { const f = G.aiBase(i, a[0], a[1], a[2]); f.owner = 'me'; f.fort = a[2]; return f; }).filter(f => !taken.some(xy => G.dist(xy, f.xy) < 1.5));
+    if (!B.bases.length) return;
+    B.cur = B.bases[0].id;
+    this.ps[FORT_ID] = B; this.dirty.add(FORT_ID); this.refreshPub(FORT_ID, B, true);
+  }
+  // a player's own copies of the forts go; the shared ones take their place (what they had learned by spying stays,
+  // and troops on the way to a fort go on to the shared one)
+  noForts(S) {
+    if (!S || S.bandit || !this.ps[FORT_ID] || !S.bases.some(b => b.owner === 'ai')) return false;
+    const has = new Set(G.myBases(this.ps[FORT_ID]).map(b => b.id)), rid = id => 'r~' + FORT_ID + '~' + id;
+    S.plKeep = S.plKeep || {}; S.plKeep.b = S.plKeep.b || {};
+    for (const b of S.bases) if (b.owner === 'ai' && b.intel && has.has(b.id)) S.plKeep.b[rid(b.id)] = b.intel;
+    S.bases = S.bases.filter(b => b.owner !== 'ai');
+    for (const m of S.moves) if (m.tgt && m.tgt.t === 'base' && /^a\d+$/.test(m.tgt.id) && has.has(m.tgt.id)) m.tgt.id = rid(m.tgt.id);
+    return true;
   }
 
   // ---------- settling things in time order
@@ -5480,6 +5515,7 @@ class World {
     for (const id of Object.keys(this.store.col('marches'))) if (this.store.col('marches')[id].to === uid) this.store.del('marches/' + id);
     if (this.clanOf(uid)) { await this.asUser(uid, () => K.leave()); await null; }
     this.asUser(uid, () => { this.ps[uid] = K.restartState(S, typeof dir === 'string' ? dir : '', T); });
+    this.noForts(this.ps[uid]);
     return { ok: true };
   }
   // starting again leaves the old villages on the map as bandit villages: buildings and stored resources stay, troops go
