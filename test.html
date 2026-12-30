@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20261230-204254">
+<meta name="kv-build" content="20261230-213050">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -2203,6 +2203,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     return pts[pts.length - 1].slice();
   }
   G.dist = dist; G.pointAt = pointAt;
+  // every village keeps a zone around it (7 fields across, 5 up and down) that no other village may stand in:
+  // the village pictures and names on the map need the room
+  G.ZONE = [7, 5];
+  G.crowd = (p, q) => Math.abs(p[0] - q[0]) < G.ZONE[0] && Math.abs(p[1] - q[1]) < G.ZONE[1];
   // a move aimed at another player's village or caravan, or a clan caravan: the server settles these
   G.remoteMove = (m, s) => {
     if (!(m && m.tgt && typeof m.tgt.id === 'string' && (m.tgt.id.startsWith('r~') || m.tgt.id.startsWith('cc~')))) return false;
@@ -4451,8 +4455,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     'mn.heybe': 'Heybe', heybeS: 'Eşyaların ve sancakların', heyItems: 'Eşyalar', heybeShop: 'Mağazadan sandık ya da ışınlanma al', shopHeybe: 'Heybe için',
     teleT: 'Işınlanma', teleD: 'Köyünü yeni bir yere taşır. Sadece tek köyün varken, dışarıda askerin ya da kervanın yokken ve sana saldırı gelmiyorken kullanılır.', teleShopD: 'Heybene 1 ışınlanma konur.', teleHave: 'Heybende {n} ışınlanma var', teleUse: 'Işınlan', teleBuy: '{n} mücevherle al', teleBought: 'Heybene bir ışınlanma kondu.',
     'teleMode.dir': 'Yön seç', 'teleMode.near': 'Arkadaşının yanına', 'teleMode.clan': 'Klanının yakınına',
-    teleDirH: 'Köyün dünyanın o tarafında, yeni oyuncuların geldiği kenarda boş bir yere taşınır.', teleNearH: 'Köyün seçtiğin oyuncunun köyünün 3-7 kare yakınına taşınır.', teleClanH: 'Köyün klan arkadaşlarının köylerinin ortasına yakın boş bir yere taşınır.', teleClanN: '{n} klan arkadaşı',
-    teleSearch: 'Oyuncu ara', teleSure: 'Emin misin? Köyün taşınacak; bu geri alınamaz. Heybenden 1 ışınlanma gider.', teleYes: 'Evet, ışınlan', teleDone: 'Köyün taşındı: {x}|{y}', teleRep: 'Köyün {a} konumundan {b} konumuna taşındı.', 'rp.tele': 'Köyün ışınlandı',
+    teleDirH: 'Köyün dünyanın o tarafında, yeni oyuncuların geldiği kenarda boş bir yere taşınır.', teleNearH: 'Köyün seçtiğin oyuncunun köyünün 5-9 kare yakınına, onun köy alanının hemen dışına taşınır.', teleClanH: 'Köyün klan arkadaşlarının köylerinin ortasına yakın boş bir yere taşınır.', teleClanN: '{n} klan arkadaşı',
+    teleSearch: 'Oyuncu ara', teleSure: 'Emin misin? Köyün taşınacak; bu geri alınamaz. Heybenden 1 ışınlanma gider.', teleYes: 'Evet, ışınlan', teleDone: 'Köyün taşındı: {x}|{y}', teleRep: 'Köyün {a} konumundan {b} konumuna taşındı.', spreadRep: 'Köyün başka bir köyle iç içe duruyordu; haritada ikisi de rahat görünsün diye {a} konumundan en yakın boş yer olan {b} konumuna taşındı. Binaların, askerlerin ve kaynakların aynen duruyor.', 'rp.tele': 'Köyün ışınlandı', 'rp.spread': 'Köyün yer değiştirdi',
     'err.teleNone': 'Heybende ışınlanma yok.', 'err.teleOne': 'Işınlanma sadece tek köyün varken kullanılabilir.', 'err.teleMoves': 'Dışarıda askerin, destek birliğin ya da kervanın varken ışınlanamazsın.', 'err.teleInc': 'Sana saldırı gelirken ışınlanamazsın.', 'err.teleClan': 'Klanında başka oyuncu yok.', 'err.teleSpot': 'Orada boş yer bulunamadı; başka bir seçenek dene.',
     'dir.n': 'Kuzey', 'dir.ne': 'Kuzeydoğu', 'dir.e': 'Doğu', 'dir.se': 'Güneydoğu', 'dir.s': 'Güney', 'dir.sw': 'Güneybatı', 'dir.w': 'Batı', 'dir.nw': 'Kuzeybatı', 'dir.rnd': 'Rastgele',
     'dirS.n': 'K', 'dirS.ne': 'KD', 'dirS.e': 'D', 'dirS.se': 'GD', 'dirS.s': 'G', 'dirS.sw': 'GB', 'dirS.w': 'B', 'dirS.nw': 'KB',
@@ -4654,8 +4658,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     'mn.heybe': 'Saddlebag', heybeS: 'Your items and banners', heyItems: 'Items', heybeShop: 'Buy chests or teleports in the shop', shopHeybe: 'For your Saddlebag',
     teleT: 'Teleport', teleD: 'Moves your village to a new place. Only while you have one village, nothing of yours is out and no attack is coming.', teleShopD: 'Puts 1 teleport in your Saddlebag.', teleHave: '{n} teleports in your Saddlebag', teleUse: 'Teleport', teleBuy: 'Buy for {n} gems', teleBought: 'A teleport went into your Saddlebag.',
     'teleMode.dir': 'Pick a direction', 'teleMode.near': 'Next to a friend', 'teleMode.clan': 'Near your clan',
-    teleDirH: 'Your village moves to a free spot on that side of the world, at the edge where new players arrive.', teleNearH: 'Your village moves 3-7 fields from the player you pick.', teleClanH: 'Your village moves to a free spot near the middle of your clanmates\' villages.', teleClanN: '{n} clanmates',
-    teleSearch: 'Search players', teleSure: 'Are you sure? Your village will move and this cannot be undone. 1 teleport leaves your Saddlebag.', teleYes: 'Yes, teleport', teleDone: 'Your village moved: {x}|{y}', teleRep: 'Your village moved from {a} to {b}.', 'rp.tele': 'Your village teleported',
+    teleDirH: 'Your village moves to a free spot on that side of the world, at the edge where new players arrive.', teleNearH: 'Your village moves 5-9 fields from the player you pick, just outside their village\'s area.', teleClanH: 'Your village moves to a free spot near the middle of your clanmates\' villages.', teleClanN: '{n} clanmates',
+    teleSearch: 'Search players', teleSure: 'Are you sure? Your village will move and this cannot be undone. 1 teleport leaves your Saddlebag.', teleYes: 'Yes, teleport', teleDone: 'Your village moved: {x}|{y}', teleRep: 'Your village moved from {a} to {b}.', spreadRep: 'Your village stood inside another village, so it moved from {a} to the nearest free spot, {b}, and both can be seen clearly on the map. Your buildings, troops and resources are all still there.', 'rp.tele': 'Your village teleported', 'rp.spread': 'Your village moved a little',
     'err.teleNone': 'No teleport in your Saddlebag.', 'err.teleOne': 'You can only teleport while you have one village.', 'err.teleMoves': 'You cannot teleport while troops, support or caravans of yours are out.', 'err.teleInc': 'You cannot teleport while an attack is coming.', 'err.teleClan': 'There is nobody else in your clan.', 'err.teleSpot': 'No free spot there; try another choice.',
     'dir.n': 'North', 'dir.ne': 'North-east', 'dir.e': 'East', 'dir.se': 'South-east', 'dir.s': 'South', 'dir.sw': 'South-west', 'dir.w': 'West', 'dir.nw': 'North-west', 'dir.rnd': 'Random',
     'dirS.n': 'N', 'dirS.ne': 'NE', 'dirS.e': 'E', 'dirS.se': 'SE', 'dirS.s': 'S', 'dirS.sw': 'SW', 'dirS.w': 'W', 'dirS.nw': 'NW',
@@ -4881,7 +4885,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         '**Sur**: savunmaya her seviyede %5 ekler. Koçbaşıyla yıkılır.',
         '**Casus Loncası**: casus eğitir. **Divanhane**: Vali eğitir.'],
       'İnşaat sırası 2 binadır (Premium ile 10). Aynı binanın seviyelerini arka arkaya sıraya ekleyebilirsin: Ambar 11 inşaattayken Ambar 12\'yi de eklersin; her seviye bir öncekinin bitiminde başlar ve sırada bir yer tutar. 3 dakikanın altında kalan inşaat ücretsiz bitirilir. **Puanın sadece bina seviyelerinden** gelir.',
-      'Köy resminin sol üstünde iki küçük düğme var: **deve** düğmesi yoldaki kervanlarını, **kılıç** düğmesi yoldaki askerlerini gösterir. Üstündeki sayı yolda kaç tane olduğunu söyler. Dokununca küçük bir pencere açılır: gidenler ve dönenler ayrı yazar, her birinin varış zamanı ve kalan süresi görünür. Köyüne ya da kervanlarına bir saldırı geliyorsa düğme kırmızı olur ve saldırı pencerenin en üstünde yazar. Gelen saldırı ayrıca ekranın en üstündeki koyu kırmızı şeritte yazar; şeride dokununca bütün gelen saldırıların listesi açılır.'
+      'Köy resminin sol üstünde iki küçük düğme var: **deve** düğmesi yoldaki kervanlarını, **kılıç** düğmesi yoldaki askerlerini gösterir. Üstündeki sayı yolda kaç tane olduğunu söyler. Dokununca küçük bir pencere açılır: gidenler ve dönenler ayrı yazar, her birinin varış zamanı ve kalan süresi görünür. Köyüne ya da kervanlarına bir saldırı geliyorsa düğme kırmızı olur ve saldırı pencerenin en üstünde yazar. Gelen saldırı ayrıca ekranın en üstündeki koyu kırmızı şeritte yazar; şeride dokununca bütün gelen saldırıların listesi açılır.',
+      'Köy resmi canlıdır: gölün iskelesinde oltasıyla balık tutan bir balıkçı ve köpeği, gölde yüzen ördekler, tarlada çapa yapan bir çiftçi, sevimli bir korkuluk, tarlanın önünde otlayan koyunlar ve tavuklar var. Bunlar yalnızca süstür, oyuna etkisi yoktur.'
     ] },
     { ic: 'atk', t: 'Birimler ve savaş', s: 'Saldırı, savunma, kayıplar', b: [
       '**Kaynak toplama** (İçtima meydanı → Kaynak toplama sekmesi): köyde boş duran mızraklı, kılıçlı, baltacı, okçu, akıncı ve atlı okçuyu çevreye kaynak toplamaya gönderirsin. Dört seçenek vardır: **Tembel toplayıcılar** taşıma gücünün %10\'unu, **Mütevazı taşıyıcılar** %25\'ini, **Becerikli toplayıcılar** %50\'sini, **Büyük toplayıcılar** %75\'ini getirir; erzak, malzeme ve altın neredeyse eşit gelir. Her seçenek her köyde bir kez açılır (sırayla: 25/30/25 kaynak ve 1 dakika, 250/300/250 ve 15 dakika, 1.000/1.200/1.000 ve 1 saat, 10.000/12.000/10.000 ve 4 saat). Dördü aynı anda çalışabilir ama biri dönmeden aynısı tekrar gönderilemez. Süre getirilen miktara göre uzar (en az yaklaşık 7 dakika; 1.000 mızraklı Büyük toplayıcılarla yaklaşık 3,6 saatte 18.750 getirir). Toplamadaki askerlere kimse saldıramaz, geri çağrılamazlar, köyü savunmazlar ve casuslar onları köyde görmez. Sancaktaki taşıma bonusu ve klan kalesinin yağma bonusu getirileni artırır. Dönünce rapor gelir; ambara sığmayan Hazine\'ye girer, oraya da sığmazsa kaybolur.',
@@ -4988,7 +4993,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       'Sancak kazanmanın yolları: savaşta düşman birliği yenmek (şansla, ne kadar çok düşman yenersen o kadar olası), **Vali yetiştirmek** (her Vali için bir sancak), **başarımlar** (her başarım seviyesi bir sancak) ve Mağazadaki **sandıklar**: sıradan sandık kısa bir reklam izleyerek, günde en fazla 5 kez (seviye 1-2); değerli sandık 150 mücevher (seviye 3-5). Sandıktan çıkan tür rastgeledir. Seviyelerin çıkma ihtimali Mağazada her sandığın altında yazar: sıradan sandıkta seviye 1 %75, seviye 2 %25; değerli sandıkta seviye 3 %60, seviye 4 %30, seviye 5 %10.',
       '**Özel sancaklar** başarım ödülüdür ve birleşmez. **Akıncı Sancağı**: oyunculara 100 saldırı yapınca (Akıncı Beyi başarımı) kazanılır; bu köyden çıkan saldırılarda Baltacı ve Akıncı saldırı gücü +%15.',
       '## Işınlanma',
-      'Işınlanma köyünü yeni bir yere taşır. Dünyaya gelen her oyuncuya **1 ışınlanma bedava** verilir; sonrası Mağazadan **300 mücevher**. Üç seçenek var: **yön seçerek** (kuzey, kuzeydoğu... dünyanın o tarafındaki kenarda boş bir yer), **arkadaşının yanına** (seçtiğin oyuncunun köyünün 3-7 kare yakını) ve **klanının yakınına** (klan arkadaşlarının köylerinin ortasına yakın).',
+      'Işınlanma köyünü yeni bir yere taşır. Dünyaya gelen her oyuncuya **1 ışınlanma bedava** verilir; sonrası Mağazadan **300 mücevher**. Üç seçenek var: **yön seçerek** (kuzey, kuzeydoğu... dünyanın o tarafındaki kenarda boş bir yer), **arkadaşının yanına** (seçtiğin oyuncunun köyünün 5-9 kare yakını) ve **klanının yakınına** (klan arkadaşlarının köylerinin ortasına yakın).',
+      'Her köyün çevresinde bir **köy alanı** vardır: sağa sola 7, yukarı aşağı 5 kare. Başka hiçbir köy bu alanın içine kurulamaz ve ışınlanamaz; böylece haritada köyler iç içe girmez, isimleri okunur. Işınlanma seni arkadaşının alanının hemen dışına koyar. Daha önceden iç içe kalmış köylerden küçük olanı en yakın boş yere birkaç kare taşınır (büyük olan yerinde kalır); yolda askeri ya da kervanı olan köy onlar dönene kadar bekler. Taşınan köyün sahibine rapor gelir; binalar, askerler ve kaynaklar aynen kalır.',
+      'Haritada isimler birbirinin üstüne binmez: yer yetmezse önce kendi köylerin, şehirler, klan ve müttefik köyleri, işaretlediğin köyler ve büyük köyler yazılır; ötekilerin ismi haritayı yaklaştırınca çıkar.',
       'Işınlanma sadece **tek köyün varken**, dışarıda askerin, destek birliğin ya da kervanın yokken ve **sana saldırı gelmiyorken** kullanılır.',
       '## Yeniden başla',
       'Hesap sekmesinde, Ayarlar başlığının altındaki **Yeniden başla** ile dünyada sıfırdan başlarsın. Başlamak istediğin **yönü** seçersin (ya da Rastgele). **Mücevherlerin dışında her şey sıfırlanır**: köylerin, binaların, askerlerin, kaynakların, Heyben ve sancakların, raporların, görevlerin, başarımların ve klan üyeliğin. Adın aynı kalır; satın aldığın mücevherler kalır. Yeni oyuncu gibi başlangıç mücevherlerini, 1 ışınlanmayı ve yeni oyuncu korumasını alırsın.',
@@ -5139,7 +5146,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         '**Walls**: +5% defence per level. Rams knock them down.',
         '**Spy Guild**: trains spies. **Council Hall**: trains Governors.'],
       'The build queue holds 2 buildings (10 with Premium). You can queue several levels of the same building: while Storehouse 11 is being built you can add Storehouse 12; each level starts when the one before ends and takes one place in the queue. Building with under 3 minutes left can be finished for free. **Your points come only from building levels.**',
-      'At the top left of the village picture there are two small buttons: the **camel** shows your caravans on the road, the **swords** your troops on the road. The number on each says how many are out. Tap one for a small window: outgoing and returning ones are listed apart, each with its arrival time and the time left. If an attack is coming at your village or your caravans, the button turns red and the attack is listed at the top. An incoming attack also shows in the dark red bar at the top of the screen; tap it for the list of all incoming attacks.'
+      'At the top left of the village picture there are two small buttons: the **camel** shows your caravans on the road, the **swords** your troops on the road. The number on each says how many are out. Tap one for a small window: outgoing and returning ones are listed apart, each with its arrival time and the time left. If an attack is coming at your village or your caravans, the button turns red and the attack is listed at the top. An incoming attack also shows in the dark red bar at the top of the screen; tap it for the list of all incoming attacks.',
+      'The village picture is alive: a fisherman with his rod and his dog on the pond\'s jetty, ducks on the water, a farmer hoeing the field, a cute scarecrow, sheep grazing in front of the field and hens. They are only decoration and change nothing in the game.'
     ] },
     { ic: 'atk', t: 'Units and combat', s: 'Attack, defence, losses', b: [
       '**Scavenging** (Rally point → Scavenging tab): send the idle spearmen, swordsmen, axemen, archers, raiders and horse archers of a village to gather resources around it. There are four options: **Lazy gatherers** bring 10% of their carry capacity, **Humble haulers** 25%, **Skilled gatherers** 50%, **Great gatherers** 75%; provisions, materials and gold come in almost equal shares. Each option is opened once per village (in order: 25/30/25 resources and 1 minute, 250/300/250 and 15 minutes, 1,000/1,200/1,000 and 1 hour, 10,000/12,000/10,000 and 4 hours). All four can run at once, but an option cannot be sent again before it is back. The trip gets longer with the amount brought (at least about 7 minutes; 1,000 spearmen bring 18,750 with Great gatherers in about 3.6 hours). Nobody can attack troops out gathering, they cannot be called back, they do not defend the village and spies do not see them in it. A carry bonus on a sancak and the clan castle\'s loot bonus raise the haul. A report comes when they are back; what does not fit in the storehouse goes to the Treasury, and is lost if that is full too.',
@@ -5246,7 +5254,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       'Ways to win banners: defeating enemy troops in battle (by chance; the more you defeat, the likelier), **training Governors** (a banner for each Governor), **achievements** (a banner for every achievement tier) and the **chests** in the shop: the plain chest comes from watching a short ad, up to 5 times a day (level 1-2); the fine chest costs 150 gems (level 3-5). The kind from a chest is random. The chance of each level is written under every chest in the shop: plain chest level 1 75%, level 2 25%; fine chest level 3 60%, level 4 30%, level 5 10%.',
       '**Special banners** are achievement rewards and do not combine. **Raider Banner**: won for 100 attacks on players (the Raider Lord achievement); attacks from its village get +15% Axemen and Raider attack.',
       '## Teleport',
-      'A teleport moves your village to a new place. Every player who comes into the world gets **1 teleport free**; after that it costs **300 gems** in the shop. There are three choices: **a direction** (north, north-east... a free spot at the edge on that side of the world), **next to a friend** (3-7 fields from the player you pick) and **near your clan** (near the middle of your clanmates\' villages).',
+      'A teleport moves your village to a new place. Every player who comes into the world gets **1 teleport free**; after that it costs **300 gems** in the shop. There are three choices: **a direction** (north, north-east... a free spot at the edge on that side of the world), **next to a friend** (5-9 fields from the player you pick) and **near your clan** (near the middle of your clanmates\' villages).',
+      'Every village has a **village area** around it: 7 fields to each side and 5 up and down. No other village can be founded or teleported inside it, so villages never stand inside each other on the map and their names can be read. A teleport puts you just outside your friend\'s area. Of villages that were left inside each other from before, the smaller one moves a few fields to the nearest free spot (the bigger one stays); a village with troops or caravans on the road waits until they are home. The owner of a moved village gets a report; buildings, troops and resources all stay.',
+      'Names on the map never cover each other: when there is not room, your own villages, the cities, clan and allied villages, villages you marked and big villages are written first; the others\' names appear when you zoom in.',
       'You can teleport only while you have **one village**, nothing of yours (troops, support or caravans) is out and **no attack is coming** at you.',
       '## Start again',
       'In the Account tab, **Start again** under the Settings heading starts you from scratch in the world. You pick the **direction** to start from (or Random). **Everything except your gems is reset**: your villages, buildings, troops, resources, Saddlebag and banners, reports, quests, achievements and clan membership. Your name stays, and gems you paid for stay. Like a new player you get the starting gems, 1 teleport and new-player protection.',
@@ -5638,7 +5648,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       for (let i = 0; i < 900; i++) {
         const q = taken[Math.floor(rnd() * taken.length)], a = rnd() * Math.PI * 2, r = MIN + rnd() * (MAX - MIN);
         const p = [Math.round(q[0] + Math.cos(a) * r), Math.round(q[1] + Math.sin(a) * r)];
-        if (!ok(p)) continue;
+        if (!ok(p) || taken.some(t => G.crowd(p, t))) continue;
         let dmin = Infinity; for (const t of taken) dmin = Math.min(dmin, G.dist(p, t));
         if (dmin < MIN || dmin > MAX) continue;
         // fill in around the middle of the settled world (a compact group that grows evenly in every direction),
@@ -5652,7 +5662,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       const a0 = rnd() * Math.PI * 2;
       for (let k = 0; k < 24; k++) {
         const a = a0 + k / 24 * Math.PI * 2, p = [Math.round(cx + Math.cos(a) * r), Math.round(cy + Math.sin(a) * r * 0.75)];
-        if (ok(p) && taken.every(t => G.dist(p, t) >= 3)) return p;
+        if (ok(p) && !taken.some(t => G.crowd(p, t))) return p;
       }
     }
     return prefer || D.PLAYER.slice();
@@ -5660,13 +5670,16 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
 
 
   // ---------- where a village may stand: on land, away from bandit forts and cities, not on top of another village
+  // the ground itself: on land with land around, inside the map edge, away from the fort spots and the cities
+  K.spotOk = p => {
+    const forts = D.AIB, cities = D.CORDER;   // the fort spots are fixed (shared forts are not in the player's own state)
+    return p[0] > 6 && p[0] < D.W - 6 && p[1] > 6 && p[1] < D.H - 6 && K.isLand(p) && forts.every(a => G.dist(p, a) >= 7) && cities.every(c => G.dist(p, D.CITIES[c].p) >= 5) && K.isLand([p[0] + 2, p[1]]) && K.isLand([p[0] - 2, p[1]]) && K.isLand([p[0], p[1] + 2]) && K.isLand([p[0], p[1] - 2]);
+  };
   function spotEnv(S) {
     const taken = [];
     for (const uid in K.P) if (uid !== K.uid) for (const b of (K.P[uid].bases || [])) { const x = +b.x, y = +b.y; if (isFinite(x) && isFinite(y)) taken.push([x, y]); }
-    const forts = D.AIB.map(a => [a[0], a[1]]);   // the fort spots are fixed (shared forts are not in the player's own state)
-    const cities = D.CORDER.map(c => D.CITIES[c].p);
-    const ok = p => p[0] > 6 && p[0] < D.W - 6 && p[1] > 6 && p[1] < D.H - 6 && K.isLand(p) && forts.every(q => G.dist(p, q) >= 7) && cities.every(q => G.dist(p, q) >= 5) && K.isLand([p[0] + 2, p[1]]) && K.isLand([p[0] - 2, p[1]]) && K.isLand([p[0], p[1] + 2]) && K.isLand([p[0], p[1] - 2]);
-    return { taken, ok };
+    // free: outside every other village's zone (G.ZONE), so no two villages stand inside each other on the map
+    return { taken, ok: K.spotOk, free: p => taken.every(q => !G.crowd(p, q)) };
   }
   // the eight directions (north is up on the map)
   K.DIRS = { n: [0, -1], ne: [1, -1], e: [1, 0], se: [1, 1], s: [0, 1], sw: [-1, 1], w: [-1, 0], nw: [-1, -1] };
@@ -5674,7 +5687,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   K.spotDir = (S, dir, rnd) => {
     rnd = rnd || Math.random;
     const v = K.DIRS[dir]; if (!v) return K.findSpot(S, null, rnd);
-    const { taken, ok } = spotEnv(S), pts = taken.length ? taken : [D.PLAYER];
+    const { taken, ok, free } = spotEnv(S), pts = taken.length ? taken : [D.PLAYER];
     const cx = pts.reduce((a, q) => a + q[0], 0) / pts.length, cy = pts.reduce((a, q) => a + q[1], 0) / pts.length;
     const R = taken.length ? Math.max(10, ...taken.map(q => G.dist(q, [cx, cy]))) : 10, ang = Math.atan2(v[1], v[0]);
     for (const spread of [0.39, 0.6, 0.9]) {
@@ -5682,7 +5695,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       for (let i = 0; i < 1500; i++) {
         const a = ang + (rnd() * 2 - 1) * spread, r = Math.max(5, R * (0.55 + rnd() * 0.75));
         const p = [Math.round(cx + Math.cos(a) * r), Math.round(cy + Math.sin(a) * r)];
-        if (!ok(p) || !taken.every(q => G.dist(p, q) >= 4)) continue;
+        if (!ok(p) || !free(p)) continue;
         const sc = Math.abs(r - R) + Math.abs(a - ang) * 4 + rnd() * 3;
         if (!best || sc < best.sc) best = { p, sc };
       }
@@ -5693,12 +5706,12 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // a free spot near a point (next to a friend, or by the clan)
   K.spotNear = (S, c, rmin, rmax, rnd) => {
     rnd = rnd || Math.random;
-    const { taken, ok } = spotEnv(S);
+    const { ok, free } = spotEnv(S);
     for (let tries = 0; tries < 4; tries++, rmax += 5) {
       let best = null;
       for (let i = 0; i < 800; i++) {
         const a = rnd() * Math.PI * 2, r = rmin + rnd() * (rmax - rmin), p = [Math.round(c[0] + Math.cos(a) * r), Math.round(c[1] + Math.sin(a) * r)];
-        if (!ok(p) || !taken.every(q => G.dist(p, q) >= 3)) continue;
+        if (!ok(p) || !free(p)) continue;
         const sc = G.dist(p, c) + rnd();
         if (!best || sc < best.sc) best = { p, sc };
       }
@@ -5718,13 +5731,13 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (mode === 'dir') { if (!K.DIRS[arg]) return { ok: false, err: 'bad' }; p = K.spotDir(S, arg); }
     else if (mode === 'near') {
       const P = K.P[arg]; if (!P || arg === K.uid || !Array.isArray(P.bases) || !P.bases.length) return { ok: false, err: 'noPlayer' };
-      const pb = P.bases.slice().sort((a, b) => num(b.pts, 0) - num(a.pts, 0))[0]; p = K.spotNear(S, [num(pb.x, 0), num(pb.y, 0)], 3, 7);
+      const pb = P.bases.slice().sort((a, b) => num(b.pts, 0) - num(a.pts, 0))[0]; p = K.spotNear(S, [num(pb.x, 0), num(pb.y, 0)], 5, 9);
     } else if (mode === 'clan') {
       const cid = K.myClan(); if (!cid) return { ok: false, err: 'noclan' };
       const pts = []; for (const u of K.members(cid)) if (u !== K.uid && K.P[u]) for (const b of K.P[u].bases || []) pts.push([num(b.x, 0), num(b.y, 0)]);
       if (!pts.length) return { ok: false, err: 'teleClan' };
       const c = [pts.reduce((a, q) => a + q[0], 0) / pts.length, pts.reduce((a, q) => a + q[1], 0) / pts.length];
-      p = K.spotNear(S, c, 2, 9);
+      p = K.spotNear(S, c, 5, 11);
     } else return { ok: false, err: 'bad' };
     if (!p) return { ok: false, err: 'teleSpot' };
     const b = mine[0], from = b.xy.slice();
@@ -6985,6 +6998,68 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       <path d="M-7.6,-8.6 Q-10.4,-6 -9.6,-2.6" stroke="${dk}" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="-8.4" rx="8" ry="3.6" fill="${col}"/>
       <path d="M5,-10 L8.4,-16 Q10,-17.6 11.6,-16.4 L13.4,-13.4 Q13.6,-12.2 12.4,-12.2 L10.6,-13.2 L8.6,-7.8 Z" fill="${col}"/><path d="M8.4,-16 Q6.4,-13 5.4,-9.6" stroke="${dk}" stroke-width="1.6" fill="none"/><ellipse cx="-1" cy="-9.8" rx="5.6" ry="1.3" fill="#fff" opacity=".15"/></g>`;
   }
+
+  // ---------- village life: a fisherman on the jetty, a farmer with his hoe, a scarecrow, sheep, ducks, hens and a dog
+  const G2 = (b, d) => `<g transform="translate(${f1(b[0])},${f1(b[1])})">${d}</g>`;
+  function fisher(x, y, z) {
+    const b = P(x, y, z), q = P(x - 0.95, y + 1.3, 0), dx = q[0] - b[0], dy = q[1] - b[1];
+    shEll(b[0] + 1.5, b[1] + 0.8, 3.4, 1.1);
+    return G2(b, `<path d="M-1.4,-.4 l-1.1,3.6 M1.2,-.3 l-.4,3.8" stroke="#4a3a26" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M-2.8,0 L-2.4,-6.2 Q0,-8 2.4,-6.2 L2.8,0 Z" fill="#3d6aa0"/><path d="M-2.8,0 L-2.4,-6.2 Q0,-8 2.4,-6.2 L2.8,0 Z" fill="url(#kvCyl)"/>
+      <path d="M-.6,-4.6 L-4.4,-2.6" stroke="#e9b98d" stroke-width="1.3" stroke-linecap="round"/>
+      <circle cx="0" cy="-8.8" r="2.1" fill="#e9b98d"/><ellipse cx="0" cy="-10.2" rx="4" ry="1.2" fill="#e2c27a"/><path d="M-2,-10.4 q2,-3 4,0z" fill="#d4ae5c"/><path d="M-2.2,-10.5 h4.4" stroke="#8a4a2a" stroke-width=".7"/>
+      <path d="M-4.4,-2.6 L-17,-15" stroke="#6a4524" stroke-width="1" stroke-linecap="round"/>
+      <path d="M-17,-15 Q${f1(dx * 0.7)},${f1(-15 + (dy + 15) * 0.2)} ${f1(dx)},${f1(dy)}" stroke="#f4efe2" stroke-width=".45" fill="none" opacity=".85"/>
+      <ellipse cx="${f1(dx)}" cy="${f1(dy + 0.5)}" rx="4.2" ry="1.5" fill="none" stroke="#fff" stroke-width=".6" opacity=".55"/><ellipse cx="${f1(dx)}" cy="${f1(dy + 0.5)}" rx="7" ry="2.4" fill="none" stroke="#fff" stroke-width=".45" opacity=".3"/>
+      <circle cx="${f1(dx)}" cy="${f1(dy - 0.4)}" r="1.25" fill="#d8402e"/><path d="M${f1(dx - 1.25)},${f1(dy - 0.4)} a1.25,1.25 0 0 0 2.5,0z" fill="#fff"/>`);
+  }
+  function dog(x, y, z) {
+    const b = P(x, y, z);
+    return G2(b, `<ellipse cx="0" cy="-1.6" rx="3.4" ry="1.6" fill="#a8743e"/><circle cx="3.2" cy="-2.8" r="1.5" fill="#a8743e"/><path d="M2.6,-4 l-.6,-1.6 1.2,.9z" fill="#6e4422"/><circle cx="4.5" cy="-2.6" r=".45" fill="#2a1a10"/><path d="M-3.2,-1.8 q-2,-1.6 -2.4,-3.2" stroke="#a8743e" stroke-width="1" fill="none" stroke-linecap="round"/>`);
+  }
+  function farmer(x, y) {
+    const b = P(x, y, 0);
+    shEll(b[0] + 3, b[1] + 0.4, 4.4, 1.4);
+    return G2(b, `<path d="M-1.6,0 L-1.2,-3 M1.2,0 L.9,-3" stroke="#4a3a26" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M-2.4,-2.4 L-1.4,-7.8 Q1,-9.8 2.8,-7.2 L2.6,-2.4 Z" fill="#6f8a3a"/><path d="M-2.4,-2.4 L-1.4,-7.8 Q1,-9.8 2.8,-7.2 L2.6,-2.4 Z" fill="url(#kvCyl)"/><path d="M-2.4,-3.2 h5" stroke="#5a3a1c" stroke-width=".9"/>
+      <path d="M2.4,-12.6 L9.4,.6" stroke="#7a5230" stroke-width="1.2" stroke-linecap="round"/><path d="M8.2,.2 L11.2,-.4 L10.8,1.4 Z" fill="#6c6f72"/>
+      <path d="M1.6,-7.2 L4.6,-7.4 M.4,-6.4 L5.6,-5" stroke="#e9b98d" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="1.8" cy="-10" r="2.1" fill="#e9b98d"/><ellipse cx="1.8" cy="-11.4" rx="4.2" ry="1.2" fill="#e8c878"/><path d="M-.2,-11.6 q2,-3 4,0z" fill="#d8b25e"/>
+      <circle cx="10.6" cy="1.8" r=".7" fill="#6a4a28"/><circle cx="12" cy="1" r=".5" fill="#6a4a28"/><circle cx="9.4" cy="2.4" r=".5" fill="#7a5a34"/>`);
+  }
+  function scarecrow(x, y) {
+    const b = P(x, y, 0);
+    shEll(b[0] + 2, b[1] + 0.4, 3.6, 1.2);
+    return G2(b, `<path d="M0,0 V-17" stroke="#7a5230" stroke-width="1.5"/><path d="M-7.6,-12 H7.6" stroke="#7a5230" stroke-width="1.3"/>
+      <path d="M-8.4,-13.2 l-1.6,-.6 M-8.4,-12.2 l-1.9,.2 M-8.4,-11.2 l-1.5,.9 M8.4,-13.2 l1.6,-.6 M8.4,-12.2 l1.9,.2 M8.4,-11.2 l1.5,.9 M-1.8,-6.6 l-.6,1.8 M0,-6.6 v2 M1.8,-6.6 l.6,1.8" stroke="#e8c45a" stroke-width=".8" stroke-linecap="round"/>
+      <rect x="-8.4" y="-13.6" width="16.8" height="3.2" rx="1.6" fill="#c25a3c"/><path d="M-3.4,-14 L3.4,-14 L2.8,-6.6 L-2.8,-6.6 Z" fill="#c25a3c"/>
+      <path d="M-3.4,-11.2 H3.2 M-3,-9 H2.9 M-1.2,-14 V-6.8 M1.2,-14 V-6.8" stroke="#8a3424" stroke-width=".5" opacity=".7"/><rect x=".6" y="-10.4" width="2" height="2" fill="#e9c46a" transform="rotate(8 1.6 -9.4)"/>
+      <circle cx="0" cy="-17" r="3.2" fill="#ead39c"/><circle cx="-1.1" cy="-17.4" r=".45" fill="#3a2a1a"/><circle cx="1.1" cy="-17.4" r=".45" fill="#3a2a1a"/>
+      <path d="M-1.3,-15.9 q1.3,1.1 2.6,0" stroke="#3a2a1a" stroke-width=".5" fill="none" stroke-linecap="round"/><circle cx="-2" cy="-16.3" r=".7" fill="#e88a7a" opacity=".7"/><circle cx="2" cy="-16.3" r=".7" fill="#e88a7a" opacity=".7"/>
+      <ellipse cx="0" cy="-19.4" rx="5.4" ry="1.5" fill="#c99a3a"/><path d="M-2.6,-19.6 Q0,-24.4 2.6,-19.6 Z" fill="#b88a30"/><path d="M-2.5,-20.2 h5" stroke="#8a3a2a" stroke-width=".9"/>
+      <ellipse cx="6.6" cy="-14.6" rx="1.6" ry="1.1" fill="#2a2a30"/><circle cx="7.9" cy="-15.6" r=".9" fill="#2a2a30"/><path d="M8.7,-15.7 l1.2,.3 -1.1,.4z" fill="#e0a030"/><path d="M5.2,-14.6 l-1.4,.8" stroke="#2a2a30" stroke-width=".8"/>`);
+  }
+  function sheep(x, y, s, flip) {
+    const b = P(x, y, 0); s = s || 1;
+    shEll(b[0] + 1.5 * s, b[1] + 0.4, 6 * s, 1.7 * s);
+    return `<g transform="translate(${f1(b[0])},${f1(b[1])}) scale(${flip ? -s : s},${s})"><path d="M-3,-3 V0 M-1.4,-3 V0 M1.8,-3 V0 M3.2,-3 V0" stroke="#3a3230" stroke-width="1.1" stroke-linecap="round"/>
+      <circle cx="-3" cy="-5" r="2.5" fill="#f5f1e6"/><circle cx="-.9" cy="-6.5" r="2.8" fill="#f8f5ec"/><circle cx="1.6" cy="-6.1" r="2.7" fill="#f5f1e6"/><circle cx="3.3" cy="-4.8" r="2.3" fill="#f0ebdf"/><circle cx=".2" cy="-4" r="3" fill="#f2eee3"/>
+      <ellipse cx=".2" cy="-3.2" rx="4.8" ry="1.4" fill="#cfc6b2" opacity=".55"/><circle cx="-1.4" cy="-7.4" r="1.2" fill="#fff" opacity=".7"/>
+      <ellipse cx="5.4" cy="-6.2" rx="1.9" ry="1.5" fill="#3a3230"/><path d="M4.6,-7.4 l-1.4,-.6" stroke="#3a3230" stroke-width="1" stroke-linecap="round"/><circle cx="6" cy="-6.6" r=".4" fill="#fff"/></g>`;
+  }
+  function duck(x, y, flip, col) {
+    const b = P(x, y, 0);
+    return `<g transform="translate(${f1(b[0])},${f1(b[1])}) scale(${flip ? -1 : 1},1)"><ellipse cx="0" cy=".2" rx="4.4" ry="1.4" fill="none" stroke="#fff" stroke-width=".5" opacity=".5"/>
+      <ellipse cx="0" cy="-1.1" rx="2.8" ry="1.4" fill="${col || '#f4efe2'}"/><path d="M-2.6,-1.3 l-1.3,-1.1 .2,1.5z" fill="${col || '#f4efe2'}"/><circle cx="2.2" cy="-3" r="1.25" fill="${col ? '#2f6a44' : '#f4efe2'}"/>
+      <path d="M3.3,-3.1 l1.5,.3 -1.4,.6z" fill="#e8952e"/><circle cx="2.5" cy="-3.3" r=".3" fill="#1a1a1a"/></g>`;
+  }
+  function hen(x, y, flip, col) {
+    const b = P(x, y, 0);
+    shEll(b[0] + 1, b[1] + 0.3, 2.6, 0.9);
+    return `<g transform="translate(${f1(b[0])},${f1(b[1])}) scale(${flip ? -1 : 1},1)"><path d="M-.5,-1.6 V0 M.8,-1.6 V0" stroke="#d89a30" stroke-width=".6"/>
+      <ellipse cx="0" cy="-2.8" rx="2.3" ry="1.7" fill="${col}"/><path d="M-2,-3.4 l-1.3,-1.6 .4,2.2z" fill="${shade(col, -0.25)}"/><circle cx="1.8" cy="-4.6" r="1.1" fill="${col}"/>
+      <path d="M1.4,-5.6 q.4,-.8 .8,0 q.4,-.8 .8,0" fill="#d23a2a"/><path d="M2.8,-4.7 l1,.3 -1,.4z" fill="#e8952e"/><circle cx="2.1" cy="-4.8" r=".25" fill="#1a1a1a"/></g>`;
+  }
   function barrel(x, y) { const b = P(x, y, 0); shEll(b[0] + 3, b[1] + 1, 4, 1.6); return cyl(x, y, 0, 0.22, 0.42, '#8f5d2e', true); }
   function crate(x, y) { shadowOf(x, y, 0.45, 0.45, 0.4); return box(x, y, 0.45, 0.45, 0.4, 0, '#bb8c55', { tex: 'wood' }); }
   function cart(x, y) {
@@ -7158,11 +7233,10 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         const px = x + (i % 2) * (w / 2 + 0.15), py = y + Math.floor(i / 2) * (d / 2 + 0.15), pw = w / 2 - 0.15, pd = d / 2 - 0.15;
         o += flat(px, py, pw, pd, 0.03, i < plots ? (i % 2 && t >= 2 ? 'url(#kvWheat)' : 'url(#kvCrop)') : 'url(#kvPlow)', 'stroke="#6f5330" stroke-width=".8"');
       }
-      const sc = P(x + w / 2, y + d / 2, 0);
-      o += `<path d="M${f1(sc[0])},${f1(sc[1])} v-16 M${f1(sc[0] - 6)},${f1(sc[1] - 11)} h12" stroke="#6a4524" stroke-width="1.6"/><circle cx="${f1(sc[0])}" cy="${f1(sc[1] - 17)}" r="2.6" fill="#e0c07a"/><path d="M${f1(sc[0] - 3.5)},${f1(sc[1] - 18)} h7 l-3.5,-3z" fill="#8a5a2b"/>`;
+      o += scarecrow(x + w * 0.75, y + d * 0.22);
       o += fence([x - 0.2, y + d + 0.2], [x + w + 0.2, y + d + 0.2], 10) + fence([x + w + 0.2, y - 0.2], [x + w + 0.2, y + d + 0.2], 6);
       o += cone(x + w + 0.75, y + 0.6, 0, 0.45, 0.75, '#e3c24a') + cone(x + w + 0.85, y + 1.6, 0, 0.4, 0.65, '#d9b43a');
-      o += person(x + 1.5, y + d + 0.6, '#8a6a3a', '#e9d8a8');
+      o += farmer(x + w * 0.24, y + d * 0.72);
       return { svg: o, top: 1.2, h: 0.2 };
     }
   };
@@ -7246,7 +7320,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     [5, 30.6, 21.6, () => house(30.6, 21.6, 1.8, 1.5, 1.2, PLASTER, ROOF)], [5, -8.6, 15.2, () => house(-8.6, 15.2, 1.6, 1.3, 1.0, PLASTER)], [5, 14.0, -4.6, () => minaret(14.0, -4.6)]
   ];
   // places where trees and rocks never grow (tile rectangles x0, y0, x1, y1)
-  const KEEP = [[-1.9, -1.9, W + 2.4, W + 2.4], [W, 7.4, 40, 14.4], [10.0, W, 14.4, 40], [12.4, 22.0, 21.0, 30.4], [-0.4, 21.8, 10.8, 29.4], [-7.9, 1.6, -1.8, 7.8], [22.0, -0.8, 28.6, 7.0], [22.0, 12.8, 29.2, 18.2], [28.4, 1.2, 33.6, 8.6]]
+  const KEEP = [[5.6, 29.2, 10.2, 32.2], [-1.9, -1.9, W + 2.4, W + 2.4], [W, 7.4, 40, 14.4], [10.0, W, 14.4, 40], [12.4, 22.0, 21.0, 30.4], [-0.4, 21.8, 10.8, 29.4], [-7.9, 1.6, -1.8, 7.8], [22.0, -0.8, 28.6, 7.0], [22.0, 12.8, 29.2, 18.2], [28.4, 1.2, 33.6, 8.6]]
     .concat(SETTLE.map(([, x, y]) => [x - 1.6, y - 1.6, x + 3.4, y + 3.4]));
 
   /* scene(base, o) → inner SVG. o: { tier, can(k), busy(k), aria(k), lvlK } */
@@ -7307,6 +7381,11 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     for (const k in OUTB) { const [x, y, w, d] = OUTB[k]; outside.push({ x: x + w / 2, y: y + d / 2, f: () => draw(k, OUTB[k]) }); }
     SETTLE.forEach(([t, x, y, f]) => { if (ptr >= t) outside.push({ x: x + 0.8, y: y + 0.7, f }); });
     outside.push({ x: 27.6, y: 10.4, f: () => horse(27.6, 10.4, 0.9) });
+    // life around the pond and the fields
+    outside.push({ x: 17.45, y: 24.15, f: () => fisher(17.45, 24.15, 0.22) }, { x: 17.35, y: 23.5, f: () => dog(17.35, 23.5, 0.22) },
+      { x: 15.4, y: 26.9, f: () => duck(15.4, 26.9, false) }, { x: 16.1, y: 27.5, f: () => duck(16.1, 27.5, true, '#8a6a44') }, { x: 18.3, y: 27.6, f: () => duck(18.3, 27.6, true) });
+    for (const [x, y, s, fl] of [[6.6, 29.9, 0.95, false], [7.7, 30.6, 1, true], [8.5, 29.7, 0.95, false], [7.1, 31.4, 0.9, false], [9.2, 30.8, 0.95, true]]) outside.push({ x, y, f: () => sheep(x, y, s, fl) });
+    if (L.farm > 0) for (const [x, y, fl, c] of [[10.05, 25.4, false, '#f2ead8'], [10.35, 26.2, true, '#b4683a'], [9.95, 27.0, false, '#f2ead8']]) outside.push({ x, y, f: () => hen(x, y, fl, c) });
     if (ptr >= 1) outside.push({ x: 29.4, y: 10.6, f: () => camel(29.4, 10.6, 0.9) }, { x: 31.0, y: 9.8, f: () => camel(31.0, 9.8, 0.85) });
     if (ptr >= 2) outside.push({ x: 32.6, y: 10.9, f: () => camel(32.6, 10.9, 0.85, true) }, { x: 28.2, y: 11.6, f: () => person(28.2, 11.6, '#2d5aa8', '#f4efe2') });
     if (ptr >= 4) outside.push({ x: 24.0, y: 10.3, f: () => camel(24.0, 10.3, 0.8) }, { x: 25.6, y: 9.8, f: () => camel(25.6, 9.8, 0.8) }, { x: 22.8, y: 11.6, f: () => person(22.8, 11.6, '#2f7d4f', '#f4efe2') });
@@ -10696,7 +10775,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   let placesSig = '';
   function placesLayer(force) {
     const g = document.getElementById('places'); if (!g) return;
-    const Tn = now(), sig = [ui.lang, S.cur, (S.prot || 0) > Tn, S.bases.length].concat(S.bases.map(b => mapHidden(b) ? '' : b.id + ',' + relOf(b) + ',' + ptsOf(b) + ',' + (b.pname || '') + ',' + (b.uid ? tagTxt(b.uid) : '') + ',' + JSON.stringify(markOf(b) || 0) + ',' + (b.owner !== 'me' && b.uid && !b.bd && K && K.prot(b.uid) > 0 ? 1 : 0) + ',' + (b.name || '') + ',' + (b.lvl || 0) + ',' + b.xy)).join('|');
+    const Tn = now(), sig = [ui.lang, S.cur, (S.prot || 0) > Tn, S.bases.length].concat(S.bases.map(b => mapHidden(b) ? '' : b.id + ',' + b.xy.join('|') + ',' + relOf(b) + ',' + ptsOf(b) + ',' + (b.pname || '') + ',' + (b.uid ? tagTxt(b.uid) : '') + ',' + JSON.stringify(markOf(b) || 0) + ',' + (b.owner !== 'me' && b.uid && !b.bd && K && K.prot(b.uid) > 0 ? 1 : 0) + ',' + (b.name || '') + ',' + (b.lvl || 0) + ',' + b.xy)).join('|');
     if (!force && sig === placesSig && g.childElementCount) return;
     placesSig = sig;
     const FL = { me: '#f2c200', clan: '#2f7be0', al: '#17b6c9', nap: '#9a5ad6', en: '#d4145a', pl: '#c8402f', ai: '#3a3a3a' };
@@ -10719,14 +10798,16 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     const el = $('#maplbl'); if (!el) return;
     const artTop = A => Math.min(A.y, (A.flag[0] + A.flag[1]) * 0.36 - A.flag[2] * 0.75 - A.flag[3]) - 0.15;
     const top = b => b.xy[1] + artTop(vilArt(b));
-    const items = D.CORDER.map(c => ({ x: G.CXY[c][0], y: G.CXY[c][1] + artTop(window.KVIL.city(D.REGIONS[D.CITIES[c].r].c)), txt: cn(c), cls: 'c' }));
-    for (const b of G.myBases(S)) items.push({ x: b.xy[0], y: top(b), txt: baseName(b), cls: 'm' });
+    const items = D.CORDER.map(c => ({ x: G.CXY[c][0], y: G.CXY[c][1] + artTop(window.KVIL.city(D.REGIONS[D.CITIES[c].r].c)), txt: cn(c), cls: 'c', w: 2e9 }));
+    for (const b of G.myBases(S)) items.push({ x: b.xy[0], y: top(b), txt: baseName(b), cls: 'm', w: 3e9 + ptsOf(b) });
     for (const b of S.bases) {
       if (b.owner === 'me' || mapHidden(b)) continue;
       const mk = markOf(b);
-      if (b.owner === 'pl' && !b.bd) items.push({ x: b.xy[0], y: top(b), txt: b.pname + tagTxt(b.uid) + (mk && mk.n ? ' · ' + mk.n : ''), cls: relCls(relOf(b)), mk });
-      else if (mk && mk.n) items.push({ x: b.xy[0], y: top(b), txt: mk.n, cls: 'ai', mk });
+      const rel = relOf(b), w = (rel === 'clan' ? 1e9 : rel === 'al' || rel === 'nap' ? 5e8 : 0) + (mk ? 2e8 : 0) + ptsOf(b);
+      if (b.owner === 'pl' && !b.bd) items.push({ x: b.xy[0], y: top(b), txt: b.pname + tagTxt(b.uid) + (mk && mk.n ? ' · ' + mk.n : ''), cls: relCls(rel), mk, w });
+      else if (mk && mk.n) items.push({ x: b.xy[0], y: top(b), txt: mk.n, cls: 'ai', mk, w });
     }
+    items.sort((p, q) => q.w - p.w);
     el.innerHTML = items.map(it => `<span class="ml ${it.cls}" data-x="${it.x}" data-y="${it.y}">${it.mk ? `<i class="mkd" style="background:${mkCol(it.mk)}"></i>` : ''}${esc(it.txt)}</span>`).join('');
     applyZ();
   }
@@ -10745,9 +10826,17 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     c.classList.add('mov'); clearTimeout(HI.t); HI.t = setTimeout(() => { const cc = $('#mapcanvas'); if (cc) cc.classList.remove('mov'); hiNeed(); }, 160);
     const svg = $('#map'); if (svg) { svg.classList.toggle('zfine', z.s >= 2); svg.classList.toggle('znear', z.s >= 1.6); svg.classList.toggle('zfar', z.s < 0.8); }
     const showLbl = z.s >= 0.75, [vw, vh] = viewSize();
+    // names never cover each other: they come heaviest first (mine, the cities, clan, allies, marked, then by points)
+    // and a name that would overlap one already shown waits until the map is zoomed in far enough
+    const shown = [];
     document.querySelectorAll('#maplbl .ml').forEach(el => {
       const x = z.tx + (+el.dataset.x) * K0 * z.s, y = z.ty + (+el.dataset.y) * K0 * z.s;
-      const vis = showLbl && x > -60 && x < vw + 60 && y > -20 && y < vh + 30;
+      let vis = showLbl && x > -60 && x < vw + 60 && y > -20 && y < vh + 30;
+      if (vis) {
+        if (!el._w) { el.style.display = ''; el._w = el.offsetWidth || 60; el._h = el.offsetHeight || 16; }
+        const r = [x - el._w / 2 - 2, y - el._h - 4, x + el._w / 2 + 2, y + 1];
+        if (shown.some(q => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1])) vis = false; else shown.push(r);
+      }
       el.style.display = vis ? '' : 'none';
       if (vis) el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`;
     });
@@ -11493,6 +11582,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // update notes: every new version shows its notes once; Settings keeps the last 5
   // srv: true = only shown once the game runs on its own server (that note gets the next free id and its date on release day)
   const CHANGELOG_ALL = [
+    { id: 97, d: '2026-12-30', tr: ['Haritada köyler artık iç içe girmiyor. Her köyün çevresinde bir köy alanı var (sağa sola 7, yukarı aşağı 5 kare); ışınlanma ve yeni köyler bu alanın içine konmuyor. Arkadaşının yanına ışınlanınca onun alanının hemen dışına, 5-9 kare yakınına gidiyorsun.', 'Daha önce iç içe kalmış köyler birbirinden ayrıldı: küçük olan en yakın boş yere birkaç kare taşındı, büyük olan yerinde kaldı. Köyü taşınan oyuncuya rapor geldi; binalar, askerler ve kaynaklar aynen duruyor. Yolda askeri ya da kervanı olan köy onlar dönünce taşınıyor.', 'Haritada isimler artık birbirinin üstüne binmiyor: yer yetmezse önce kendi köylerin, şehirler, klan ve müttefik köyleri ve büyük köyler yazılıyor, ötekiler haritayı yaklaştırınca çıkıyor.'], en: ['Villages on the map no longer stand inside each other. Every village has a village area around it (7 fields to each side, 5 up and down); teleports and new villages are never put inside it. Teleporting next to a friend puts you just outside their area, 5-9 fields away.', 'Villages that were already inside each other were moved apart: the smaller one moved a few fields to the nearest free spot and the bigger one stayed. Owners of moved villages got a report; buildings, troops and resources are all still there. A village with troops or caravans on the road moves when they are home.', 'Names on the map no longer cover each other: when there is not room, your own villages, the cities, clan and allied villages and big villages are written first; the others appear when you zoom in.'] },
+    { id: 96, d: '2026-12-30', tr: ['Köyün canlandı: gölün iskelesinde oltasıyla balık tutan bir balıkçı ve yanında köpeği, gölde yüzen ördekler, tarlada çapa yapan bir çiftçi ve tepesinde karga olan sevimli bir korkuluk geldi.', 'Tarlanın önünde koyunlar otluyor, saman yığınlarının yanında tavuklar dolaşıyor.'], en: ['Your village came alive: a fisherman with his rod and his dog on the pond\'s jetty, ducks swimming on the pond, a farmer hoeing the field and a cute scarecrow with a crow on top.', 'Sheep graze in front of the field and hens wander by the haystacks.'] },
     { id: 95, d: '2026-12-30', tr: ['Destek artık vardığı anda köyün kimin olduğuna bakar. Köy yolda el değiştirirse destek yeni sahibine göre davranır: sana ya da bir klan arkadaşına geçtiyse köye girer, başkasına geçtiyse savaşmadan geri döner.', 'Böylece fethe giden Valinin arkasından destek gönderebilirsin: klan arkadaşın köyü fethettikten sonra varan destek onun yeni köyüne girer. Klanda olmayan bir oyuncunun köyüne de destek yola çıkabilir; vardığında klan arkadaşın değilse geri döner.'], en: ['Support now looks at who holds the village when it arrives. If the village changes hands on the way, the support follows its new owner: if it is now yours or a clan mate\'s, it goes in; if it is someone else\'s, it comes back without fighting.', 'So you can send support behind a Governor: support arriving after your clan mate has conquered the village goes into his new village. Support may also set out for the village of a player outside your clan; if he is not your clan mate when it arrives, it comes back.'] },
     { id: 94, d: '2026-12-30', tr: ['Haritada yoldaki casusların artık küçük bir nokta değil, mor bir rozet içinde casus simgesiyle görünüyor; mor kesik çizgi gittikleri yeri gösteriyor. Rozet her yakınlıkta aynı boyutta kalır.'], en: ['Your spies on the way now show on the map as a purple badge with the spy sign instead of a small dot; a purple dashed line shows where they are heading. The badge keeps its size at every zoom.'] },
     { id: 93, d: '2026-12-29', tr: ['Sıralama: Dünya hakimiyeti artık ayrı bir sekme (Klanlar\'ın yanında); öteki sıralamaların üstünde durmuyor. Bilgisayarda sekmeler listenin üstünde tam sıra olarak duruyor ve sıralama listesi kartın bütün genişliğini kullanıyor.'], en: ['Rankings: World domination is now a tab of its own (next to Clans) and no longer sits on top of the other rankings. On computers the tabs are a full row above the list and the ranking list uses the whole width of its card.'] },
@@ -11917,6 +12008,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       case 'grant': return { ic: 'gem', cls: 'ok', s: t('rp.grant', { from: r.from }) };
       case 'sc': return { ic: 'flag', cls: 'ok', s: t(r.why === 'ach' ? 'rp.scAch' : 'rp.scGov') };
       case 'tele': return { ic: 'globe', cls: 'ok', s: t('rp.tele') };
+      case 'spread': return { ic: 'map', cls: 'ok', s: t('rp.spread') };
       case 'ship': return { ic: 'mule', cls: r.ok ? 'ok' : 'bad', s: t('rp.ship', { n: r.name || '' }) };
       case 'scav': return { ic: 'bag', cls: 'ok', s: t('rp.scav', { n: t('sv.' + (r.opt || 0)) }) };
     }
@@ -12442,6 +12534,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       } else if (r.type === 'sc') {
         const L = r.list && r.list.length ? r.list : [{ sc: r.sc }];
         body = `<p>${t(r.why === 'ach' ? 'scWhy.ach' : 'scWhy.gov')}</p><div class="scgrid">${L.filter(x => x.sc && G.scOk(x.sc)).map(x => `<div class="sccard">${scImg(x.sc)}<b>${esc(scName(x.sc))}</b><small>${esc(scLvTxt(x.sc))}</small>${x.k ? `<small class="mut">${esc(t('ach.' + x.k))} · ${t('tier' + x.t)}</small>` : ''}</div>`).join('')}</div><button class="btn wide" data-act="heybe">${KM.svg('heybe', 'mi sm')}${t('mn.heybe')}</button>`;
+      } else if (r.type === 'spread') {
+        body = `<p>${t('spreadRep', { a: (r.from || []).join('|'), b: (r.to || []).join('|') })}</p>${r.to ? `<button class="btn wide" data-act="goto" data-x="${r.to[0]}" data-y="${r.to[1]}">${ico('map')}${t('srepGo', { x: r.to[0], y: r.to[1] })}</button>` : ''}`;
       } else if (r.type === 'tele') {
         body = `<p>${t('teleRep', { a: (r.from || []).join('|'), b: (r.to || []).join('|') })}</p>${r.to ? `<button class="btn wide" data-act="goto" data-x="${r.to[0]}" data-y="${r.to[1]}">${ico('map')}${t('srepGo', { x: r.to[0], y: r.to[1] })}</button>` : ''}`;
       } else if (r.type === 'grant') { body = `<p>${t('grantText.' + r.g, { n: fmt(r.n || 0), from: r.from })}</p>${r.note ? `<div class="newsbody">${esc(String(r.note))}</div>` : ''}${r.units ? unitList(r.units) : ''}${r.vn > 1 ? `<p class="sm">${t('grantVils', { n: r.vn, v: (r.vs || []).map(esc).join(', ') + (r.vn > (r.vs || []).length ? ' …' : '') })}</p>` : ''}`;

@@ -1,5 +1,5 @@
-// Kervan Savaşları game server, built 20261230-204254 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
-globalThis.KV_BUILD = "20261230-204254";
+// Kervan Savaşları game server, built 20261230-213050 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
+globalThis.KV_BUILD = "20261230-213050";
 /* Kervan Savaşları — translations. Add fr, de, es, ru, nl, pt as new objects with the same keys and set on:true in LANGS. */
 (function (root) {
   const LANGS = [
@@ -599,6 +599,10 @@ globalThis.KV_BUILD = "20261230-204254";
     return pts[pts.length - 1].slice();
   }
   G.dist = dist; G.pointAt = pointAt;
+  // every village keeps a zone around it (7 fields across, 5 up and down) that no other village may stand in:
+  // the village pictures and names on the map need the room
+  G.ZONE = [7, 5];
+  G.crowd = (p, q) => Math.abs(p[0] - q[0]) < G.ZONE[0] && Math.abs(p[1] - q[1]) < G.ZONE[1];
   // a move aimed at another player's village or caravan, or a clan caravan: the server settles these
   G.remoteMove = (m, s) => {
     if (!(m && m.tgt && typeof m.tgt.id === 'string' && (m.tgt.id.startsWith('r~') || m.tgt.id.startsWith('cc~')))) return false;
@@ -2845,8 +2849,8 @@ globalThis.KV_BUILD = "20261230-204254";
     'mn.heybe': 'Heybe', heybeS: 'Eşyaların ve sancakların', heyItems: 'Eşyalar', heybeShop: 'Mağazadan sandık ya da ışınlanma al', shopHeybe: 'Heybe için',
     teleT: 'Işınlanma', teleD: 'Köyünü yeni bir yere taşır. Sadece tek köyün varken, dışarıda askerin ya da kervanın yokken ve sana saldırı gelmiyorken kullanılır.', teleShopD: 'Heybene 1 ışınlanma konur.', teleHave: 'Heybende {n} ışınlanma var', teleUse: 'Işınlan', teleBuy: '{n} mücevherle al', teleBought: 'Heybene bir ışınlanma kondu.',
     'teleMode.dir': 'Yön seç', 'teleMode.near': 'Arkadaşının yanına', 'teleMode.clan': 'Klanının yakınına',
-    teleDirH: 'Köyün dünyanın o tarafında, yeni oyuncuların geldiği kenarda boş bir yere taşınır.', teleNearH: 'Köyün seçtiğin oyuncunun köyünün 3-7 kare yakınına taşınır.', teleClanH: 'Köyün klan arkadaşlarının köylerinin ortasına yakın boş bir yere taşınır.', teleClanN: '{n} klan arkadaşı',
-    teleSearch: 'Oyuncu ara', teleSure: 'Emin misin? Köyün taşınacak; bu geri alınamaz. Heybenden 1 ışınlanma gider.', teleYes: 'Evet, ışınlan', teleDone: 'Köyün taşındı: {x}|{y}', teleRep: 'Köyün {a} konumundan {b} konumuna taşındı.', 'rp.tele': 'Köyün ışınlandı',
+    teleDirH: 'Köyün dünyanın o tarafında, yeni oyuncuların geldiği kenarda boş bir yere taşınır.', teleNearH: 'Köyün seçtiğin oyuncunun köyünün 5-9 kare yakınına, onun köy alanının hemen dışına taşınır.', teleClanH: 'Köyün klan arkadaşlarının köylerinin ortasına yakın boş bir yere taşınır.', teleClanN: '{n} klan arkadaşı',
+    teleSearch: 'Oyuncu ara', teleSure: 'Emin misin? Köyün taşınacak; bu geri alınamaz. Heybenden 1 ışınlanma gider.', teleYes: 'Evet, ışınlan', teleDone: 'Köyün taşındı: {x}|{y}', teleRep: 'Köyün {a} konumundan {b} konumuna taşındı.', spreadRep: 'Köyün başka bir köyle iç içe duruyordu; haritada ikisi de rahat görünsün diye {a} konumundan en yakın boş yer olan {b} konumuna taşındı. Binaların, askerlerin ve kaynakların aynen duruyor.', 'rp.tele': 'Köyün ışınlandı', 'rp.spread': 'Köyün yer değiştirdi',
     'err.teleNone': 'Heybende ışınlanma yok.', 'err.teleOne': 'Işınlanma sadece tek köyün varken kullanılabilir.', 'err.teleMoves': 'Dışarıda askerin, destek birliğin ya da kervanın varken ışınlanamazsın.', 'err.teleInc': 'Sana saldırı gelirken ışınlanamazsın.', 'err.teleClan': 'Klanında başka oyuncu yok.', 'err.teleSpot': 'Orada boş yer bulunamadı; başka bir seçenek dene.',
     'dir.n': 'Kuzey', 'dir.ne': 'Kuzeydoğu', 'dir.e': 'Doğu', 'dir.se': 'Güneydoğu', 'dir.s': 'Güney', 'dir.sw': 'Güneybatı', 'dir.w': 'Batı', 'dir.nw': 'Kuzeybatı', 'dir.rnd': 'Rastgele',
     'dirS.n': 'K', 'dirS.ne': 'KD', 'dirS.e': 'D', 'dirS.se': 'GD', 'dirS.s': 'G', 'dirS.sw': 'GB', 'dirS.w': 'B', 'dirS.nw': 'KB',
@@ -3048,8 +3052,8 @@ globalThis.KV_BUILD = "20261230-204254";
     'mn.heybe': 'Saddlebag', heybeS: 'Your items and banners', heyItems: 'Items', heybeShop: 'Buy chests or teleports in the shop', shopHeybe: 'For your Saddlebag',
     teleT: 'Teleport', teleD: 'Moves your village to a new place. Only while you have one village, nothing of yours is out and no attack is coming.', teleShopD: 'Puts 1 teleport in your Saddlebag.', teleHave: '{n} teleports in your Saddlebag', teleUse: 'Teleport', teleBuy: 'Buy for {n} gems', teleBought: 'A teleport went into your Saddlebag.',
     'teleMode.dir': 'Pick a direction', 'teleMode.near': 'Next to a friend', 'teleMode.clan': 'Near your clan',
-    teleDirH: 'Your village moves to a free spot on that side of the world, at the edge where new players arrive.', teleNearH: 'Your village moves 3-7 fields from the player you pick.', teleClanH: 'Your village moves to a free spot near the middle of your clanmates\' villages.', teleClanN: '{n} clanmates',
-    teleSearch: 'Search players', teleSure: 'Are you sure? Your village will move and this cannot be undone. 1 teleport leaves your Saddlebag.', teleYes: 'Yes, teleport', teleDone: 'Your village moved: {x}|{y}', teleRep: 'Your village moved from {a} to {b}.', 'rp.tele': 'Your village teleported',
+    teleDirH: 'Your village moves to a free spot on that side of the world, at the edge where new players arrive.', teleNearH: 'Your village moves 5-9 fields from the player you pick, just outside their village\'s area.', teleClanH: 'Your village moves to a free spot near the middle of your clanmates\' villages.', teleClanN: '{n} clanmates',
+    teleSearch: 'Search players', teleSure: 'Are you sure? Your village will move and this cannot be undone. 1 teleport leaves your Saddlebag.', teleYes: 'Yes, teleport', teleDone: 'Your village moved: {x}|{y}', teleRep: 'Your village moved from {a} to {b}.', spreadRep: 'Your village stood inside another village, so it moved from {a} to the nearest free spot, {b}, and both can be seen clearly on the map. Your buildings, troops and resources are all still there.', 'rp.tele': 'Your village teleported', 'rp.spread': 'Your village moved a little',
     'err.teleNone': 'No teleport in your Saddlebag.', 'err.teleOne': 'You can only teleport while you have one village.', 'err.teleMoves': 'You cannot teleport while troops, support or caravans of yours are out.', 'err.teleInc': 'You cannot teleport while an attack is coming.', 'err.teleClan': 'There is nobody else in your clan.', 'err.teleSpot': 'No free spot there; try another choice.',
     'dir.n': 'North', 'dir.ne': 'North-east', 'dir.e': 'East', 'dir.se': 'South-east', 'dir.s': 'South', 'dir.sw': 'South-west', 'dir.w': 'West', 'dir.nw': 'North-west', 'dir.rnd': 'Random',
     'dirS.n': 'N', 'dirS.ne': 'NE', 'dirS.e': 'E', 'dirS.se': 'SE', 'dirS.s': 'S', 'dirS.sw': 'SW', 'dirS.w': 'W', 'dirS.nw': 'NW',
@@ -3269,7 +3273,7 @@ globalThis.KV_BUILD = "20261230-204254";
       for (let i = 0; i < 900; i++) {
         const q = taken[Math.floor(rnd() * taken.length)], a = rnd() * Math.PI * 2, r = MIN + rnd() * (MAX - MIN);
         const p = [Math.round(q[0] + Math.cos(a) * r), Math.round(q[1] + Math.sin(a) * r)];
-        if (!ok(p)) continue;
+        if (!ok(p) || taken.some(t => G.crowd(p, t))) continue;
         let dmin = Infinity; for (const t of taken) dmin = Math.min(dmin, G.dist(p, t));
         if (dmin < MIN || dmin > MAX) continue;
         // fill in around the middle of the settled world (a compact group that grows evenly in every direction),
@@ -3283,7 +3287,7 @@ globalThis.KV_BUILD = "20261230-204254";
       const a0 = rnd() * Math.PI * 2;
       for (let k = 0; k < 24; k++) {
         const a = a0 + k / 24 * Math.PI * 2, p = [Math.round(cx + Math.cos(a) * r), Math.round(cy + Math.sin(a) * r * 0.75)];
-        if (ok(p) && taken.every(t => G.dist(p, t) >= 3)) return p;
+        if (ok(p) && !taken.some(t => G.crowd(p, t))) return p;
       }
     }
     return prefer || D.PLAYER.slice();
@@ -3291,13 +3295,16 @@ globalThis.KV_BUILD = "20261230-204254";
 
 
   // ---------- where a village may stand: on land, away from bandit forts and cities, not on top of another village
+  // the ground itself: on land with land around, inside the map edge, away from the fort spots and the cities
+  K.spotOk = p => {
+    const forts = D.AIB, cities = D.CORDER;   // the fort spots are fixed (shared forts are not in the player's own state)
+    return p[0] > 6 && p[0] < D.W - 6 && p[1] > 6 && p[1] < D.H - 6 && K.isLand(p) && forts.every(a => G.dist(p, a) >= 7) && cities.every(c => G.dist(p, D.CITIES[c].p) >= 5) && K.isLand([p[0] + 2, p[1]]) && K.isLand([p[0] - 2, p[1]]) && K.isLand([p[0], p[1] + 2]) && K.isLand([p[0], p[1] - 2]);
+  };
   function spotEnv(S) {
     const taken = [];
     for (const uid in K.P) if (uid !== K.uid) for (const b of (K.P[uid].bases || [])) { const x = +b.x, y = +b.y; if (isFinite(x) && isFinite(y)) taken.push([x, y]); }
-    const forts = D.AIB.map(a => [a[0], a[1]]);   // the fort spots are fixed (shared forts are not in the player's own state)
-    const cities = D.CORDER.map(c => D.CITIES[c].p);
-    const ok = p => p[0] > 6 && p[0] < D.W - 6 && p[1] > 6 && p[1] < D.H - 6 && K.isLand(p) && forts.every(q => G.dist(p, q) >= 7) && cities.every(q => G.dist(p, q) >= 5) && K.isLand([p[0] + 2, p[1]]) && K.isLand([p[0] - 2, p[1]]) && K.isLand([p[0], p[1] + 2]) && K.isLand([p[0], p[1] - 2]);
-    return { taken, ok };
+    // free: outside every other village's zone (G.ZONE), so no two villages stand inside each other on the map
+    return { taken, ok: K.spotOk, free: p => taken.every(q => !G.crowd(p, q)) };
   }
   // the eight directions (north is up on the map)
   K.DIRS = { n: [0, -1], ne: [1, -1], e: [1, 0], se: [1, 1], s: [0, 1], sw: [-1, 1], w: [-1, 0], nw: [-1, -1] };
@@ -3305,7 +3312,7 @@ globalThis.KV_BUILD = "20261230-204254";
   K.spotDir = (S, dir, rnd) => {
     rnd = rnd || Math.random;
     const v = K.DIRS[dir]; if (!v) return K.findSpot(S, null, rnd);
-    const { taken, ok } = spotEnv(S), pts = taken.length ? taken : [D.PLAYER];
+    const { taken, ok, free } = spotEnv(S), pts = taken.length ? taken : [D.PLAYER];
     const cx = pts.reduce((a, q) => a + q[0], 0) / pts.length, cy = pts.reduce((a, q) => a + q[1], 0) / pts.length;
     const R = taken.length ? Math.max(10, ...taken.map(q => G.dist(q, [cx, cy]))) : 10, ang = Math.atan2(v[1], v[0]);
     for (const spread of [0.39, 0.6, 0.9]) {
@@ -3313,7 +3320,7 @@ globalThis.KV_BUILD = "20261230-204254";
       for (let i = 0; i < 1500; i++) {
         const a = ang + (rnd() * 2 - 1) * spread, r = Math.max(5, R * (0.55 + rnd() * 0.75));
         const p = [Math.round(cx + Math.cos(a) * r), Math.round(cy + Math.sin(a) * r)];
-        if (!ok(p) || !taken.every(q => G.dist(p, q) >= 4)) continue;
+        if (!ok(p) || !free(p)) continue;
         const sc = Math.abs(r - R) + Math.abs(a - ang) * 4 + rnd() * 3;
         if (!best || sc < best.sc) best = { p, sc };
       }
@@ -3324,12 +3331,12 @@ globalThis.KV_BUILD = "20261230-204254";
   // a free spot near a point (next to a friend, or by the clan)
   K.spotNear = (S, c, rmin, rmax, rnd) => {
     rnd = rnd || Math.random;
-    const { taken, ok } = spotEnv(S);
+    const { ok, free } = spotEnv(S);
     for (let tries = 0; tries < 4; tries++, rmax += 5) {
       let best = null;
       for (let i = 0; i < 800; i++) {
         const a = rnd() * Math.PI * 2, r = rmin + rnd() * (rmax - rmin), p = [Math.round(c[0] + Math.cos(a) * r), Math.round(c[1] + Math.sin(a) * r)];
-        if (!ok(p) || !taken.every(q => G.dist(p, q) >= 3)) continue;
+        if (!ok(p) || !free(p)) continue;
         const sc = G.dist(p, c) + rnd();
         if (!best || sc < best.sc) best = { p, sc };
       }
@@ -3349,13 +3356,13 @@ globalThis.KV_BUILD = "20261230-204254";
     if (mode === 'dir') { if (!K.DIRS[arg]) return { ok: false, err: 'bad' }; p = K.spotDir(S, arg); }
     else if (mode === 'near') {
       const P = K.P[arg]; if (!P || arg === K.uid || !Array.isArray(P.bases) || !P.bases.length) return { ok: false, err: 'noPlayer' };
-      const pb = P.bases.slice().sort((a, b) => num(b.pts, 0) - num(a.pts, 0))[0]; p = K.spotNear(S, [num(pb.x, 0), num(pb.y, 0)], 3, 7);
+      const pb = P.bases.slice().sort((a, b) => num(b.pts, 0) - num(a.pts, 0))[0]; p = K.spotNear(S, [num(pb.x, 0), num(pb.y, 0)], 5, 9);
     } else if (mode === 'clan') {
       const cid = K.myClan(); if (!cid) return { ok: false, err: 'noclan' };
       const pts = []; for (const u of K.members(cid)) if (u !== K.uid && K.P[u]) for (const b of K.P[u].bases || []) pts.push([num(b.x, 0), num(b.y, 0)]);
       if (!pts.length) return { ok: false, err: 'teleClan' };
       const c = [pts.reduce((a, q) => a + q[0], 0) / pts.length, pts.reduce((a, q) => a + q[1], 0) / pts.length];
-      p = K.spotNear(S, c, 2, 9);
+      p = K.spotNear(S, c, 5, 11);
     } else return { ok: false, err: 'bad' };
     if (!p) return { ok: false, err: 'teleSpot' };
     const b = mine[0], from = b.xy.slice();
@@ -4705,6 +4712,7 @@ class World {
     for (const uid in this.ps) this.refreshPub(uid, this.ps[uid], true);
     this.ensureForts(nowS());
     for (const uid in this.ps) if (this.noForts(this.ps[uid])) this.dirty.add(uid);
+    for (const uid of this.spreadVillages(nowS())) this.refreshPub(uid, this.ps[uid], true);   // villages inside each other move apart
     for (const uid of [...this.dirty]) this.saveState(uid);   // the move to shared forts is kept at once
     if (!kv.gift200a && this.giftOnce(nowS()) >= 0) sql.exec('INSERT OR REPLACE INTO kv (k, v) VALUES (?, ?)', 'gift200a', '1');
     this.loaded = true;
@@ -4881,6 +4889,49 @@ class World {
     const o = this.outState(S);
     this.sql.exec('INSERT OR REPLACE INTO ps (uid, s) VALUES (?, ?)', uid, JSON.stringify(o));
   }
+  // ---------- villages that stand inside each other's zone (G.ZONE; from before the zone existed) move apart:
+  // fort spots never move, players stay before the villages left to the bandits, the bigger village stays and the
+  // smaller one goes to the nearest free spot. A village with troops, caravans or support on the way to or from it
+  // waits for the next round (every hour), so nothing on the road loses its way. Returns the players who moved.
+  spreadVillages(T) {
+    const all = [], busy = new Set(), placed = [], moved = [];
+    for (const u in this.ps) {
+      const S = this.ps[u]; if (!S) continue;
+      for (const m of S.moves || []) {
+        if (m.home != null) busy.add(u + '|' + m.home);
+        const t = m.tgt && m.tgt.t === 'base' && m.tgt.id != null ? String(m.tgt.id) : null;
+        if (t) { const r = /^r~([^~]+)~(.+)$/.exec(t); busy.add(r ? r[1] + '|' + r[2] : u + '|' + t); }
+      }
+      if (!S.pname) continue;
+      for (const b of G.myBases(S)) {
+        if (!Array.isArray(b.xy) || !isFinite(b.xy[0]) || !isFinite(b.xy[1])) continue;
+        const fixed = u === FORT_ID || D.AIB.some(a => G.dist(a, b.xy) < 1.5);   // a fort, or a fort a player took
+        if (fixed) placed.push(b.xy); else all.push({ u, S, b, bd: !!S.bandit, pts: G.basePts(b) });
+      }
+    }
+    all.sort((x, y) => (x.bd - y.bd) || (y.pts - x.pts) || String(x.u + x.b.id).localeCompare(String(y.u + y.b.id)));
+    for (let i = 0; i < all.length; i++) {
+      const x = all[i], p = x.b.xy;
+      if (!placed.some(q => G.crowd(p, q)) || busy.has(x.u + '|' + x.b.id)) { placed.push(p); continue; }
+      const others = placed.concat(all.slice(i + 1).map(y => y.b.xy));
+      let np = null;
+      for (let r = 1; r <= 45 && !np; r += 0.5) {
+        let best = null;
+        const n = Math.max(12, Math.round(r * 7));
+        for (let k = 0; k < n; k++) {
+          const a = k / n * Math.PI * 2, q = [Math.round(p[0] + Math.cos(a) * r), Math.round(p[1] + Math.sin(a) * r)];
+          if (!K.spotOk(q) || others.some(o => G.crowd(q, o))) continue;
+          const d = G.dist(p, q); if (!best || d < best.d) best = { q, d };
+        }
+        if (best) np = best.q;
+      }
+      if (!np) { placed.push(p); continue; }
+      const from = p.slice(); x.b.xy = np.slice(); placed.push(x.b.xy);
+      if (!x.bd) this.asUser(x.u, () => { G.report(x.S, { type: 'spread', home: x.b.id, from, to: np.slice() }); x.S.reports[0].t = Math.max(num(x.S.t, 0), T); });
+      this.dirty.add(x.u); if (!moved.includes(x.u)) moved.push(x.u);
+    }
+    return moved;
+  }
   // bring the copies of other players' villages and caravans into this player's state (online.js K.sync)
   syncFor(uid) {
     const S = this.ps[uid]; if (!S) return;
@@ -5025,6 +5076,7 @@ class World {
     if (force || T - this.lastMaint > MAINT_S - 5) {
       this.lastMaint = T;
       this.sql.exec('INSERT OR REPLACE INTO kv (k, v) VALUES (?, ?)', 'maint', String(T));
+      for (const u of this.spreadVillages(T)) this.refreshPub(u, this.ps[u]);   // the ones that had something on the road last time
       const C = this.store.col('clans');
       for (const cid in C) { const lead = C[cid].lead; if (this.ps[lead]) { this.asUser(lead, () => K.keepDom()); await null; await null; } }
     }
