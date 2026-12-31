@@ -1,5 +1,5 @@
-// Kervan Savaşları game server, built 20261231-080316 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
-globalThis.KV_BUILD = "20261231-080316";
+// Kervan Savaşları game server, built 20261231-120251 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
+globalThis.KV_BUILD = "20261231-120251";
 /* Kervan Savaşları — translations. Add fr, de, es, ru, nl, pt as new objects with the same keys and set on:true in LANGS. */
 (function (root) {
   const LANGS = [
@@ -275,7 +275,7 @@ globalThis.KV_BUILD = "20261231-080316";
     aGoods: 'Mal ekle', aGoodsD: 'Seçili köye istediğin maldan istediğin kadar ekle ya da çıkar.', aGoT: 'Mallar', aGoS: 'ambarda {n} / {m} mal', aGoHint: 'Eklemek ya da çıkarmak istediğin malın yanına miktarı yaz. Ambara sığmayan mal, yer varsa Hazine\'ye geçer; Hazine de doluysa köyde kalır.', aGoAdded: '{n} çeşit mal eklendi.', aGoDeleted: '{n} çeşit mal çıkarıldı.', aMax: 'Binaları fulle', aBlds: 'Binalar', aBldsD: 'Her binanın seviyesini ayrı ayrı seç.', aBldT: 'Bina seviyeleri', aBldS: 'istediğin binaya yeni seviyesini yaz', aBldGo: 'Seviyeleri uygula', aBldDone: '{n} binanın seviyesi değişti.', aMaxAll: 'Hepsi en üst seviye', aUnits: 'Ordu ekle / sil', aUnitsD: 'Her birimden istediğin kadar ekle ya da sil.', aUnT: 'Ordu ekle / sil', aUnS: 'miktarları yaz, sonra Ekle ya da Sil', aUnDef: 'Savunma birimleri', aUnOff: 'Saldırı birimleri', aUnSpec: 'Özel birimler', aUnPack: 'Yük hayvanları', aUnHome: 'Köyde {n}', aUnAll: 'Hepsi', aUnAdd: 'Ekle', aUnDel: 'Sil', aUnAdded: '{n} birim türü eklendi.', aUnDeleted: '{n} birim türü silindi.', 'err.adNone': 'Hiçbir şey değişmedi: önce miktar ya da seviye yaz.', aMaxD: 'Bu kervansaraydaki tüm binalar en üst seviyeye çıkar.', aMaxOD: 'Seçili kervansaraylardaki tüm binalar en üst seviyeye çıkar.', aRes: 'Ambarları doldur', aResD: 'Erzak, malzeme, altın ve mallar ambar kapasitesine kadar dolar.', aGems: '+1.000 mücevher', aGemsD: 'Hızlandırmaları denemek için.',
     aArmy: 'Ordu ekle', aArmyD: 'Her birimden asker, casus, Kervanbaşı, Vali, katır ve deve gelir.', aUnitsH: 'Asker ekle', aUeach: 'Her seçili kervansaraya: {u}', aUdef: 'Savunma birlikleri', aUoff: 'Saldırı birlikleri', aUspy: 'Casus', aUgov: 'Vali', aUlead: 'Kervanbaşı', aUpack: 'Katır ve deve', aQueue: 'Sırayı bitir', aQueueD: 'İnşaat ve asker sıraları anında tamamlanır.', aProt: 'Korumamı kaldır', aProtD: 'Yeni oyuncu korumanı bitirir; sana saldırılabilir.',
     adRecT: 'Yoldaki askerlerim', adRecD: 'Gönderdiğin saldırı, casus ya da destek henüz varmadıysa buradan askerleri hemen köye çekebilirsin: hiç yola çıkmamış gibi olur, hedefe hiçbir şey ulaşmaz ve hedefin gelen saldırı uyarısı kalkar. Dönüş yolundakiler burada görünmez.', adRecBtn: 'Hemen köye çek', adRecDone: 'Askerler köye döndü.', adRecNone: 'Yolda giden askerin yok.', 'err.adNoMove': 'Bu hareket artık yolda değil (vardı ya da dönüyor).', aDone: 'Tamam!', testTag: 'test', bSkip: 'Atla', bReplay: 'Tekrar izle', bVictory: 'ZAFER!', bDefeat: 'YENİLGİ', bAttWon: '{n} kazandı', bDefWon: '{n} dayandı', bAria: 'Savaş sahnesi', sim: 'Savaş simülatörü', simSub: 'İki orduyu gir, sonucu gör', simNoIntel: 'Bu hedefin casus raporu yok: savunmayı tahmin edip kendin gir ya da önce casus gönder.', simOpen: 'Simülatör', simCard: 'Saldırmadan önce kimin kazanacağını, kayıpları ve ganimeti gör.', simBase: 'Kervansaraya', simCv: 'Kervana', simHome: 'Evdeki askerlerim', simIntel: 'Casus raporundan', simClear: 'Temizle', simGo: 'Bu orduyla saldır', simNote: 'Simülatör ortalamayı gösterir; gerçek savaşta kayıplar ±1 asker oynayabilir. Savunanların bilgisi casus raporu kadar günceldir.', simEmpty: 'Saldıran tarafa asker gir.', simWin: 'Saldıran kazanır', simLose: 'Savunan kazanır', simCarry: 'Taşınabilecek ganimet', simNeed: 'Kazanmak için en az', simWhich: 'Savunanlar {k} saldırısına karşı savunma değerleriyle sayıldı.', 'cls.i': 'piyade', 'cls.c': 'atlı', 'cls.a': 'okçu', you: 'Sen', attPow: 'Saldırı', defPow: 'Savunma', whyAtt: 'Saldırı gücü ({a}) savunmadan ({d}) büyüktü, saldıran kazandı. Savunanların hepsi düştü; saldıranlar güçler birbirine ne kadar yakınsa o kadar kayıp verdi ve taşıyabildikleri kadar ganimet aldı.', whyDef: 'Savunma gücü ({d}) saldırıdan ({a}) büyüktü, savunan kazandı. Saldıran birliklerin hepsi düştü; savunanlar güçler birbirine ne kadar yakınsa o kadar kayıp verdi. Ganimet yok.', wallNote: 'Sur seviyesi {n}: savunmaya %{p} ekledi.', renameP: 'Adını değiştir', today: 'Bugün', yesterday: 'Dün', pBase: '{n} kervansarayı', playerTag: 'oyuncu', arrAt: 'varış {t}', cvTo: '{c} kervanın',
-    pIncoming: '{from} saldırıyor → {base}', pCvIncoming: '{from} kervanına saldırıyor → {base}', 'mv.pinc': '{from} saldırıyor',
+    pIncoming: '{from} saldırıyor → {base}', pSpyInc: '{from} casus gönderdi → {base}', pCvSpyInc: '{from} kervanına casus gönderdi → {base}', incSpy: 'casuslar', pCvIncoming: '{from} kervanına saldırıyor → {base}', 'mv.pinc': '{from} saldırıyor',
     connecting: 'Dünyaya bağlanılıyor…', roTitle: 'Sadece izleyebiliyorsun', roText: 'Oyunu online oynamak için oyunun sahibi seni e-postanla "Düzenleyici" olarak davet etmeli. O zamana kadar tek başına oynarsın.',
     joinTitle: 'Online dünyaya katıl', joinText: 'Arkadaşlarınla aynı haritada oyna: kervanlar, saldırılar, takas ve klanlar.', joinBtn: 'Dünyaya katıl',
     incTitle: '{n} saldırı geliyor!', incTip: 'Kervansarayında asker tut, surunu yükselt ya da kaynaklarını harca ki yağmalanmasın.',
@@ -332,7 +332,7 @@ globalThis.KV_BUILD = "20261231-080316";
     aGoods: 'Add goods', aGoodsD: 'Add or take away any amount of any trade good in the selected village.', aGoT: 'Goods', aGoS: '{n} / {m} goods in store', aGoHint: 'Write the amount next to each good you want to add or take away. Goods the store cannot hold move to the Treasury if it has room; if not, they stay in the village.', aGoAdded: '{n} kinds of goods added.', aGoDeleted: '{n} kinds of goods taken away.', aMax: 'Max all buildings', aBlds: 'Buildings', aBldsD: 'Pick each building\'s level one by one.', aBldT: 'Building levels', aBldS: 'write the new level for the buildings you want', aBldGo: 'Apply levels', aBldDone: '{n} buildings changed level.', aMaxAll: 'All to the top level', aUnits: 'Add / remove troops', aUnitsD: 'Add or remove as many of each unit as you like.', aUnT: 'Add / remove troops', aUnS: 'write the amounts, then Add or Remove', aUnDef: 'Defence units', aUnOff: 'Attack units', aUnSpec: 'Special units', aUnPack: 'Pack animals', aUnHome: 'At home {n}', aUnAll: 'All', aUnAdd: 'Add', aUnDel: 'Remove', aUnAdded: '{n} unit types added.', aUnDeleted: '{n} unit types removed.', 'err.adNone': 'Nothing changed: write an amount or a level first.', aMaxD: 'Every building in this caravanserai goes to its top level.', aMaxOD: 'Every building in the picked caravanserais goes to its top level.', aRes: 'Fill the stores', aResD: 'Provisions, materials, gold and goods fill up to capacity.', aGems: '+1,000 gems', aGemsD: 'To try speed-ups.',
     aArmy: 'Add an army', aArmyD: 'Troops of every kind, spies, a Caravan Master, a Governor, mules and camels.', aUnitsH: 'Add troops', aUeach: 'To each picked caravanserai: {u}', aUdef: 'Defensive troops', aUoff: 'Attack troops', aUspy: 'Spies', aUgov: 'Governor', aUlead: 'Caravan Master', aUpack: 'Mules and camels', aQueue: 'Finish queues', aQueueD: 'Building and training queues complete at once.', aProt: 'Remove my protection', aProtD: 'Ends your new-player protection; you can be attacked.',
     adRecT: 'My troops on the way', adRecD: 'If an attack, spies or support you sent has not arrived yet, you can bring the troops home at once here: as if they never left, nothing reaches the target and the target\'s incoming warning goes away. Troops already on their way back are not listed.', adRecBtn: 'Bring home now', adRecDone: 'The troops are back home.', adRecNone: 'You have no troops on the way.', 'err.adNoMove': 'This is no longer on the way (it arrived or is coming back).', aDone: 'Done!', testTag: 'test', bSkip: 'Skip', bReplay: 'Replay', bVictory: 'VICTORY!', bDefeat: 'DEFEAT', bAttWon: '{n} won', bDefWon: '{n} held', bAria: 'Battle scene', sim: 'Battle simulator', simSub: 'Enter both armies, see the result', simNoIntel: 'No spy report for this target: guess the defence yourself or send spies first.', simOpen: 'Simulator', simCard: 'See who wins, the losses and the loot before you attack.', simBase: 'Caravanserai', simCv: 'Caravan', simHome: 'My troops at home', simIntel: 'From spy report', simClear: 'Clear', simGo: 'Attack with this army', simNote: 'The simulator shows the average; in a real battle losses can differ by ±1 unit. Defender data is only as fresh as your spy report.', simEmpty: 'Enter troops for the attacker.', simWin: 'Attacker wins', simLose: 'Defender wins', simCarry: 'Loot it can carry', simNeed: 'To win you need at least', simWhich: 'Defenders counted with their defence against {k} attacks.', 'cls.i': 'infantry', 'cls.c': 'cavalry', 'cls.a': 'archer', you: 'You', attPow: 'Attack', defPow: 'Defence', whyAtt: 'Attack power ({a}) beat defence ({d}), so the attacker won. All defenders fell; the attackers lost more the closer the two powers were, and carried off as much loot as they could.', whyDef: 'Defence power ({d}) beat attack ({a}), so the defender won. All attacking units fell; the defenders lost more the closer the two powers were. No loot.', wallNote: 'Wall level {n}: added {p}% to the defence.', renameP: 'Change name', today: 'Today', yesterday: 'Yesterday', pBase: "{n}'s caravanserai", playerTag: 'player', arrAt: 'arrives {t}', cvTo: 'your caravan to {c}',
-    pIncoming: '{from} is attacking → {base}', pCvIncoming: '{from} is attacking your caravan → {base}', 'mv.pinc': '{from} is attacking',
+    pIncoming: '{from} is attacking → {base}', pSpyInc: '{from} sent spies → {base}', pCvSpyInc: '{from} sent spies to your caravan → {base}', incSpy: 'spies', pCvIncoming: '{from} is attacking your caravan → {base}', 'mv.pinc': '{from} is attacking',
     connecting: 'Connecting to the world…', roTitle: 'You can only watch', roText: 'To play online, the game owner must invite you by email as an "Editor". Until then you play on your own.',
     joinTitle: 'Join the online world', joinText: 'Play on the same map as your friends: caravans, attacks, trading and clans.', joinBtn: 'Join the world',
     incTitle: '{n} attack(s) incoming!', incTip: 'Keep soldiers at home, raise your wall or spend your resources so they cannot be plundered.',
@@ -1700,6 +1700,7 @@ globalThis.KV_BUILD = "20261231-080316";
     const m = { id: s.nid++, kind: 'spy', home: baseId, tgt, units: { spy: p.n }, pts: [base.xy, p.p], spd: p.spd, legT0: now, t0: now, t1: p.t1, t2: null, phase: 'out', amb: [] };
     s.moves.push(m);
     s.stats.spies++;
+    march(s, m, tgt.t === 'cv' ? G.cv(s, tgt.id) : G.base(s, tgt.id));   // the target sees the spies coming, like an attack
     // spying on another player's village ends the new-player shield too (caravans and bandits do not)
     if (s.prot && tgt.t === 'base') { const o = G.base(s, tgt.id); if (o && o.uid && !o.bd) s.prot = 0; }   // bandit villages (also those left by players) do not end the shield
     return { ok: true };
@@ -2148,8 +2149,9 @@ globalThis.KV_BUILD = "20261231-080316";
 
   // village spying: chance that n spies get past es defending spies
   G.spyOdds = (n, es) => (n > 0 ? n / (n + es * 1.2 + 0.6) : 0);   // old rule, kept only for old saves' tools
-  // spying a village: only spies fight spies. Each spy in the village counts double; if the spies coming in are not more than
-  // that, all of them die. Otherwise n x (2 x village spies / n)^1.5 of them die. The village never loses spies.
+  // spying a village: only spies fight spies, like a battle. Each spy in the village counts double. If the spies coming in are
+  // not more than that, all of them die and the village loses es x (n / 2es)^1.5 of its spies; otherwise n x (2es / n)^1.5 of
+  // the incoming die and every spy in the village dies (G.spyDefLoss).
   // What the ones left see: at least one, the troops in the village; 50% or more, also the resources; 70% or more, also the
   // buildings (wall and loyalty with them); over 90%, also the troops away from the village
   G.spyLoss = (n, es) => {
@@ -2158,8 +2160,15 @@ globalThis.KV_BUILD = "20261231-080316";
     if (n <= 2 * es) return n;
     return Math.min(n, Math.round(n * Math.pow(2 * es / n, 1.5)));
   };
+  G.spyDefLoss = (n, es) => {
+    n = Math.max(0, Math.floor(n || 0)); es = Math.max(0, Math.floor(es || 0));
+    if (!n || !es) return 0;
+    if (n > 2 * es) return es;
+    return Math.min(es, Math.round(es * Math.pow(n / (2 * es), 1.5)));
+  };
   G.spyLv = (n, left) => { if (!(left > 0) || !(n > 0)) return 0; const q = left / n; return q > 0.9 ? 4 : q >= 0.7 ? 3 : q >= 0.5 ? 2 : 1; };
   function spyArrive(s, m) {
+    if (m.pvp) { outbox(s, { type: 'unmarch', mid: m.id }); delete m.pvp; }
     const isCv = m.tgt.t === 'cv';
     const obj = isCv ? G.cv(s, m.tgt.id) : G.base(s, m.tgt.id);
     if (!obj || (!isCv && obj.owner === 'me')) { report(s, { type: 'spy', home: m.home, tgt: m.tgt, ok: false, gone: true }); return goBack(s, m); }
@@ -2190,10 +2199,11 @@ globalThis.KV_BUILD = "20261231-080316";
   }
 
   function spyVillage(s, m, obj, n, es) {
-    const lost = G.spyLoss(n, es), left = n - lost, lv = G.spyLv(n, left);
-    if (obj.uid) outbox(s, { type: 'hit', to: obj.uid, at: s.t, k: 'spied', bid: obj.bid != null ? obj.bid : null, n, lost, lv, from: m.home });
+    const lost = G.spyLoss(n, es), left = n - lost, lv = G.spyLv(n, left), dl = G.spyDefLoss(n, es);
+    if (obj.uid) outbox(s, { type: 'hit', to: obj.uid, at: s.t, k: 'spied', bid: obj.bid != null ? obj.bid : null, n, lost, lv, dl, from: m.home });
+    if (dl > 0) { obj.units.spy = Math.max(0, Math.floor(obj.units.spy || 0) - dl); if (!obj.units.spy) delete obj.units.spy; }
     if (left <= 0) {
-      report(s, { type: 'spy', home: m.home, tgt: m.tgt, ok: false, lost: n, sent: n, es, name: obj.name, pname: obj.pname || null });
+      report(s, { type: 'spy', home: m.home, tgt: m.tgt, ok: false, lost: n, sent: n, es, dl, name: obj.name, pname: obj.pname || null });
       s.moves.splice(s.moves.indexOf(m), 1);
       return;
     }
@@ -2203,7 +2213,7 @@ globalThis.KV_BUILD = "20261231-080316";
     if (obj.uid) { if (lv >= 4) info.away = snap(obj.away || {}); else info.awayHid = true; }
     obj.intel = info;
     m.units.spy = left;
-    report(s, { type: 'spy', home: m.home, tgt: m.tgt, ok: true, info, sent: n, lost, es, name: obj.name, pname: obj.pname || null });
+    report(s, { type: 'spy', home: m.home, tgt: m.tgt, ok: true, info, sent: n, lost, es, dl, name: obj.name, pname: obj.pname || null });
     goBack(s, m);
   }
 
@@ -2451,19 +2461,28 @@ globalThis.KV_BUILD = "20261231-080316";
       const b = G.base(s, h.bid), P = lost * (G.OD_D.spy || 0);
       const own = b ? Math.floor((b.units && b.units.spy) || 0) : 0, gs = b ? (b.sup || []).map(g => ({ g, n: Math.floor((g.units && g.units.spy) || 0) })).filter(x => x.n > 0) : [];
       let tot = own; for (const x of gs) tot += x.n;
-      let mine = own;
+      // the village's spies that fell: shared by the spies standing in it, mine and the support groups', by their number
+      const dl = b && b.owner === 'me' ? Math.min(tot, Math.max(0, Math.floor(h.dl || 0))) : 0;
+      if (dl > 0) lossSplit(b, { spy: dl });
+      const deadOf = x => x.n - Math.floor(((b.sup || []).includes(x.g) ? x.g.units.spy : 0) || 0);
+      let mine = own, myDead = dl > 0 ? own - Math.floor(b.units.spy || 0) : 0;
       for (const x of gs) {
-        if (!x.g.uid) { mine += x.n; continue; }
-        outbox(s, { type: 'hit', to: x.g.uid, at: s.t, k: 'spiedsup', bid: h.bid, bn: (b && b.name) || '', an: fromN, n, lost, lv, pts: tot > 0 ? Math.round(P * x.n / tot) : 0 });
+        const dead = dl > 0 ? deadOf(x) : 0;
+        if (!x.g.uid) { mine += x.n; myDead += dead; continue; }
+        outbox(s, { type: 'hit', to: x.g.uid, at: s.t, k: 'spiedsup', bid: h.bid, bn: (b && b.name) || '', an: fromN, n, lost, lv, sid: x.g.sid, dead, pts: tot > 0 ? Math.round(P * x.n / tot) : 0 });
       }
       const odd = odAdd(s, 'odd', tot > 0 ? Math.round(P * mine / tot) : P);
-      if (!s.bandit) report(s, { type: 'spied', from: fromN, n, lost, lv, home: b && b.owner === 'me' ? b.id : null, bname: b ? b.name : '', odd: odd || undefined });
+      if (!s.bandit) report(s, { type: 'spied', from: fromN, n, lost, lv, es: tot, dead: myDead, home: b && b.owner === 'me' ? b.id : null, bname: b ? b.name : '', odd: odd || undefined });
       return true;
     }
     if (h.k === 'spiedsup') {   // my support spies in someone's village caught spies
       const n = Math.max(0, Math.floor(h.n || 0)), lost = Math.max(0, Math.min(n, Math.floor(h.lost || 0))), lv = Math.max(0, Math.min(4, Math.floor(h.lv || 0)));
       const ods = odAdd(s, 'ods', Math.max(0, Math.min(1e7, Math.floor(+h.pts || 0))));
-      report(s, { type: 'spied', sup: true, from: String(h.an || '?').slice(0, 24), host: fromN, n, lost, lv, bname: String(h.bn || '').slice(0, 30), ods: ods || undefined });
+      // my spies in that village that fell: taken off my support group there
+      let dead = Math.max(0, Math.floor(+h.dead || 0));
+      const gi = dead > 0 ? (s.psup || []).findIndex(g => g.sid === h.sid && g.uid === h.fromU) : -1;
+      if (gi >= 0) { const g = s.psup[gi]; dead = Math.min(dead, Math.floor(g.units.spy || 0)); g.units.spy = Math.floor(g.units.spy || 0) - dead; clean(g.units); if (!Object.keys(g.units).length) s.psup.splice(gi, 1); }
+      report(s, { type: 'spied', sup: true, from: String(h.an || '?').slice(0, 24), host: fromN, n, lost, lv, dead: dead || undefined, bname: String(h.bn || '').slice(0, 30), ods: ods || undefined });
       return true;
     }
     if (h.k === 'pay') {
@@ -2882,7 +2901,7 @@ globalThis.KV_BUILD = "20261231-080316";
     spyNoRes: 'Kaynakları görmek için casusların en az yarısı dönmeli.', spyNoBld: 'Binaları, suru ve sadakati görmek için casusların en az %70\'i dönmeli.',
     spyLossText: '{n} casus gönderdin: {l} tanesi köydeki casuslara yakalandı, {k} tanesi döndü (köyde {e} casus vardı).', spyDieText: 'Köyde {e} casus vardı: {n} casusunun hepsi yakalandı. Köydeki her casus iki casus sayılır; başarılı olmak için en az {k} casus gönder.',
     'rp.spied': 'Köyün gözetlendi · {from}', 'rp.spiedNo': 'Casuslar yakalandı · {from}',
-    spiedText: '{from} oyuncusu {b} köyüne {n} casus gönderdi; senin casusların {l} tanesini yakaladı. Senin casusların hiç ölmez.', spiedNone: 'Hepsi yakalandı: hiçbir şey göremediler.',
+    spiedText: '{from} oyuncusu {b} köyüne {n} casus gönderdi; senin casusların {l} tanesini yakaladı.', spiedDead: 'Köydeki {e} casustan {n} tanesi bu karşılaşmada öldü.', spiedNoDead: 'Köydeki casuslarından hiçbiri ölmedi.', spiedDeadSup: 'Bu karşılaşmada oradaki casuslarından {n} tanesi öldü.', spyDlText: 'Köydeki {e} casustan {n} tanesini senin casusların öldürdü.', spiedNone: 'Hepsi yakalandı: hiçbir şey göremediler.',
     spiedSaw1: 'Kaçanlar köydeki birliklerini gördü.', spiedSaw2: 'Kaçanlar birliklerini ve kaynaklarını gördü.', spiedSaw3: 'Kaçanlar birliklerini, kaynaklarını ve binalarını gördü.', spiedSaw4: 'Kaçanlar her şeyi, dışarıdaki birliklerini de gördü.',
     spiedTip: 'Köyündeki her casus, gelen iki casusu durdurur: köyünü gözlerden saklamak için gelenlerin yarısından fazla casus tut.',
     'mv.scav': 'Kaynak toplamada · {n}', rtU: 'Birlikler', rtS: 'Kaynak toplama', svS: 'kaynak toplama',
@@ -2950,7 +2969,7 @@ globalThis.KV_BUILD = "20261231-080316";
     ldSold: 'Satılan:', ldCarried: 'Götürülen:', ldBought: 'Alınan:', ldOrder: 'Sipariş: {q} {g} → {n} altın', ldHome: 'Eve getirilen: {n} altın', ldCapt: '{from} kervanı kaçırdı', ldHeld: '{from} saldırdı, kervan dayandı', ldRobbed: '{from} kervanı yağmaladı',
     rcBtn: 'Geri çağır', rcSure: 'Emin misin?', rcAsk: 'Kervan olduğu yerden geri döner, malları satmadan eve getirir. Onaylamak için bir daha bas.', rcDone: 'Kervan geri dönüyor, eve varışı {t}.', 'err.noRecall': 'Bu kervan artık geri çağrılamaz.', 'mv.recalled': 'Geri çağrıldı',
     'rp.turned': 'Kervan geri dönmüş', turnedText: 'Ordun vardığında kervan geri çağrılmış ve yolunu değiştirmişti; onu bulamadı ve eve dönüyor.',
-    supSendT: 'Destek gönder', supSpyT: 'Casus desteği gönder', supBdHint: 'Destek vardığında köy hâlâ haydut köyüyse sadece casuslar kalır: buraya casus gönderen herkes köydeki casuslarla karşılaşır (köydeki her casus iki casus sayılır), yakalanan casusların puanını casus sayına göre sen alırsın ve rapor gelir; öteki askerler savaşmadan geri döner. O zamana kadar köyü sen ya da bir klan arkadaşın fethederse hepsi köye girer. Destekleri İçtima meydanından istediğin zaman geri çağırırsın.', supArrNote: 'Destek, vardığı anda köy senin ya da bir klan arkadaşının olursa köye girer (fethe giden Valinin arkasından gönderebilirsin); değilse savaşmadan geri döner.', supBackT: 'Geri dönenler', supBackBd: 'Köy haydut köyü olduğu için sadece casuslar kaldı, öteki askerler geri dönüyor.', 'err.supBdSpy': 'Haydut köylerine sadece casus desteği gönderilebilir.', 'rp.spiedSup': 'Casusların yakaladı · {from} → {b}', spiedSupText: '{from} oyuncusu, casuslarının destek olarak durduğu {b} köyüne ({h}) {n} casus gönderdi; köydeki casuslar {l} tanesini yakaladı. Senin casusların hiç ölmez.', supSendBtn: 'Desteği gönder', supSendHint: 'Askerlerin bu köyde durur ve saldırı gelirse savunur. Oradan saldıramaz, yağma yapamazlar. İstediğin zaman İçtima meydanından geri çağırırsın; köy sahibi de geri gönderebilir.', supOnlyClan: 'Destek askeri yalnızca klan arkadaşlarına gönderilebilir.',
+    supSendT: 'Destek gönder', supSpyT: 'Casus desteği gönder', supBdHint: 'Destek vardığında köy hâlâ haydut köyüyse sadece casuslar kalır: buraya casus gönderen herkes köydeki casuslarla karşılaşır (köydeki her casus iki casus sayılır), yakalanan casusların puanını casus sayına göre sen alırsın ve rapor gelir; öteki askerler savaşmadan geri döner. O zamana kadar köyü sen ya da bir klan arkadaşın fethederse hepsi köye girer. Destekleri İçtima meydanından istediğin zaman geri çağırırsın.', supArrNote: 'Destek, vardığı anda köy senin ya da bir klan arkadaşının olursa köye girer (fethe giden Valinin arkasından gönderebilirsin); değilse savaşmadan geri döner.', supBackT: 'Geri dönenler', supBackBd: 'Köy haydut köyü olduğu için sadece casuslar kaldı, öteki askerler geri dönüyor.', 'err.supBdSpy': 'Haydut köylerine sadece casus desteği gönderilebilir.', 'rp.spiedSup': 'Casusların yakaladı · {from} → {b}', spiedSupText: '{from} oyuncusu, casuslarının destek olarak durduğu {b} köyüne ({h}) {n} casus gönderdi; köydeki casuslar {l} tanesini yakaladı.', supSendBtn: 'Desteği gönder', supSendHint: 'Askerlerin bu köyde durur ve saldırı gelirse savunur. Oradan saldıramaz, yağma yapamazlar. İstediğin zaman İçtima meydanından geri çağırırsın; köy sahibi de geri gönderebilir.', supOnlyClan: 'Destek askeri yalnızca klan arkadaşlarına gönderilebilir.',
     supInP: '{n} oyuncusunun desteği', supOutP: 'Birliklerin {p} oyuncusunun {n} köyünde', supSentP: 'Destek sahibine geri gönderildi.', 'err.supClan': 'Yalnızca kendi köylerine ve klan arkadaşlarına destek gönderebilirsin.', 'err.supPack': 'Katır ve deve destek olarak gönderilemez.',
     'rp.sup': 'Destek vardı: {n}', 'rp.supNo': 'Destek varamadı: {n}', 'rp.supin': '{from} destek gönderdi', 'rp.supleft': '{from} desteğini geri çağırdı', 'rp.suploss': 'Destek kayıp verdi: {n}', 'rp.supret': 'Destek geri gönderildi: {n}',
     'rpb.sup': 'Askerlerin {n} köyüne vardı ve orayı savunuyor.', 'rpb.supNoMate': 'Destek vardığında köy {n} kişisindeydi (senin ya da bir klan arkadaşının değildi); askerler savaşmadan geri dönüyor.', 'rpb.supNo': 'Askerlerin {n} köyüne destek veremedi (köy değişti ya da artık klan arkadaşın değil) ve geri dönüyor.', 'rpb.supin': '{from} köyüne destek gönderdi. Bu askerler köyünü savunur.', 'rpb.supleft': '{from} köyündeki desteğini geri çağırdı.', 'rpb.suploss': '{n} köyündeki destek askerlerin saldırıda kayıp verdi:', 'rpb.supret': '{n} köyündeki askerlerin geri gönderildi, eve dönüyorlar.',
@@ -3085,7 +3104,7 @@ globalThis.KV_BUILD = "20261231-080316";
     spyNoRes: 'At least half of the spies must come back to see the resources.', spyNoBld: 'At least 70% of the spies must come back to see buildings, wall and loyalty.',
     spyLossText: 'You sent {n} spies: {l} were caught by the village\'s spies, {k} came back (the village had {e} spies).', spyDieText: 'The village had {e} spies: all {n} of your spies were caught. Each spy in a village counts as two; send at least {k} spies to get through.',
     'rp.spied': 'Your village was spied on · {from}', 'rp.spiedNo': 'Spies caught · {from}',
-    spiedText: '{from} sent {n} spies to {b}; your spies caught {l} of them. Your own spies never die.', spiedNone: 'All caught: they saw nothing.',
+    spiedText: '{from} sent {n} spies to {b}; your spies caught {l} of them.', spiedDead: '{n} of the {e} spies in the village died in this fight.', spiedNoDead: 'None of your spies in the village died.', spiedDeadSup: '{n} of your spies there died in this fight.', spyDlText: 'Your spies killed {n} of the {e} spies in the village.', spiedNone: 'All caught: they saw nothing.',
     spiedSaw1: 'Those who got away saw the troops in the village.', spiedSaw2: 'Those who got away saw your troops and resources.', spiedSaw3: 'Those who got away saw your troops, resources and buildings.', spiedSaw4: 'Those who got away saw everything, your troops away too.',
     spiedTip: 'Each spy in your village stops two coming in: keep more than half as many spies as come at you to stay hidden.',
     'mv.scav': 'Scavenging · {n}', rtU: 'Troops', rtS: 'Scavenging', svS: 'scavenging',
@@ -3153,7 +3172,7 @@ globalThis.KV_BUILD = "20261231-080316";
     ldSold: 'Sold:', ldCarried: 'Carried:', ldBought: 'Bought:', ldOrder: 'Order: {q} {g} → {n} gold', ldHome: 'Brought home: {n} gold', ldCapt: '{from} hijacked the caravan', ldHeld: '{from} attacked, the caravan held', ldRobbed: '{from} plundered the caravan',
     rcBtn: 'Call back', rcSure: 'Sure?', rcAsk: 'The caravan turns around where it is and brings the goods home unsold. Tap again to confirm.', rcDone: 'The caravan is coming back, home in {t}.', 'err.noRecall': 'This caravan can no longer be called back.', 'mv.recalled': 'Called back',
     'rp.turned': 'The caravan had turned back', turnedText: 'When your army arrived the caravan had been called back and changed its route; your army could not find it and is heading home.',
-    supSendT: 'Send support', supSpyT: 'Send spy support', supBdHint: 'If it is still a bandit village when the support arrives, only the spies stay: anyone who sends spies here meets the spies in the village (each spy in the village counts as two), you get points for the caught spies by your share of the spies, and a report; the other troops come back without fighting. If you or a clan mate conquer the village before then, all of it goes in. Call your support back from the rally point whenever you like.', supArrNote: 'Support goes into the village if, when it arrives, the village is yours or a clan mate\'s (you can send it behind a Governor); otherwise it comes back without fighting.', supBackT: 'Coming back', supBackBd: 'The village is a bandit village, so only the spies stayed; the other troops are coming back.', 'err.supBdSpy': 'Bandit villages take spy support only.', 'rp.spiedSup': 'Your spies caught · {from} → {b}', spiedSupText: '{from} sent {n} spies to {b} ({h}), where your spies stand as support; the spies in the village caught {l} of them. Your own spies never die.', supSendBtn: 'Send the support', supSendHint: 'Your troops stand in this village and defend it if it is attacked. They cannot attack or raid from there. Call them back any time from the Rally point; the owner can also send them back.', supOnlyClan: 'Support can only be sent to clan mates.',
+    supSendT: 'Send support', supSpyT: 'Send spy support', supBdHint: 'If it is still a bandit village when the support arrives, only the spies stay: anyone who sends spies here meets the spies in the village (each spy in the village counts as two), you get points for the caught spies by your share of the spies, and a report; the other troops come back without fighting. If you or a clan mate conquer the village before then, all of it goes in. Call your support back from the rally point whenever you like.', supArrNote: 'Support goes into the village if, when it arrives, the village is yours or a clan mate\'s (you can send it behind a Governor); otherwise it comes back without fighting.', supBackT: 'Coming back', supBackBd: 'The village is a bandit village, so only the spies stayed; the other troops are coming back.', 'err.supBdSpy': 'Bandit villages take spy support only.', 'rp.spiedSup': 'Your spies caught · {from} → {b}', spiedSupText: '{from} sent {n} spies to {b} ({h}), where your spies stand as support; the spies in the village caught {l} of them.', supSendBtn: 'Send the support', supSendHint: 'Your troops stand in this village and defend it if it is attacked. They cannot attack or raid from there. Call them back any time from the Rally point; the owner can also send them back.', supOnlyClan: 'Support can only be sent to clan mates.',
     supInP: 'Support from {n}', supOutP: 'Your troops in {p}\'s village {n}', supSentP: 'The support was sent back to its owner.', 'err.supClan': 'You can only support your own villages and clan mates.', 'err.supPack': 'Mules and camels cannot be sent as support.',
     'rp.sup': 'Support arrived: {n}', 'rp.supNo': 'Support could not arrive: {n}', 'rp.supin': '{from} sent support', 'rp.supleft': '{from} called their support back', 'rp.suploss': 'Support took losses: {n}', 'rp.supret': 'Support sent back: {n}',
     'rpb.sup': 'Your troops reached {n} and are defending it.', 'rpb.supNoMate': 'When the support arrived the village belonged to {n} (not you or a clan mate); the troops are coming back without fighting.', 'rpb.supNo': 'Your troops could not support {n} (the village changed or they are no longer your clan mate) and are heading home.', 'rpb.supin': '{from} sent support to your village. These troops defend it.', 'rpb.supleft': '{from} called back their support from your village.', 'rpb.suploss': 'Your support troops in {n} took losses in an attack:', 'rpb.supret': 'Your troops in {n} were sent back and are heading home.',
@@ -5625,6 +5644,11 @@ class World {
     const d = new Date((num(x.t1, 0) + 3 * 3600) * 1000), at = String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0');
     const who = str(fromN, 20) + (fromB ? ' (' + str(fromB, 24) + ')' : '');
     const nt = b ? b.name || KL.tr.myBase : '', ne = b ? b.name || KL.en.myBase : '';
+    if (x.kind === 'spy') {   // spies on the way: their own notice
+      const trs = b ? who + ', ' + nt + ' köyüne casus gönderdi · varış ' + at : who + ' kervanına casus gönderdi · varış ' + at;
+      const ens = b ? who + ' sent spies to ' + ne + ' · arriving ' + at : who + ' sent spies to your caravan · arriving ' + at;
+      return this.pushTo(to, 'atk', { tr: { t: '🕵️ Casus geliyor!', b: trs }, en: { t: '🕵️ Spies incoming!', b: ens } }, { tag: 'inc-' + str(String(x.mid), 20) });
+    }
     const tr = b ? who + ', ' + nt + ' köyüne saldırıyor · varış ' + at : who + ' kervanına saldırıyor · varış ' + at;
     const en = b ? who + ' is attacking ' + ne + ' · arriving ' + at : who + ' is attacking your caravan · arriving ' + at;
     this.pushTo(to, 'atk', { tr: { t: '⚔️ Saldırı geliyor!', b: tr }, en: { t: '⚔️ Incoming attack!', b: en } }, { tag: 'inc-' + str(String(x.mid), 20) });
