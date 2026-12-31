@@ -1,5 +1,5 @@
-// Kervan Savaşları game server, built 20261230-234046 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
-globalThis.KV_BUILD = "20261230-234046";
+// Kervan Savaşları game server, built 20261231-080316 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
+globalThis.KV_BUILD = "20261231-080316";
 /* Kervan Savaşları — translations. Add fr, de, es, ru, nl, pt as new objects with the same keys and set on:true in LANGS. */
 (function (root) {
   const LANGS = [
@@ -1049,30 +1049,12 @@ globalThis.KV_BUILD = "20261230-234046";
   }
   const clean = units => { for (const u in units) if (!(units[u] > 0)) delete units[u]; return units; };
 
-  // ---------- weather: rain comes and goes region by region, the same for everybody (worked out from the time alone).
-  // The day is cut in 2-hour spells, each region's spells start at its own minute; a spell is rainy by chance
-  // (more often in the north and the woods, hardly ever in the sands). In a rainy region goods cost and fetch 15% more,
-  // and a caravan sent to a city there walks 20% slower all the way (the weather when it leaves decides)
-  G.RAIN_SLOW = 1.25;
-  G.RAIN_PRICE = 1.15;
-  G.RAIN_SLOT = 7200;
-  G.RAIN_P = { north: 0.3, woods: 0.3, marble: 0.25, silk: 0.2, middle: 0.22, steppe: 0.15, saltroad: 0.12, spice: 0.2, sands: 0.06 };
-  const mix32 = x => { x = Math.imul(x ^ (x >>> 16), 0x45d9f3b); x = Math.imul(x ^ (x >>> 16), 0x45d9f3b); return (x ^ (x >>> 16)) >>> 0; };
-  const rainOff = r => hash('rain:' + r) % G.RAIN_SLOT;
-  const rainSlot = (r, t) => Math.floor((t + rainOff(r)) / G.RAIN_SLOT);
-  const slotWet = (r, k) => mix32((hash(r) ^ Math.imul(k, 0x9e3779b1)) >>> 0) / 4294967296 < (G.RAIN_P[r] || 0);
-  G.rain = (r, t) => slotWet(r, rainSlot(r, t));
-  G.cityRain = (c, t) => !!D.CITIES[c] && G.rain(D.CITIES[c].r, t);
-  // when the rain stops (if it rains now) or when the next rain comes (if dry): looked for up to two days ahead
-  G.rainEnd = (r, t) => { let k = rainSlot(r, t); for (let i = 0; i < 24 && slotWet(r, k); i++) k++; return k * G.RAIN_SLOT - rainOff(r); };
-  G.rainNext = (r, t) => { let k = rainSlot(r, t); for (let i = 0; i < 24 && !slotWet(r, k); i++) k++; return slotWet(r, k) ? k * G.RAIN_SLOT - rainOff(r) : null; };
-  G.rainNow = t => Object.keys(D.REGIONS).filter(r => G.rain(r, t));
   // ---------- prices
   // importers pay more than before so a well-loaded caravan is worth the trip (and worth robbing)
   G.IMP_MULT = 2.1;
   const mult = (c, g) => { const C = D.CITIES[c]; return C.mx && C.mx[g] ? (C.mx[g] > 1 ? C.mx[g] * G.IMP_MULT / 1.7 : C.mx[g]) : C.exp.includes(g) ? 0.55 : C.imp.includes(g) ? G.IMP_MULT : 1; };
   const drift = (c, g, t) => 1 + 0.12 * Math.sin(t / 21600 * 2 * Math.PI + (hash(c + g) % 1000) / 1000 * 2 * Math.PI);
-  const priceAt = (s, c, g, p) => D.GOODS[g] * mult(c, g) * drift(c, g, s.t) * Math.exp(-p / 4000) * (G.cityRain(c, s.t) ? G.RAIN_PRICE : 1);
+  const priceAt = (s, c, g, p) => D.GOODS[g] * mult(c, g) * drift(c, g, s.t) * Math.exp(-p / 4000);
   G.price = (s, c, g) => priceAt(s, c, g, s.press[c][g]);
   // a load sells and buys at the price in the table for every unit, whatever its size (a caravan keeps the prices shown when
   // it left); afterwards the city's price moves (s.press: down after a sale, up after a purchase) and comes back within about
@@ -1643,11 +1625,11 @@ globalThis.KV_BUILD = "20261230-234046";
     if (out.used > out.cap) return Object.assign(out, { err: 'cap' });
     if (gold > base.res[2]) return Object.assign(out, { err: 'gold' });
     if (G.activeTrades(s, base) >= G.tradeSlots(base)) return Object.assign(out, { err: 'slots' });
-    const wet = G.cityRain(c, s.t), path = G.pathToCity(base, c), spd = G.speed(units) * G.tradeF(base) * (wet ? G.RAIN_SLOW : 1);
+    const path = G.pathToCity(base, c), spd = G.speed(units) * G.tradeF(base);
     const danger = G.segsDng(path.segs);
     let est = 0; for (const g in cargo) est += G.sellValue(s, c, g, cargo[g]);
     est *= G.dng(danger).sell;
-    return Object.assign(out, { ok: true, path, spd, oneWay: path.L * spd, danger, est, units, cargo, gold, rain: wet });
+    return Object.assign(out, { ok: true, path, spd, oneWay: path.L * spd, danger, est, units, cargo, gold });
   };
   // a caravan's shopping list: { key: amount } in the order the player filled it (a lone key from older saves = as much as fits)
   G.buyList = buy => {
@@ -1664,7 +1646,7 @@ globalThis.KV_BUILD = "20261230-234046";
     for (const g in p.cargo) { base.goods[g] -= p.cargo[g]; if (base.goods[g] <= 0) delete base.goods[g]; }
     base.res[2] -= p.gold;
     s.moves.push({ id: s.nid++, kind: 'trade', home: baseId, tgt: { t: 'city', id: c }, units: p.units, cargo: p.cargo, gold: p.gold, buy: typeof buy === 'string' ? buy : (G.buyList(buy).length ? Object.fromEntries(G.buyList(buy)) : null),
-      path: p.path.pts, segs: p.path.segs, L: p.path.L, pts: p.path.pts, spd: p.spd, legT0: now, t0: now, t1: now + p.oneWay, t2: null, phase: 'out', amb: rollAmbush(s, p.path.segs, p.spd, now), dng: p.danger, rain: p.rain ? 1 : 0,
+      path: p.path.pts, segs: p.path.segs, L: p.path.L, pts: p.path.pts, spd: p.spd, legT0: now, t0: now, t1: now + p.oneWay, t2: null, phase: 'out', amb: rollAmbush(s, p.path.segs, p.spd, now), dng: p.danger,
       sp: Object.fromEntries(Object.keys(p.cargo).map(g => [g, G.price(s, c, g)])),   // the load sells at the prices shown when it left
       bp: Object.fromEntries(G.buyList(buy).map(([k]) => [k, G.buyPrice(s, c, k)])) });   // and buys at them
     s.stats.trades++;
@@ -2527,7 +2509,7 @@ globalThis.KV_BUILD = "20261230-234046";
     const ex = D.CITIES[a].exp.length ? D.CITIES[a].exp : D.GORDER.filter(x => !D.CITIES[a].imp.includes(x));
     const g = pick(s, ex);
     const q = Math.floor(G.cargoCap(units) * (0.6 + 0.4 * rnd(s)));
-    const spd = G.speed(units) * (G.cityRain(b, now) ? G.RAIN_SLOW : 1);   // merchants heading into the rain walk slower too
+    const spd = G.speed(units);
     const t0 = initial ? now - path.L * spd * rnd(s) * 0.7 : now;
     const dng = G.segsDng(path.segs), t1 = t0 + path.L * spd;
     s.cvs.push({ id: s.nid++, a, b, pts: path.pts, L: path.L, spd, t0, t1, units, cargo: { [g]: q }, spies: ri(s, 0, tier > 2 ? 3 : 1), loy: 100, rev: G.dng(dng).open ? t1 : 0, dng, jx: (rnd(s) - 0.5) * 8, jy: (rnd(s) - 0.5) * 8, tier, name: pick(s, MERCHANTS) });
@@ -2937,7 +2919,7 @@ globalThis.KV_BUILD = "20261230-234046";
     teleT: 'Işınlanma', teleD: 'Köyünü yeni bir yere taşır. Sadece tek köyün varken, dışarıda askerin ya da kervanın yokken ve sana saldırı gelmiyorken kullanılır.', teleShopD: 'Heybene 1 ışınlanma konur.', teleHave: 'Heybende {n} ışınlanma var', teleUse: 'Işınlan', teleBuy: '{n} mücevherle al', teleBought: 'Heybene bir ışınlanma kondu.',
     'teleMode.dir': 'Yön seç', 'teleMode.near': 'Arkadaşının yanına', 'teleMode.clan': 'Klanının yakınına',
     teleDirH: 'Köyün dünyanın o tarafında, yeni oyuncuların geldiği kenarda boş bir yere taşınır.', teleNearH: 'Köyün seçtiğin oyuncunun köyünün 7-11 kare yakınına, onun köy alanının hemen dışına taşınır.', teleClanH: 'Köyün klan arkadaşlarının köylerinin ortasına yakın boş bir yere taşınır.', teleClanN: '{n} klan arkadaşı',
-    teleSearch: 'Oyuncu ara', teleSure: 'Emin misin? Köyün taşınacak; bu geri alınamaz. Heybenden 1 ışınlanma gider.', teleYes: 'Evet, ışınlan', teleDone: 'Köyün taşındı: {x}|{y}', teleRep: 'Köyün {a} konumundan {b} konumuna taşındı.', killQ: '{n} × {u} kesiliyor', killNext: 'sıradaki', killAll: 'hepsi', killHome: 'köyde {n}', killBtn: 'Kes', killing: '{n} {u} kesimhaneye gitti', killCancelled: 'Kesim iptal edildi; hayvanlar ve malzeme geri geldi.', killUse: 'Et, Kervan seferi ile şehirlerde satılır ya da Pazar → Kaynak dönüştür ile 1 et = {n} erzak veya {n} altın olur. Kesilen hayvanın Koğuştaki yeri kesim bitince açılır.', killSell: 'Kervanla sat', 'err.killUnits': 'Köyde o kadar hayvan yok (yoldakiler kesilemez).', convMeat: '1 et = {n} erzak ya da {n} altın.', convMeatDone: '{n} et, {m} {b} oldu.', wxT: 'Hava', wxTag: 'yağmurda, %20 yavaş', wxRain: 'Yağmur yağıyor', wxRainNow: 'Bu bölgede yağmur yağıyor', wxUntil: '{t} sularında diner', wxFx: 'Buradaki mallar %15 pahalı alınır ve satılır; buraya giden kervan %20 yavaş gider.', wxDry: 'Açık', wxNext: 'sonraki yağmur {t}', wxLeg: 'Yağmur: fiyatlar %15 yüksek, kervan %20 yavaş', wxSend: '{c} bölgesinde yağmur yağıyor: kervan yol boyunca %20 yavaş gider, mallar şimdiki %15 yüksek fiyattan satılır ve alınır.', spreadRep: 'Köyün başka bir köyle iç içe ya da bir dağın üstünde duruyordu; haritada rahat görünsün diye {a} konumundan en yakın uygun boş yer olan {b} konumuna taşındı. Binaların, askerlerin ve kaynakların aynen duruyor.', 'rp.tele': 'Köyün ışınlandı', 'rp.spread': 'Köyün yer değiştirdi',
+    teleSearch: 'Oyuncu ara', teleSure: 'Emin misin? Köyün taşınacak; bu geri alınamaz. Heybenden 1 ışınlanma gider.', teleYes: 'Evet, ışınlan', teleDone: 'Köyün taşındı: {x}|{y}', teleRep: 'Köyün {a} konumundan {b} konumuna taşındı.', killQ: '{n} × {u} kesiliyor', killNext: 'sıradaki', killAll: 'hepsi', killHome: 'köyde {n}', killBtn: 'Kes', killing: '{n} {u} kesimhaneye gitti', killCancelled: 'Kesim iptal edildi; hayvanlar ve malzeme geri geldi.', killUse: 'Et, Kervan seferi ile şehirlerde satılır ya da Pazar → Kaynak dönüştür ile 1 et = {n} erzak veya {n} altın olur. Kesilen hayvanın Koğuştaki yeri kesim bitince açılır.', killSell: 'Kervanla sat', 'err.killUnits': 'Köyde o kadar hayvan yok (yoldakiler kesilemez).', convMeat: '1 et = {n} erzak ya da {n} altın.', convMeatDone: '{n} et, {m} {b} oldu.',  spreadRep: 'Köyün başka bir köyle iç içe ya da bir dağın üstünde duruyordu; haritada rahat görünsün diye {a} konumundan en yakın uygun boş yer olan {b} konumuna taşındı. Binaların, askerlerin ve kaynakların aynen duruyor.', 'rp.tele': 'Köyün ışınlandı', 'rp.spread': 'Köyün yer değiştirdi',
     'err.teleNone': 'Heybende ışınlanma yok.', 'err.teleOne': 'Işınlanma sadece tek köyün varken kullanılabilir.', 'err.teleMoves': 'Dışarıda askerin, destek birliğin ya da kervanın varken ışınlanamazsın.', 'err.teleInc': 'Sana saldırı gelirken ışınlanamazsın.', 'err.teleClan': 'Klanında başka oyuncu yok.', 'err.teleSpot': 'Orada boş yer bulunamadı; başka bir seçenek dene.',
     'dir.n': 'Kuzey', 'dir.ne': 'Kuzeydoğu', 'dir.e': 'Doğu', 'dir.se': 'Güneydoğu', 'dir.s': 'Güney', 'dir.sw': 'Güneybatı', 'dir.w': 'Batı', 'dir.nw': 'Kuzeybatı', 'dir.rnd': 'Rastgele',
     'dirS.n': 'K', 'dirS.ne': 'KD', 'dirS.e': 'D', 'dirS.se': 'GD', 'dirS.s': 'G', 'dirS.sw': 'GB', 'dirS.w': 'B', 'dirS.nw': 'KB',
@@ -3140,7 +3122,7 @@ globalThis.KV_BUILD = "20261230-234046";
     teleT: 'Teleport', teleD: 'Moves your village to a new place. Only while you have one village, nothing of yours is out and no attack is coming.', teleShopD: 'Puts 1 teleport in your Saddlebag.', teleHave: '{n} teleports in your Saddlebag', teleUse: 'Teleport', teleBuy: 'Buy for {n} gems', teleBought: 'A teleport went into your Saddlebag.',
     'teleMode.dir': 'Pick a direction', 'teleMode.near': 'Next to a friend', 'teleMode.clan': 'Near your clan',
     teleDirH: 'Your village moves to a free spot on that side of the world, at the edge where new players arrive.', teleNearH: 'Your village moves 7-11 fields from the player you pick, just outside their village\'s area.', teleClanH: 'Your village moves to a free spot near the middle of your clanmates\' villages.', teleClanN: '{n} clanmates',
-    teleSearch: 'Search players', teleSure: 'Are you sure? Your village will move and this cannot be undone. 1 teleport leaves your Saddlebag.', teleYes: 'Yes, teleport', teleDone: 'Your village moved: {x}|{y}', teleRep: 'Your village moved from {a} to {b}.', killQ: '{n} × {u} being slaughtered', killNext: 'next', killAll: 'all', killHome: '{n} at home', killBtn: 'Slaughter', killing: '{n} {u} went to the slaughterhouse', killCancelled: 'Slaughter cancelled; the animals and materials came back.', killUse: 'Meat sells in the cities with a caravan, or turns into provisions or gold in Market → Convert resources: 1 meat = {n} provisions or {n} gold. A slaughtered animal frees its room in the Dormitory when it is done.', killSell: 'Sell by caravan', 'err.killUnits': 'There are not that many animals at home (the ones on the road cannot be slaughtered).', convMeat: '1 meat = {n} provisions or {n} gold.', convMeatDone: '{n} meat became {m} {b}.', wxT: 'Weather', wxTag: 'in the rain, 20% slower', wxRain: 'Raining', wxRainNow: 'It is raining in this region', wxUntil: 'stops around {t}', wxFx: 'Goods here cost and fetch 15% more; a caravan sent here walks 20% slower.', wxDry: 'Clear', wxNext: 'next rain {t}', wxLeg: 'Rain: prices 15% higher, caravans 20% slower', wxSend: 'It is raining in {c}\'s region: the caravan walks 20% slower all the way, and goods sell and buy at today\'s 15% higher price.', spreadRep: 'Your village stood inside another village or on a mountain, so it moved from {a} to the nearest good free spot, {b}, where it can be seen clearly on the map. Your buildings, troops and resources are all still there.', 'rp.tele': 'Your village teleported', 'rp.spread': 'Your village moved a little',
+    teleSearch: 'Search players', teleSure: 'Are you sure? Your village will move and this cannot be undone. 1 teleport leaves your Saddlebag.', teleYes: 'Yes, teleport', teleDone: 'Your village moved: {x}|{y}', teleRep: 'Your village moved from {a} to {b}.', killQ: '{n} × {u} being slaughtered', killNext: 'next', killAll: 'all', killHome: '{n} at home', killBtn: 'Slaughter', killing: '{n} {u} went to the slaughterhouse', killCancelled: 'Slaughter cancelled; the animals and materials came back.', killUse: 'Meat sells in the cities with a caravan, or turns into provisions or gold in Market → Convert resources: 1 meat = {n} provisions or {n} gold. A slaughtered animal frees its room in the Dormitory when it is done.', killSell: 'Sell by caravan', 'err.killUnits': 'There are not that many animals at home (the ones on the road cannot be slaughtered).', convMeat: '1 meat = {n} provisions or {n} gold.', convMeatDone: '{n} meat became {m} {b}.',  spreadRep: 'Your village stood inside another village or on a mountain, so it moved from {a} to the nearest good free spot, {b}, where it can be seen clearly on the map. Your buildings, troops and resources are all still there.', 'rp.tele': 'Your village teleported', 'rp.spread': 'Your village moved a little',
     'err.teleNone': 'No teleport in your Saddlebag.', 'err.teleOne': 'You can only teleport while you have one village.', 'err.teleMoves': 'You cannot teleport while troops, support or caravans of yours are out.', 'err.teleInc': 'You cannot teleport while an attack is coming.', 'err.teleClan': 'There is nobody else in your clan.', 'err.teleSpot': 'No free spot there; try another choice.',
     'dir.n': 'North', 'dir.ne': 'North-east', 'dir.e': 'East', 'dir.se': 'South-east', 'dir.s': 'South', 'dir.sw': 'South-west', 'dir.w': 'West', 'dir.nw': 'North-west', 'dir.rnd': 'Random',
     'dirS.n': 'N', 'dirS.ne': 'NE', 'dirS.e': 'E', 'dirS.se': 'SE', 'dirS.s': 'S', 'dirS.sw': 'SW', 'dirS.w': 'W', 'dirS.nw': 'NW',
