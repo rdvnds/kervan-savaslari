@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20270102-105346">
+<meta name="kv-build" content="20270102-152137">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1586,6 +1586,60 @@ label.li.chk input{width:20px;height:20px;flex:none}
 
 
 
+/* ---------- the world list after signing in (worlds.js): Kervan Dünyası 1 and 2, the lobby of world 2, the leaders */
+#wpk{position:fixed;inset:0;z-index:300;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--wood) repeat,#2b1b0f;color:var(--ink);transition:opacity .3s}
+#wpk.out{opacity:0;pointer-events:none}
+#wpk .wpk-top{position:sticky;top:0;z-index:3;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:linear-gradient(180deg,rgba(255,220,160,.07),rgba(0,0,0,.25)),var(--wood);border-bottom:2px solid var(--gold);box-shadow:0 1px 0 #7a5a26,0 3px 0 rgba(0,0,0,.25),0 6px 14px rgba(0,0,0,.45);text-align:center}
+#wpk .wpk-t{font-family:"Cinzel","Alegreya",serif;font-weight:800;font-size:20px;color:#f3dfa8;letter-spacing:.03em}
+#wpk .wpk-v{max-width:560px;margin:0 auto;padding:14px calc(12px + env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
+#wpk .wpk-nav{position:fixed;left:0;right:0;bottom:0;z-index:3;max-width:560px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(0,0,0,.25),rgba(255,220,160,.06)),var(--wood);border-top:2px solid var(--gold);box-shadow:0 -1px 0 #7a5a26,0 -6px 14px rgba(0,0,0,.45)}
+#wpk .wpk-nav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border:0;background:none;color:rgba(240,222,180,.7);font:800 13px "Alegreya","Nunito",Georgia,serif;cursor:pointer;border-radius:12px}
+#wpk .wpk-nav button.on{color:var(--gold2);background:radial-gradient(ellipse at 50% 30%,rgba(232,200,118,.22),rgba(232,200,118,0) 70%)}
+#wpk .wpk-nav .ni svg{width:30px;height:30px}
+#wpk .wpk-hi{margin:0 2px 6px;color:#f3dfa8}
+#wpk .stit{font-family:"Cinzel","Alegreya",serif;color:#f3dfa8;font-size:15px;letter-spacing:.04em;margin:14px 2px 8px;text-shadow:0 1px 0 rgba(0,0,0,.5)}
+#wpk .wcard{position:relative;overflow:hidden}
+#wpk .wtop{display:flex;gap:12px;align-items:center}
+#wpk .wart{width:74px;height:74px;flex:none}#wpk .wart svg{width:100%;height:100%}
+#wpk .wtop h3{margin:0;padding:0;background:none}
+#wpk .wtop h3::after,#wpk .wtop h3::before{display:none!important}
+#wpk .wsub{font-size:13px;color:var(--mut)}
+#wpk .wtag{font-style:normal;font-size:11.5px;font-weight:800;color:#fff8e6;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:middle}
+#wpk .wtag.open{background:#1f7a52}#wpk .wtag.pre{background:#b7791f}#wpk .wtag.end{background:#6b5a45}
+#wpk .mine{margin-top:10px;padding:8px 10px;border-radius:8px;background:rgba(31,122,82,.10);border:1px dashed #6f9c7e;font-size:14px}
+#wpk .mine .i{width:16px;height:16px;vertical-align:-3px}
+#wpk .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#wpk .acts .btn{flex:1}
+#wpk .li .btn.sm{flex:none;min-height:32px;padding:2px 10px;font-size:13px;margin-left:4px}
+#wpk .wcnt{font-family:"Cinzel",serif;font-size:22px;color:#7a2a22;text-align:center;margin:8px 0 2px}
+#wpk .pod{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px dotted #b79d6c}
+#wpk .pod:last-child{border-bottom:0}
+#wpk .wmed{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#3a2a10;flex:none;box-shadow:inset 0 -2px 0 rgba(0,0,0,.2)}
+#wpk .m1{background:linear-gradient(#ffe48a,#d9a62a)}#wpk .m2{background:linear-gradient(#f0f0f0,#b5b5b5)}#wpk .m3{background:linear-gradient(#f1b98a,#b8743f)}
+#wpk .pod .wnm{flex:1;font-weight:800;min-width:0}#wpk .pod .wnm small{display:block;font-weight:500;color:var(--mut);font-size:12.5px}
+#wpk .pod b{font-variant-numeric:tabular-nums;white-space:nowrap}
+#wpk .ad{padding:10px 0;border-bottom:1px dotted #b79d6c}#wpk .ad:last-child{border-bottom:0}
+#wpk .ad h4{margin:0 0 4px;font-size:16px}#wpk .ad p{margin:0 0 6px;font-size:14px;white-space:normal;word-break:break-word}
+#wpk .ad .meta{font-size:12.5px;color:var(--mut)}
+#wpk .ad .acts .btn{flex:0 0 auto;min-height:32px;padding:2px 10px;font-size:13px}
+#wpk .wtg{display:inline-block;font-size:11.5px;font-weight:800;background:#7a2a22;color:#f3dfa8;border-radius:5px;padding:0 6px;margin-right:6px}
+#wpk .wre{margin-top:8px;padding:8px 10px;border-radius:8px;background:rgba(120,85,35,.08);border:1px solid rgba(120,85,35,.25)}
+#wpk .wrl{padding:6px 0;border-bottom:1px dotted #c9b184;font-size:14px;word-break:break-word}#wpk .wrl:last-of-type{border-bottom:0}
+#wpk .wx{border:0;background:none;padding:0 2px;cursor:pointer;color:var(--mut);vertical-align:middle}#wpk .wx .i{width:14px;height:14px}
+#wpk .wlbl{display:block;font-weight:800;font-size:14px;margin:0 0 4px}
+#wpk .wrow{display:flex;gap:8px;align-items:center}
+#wpk .wpin{display:block;width:100%;box-sizing:border-box;min-height:42px;padding:8px 10px;border:1px solid #b89a62;border-radius:8px;background:#fffaf0;color:var(--ink);font:16px "Alegreya","Nunito",Georgia,serif}
+#wpk .wta{min-height:84px;resize:vertical;margin-top:4px}#wpk .wta.sm{min-height:60px;margin-top:8px}
+#wpk .wh4{margin:12px 0 4px;font-size:15px}
+#wpk .seg.wseg button{font-size:13px;padding:0 2px}
+#wpk .seg.wseg2{margin:0 0 10px}
+#wpk .wtoast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;max-width:90%;padding:10px 16px;border-radius:10px;background:#1f5f3a;color:#fff8e6;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.45);text-align:center}
+#wpk .wtoast.bad{background:#8a2a22}
+#wpk .vback h2{color:#f3dfa8}
+#wpk .li .wtg,#wpk .li .ptag,#wpk .wrl .ptag{display:inline-block;width:auto;flex:none}
+#wpk .ptag{font-size:11px;font-weight:800;line-height:1.5;padding:0 6px;border-radius:5px;background:#1f7a52;color:#fff8e6;vertical-align:middle}
+#wpk .li .grow{min-width:0;display:block}
+
 </style>
 </head>
 <body>
@@ -2357,7 +2411,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
 
   // ---------- economy
   const prodLvl = l => (l <= 0 ? 2 : 8 * Math.pow(1.165, l - 1)) / 60;
-  G.prod = b => [prodLvl(b.b.farm), prodLvl(b.b.lumber), prodLvl(b.b.inn)].map(x => x * (b.owner === 'ai' || b.fort ? 0.6 : b.owner === 'me' ? 1 + G.PERK.prod + G.scVal(b, 'prod') + G.PREM : 1));
+  G.prod = b => [prodLvl(b.b.farm), prodLvl(b.b.lumber), prodLvl(b.b.inn)].map(x => x * (b.owner === 'ai' || b.fort ? 0.6 : b.owner === 'me' ? 1 + G.PERK.prod + G.scVal(b, 'prod') + G.PREM : 1) * G.W.prod);
   G.cap = b => Math.round(1000 * Math.pow(1.23, Math.max(1, b.b.store) - 1));
   // Lodgings: 120 people at level 1, about 50,000 at level 30
   G.popCap = b => Math.round(120 * Math.pow(1.2313, Math.max(1, b.b.dorm) - 1) * (1 + G.scVal(b, 'pop')));
@@ -2369,7 +2423,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   G.bTime = (k, l, base) => Math.max(3, Math.round(D.B[k].t * G.BUILD_K * Math.pow(G.BUILD_G, l - 1) * earlyF(l) * Math.pow(0.96, base.b.main) * (base.owner === 'me' ? 1 - G.PERK.build : 1)));
   G.bNext = (base, k) => base.b[k] + base.bq.filter(q => q.k === k).length + 1;
   G.reqOk = (base, req) => Object.keys(req).every(k => base.b[k] >= req[k]);
-  G.uTime = (u, base) => Math.max(2, Math.round(D.U[u].t * Math.pow(0.92, Math.max(0, base.b[D.U[u].bld] - 1)) * (base.owner === 'me' ? (1 - G.PERK.train) / (1 + G.scVal(base, 'train')) : 1)));
+  G.uTime = (u, base) => G.W.train ? (u === 'gov' && G.W.trainGov ? G.W.trainGov : G.W.train) : Math.max(2, Math.round(D.U[u].t * Math.pow(0.92, Math.max(0, base.b[D.U[u].bld] - 1)) * (base.owner === 'me' ? (1 - G.PERK.train) / (1 + G.scVal(base, 'train')) : 1)));
   G.tradeSlots = base => Math.max(1, base.b.market);
   G.activeTrades = (s, base) => s.moves.filter(m => m.home === base.id && m.kind === 'trade').length;
   G.cargoCap = units => Object.keys(units).reduce((a, u) => a + (D.U[u].pack ? D.U[u].carry * (units[u] || 0) : 0), 0);
@@ -2378,6 +2432,13 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   G.speed = units => Object.keys(units).reduce((a, u) => (units[u] > 0 ? Math.max(a, D.U[u].spd) : a), 0);
   // trade caravans travel faster than their animals' base pace, armies slower (a marching army is heavy)
   G.TRADE_SPD = 0.6; G.ATK_SPD = 1.5;
+  // ---------- the world's own settings. Kervan Dünyası 1 uses the defaults; Kervan Dünyası 2 (a short war world) sets
+  // its own on the server and on the phone (G.setWorld). atk: march time factor (1/6: a Governor crosses 10 fields in
+  // 5 minutes); train: seconds per unit (0 = normal); prod: production factor; night: night bonus on; trade: caravans on;
+  // lastVil: a player's last village can be taken; prot0 / protRe: shield at the start / after starting again (seconds)
+  G.WDEF = { no: 1, atk: 1, train: 0, trainGov: 0, gemSell: true, prod: 1, night: true, trade: true, lastVil: false, respawn: false, maxb: false, prot0: 0, protRe: 0, open: 0, end: 0, max: 0 };
+  G.W = Object.assign({}, G.WDEF);
+  G.setWorld = c => { G.W = Object.assign({}, G.WDEF, c || {}); G.ATK_SPD = 1.5 * G.W.atk; return G.W; };
   // road danger 0 safe … 3 very dangerous: how strong spies count on that road, and what the market pays
   //   def = power of each spy riding with the caravan, att = power of each enemy spy, sell = sale price factor
   //   open = the caravan is visible to everyone (cargo, guards, destination) without spying
@@ -3053,6 +3114,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (!q.ok) return q;
     const e = s.ex, X0 = G.exX0(s, i), kk = e.x[i] * e.y[i];
     if (mode === 'sell') {
+      if (!G.W.gemSell) return { ok: false, err: 'w2noSell' };   // Kervan Dünyası 2: resources are not sold for gems (gems are shared with world 1)
       if (q.res > Math.floor(base.res[i])) return { ok: false, err: 'exRes', res: q.res };
       base.res[i] -= q.res; e.y[i] -= q.dy; e.x[i] = kk / e.y[i];
       s.gems = (s.gems || 0) + q.gems;
@@ -3260,6 +3322,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     return Object.keys(buy).map(k => [k, Math.floor(+buy[k] || 0)]).filter(([k, q]) => q > 0 && (G.isRes(k) || D.GOODS[k]));
   };
   G.sendTrade = (s, baseId, c, units, cargo, gold, buy, now) => {
+    if (!G.W.trade) return { ok: false, err: 'noTrade' };   // no caravan trade in this world
     G.advance(s, now);
     const p = G.planTrade(s, baseId, c, units, cargo, gold);
     if (!p.ok) return p;
@@ -3302,7 +3365,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     n = Math.floor(n || 0);
     if (n < 1) return { ok: false, err: 'noUnits' };
     if (n > Math.floor(base.units.spy || 0)) return { ok: false, err: 'units' };
-    const spd = D.U.spy.spd;
+    const spd = D.U.spy.spd * G.W.atk;
     if (tgt.t === 'cv') {
       const cv = G.cv(s, tgt.id); if (!cv) return { ok: false, err: 'gone' };
       const hx = hitErr(cv); if (hx) return { ok: false, err: hx };
@@ -3588,8 +3651,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   function combat(s, att, def, wall, baseDef, mor, dm, ab, db) { return combatCore(att, def, wall, baseDef, x => sround(s, x), mor, dm, ab, db); }
   // night bonus: an attack that reaches another player's village between 00:00 and 08:00 (Turkey time) meets double defence
   G.NIGHT = { from: 0, to: 8, f: 2, tz: 3 };
-  G.isNight = t => { const h = (((+t || 0) / 3600 + G.NIGHT.tz) % 24 + 24) % 24; return h >= G.NIGHT.from && h < G.NIGHT.to; };
-  G.nightF = (obj, t) => (obj && obj.uid && obj.owner === 'pl' && !obj.bd && G.isNight(t) ? G.NIGHT.f : 1);   // no night bonus for bandit villages
+  G.isNight = t => { if (!G.W.night) return false; const h = (((+t || 0) / 3600 + G.NIGHT.tz) % 24 + 24) % 24; return h >= G.NIGHT.from && h < G.NIGHT.to; };
+  G.nightF = (obj, t) => (G.W.night && obj && obj.uid && obj.owner === 'pl' && !obj.bd && G.isNight(t) ? G.NIGHT.f : 1);   // no night bonus for bandit villages
   // Tribal Wars morale: attack strength × (3 × defender points / attacker points + 0.3), between 30% and 100%
   G.MORALE = true;
   G.morale = (ap, dp) => (!G.MORALE ? 1 : Math.max(0.3, Math.min(1, 3 * Math.max(0, dp || 0) / Math.max(1, ap || 1) + 0.3)));
@@ -3909,7 +3972,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
           // Tribal Wars rule: one attack lowers loyalty once (25–35), however many Governors ride in it
           const drop = G.govDrop(rnd(s));
           obj.loy -= drop; rep.loyFrom = Math.round(obj.loy + drop); rep.loyTo = Math.max(0, Math.round(obj.loy));
-          if (obj.loy <= 0 && pvp && obj.lastBase) { obj.loy = 1; rep.loyTo = 1; }   // a player's last village cannot be taken
+          if (obj.loy <= 0 && pvp && obj.lastBase && !G.W.lastVil) { obj.loy = 1; rep.loyTo = 1; }   // a player's last village cannot be taken (in Kervan Dünyası 2 it can)
           else if (obj.loy <= 0) {
             obj.owner = 'me'; obj.loy = 25; obj.units = {}; obj.sup = []; obj.gmax = null; obj.bq = []; obj.rq = EMPTYRQ(); obj.intel = null; delete obj.fort; delete obj.bd;
             if (pvp) { delete obj.uid; delete obj.bid; delete obj.pname; delete obj.lastBase; obj.goods = {}; }
@@ -4581,7 +4644,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     ovSc: 'Tuğ', ovScNone: 'Bu köyde tuğ takılı değil', ovScHint: 'Heybe\'den bu köye tuğ takabilirsin.', 'scn.prod': 'Bereket Tuğu', 'scn.train': 'Talim Tuğu', 'scn.att': 'Hücum Tuğu', 'scn.def': 'Müdafaa Tuğu', 'scn.pop': 'Yurt Tuğu', 'scn.carry': 'Ganimet Tuğu', 'scn.cvspd': 'Yol Tuğu', 'scn.gov': 'Divan Tuğu', 'scn.axraid': 'Akıncı Tuğu',
     'scs.prod': 'Üretim +%{p}', 'scs.train': 'Eğitim +%{p}', 'scs.att': 'Saldırı +%{p}', 'scs.def': 'Savunma +%{p}', 'scs.pop': 'Nüfus +%{p}', 'scs.carry': 'Ganimet +%{p}', 'scs.cvspd': 'Kervan +%{p}', 'scs.gov': 'Vali −%{p}', 'scs.axraid': 'Baltacı, Akıncı +%{p}',
     'sce.prod': 'Erzak, malzeme ve altın üretimi +%{p}', 'sce.train': 'Asker eğitim hızı +%{p}', 'sce.att': 'Bu köyden çıkan saldırıların gücü +%{p}', 'sce.def': 'Bu köyün savunma gücü +%{p}', 'sce.pop': 'Nüfus sınırı +%{p}', 'sce.carry': 'Yağmada taşınan ganimet +%{p}', 'sce.cvspd': 'Ticaret kervanlarının hızı +%{p}', 'sce.gov': 'Vali maliyeti −%{p}', 'sce.axraid': 'Baltacı ve Akıncı saldırı gücü +%{p}',
-    cvyStarted: 'Konvoy açıldı. Ocak arkadaşların katılabilir.', cvyJoined: 'Kervana eklendi.', 'err.ccvBusy': 'Ocağının zaten açık bir konvoyu var.', 'err.ccvClosed': 'Konvoy yola çıktı; artık katılamazsın.', 'err.ccvPop': 'Konvoya bu kadar asker sığmıyor.', 'err.ccvCarry': 'Bu yükü taşıyacak kadar katır ya da deve yok.', 'err.ccvCargo': 'Konvoy dolu.', 'err.cskCargo': 'Kale kervanı dolu: Kale {lvl} en fazla {cap} mal taşır, {room} mal daha eklenebilir. Kale seviyesi arttıkça sınır büyür.', 'err.cskPop': 'Kale kervanına bu kadar asker sığmıyor: Kale {lvl} en fazla {cap} nüfusluk asker alır, {room} nüfusluk daha eklenebilir.', 'err.noclan': 'Önce bir ocağa katıl.',
+    cvyStarted: 'Konvoy açıldı. Ocak arkadaşların katılabilir.', cvyJoined: 'Kervana eklendi.', 'err.ccvBusy': 'Ocağının zaten açık bir konvoyu var.', 'err.noTrade': 'Bu dünyada kervan ticareti yok.', 'err.w2noSell': 'Bu dünyada kaynak satıp mücevher alınamaz.', exNoSell: 'Bu dünyada Sarraf yalnız mücevherle kaynak satar; kaynak satıp mücevher alınamaz (mücevherler iki dünyada ortak).', wldT: 'Dünyalar', wldW1: 'Kervan Dünyası 1 · dünya değiştir', wldW2: 'Kervan Dünyası 2 · dünya değiştir', w2Left: 'Kervan Dünyası 2 · bitişe {t}', w2Rule: 'En çok köyü olan oyuncu kazanır', w2Mine: 'senin {n} köyün var', w2Over: 'Kervan Dünyası 2 bitti', w2Won: 'Kazanan: {n} · {v} köy', w2NoWin: 'Kazanan yok.', 'err.w2ended': 'Bu dünya bitti; artık hamle yapılamaz.', 'err.w2full': 'Bu dünya dolu (50 oyuncu).', 'err.w2pre': 'Bu dünya henüz açılmadı.', 'err.ccvClosed': 'Konvoy yola çıktı; artık katılamazsın.', 'err.ccvPop': 'Konvoya bu kadar asker sığmıyor.', 'err.ccvCarry': 'Bu yükü taşıyacak kadar katır ya da deve yok.', 'err.ccvCargo': 'Konvoy dolu.', 'err.cskCargo': 'Kale kervanı dolu: Kale {lvl} en fazla {cap} mal taşır, {room} mal daha eklenebilir. Kale seviyesi arttıkça sınır büyür.', 'err.cskPop': 'Kale kervanına bu kadar asker sığmıyor: Kale {lvl} en fazla {cap} nüfusluk asker alır, {room} nüfusluk daha eklenebilir.', 'err.noclan': 'Önce bir ocağa katıl.',
     'rp.cvyDone': 'Ocak konvoyu {c} şehrine vardı', 'rp.cvyCancel': 'Ocak konvoyu yola çıkmadı', 'rp.cvyShare': '[{tag}] konvoyundan yağma payı', cvyDoneText: 'Konvoy {c} şehrine vardı. Malından sağ kalanlar senin fiyatınla satıldı.', cvyCancelText: 'Konvoyda yeterli katır ya da deve olmadığı için yola çıkmadı; eklediklerin geri geldi.', cvyBack: 'Geri dönenler', cvyShareText: 'Ocağın [{tag}] konvoyunu soydu; yağma {n} kişi arasında eşit paylaşıldı.',
     repTab: 'Raporlar', newsTab: 'Dünya', wNewsT: 'Dünya haberleri', newsHint: 'Son 24 saatte soyulan kervanlar. Haberin üstüne basınca haritada yerini gösterir; soyulan yer 2 saat boyunca haritada işaretli kalır.', newsNone: 'Son 24 saatte soyulan kervan yok.',
     'nw.raid': '{by}, {vic} kervanını yağmaladı', 'nw.capt': '{by}, {vic} kervanını kaçırdı', nwMerchant: 'tüccar {n}', nwNear: '{c} yolunda',
@@ -4784,7 +4847,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     ovSc: 'Tugh', ovScNone: 'No tugh in this village', ovScHint: 'You can put up a tugh here from the Saddlebag.', 'scn.prod': 'Tugh of Plenty', 'scn.train': 'Tugh of Drill', 'scn.att': 'Tugh of Assault', 'scn.def': 'Tugh of Defence', 'scn.pop': 'Tugh of Hearth', 'scn.carry': 'Tugh of Plunder', 'scn.cvspd': 'Tugh of the Road', 'scn.gov': 'Tugh of the Divan', 'scn.axraid': 'Raider Tugh',
     'scs.prod': 'Production +{p}%', 'scs.train': 'Training +{p}%', 'scs.att': 'Attack +{p}%', 'scs.def': 'Defence +{p}%', 'scs.pop': 'Population +{p}%', 'scs.carry': 'Loot +{p}%', 'scs.cvspd': 'Caravans +{p}%', 'scs.gov': 'Governor −{p}%', 'scs.axraid': 'Axe, Raider +{p}%',
     'sce.prod': 'Provisions, materials and gold +{p}%', 'sce.train': 'Training speed +{p}%', 'sce.att': 'Attacks from this village +{p}% strength', 'sce.def': 'Defence of this village +{p}%', 'sce.pop': 'Population limit +{p}%', 'sce.carry': 'Loot carried +{p}%', 'sce.cvspd': 'Trade caravan speed +{p}%', 'sce.gov': 'Governor price −{p}%', 'sce.axraid': 'Axemen and Raiders attack +{p}%',
-    cvyStarted: 'Convoy opened. Your clanmates can join.', cvyJoined: 'Added to the caravan.', 'err.ccvBusy': 'Your clan already has an open convoy.', 'err.ccvClosed': 'The convoy has left; you can no longer join.', 'err.ccvPop': 'That many troops do not fit in the convoy.', 'err.ccvCarry': 'Not enough mules or camels to carry this load.', 'err.ccvCargo': 'The convoy is full.', 'err.cskCargo': 'The castle caravan is full: a level {lvl} castle carries at most {cap} goods, room for {room} more. The limit grows with the castle level.', 'err.cskPop': 'That many troops do not fit in the castle caravan: a level {lvl} castle takes at most {cap} population of troops, room for {room} more.', 'err.noclan': 'Join a clan first.',
+    cvyStarted: 'Convoy opened. Your clanmates can join.', cvyJoined: 'Added to the caravan.', 'err.ccvBusy': 'Your clan already has an open convoy.', 'err.noTrade': 'There is no caravan trade in this world.', 'err.w2noSell': 'Resources cannot be sold for gems in this world.', exNoSell: 'In this world the Money Changer only sells resources for gems; resources cannot be sold for gems (gems are shared by both worlds).', wldT: 'Worlds', wldW1: 'Caravan World 1 · change world', wldW2: 'Caravan World 2 · change world', w2Left: 'Caravan World 2 · ends in {t}', w2Rule: 'The player with the most villages wins', w2Mine: 'you have {n} villages', w2Over: 'Caravan World 2 has ended', w2Won: 'Winner: {n} · {v} villages', w2NoWin: 'No winner.', 'err.w2ended': 'This world has ended; no more moves can be made.', 'err.w2full': 'This world is full (50 players).', 'err.w2pre': 'This world has not opened yet.', 'err.ccvClosed': 'The convoy has left; you can no longer join.', 'err.ccvPop': 'That many troops do not fit in the convoy.', 'err.ccvCarry': 'Not enough mules or camels to carry this load.', 'err.ccvCargo': 'The convoy is full.', 'err.cskCargo': 'The castle caravan is full: a level {lvl} castle carries at most {cap} goods, room for {room} more. The limit grows with the castle level.', 'err.cskPop': 'That many troops do not fit in the castle caravan: a level {lvl} castle takes at most {cap} population of troops, room for {room} more.', 'err.noclan': 'Join a clan first.',
     'rp.cvyDone': 'The clan convoy reached {c}', 'rp.cvyCancel': 'The clan convoy did not leave', 'rp.cvyShare': 'Your share of the loot from the [{tag}] convoy', cvyDoneText: 'The convoy reached {c}. Your goods that survived were sold at your prices.', cvyCancelText: 'The convoy did not leave because it had too few mules or camels; what you added came back.', cvyBack: 'Came back', cvyShareText: 'Your clan robbed the [{tag}] convoy; the loot was shared equally among {n}.',
     repTab: 'Reports', newsTab: 'World', wNewsT: 'World news', newsHint: 'Caravans robbed in the last 24 hours. Tap one to see where on the map; the spot stays marked on the map for 2 hours.', newsNone: 'No caravan was robbed in the last 24 hours.',
     'nw.raid': '{by} plundered {vic}\'s caravan', 'nw.capt': '{by} hijacked {vic}\'s caravan', nwMerchant: 'merchant {n}', nwNear: 'on the road to {c}',
@@ -5137,6 +5200,19 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'Oyun ekranda açıkken bildirim gelmez; olanları zaten oyunda görürsün. Ana ekrana dönünce ya da başka uygulamaya geçince haberler bildirim olarak gelmeye başlar; telefon bunu haber veremezse en geç 2,5 dakika sonra.',
         '**iPhone ve iPad**: önce oyunu Safari\'de aç, Paylaş düğmesine dokun ve **Ana Ekrana Ekle**\'yi seç. Sonra oyunu ana ekrandaki simgesinden aç ve bildirimleri oradan aç. Böyle yapmazsan bildirim alamazsın (iOS 16.4 ya da daha yenisi gerekir).']
     ] },
+    { ic: 'map', t: 'Dünyalar', s: 'Kervan Dünyası 1 ve 2, ön kayıt, liderler', b: [
+      'Giriş yapınca önce **dünya listesi** açılır. **Kervan Dünyası 1** bugüne kadar oynanan dünyadır; orada köyün varsa **Devam et** ile kaldığın yerden sürer. Her dünyanın köyü, ocağı ve sıralaması ayrıdır; iki dünyada aynı anda oynayabilirsin. Oyundayken **Hesap → Dünyalar** ile listeye dönersin.',
+      '**Mücevherler iki dünyada ortaktır**: bir dünyada harcadığın mücevher ötekinde de düşer, kazandığın ötekinde de görünür.',
+      '## Kervan Dünyası 2',
+      '**3 Ocak 2027 saat 14:30**\'da açılır ve **3 gün** sürer (6 Ocak 2027 14:30). Sıfırdan başlayan hızlı bir savaş dünyasıdır:',
+      ['Bütün binalar **en üst seviyede** başlar, depolar dolu gelir.', 'Her birim **1 saniyede** yetişir; Vali **10 dakikada**.', 'Yürüyüş 6 kat hızlıdır: Vali 10 kareyi yaklaşık **5 dakikada** gider (Dünya 1\'de 30 dakika); bütün birlikler aynı oranda hızlıdır. Valinin düşürdüğü refah Dünya 1 ile aynıdır.', 'Üretim **5 kattır**.', '**Kervan ticareti** (şehir kervanları, ocak konvoyu, kale kervanı) ve **karanlık himayesi** yoktur.', 'Oyuncunun **son köyü de fethedilebilir**. Bütün köyünü kaybeden boş bir yerde yeniden başlar ve 30 dakika korunur; adı, ocağı ve mücevherleri kalır.', 'Başlangıç koruması **1 saattir**.', 'Sarraf\'ta mücevherle kaynak alınır ama **kaynak satıp mücevher alınamaz** (mücevherler iki dünyada ortak olduğu için).', 'En fazla **50 oyuncu** girer; boş yerler haydut köyleri ve kaleleriyle dolar. Açılıştan sonra da yer varsa katılabilirsin.'],
+      '**Kazanan**: 3 günün sonunda **en çok köyü olan oyuncu** (eşitlikte puanı yüksek olan). Dünya bitince hamle yapılamaz, yeni oyuncu alınmaz; dünya listesinde **Bitmiş dünyalar** bölümüne geçer ve kazananı orada kalır.',
+      '## Ön kayıt, ocaklar ve ilanlar',
+      'Dünya açılmadan önce **Dünyayı incele** ile özelliklerini okuyabilir, **Ön kayıt yap** ile o dünyadaki adını seçip yerini ayırabilirsin. Ön kayıt yapanların hepsi açılış anında başlar.',
+      ['**Ocaklar**: ön kayıtlı bir oyuncu ocak kurabilir (ad ve 2–5 harflik kısaltma). Öteki oyuncular ocağa başvurur, lider kabul eder ya da reddeder; lider ocaksız oyuncuları davet de edebilir. Açılışta ocak arkadaşları birbirinin yakınına yerleşir ve ocak dünyada hazır olur.', '**İlanlar**: ocak lideri ocağı için, her oyuncu kendisi için ilan verebilir. İlanlara herkes cevap yazabilir; ocak ilanına **Başvur** ile cevap yazınca başvurun da ocağa gider.'],
+      '## Liderler',
+      'Dünya listesinin **Liderler** sekmesinde her dünyanın en güçlü 3 ocağı, en güçlü 3 oyuncusu ve rakip yenme liderleri (saldırı, savunma, destek) görünür. Dünya 1\'de sıralama puana, Dünya 2\'de köy sayısına göredir.'
+    ] },
     { ic: 'crown', t: 'İpuçları', s: 'Avantaj sağlayan alışkanlıklar', b: [
       ['Ambarını taşırma; kaynaklarını sürekli harca.',
         'İnşaat sırasını boş bırakma. Uzun inşaatları uyumadan önce başlat.',
@@ -5401,6 +5477,19 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         'No notifications come while the game is on the screen; you see the news in the game. Once you go to the Home Screen or another app, the news comes as notifications; if the phone cannot tell the game, at the latest 2.5 minutes later.',
         '**iPhone and iPad**: first open the game in Safari, tap Share and choose **Add to Home Screen**. Then open the game from its Home Screen icon and turn notifications on there. Without this you get no notifications (iOS 16.4 or newer is needed).']
     ] },
+    { ic: 'map', t: 'Worlds', s: 'Caravan World 1 and 2, pre-registration, leaders', b: [
+      'After signing in, the **world list** opens first. **Caravan World 1** is the world played so far; if you have a village there, **Continue** takes you back where you left off. Each world has its own villages, clans and ranking; you can play both at the same time. In the game, **Account → Worlds** takes you back to the list.',
+      '**Gems are shared by both worlds**: gems you spend in one are gone in the other too, and gems you get show in both.',
+      '## Caravan World 2',
+      'It opens on **3 January 2027 at 14:30** (Turkey time) and lasts **3 days** (until 6 January 2027, 14:30). It is a fast war world that starts from zero:',
+      ['All buildings start at their **top level**, with full stores.', 'Every unit trains in **1 second**; a governor in **10 minutes**.', 'Marching is 6 times faster: a governor goes 10 fields in about **5 minutes** (World 1: 30 minutes); every unit is as much faster. The prosperity a governor lowers is the same as in World 1.', 'Production is **5 times**.', 'There is no **caravan trade** (city caravans, clan convoy, castle caravan) and no **cover of darkness**.', 'A player\'s **last village can be conquered too**. A player who loses every village starts again at an empty spot with 30 minutes of protection; the name, clan and gems stay.', 'Starting protection is **1 hour**.', 'At the Money Changer, gems buy resources but **resources cannot be sold for gems** (because gems are shared by both worlds).', 'At most **50 players**; the empty places are filled with bandit villages and forts. You can still join after the opening while there is room.'],
+      '**Winner**: after 3 days, the **player with the most villages** (points break a tie). Once the world ends no more moves can be made and no new players join; it moves to **Finished worlds** in the list, and its winner stays there.',
+      '## Pre-registration, clans and ads',
+      'Before the world opens, **See the world** shows its features and **Pre-register** lets you choose your name there and keep a place. Everyone pre-registered starts the moment it opens.',
+      ['**Clans**: a pre-registered player can found a clan (a name and a 2–5 letter tag). Others apply, the leader accepts or rejects; the leader can also invite players without a clan. At the opening, clanmates are placed near each other and the clan is ready in the world.', '**Ads**: a clan leader can post an ad for the clan, and every player one for themselves. Anyone can reply; replying to a clan ad with **Apply** also sends your application.'],
+      '## Leaders',
+      'The **Leaders** tab of the world list shows each world\'s 3 strongest clans, 3 strongest players and the opponents-defeated leaders (attack, defence, support). World 1 ranks by points, World 2 by the number of villages.'
+    ] },
     { ic: 'crown', t: 'Tips', s: 'Habits that give you an edge', b: [
       ['Do not let storage overflow; keep spending.',
         'Never leave the build queue empty. Start long builds before you sleep.',
@@ -5559,7 +5648,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
 (function (root) {
   'use strict';
   if (!(root.KFB_CONFIG && root.KFB_CONFIG.server)) return;   // no game server set: the old shared database is used
-  const N = { welcome: null, me: {}, off: 0, onState: null, onFeed: null, onConn: null, onReject: null, onAuthFail: null };
+  const N = { welcome: null, me: {}, off: 0, onState: null, onFeed: null, onConn: null, onReject: null, onAuthFail: null, onClosed: null, onW2End: null };
   let ws = null, url = '', getTok = null, seq = 0, open = false, tries = 0, timer = 0, started = false;
   const pend = new Map(), feeds = {};
   let readyRes = null;
@@ -5612,6 +5701,12 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       }
       if (N.onConn) N.onConn(true);
       vis();
+    } else if (m.t === 'closed') {      // this world does not take this player now (not open yet, full or over): back to the world list
+      started = false; clearTimeout(timer);
+      if (N.onClosed) N.onClosed(m);
+    } else if (m.t === 'w2end') {
+      if (N.welcome && N.welcome.w2) N.welcome.w2.res = m.res;
+      if (N.onW2End) N.onW2End(m.res);
     } else if (m.t === 'deleted') {     // the admin deleted this account: stop and go back to the sign-in screen
       started = false; clearTimeout(timer);
       if (root.KFB && root.KFB.signOut) root.KFB.signOut();
@@ -5893,7 +5988,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       b.xy = (K.DIRS[dir] ? K.spotDir(N, dir) : K.findSpot(N, b.xy)).slice();
       b.id = 'p' + Math.floor(T).toString(36); N.cur = b.id;   // a new id, so nothing aimed at the old village lands on the new one
     }
-    if (N.pname) N.prot = T + PROT;
+    if (N.pname) N.prot = T + (G.W.prot0 || PROT);
     return N;
   };
   const clone0 = x => (x && typeof x === 'object' ? JSON.parse(JSON.stringify(x)) : x);
@@ -6153,7 +6248,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         if (!isFinite(xy[0]) || !isFinite(xy[1]) || mineIds.has(id)) continue;
         if (mine.some(b => G.dist(b.xy, xy) < 1)) continue;
         const b = G.mkBase(id, 'pl', xy, str(pb.n, 24), cleanB(pb.b), [0, 0, 0], cleanU(pb.u));
-        b.uid = uid; b.bid = str(pb.id, 40); b.pname = pname; if (p.bd) b.bd = true; if (p.bd && num(pb.fl, 0) > 0) { b.fort = Math.min(20, Math.floor(num(pb.fl, 0))); b.lvl = b.fort; } if (pb.sc && G.scOk(G.scKey(str(pb.sc.k, 12), num(pb.sc.l, 0)))) b.sc = { k: str(pb.sc.k, 12), l: num(pb.sc.l, 0) }; b.lastBase = !p.bd && p.bases.length <= 1; b.pts = num(pb.pts, 0); b.ppts = num(p.pts, 0); b.away = cleanU(pb.a);
+        b.uid = uid; b.bid = str(pb.id, 40); b.pname = pname; if (p.bd) b.bd = true; if (p.bd && num(pb.fl, 0) > 0) { b.fort = Math.min(20, Math.floor(num(pb.fl, 0))); b.lvl = b.fort; } if (pb.sc && G.scOk(G.scKey(str(pb.sc.k, 12), num(pb.sc.l, 0)))) b.sc = { k: str(pb.sc.k, 12), l: num(pb.sc.l, 0) }; b.lastBase = !p.bd && p.bases.length <= 1 && !G.W.lastVil; b.pts = num(pb.pts, 0); b.ppts = num(p.pts, 0); b.away = cleanU(pb.a);
         const prod = G.prod(b), cap = G.cap(b), r = Array.isArray(pb.r) ? pb.r : [];
         b.res = [0, 1, 2].map(i => Math.min(cap, Math.max(0, num(r[i], 0)) + prod[i] * dt));
         b.loy = Math.min(100, Math.max(0, num(pb.loy, 100)) + dt / 360);
@@ -6237,7 +6332,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
           for (const m of S.moves) if (m.home === b.id) { /* moves keep their path; they return to the new spot */ }
         }
       }
-      if (!S.prot) S.prot = tsNow() + PROT;
+      if (!S.prot) S.prot = tsNow() + (G.W.prot0 || PROT);
     }
     await K.publish(S, true);
     return { ok: true, moved: first };
@@ -6685,6 +6780,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // it travels as one big caravan, and at the city each member sells their own share at their own prices
   K.CONVOY_POP = 2000;
   K.convoyStart = async (S, dur, city) => {
+    if (!G.W.trade) return { ok: false, err: 'noTrade' };   // no caravan trade in Kervan Dünyası 2
     const cid = K.myClan(); if (!cid) return { ok: false, err: 'noclan' };
     if (K.ccvActive(cid)) return { ok: false, err: 'ccvBusy' };
     const b = G.base(S, S.cur); if (!b || b.owner !== 'me') return { ok: false, err: 'gone' };
@@ -6697,6 +6793,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     return { ok: true };
   };
   K.ccvStart = async (S, dur) => {
+    if (!G.W.trade) return { ok: false, err: 'noTrade' };   // no caravan trade in Kervan Dünyası 2
     const cid = K.myClan(), cs = K.castles[cid]; if (!K.can('e')) return { ok: false, err: 'notLead' };
     if (!cs) return { ok: false, err: 'noCastle' };
     if (K.ccvActive(cid)) return { ok: false, err: 'ccvBusy' };
@@ -6712,6 +6809,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     return { ok: true };
   };
   K.ccvJoin = async (S, units, goods) => {
+    if (!G.W.trade) return { ok: false, err: 'noTrade' };   // no caravan trade in Kervan Dünyası 2
     const cid = K.myClan(), d = K.ccvActive(cid), T = tsNow();
     if (!d || d.st !== 'gather' || T >= num(d.tg, 0)) return { ok: false, err: 'ccvClosed' };
     const cs = K.castles[cid], cap = d.mode === 'sell' ? { cargo: 1e9, pop: K.CONVOY_POP } : K.ccvCap(Math.floor(num(cs && cs.lvl, 1))), x = K.ccvState(d, T);
@@ -6862,6 +6960,9 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       Object.defineProperty(K, 'off', { get: () => NET.off || 0, set: () => {}, configurable: true });
       const w = await NET.ready();
       K.uid = w.uid; K.synced = true;
+      G.setWorld(w.wc);   // this world's speeds and rules (Kervan Dünyası 2 has its own)
+      K.w2 = w.w2 || null;
+      NET.onW2End = res => { K.w2 = Object.assign(K.w2 || {}, { res }); emit('state'); };
       K.user = { id: async () => w.uid, isOwner: async () => !!w.owner, can: async () => true };
       NET.onFeed = (f, docs) => {
         if (feedTo[f]) { K[feedTo[f]] = docs; K.loaded[f === 'clanreq' ? 'reqs' : f === 'claninv' ? 'invs' : f] = true; if (f === 'clans' || f === 'members' || f === 'castle') applyPerks(); emit(f === 'clanreq' ? 'reqs' : f === 'claninv' ? 'invs' : f); }
@@ -9907,11 +10008,391 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
 
 </script>
 <script>
+/* Kervan Savaşları — the world list shown after signing in: Kervan Dünyası 1 and 2, the lobby of Kervan Dünyası 2
+   before it opens (pre-registration, ocaks formed in advance, ocak and player ads with replies) and the leaders of
+   each world. The game itself starts only once a world is chosen. */
+(function (root) {
+  'use strict';
+  const TX = {
+    tr: {
+      hi: 'Hoş geldin{n}. Hangi dünyada oynamak istersin?', playable: 'OYNANABİLİR DÜNYALAR', finished: 'BİTMİŞ DÜNYALAR', noFin: 'Henüz biten dünya yok. Biten dünyalar, kazananlarıyla birlikte burada kalır.',
+      w1: 'Kervan Dünyası 1', w2: 'Kervan Dünyası 2', open: 'Açık', pre: 'Ön kayıt', ended: 'Bitti',
+      pl: '{n} oyuncu', cl: '{n} ocak', yourV: 'Köyün', vil: '{n} köy', pts: '{n} puan', cont: 'Devam et', play: 'Oyna', join: 'Katıl', full: 'Dolu', leaders: 'Liderler', worlds: 'Dünyalar',
+      opens: 'Açılış: {t}', ends: 'Bitiş: {t}', fast: 'Hızlı savaş dünyası · 3 gün', regd: 'Ön kayıt yapan', inspect: 'Dünyayı incele', doReg: 'Ön kayıt yap', isReg: 'Ön kayıtlısın', regAs: 'Ön kayıtlısın: {n}',
+      toOpen: 'açılışa kaldı', toEnd: 'bitişe kaldı', over: 'Dünya bitti', enter: 'Gir', results: 'Sonuçlar', see: 'Dünyayı gör', winner: 'Kazanan', noWin: 'Kazanan yok',
+      tF: 'Özellikler', tP: 'Oyuncular', tC: 'Ocaklar', tA: 'İlanlar',
+      fT: 'Dünya özellikleri', fOpen: 'Açılış', fEnd: 'Bitiş', fWin: 'Kazanan', fWinV: '3 günün sonunda en çok köyü olan oyuncu (eşitlikte puan)',
+      fMax: 'Oyuncu sınırı', fMaxV: '50 · boş yerler haydut köyü ya da kalesi', fB: 'Binalar', fBV: 'Hepsi en üst seviyede başlar', fU: 'Asker yetiştirme', fUV: 'Her birim 1 saniye, Vali 10 dakika', fEx: 'Sarraf', fExV: 'Mücevherle kaynak alınır; kaynak satıp mücevher alınmaz',
+      fM: 'Yürüyüş', fMV: 'Vali 10 kare ≈ 5 dk (Dünya 1: 30 dk); bütün birlikler aynı oranda hızlı', fPr: 'Üretim', fPrV: '5 kat', fTr: 'Kervan ticareti', fTrV: 'Yok', fN: 'Karanlık himayesi', fNV: 'Yok',
+      fL: 'Son köy', fLV: 'Fethedilebilir; bütün köyünü kaybeden boş bir yerde yeniden başlar (30 dk koruma)', fPt: 'Başlangıç koruması', fPtV: '1 saat', fG: 'Mücevherler', fGV: 'İki dünyada ortak',
+      fRf: 'Valinin düşürdüğü refah', fRfV: 'Dünya 1 ile aynı', fDiff: 'Bu dünyada neler farklı?', fDiffT: 'Her şey sıfırdan başlar: yeni harita, yeni ocaklar, yeni sıralama. Dünya 1’deki köyün ve ocağın olduğu gibi kalır; iki dünyada aynı anda oynayabilirsin. Ön kayıt yapanlar açılış anında başlar, ocak arkadaşları birbirinin yakınına yerleşir.',
+      myReg: 'Ön kaydın', regName: 'Bu dünyadaki adın', regNote: 'Açılışta bu adla başlarsın. Ön kayıt yapanlar açılış anında başlar; ocak arkadaşları yakın yerleşir.', save: 'Kaydet', unreg: 'Ön kaydı sil', unregQ: 'Ön kaydın silinsin mi? Ocağından da ayrılırsın.',
+      regList: 'Ön kayıt yapanlar', noOcak: 'Ocaksız', invite: 'Davet et', invited: 'Davet edildi',
+      myOcak: 'Ocağın', needReg: 'Ocaklara katılmak ve ilan vermek için önce ön kayıt yap.', mkOcak: 'Ocak kur', oName: 'Ocak adı', oTag: 'Kısaltma (2–5 harf)', make: 'Kur',
+      invs: 'Davetlerin', acceptInv: 'Katıl', decline: 'Reddet', myReqs: 'Başvuruların', withdraw: 'Geri çek', lead: 'Lider', apps: 'Başvurular', noApps: 'Bekleyen başvuru yok.', accept: 'Kabul', reject: 'Reddet',
+      kick: 'Çıkar', mkLead: 'Lider yap', leave: 'Ocaktan ayrıl', leaveQ: 'Ocaktan ayrılmak istiyor musun?', members: '{n} üye', allOcaks: 'Ocaklar', noOcaks: 'Henüz ocak kurulmadı.', apply: 'Başvur', applied: 'Başvuruldu',
+      adsC: 'Ocak ilanları', adsP: 'Oyuncu ilanları', postC: 'Ocağın için ilan ver', postP: 'Kendin için ilan ver', onlyLead: 'Ocak ilanını ocak lideri verir.', adPh: 'İlanını yaz (en fazla 600 harf)', post: 'Yayınla', update: 'Güncelle',
+      noAds: 'Henüz ilan yok.', replies: 'Cevaplar ({n})', reply: 'Cevap yaz', replyPh: 'Cevabın (en fazla 300 harf)', send: 'Gönder', del: 'Sil', delQ: 'Silinsin mi?', apNote: 'başvurdu', by: '{n} yazdı', ldr: 'Lider: {n}',
+      lW1: 'Dünya 1', lW2: 'Dünya 2', lFin: 'Bitmiş', topC: 'En güçlü ocaklar', topP: 'En güçlü oyuncular', odT: 'Rakip yenme liderleri', oa: 'Saldırı', od: 'Savunma', os: 'Destek', kills: '{n} leş', noData: 'Henüz sıralama yok.',
+      w2Pre: 'Dünya 2 açılınca sıralama burada görünür.', err: 'Sunucuya ulaşılamadı.', retry: 'Tekrar dene', closed_w2pre: 'Kervan Dünyası 2 henüz açılmadı.', closed_w2full: 'Kervan Dünyası 2 dolu (50 oyuncu).', closed_w2ended: 'Kervan Dünyası 2 bitti; yeni oyuncu alınmıyor.',
+      e_pname: 'Ad 3–16 harf olmalı (harf, rakam, boşluk, . _ -).', e_pbad: 'Bu ad kullanılamaz.', e_ptaken: 'Bu ad alınmış.', e_w2full: 'Ön kayıt dolu (50 oyuncu).', e_w2noreg: 'Önce ön kayıt yap.', e_inclan: 'Zaten bir ocaktasın.',
+      e_cname: 'Ocak adı 3–24 harf olmalı.', e_ctag: 'Kısaltma 2–5 harf ya da rakam olmalı.', e_ctaken: 'Bu ocak adı ya da kısaltması alınmış.', e_notlead: 'Bunu yalnız ocak lideri yapabilir.', e_gone: 'Bu artık yok.', e_w2reqMax: 'En fazla 5 ocağa birden başvurabilirsin.',
+      e_w2adShort: 'Biraz daha yaz.', e_w2adMax: 'İlan panosu dolu.', e_w2open: 'Dünya açıldı; ön kayıt kapandı.', e_slow: 'Biraz yavaş.', e_auth: 'Giriş doğrulanamadı.', e_x: 'Olmadı, tekrar dene.',
+      ago_now: 'az önce', ago_m: '{n} dk önce', ago_h: '{n} saat önce', ago_d: '{n} gün önce', d: 'gün', h: 'saat', m: 'dk', s: 'sn', winRule: 'En çok köyü olan oyuncu kazanır', you: 'sen'
+    },
+    en: {
+      hi: 'Welcome{n}. Which world do you want to play in?', playable: 'WORLDS TO PLAY', finished: 'FINISHED WORLDS', noFin: 'No world has finished yet. Finished worlds stay here with their winners.',
+      w1: 'Caravan World 1', w2: 'Caravan World 2', open: 'Open', pre: 'Pre-registration', ended: 'Ended',
+      pl: '{n} players', cl: '{n} clans', yourV: 'Your village', vil: '{n} villages', pts: '{n} points', cont: 'Continue', play: 'Play', join: 'Join', full: 'Full', leaders: 'Leaders', worlds: 'Worlds',
+      opens: 'Opens: {t}', ends: 'Ends: {t}', fast: 'Fast war world · 3 days', regd: 'Pre-registered', inspect: 'See the world', doReg: 'Pre-register', isReg: 'You are registered', regAs: 'Registered as {n}',
+      toOpen: 'until it opens', toEnd: 'until it ends', over: 'The world has ended', enter: 'Enter', results: 'Results', see: 'See the world', winner: 'Winner', noWin: 'No winner',
+      tF: 'Features', tP: 'Players', tC: 'Clans', tA: 'Ads',
+      fT: 'World features', fOpen: 'Opens', fEnd: 'Ends', fWin: 'Winner', fWinV: 'The player with the most villages after 3 days (points break a tie)',
+      fMax: 'Player limit', fMaxV: '50 · empty places are bandit villages or forts', fB: 'Buildings', fBV: 'All start at their top level', fU: 'Training', fUV: '1 second per unit, a governor 10 minutes', fEx: 'Money Changer', fExV: 'Gems buy resources; resources cannot be sold for gems',
+      fM: 'Marching', fMV: 'A governor goes 10 fields in ≈ 5 min (World 1: 30 min); every unit is as much faster', fPr: 'Production', fPrV: '5 times', fTr: 'Caravan trade', fTrV: 'None', fN: 'Cover of darkness', fNV: 'None',
+      fL: 'Last village', fLV: 'Can be conquered; a player who loses every village starts again at an empty spot (30 min protection)', fPt: 'Starting protection', fPtV: '1 hour', fG: 'Gems', fGV: 'Shared by both worlds',
+      fRf: 'Prosperity lowered by a governor', fRfV: 'Same as World 1', fDiff: 'What is different here?', fDiffT: 'Everything starts from zero: a new map, new clans, a new ranking. Your village and clan in World 1 stay as they are; you can play both worlds at the same time. Pre-registered players start the moment it opens, with clanmates placed near each other.',
+      myReg: 'Your registration', regName: 'Your name in this world', regNote: 'You start with this name. Pre-registered players start the moment it opens; clanmates are placed near each other.', save: 'Save', unreg: 'Cancel registration', unregQ: 'Cancel your registration? You also leave your clan.',
+      regList: 'Pre-registered players', noOcak: 'No clan', invite: 'Invite', invited: 'Invited',
+      myOcak: 'Your clan', needReg: 'Pre-register first to join clans and post ads.', mkOcak: 'Found a clan', oName: 'Clan name', oTag: 'Tag (2–5 letters)', make: 'Found',
+      invs: 'Your invitations', acceptInv: 'Join', decline: 'Decline', myReqs: 'Your applications', withdraw: 'Withdraw', lead: 'Leader', apps: 'Applications', noApps: 'No applications waiting.', accept: 'Accept', reject: 'Reject',
+      kick: 'Remove', mkLead: 'Make leader', leave: 'Leave the clan', leaveQ: 'Leave the clan?', members: '{n} members', allOcaks: 'Clans', noOcaks: 'No clan founded yet.', apply: 'Apply', applied: 'Applied',
+      adsC: 'Clan ads', adsP: 'Player ads', postC: 'Post an ad for your clan', postP: 'Post an ad for yourself', onlyLead: 'The clan leader posts the clan ad.', adPh: 'Write your ad (up to 600 letters)', post: 'Post', update: 'Update',
+      noAds: 'No ads yet.', replies: 'Replies ({n})', reply: 'Reply', replyPh: 'Your reply (up to 300 letters)', send: 'Send', del: 'Delete', delQ: 'Delete it?', apNote: 'applied', by: 'by {n}', ldr: 'Leader: {n}',
+      lW1: 'World 1', lW2: 'World 2', lFin: 'Finished', topC: 'Strongest clans', topP: 'Strongest players', odT: 'Opponents defeated', oa: 'Attack', od: 'Defence', os: 'Support', kills: '{n} defeated', noData: 'No ranking yet.',
+      w2Pre: 'The ranking shows here once World 2 opens.', err: 'The server could not be reached.', retry: 'Try again', closed_w2pre: 'Caravan World 2 has not opened yet.', closed_w2full: 'Caravan World 2 is full (50 players).', closed_w2ended: 'Caravan World 2 has ended; it takes no new players.',
+      e_pname: 'A name has 3–16 letters (letters, digits, space, . _ -).', e_pbad: 'This name cannot be used.', e_ptaken: 'This name is taken.', e_w2full: 'Pre-registration is full (50 players).', e_w2noreg: 'Pre-register first.', e_inclan: 'You are already in a clan.',
+      e_cname: 'A clan name has 3–24 letters.', e_ctag: 'A tag has 2–5 letters or digits.', e_ctaken: 'This clan name or tag is taken.', e_notlead: 'Only the clan leader can do this.', e_gone: 'This is gone.', e_w2reqMax: 'You can apply to at most 5 clans at once.',
+      e_w2adShort: 'Write a little more.', e_w2adMax: 'The board is full.', e_w2open: 'The world has opened; pre-registration is closed.', e_slow: 'A little slower.', e_auth: 'The sign-in could not be checked.', e_x: 'That did not work; try again.',
+      ago_now: 'just now', ago_m: '{n} min ago', ago_h: '{n} h ago', ago_d: '{n} d ago', d: 'd', h: 'h', m: 'min', s: 's', winRule: 'The player with the most villages wins', you: 'you'
+    }
+  };
+  let lang = 'tr';
+  try { const p = JSON.parse(localStorage.getItem('tarihKervani.pref.v1') || 'null'); lang = p && p.lang === 'en' ? 'en' : p && p.lang === 'tr' ? 'tr' : ((navigator.language || 'tr').slice(0, 2) === 'tr' ? 'tr' : 'en'); } catch (e) { /* default */ }
+  const t = (k, o) => { let s = (TX[lang] && TX[lang][k]) || TX.tr[k] || k; if (o) for (const x in o) s = s.split('{' + x + '}').join(o[x]); return s; };
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const nf = n => Math.round(+n || 0).toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US');
+  const SVGI = {
+    back: '<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>', play: '<path d="M8 5.5v13l10.5-6.5z"/>', check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
+    search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>', home: '<path d="M3 21V9.5L12 4l9 5.5V21"/><path d="M9 21v-6a3 3 0 0 1 6 0v6"/>',
+    gear: '<circle cx="12" cy="12" r="3.3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+    flag: '<path d="M5 21V3.5"/><path d="M5 4h11l-2 4 2 4H5"/>', chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>', send: '<path d="M3 11.5L21 4l-7.5 18-2.5-7.5z"/><path d="M11 14.5L21 4"/>',
+    crown: '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>', rank: '<path d="M4 20V12h4v8M10 20V5h4v15M16 20v-6h4v6"/>', atk: '<path d="M4 4l10.5 10.5M20 4L9.5 14.5"/><path d="M6.5 15.5l-2.5 2.5 2 2 2.5-2.5M17.5 15.5l2.5 2.5-2 2-2.5-2.5"/>',
+    scroll: '<path d="M6 3.5h12v17H6z"/><path d="M9 8h6M9 12h6M9 16h4"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', plus: '<path d="M12 5v14M5 12h14"/>', pop: '<circle cx="12" cy="7.5" r="3.5"/><path d="M5 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/>',
+    clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>', warn: '<path d="M12 3.5l9.5 17h-19z"/><path d="M12 10v5M12 17.8v.4"/>'
+  };
+  const ico = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${SVGI[n] || ''}</svg>`;
+  const art = k => (root.KMENU && root.KMENU.svg ? root.KMENU.svg(k) : '');
+  const avatar = (av, u, c) => (root.KSOC && root.KSOC.avatar ? root.KSOC.avatar(av, u, c) : '');
+
+  let box = null, opt = null, base = '', tick = 0, poll = 0, off = 0;
+  const st = { tab: 'w', view: 'list', w2tab: 'f', adK: 'c', lw: 1, odk: 'oa', i1: null, i2: null, m1: null, m2: null, lob: null, err: false, msg: '', busy: false, openRe: {}, form: {} };
+  const nowS = () => Date.now() / 1000 + off;
+  const fmtT = s => { try { return new Date(s * 1000).toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' }); } catch (e) { return new Date(s * 1000).toLocaleString(); } };
+  const cd = s => { s = Math.max(0, Math.floor(s)); const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return d ? `${d} ${t('d')} ${h} ${t('h')}` : h ? `${h} ${t('h')} ${m} ${t('m')}` : `${m} ${t('m')} ${x} ${t('s')}`; };
+  const ago = s => { const a = nowS() - s; return a < 90 ? t('ago_now') : a < 3600 ? t('ago_m', { n: Math.floor(a / 60) }) : a < 86400 ? t('ago_h', { n: Math.floor(a / 3600) }) : t('ago_d', { n: Math.floor(a / 86400) }); };
+
+  // ---------- the server
+  async function api(path, w, body) {
+    const h = {};
+    if (opt && opt.tok) { try { const tk = await opt.tok(); if (tk) h.authorization = 'Bearer ' + tk; } catch (e) { /* not signed in */ } }
+    if (body) h['content-type'] = 'application/json';
+    const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null, to = setTimeout(() => ctl && ctl.abort(), 12000);
+    try {
+      const r = await fetch(base + path + '?w=' + w, { method: body ? 'POST' : 'GET', headers: h, body: body ? JSON.stringify(body) : undefined, signal: ctl ? ctl.signal : undefined });
+      const j = await r.json();
+      if (j && typeof j.now === 'number') off = j.now - Date.now() / 1000;
+      return j;
+    } catch (e) { return null; } finally { clearTimeout(to); }
+  }
+  async function loadAll() {
+    const [i1, i2, m1, m2] = await Promise.all([api('/info', 'k1'), api('/info', 'k2'), api('/me', 'k1'), api('/me', 'k2')]);
+    st.i1 = i1 && i1.ok ? i1 : null; st.i2 = i2 && i2.ok ? i2 : null; st.m1 = m1 && m1.ok ? m1 : null; st.m2 = m2 && m2.ok ? m2 : null;
+    st.err = !st.i1;
+    render();
+  }
+  async function loadLob() { const r = await api('/lobby', 'k2', { op: 'get' }); if (r && r.lob) { st.lob = r.lob; render(); } }
+  async function op(o, after) {
+    if (st.busy) return;
+    st.busy = true; render();
+    const r = await api('/lobby', 'k2', o);
+    st.busy = false;
+    if (r && r.lob) st.lob = r.lob;
+    if (!r || !r.ok) flash(t('e_' + (r && r.err && TX.tr['e_' + r.err] ? r.err : 'x')), true);
+    else { if (after) after(r); if (o.op === 'reg' || o.op === 'unreg') { const m2 = await api('/me', 'k2'); if (m2 && m2.ok) st.m2 = m2; const i2 = await api('/info', 'k2'); if (i2 && i2.ok) st.i2 = i2; } }
+    render();
+  }
+  function flash(msg, bad) { st.msg = msg; st.bad = !!bad; render(); clearTimeout(flash.t); flash.t = setTimeout(() => { st.msg = ''; render(); }, 3500); }
+
+  // ---------- screens
+  const w2st = () => (st.i2 ? st.i2.st : null);
+  const tag = s => `<em class="wtag ${s === 'open' ? 'open' : s === 'pre' ? 'pre' : 'end'}">${t(s === 'open' ? 'open' : s === 'pre' ? 'pre' : 'ended')}</em>`;
+  function vList() {
+    const m1 = st.m1, i1 = st.i1, i2 = st.i2, s2 = w2st(), nm = (m1 && m1.n) || '';
+    let h = `<p class="wpk-hi">${t('hi', { n: nm ? ', <b>' + esc(nm) + '</b>' : '' })}</p>`;
+    if (st.err) h += `<section class="card"><p class="warnp" style="margin:0 0 8px">${ico('warn')} ${t('err')}</p><div class="acts"><button class="btn" data-w="retry">${t('retry')}</button></div></section>`;
+    h += `<div class="stit">${t('playable')}</div>`;
+    h += `<section class="card wcard"><div class="wtop"><div class="wart">${art('world')}</div><div><h3>${t('w1')} ${tag('open')}</h3>${i1 && i1.top ? `<div class="wsub">${t('pl', { n: nf(i1.top.n) })} · ${t('cl', { n: nf(i1.top.clans) })}</div>` : ''}</div></div>
+      ${m1 && m1.has ? `<div class="mine">${ico('home')} ${t('yourV')}: <b>${esc(m1.home || m1.n)}</b> · ${t('vil', { n: m1.v })} · ${t('pts', { n: nf(m1.pts) })}${m1.tag ? ' · [' + esc(m1.tag) + ']' : ''}</div>` : ''}
+      <div class="acts">${i1 ? `<button class="btn" data-w="lead1">${ico('rank')}${t('leaders')}</button>` : ''}<button class="btn pri" data-w="go1">${ico('play')}${m1 && m1.has ? t('cont') : t('play')}</button></div></section>`;
+    if (i2 && s2 !== 'ended') h += w2card();
+    h += `<div class="stit">${t('finished')}</div>`;
+    if (i2 && s2 === 'ended') {
+      const win = i2.res && i2.res.win;
+      h += `<section class="card wcard"><div class="wtop"><div class="wart">${art('castle')}</div><div><h3>${t('w2')} ${tag('ended')}</h3><div class="wsub">${fmtT(i2.open)} – ${fmtT(i2.end)}</div></div></div>
+        <div class="kv"><span>${ico('crown')}${t('winner')}</span><b>${win ? esc(win.n) + ' · ' + t('vil', { n: win.v }) : t('noWin')}</b></div>
+        <div class="acts"><button class="btn" data-w="res2">${ico('rank')}${t('results')}</button>${st.m2 && st.m2.has ? `<button class="btn pri" data-w="go2">${ico('play')}${t('see')}</button>` : ''}</div></section>`;
+    } else h += `<section class="card"><p class="mut sm" style="margin:0">${t('noFin')}</p></section>`;
+    return h;
+  }
+  function w2card() {
+    const i2 = st.i2, m2 = st.m2, s2 = i2.st, T = nowS();
+    let h = `<section class="card wcard"><div class="wtop"><div class="wart">${art('castle')}</div><div><h3>${t('w2')} ${tag(s2)}</h3><div class="wsub">${s2 === 'pre' ? t('opens', { t: fmtT(i2.open) }) : t('ends', { t: fmtT(i2.end) })}</div><div class="wsub">${t('fast')}</div></div></div>`;
+    h += `<div class="wcnt" data-cd="${s2 === 'pre' ? i2.open : i2.end}">${cd((s2 === 'pre' ? i2.open : i2.end) - T)}</div><p class="mut sm" style="text-align:center;margin:0 0 6px">${t(s2 === 'pre' ? 'toOpen' : 'toEnd')}</p>`;
+    if (s2 === 'pre') {
+      h += `<div class="kv"><span>${t('regd')}</span><b>${nf(i2.regs || 0)} / ${i2.max}</b></div><div class="kv"><span>${t('tC')}</span><b>${nf(i2.clans || 0)}</b></div>`;
+      if (m2 && m2.reg && st.lob && st.lob.me) h += `<div class="mine">${ico('check')} ${t('regAs', { n: '<b>' + esc(st.lob.me.n) + '</b>' })}</div>`;
+      else if (m2 && m2.reg) h += `<div class="mine">${ico('check')} ${t('isReg')}</div>`;
+      h += `<div class="acts"><button class="btn" data-w="see2">${ico('search')}${t('inspect')}</button><button class="btn pri" data-w="reg2">${ico('check')}${m2 && m2.reg ? t('isReg') : t('doReg')}</button></div>`;
+    } else {
+      const n = i2.top ? i2.top.n : 0, fullNow = n >= i2.max && !(m2 && m2.has);
+      h += `<div class="kv"><span>${t('tP')}</span><b>${nf(n)} / ${i2.max}</b></div>`;
+      if (m2 && m2.has) h += `<div class="mine">${ico('home')} ${t('yourV')}: <b>${esc(m2.n)}</b> · ${t('vil', { n: m2.v || 0 })}</div>`;
+      h += `<div class="acts"><button class="btn" data-w="see2">${ico('search')}${t('inspect')}</button><button class="btn pri" data-w="go2"${fullNow ? ' disabled' : ''}>${ico('play')}${m2 && m2.has ? t('cont') : fullNow ? t('full') : t('join')}</button></div>`;
+    }
+    return h + '</section>';
+  }
+  function vW2() {
+    const i2 = st.i2; if (!i2) return vList();
+    const s2 = i2.st, T = nowS(), L = st.lob;
+    let h = `<div class="vback"><button class="vbk" data-w="back">${ico('back')}<span>${t('worlds')}</span></button><h2>${t('w2')}</h2></div>`;
+    h += `<section class="card hero wcard"><div class="wtop"><div class="wart">${art('castle')}</div><div><h3>${t('w2')} ${tag(s2)}</h3><div class="wsub">${t('fast')}</div><div class="wsub">${s2 === 'pre' ? t('opens', { t: fmtT(i2.open) }) : t('ends', { t: fmtT(i2.end) })}</div></div></div>`;
+    if (s2 !== 'ended') h += `<div class="wcnt" data-cd="${s2 === 'pre' ? i2.open : i2.end}">${cd((s2 === 'pre' ? i2.open : i2.end) - T)}</div><p class="mut sm" style="text-align:center;margin:0">${t(s2 === 'pre' ? 'toOpen' : 'toEnd')}</p>`;
+    else h += `<p class="wcnt">${t('over')}</p>`;
+    if (s2 === 'open') h += `<div class="acts"><button class="btn pri" data-w="go2">${ico('play')}${st.m2 && st.m2.has ? t('cont') : t('join')}</button></div>`;
+    h += '</section>';
+    const tabs = s2 === 'pre' ? [['f', t('tF')], ['p', t('tP') + (L ? ' (' + L.pl.length + ')' : '')], ['c', t('tC') + (L ? ' (' + L.cl.length + ')' : '')], ['a', t('tA') + (L ? ' (' + L.ads.length + ')' : '')]] : [['f', t('tF')], ['l', t('leaders')]];
+    if (!tabs.some(x => x[0] === st.w2tab)) st.w2tab = 'f';
+    h += `<div class="seg wseg">${tabs.map(x => `<button class="${st.w2tab === x[0] ? 'on' : ''}" data-w="w2t" data-k="${x[0]}">${x[1]}</button>`).join('')}</div>`;
+    if (st.w2tab === 'f') h += vFeat();
+    else if (st.w2tab === 'l') h += vLeadOf(st.i2, 2);
+    else if (!L) h += `<section class="card"><p class="mut sm">…</p></section>`;
+    else if (st.w2tab === 'p') h += vPlayers();
+    else if (st.w2tab === 'c') h += vOcaks();
+    else h += vAds();
+    return h;
+  }
+  function vFeat() {
+    const i2 = st.i2, kv = (a, b) => `<div class="kv"><span>${a}</span><b>${b}</b></div>`;
+    return `<section class="card"><h3>${ico('gear')}${t('fT')}</h3>
+      ${kv(t('fOpen'), fmtT(i2.open))}${kv(t('fEnd'), fmtT(i2.end))}${kv(t('fWin'), t('fWinV'))}${kv(t('fMax'), t('fMaxV'))}${kv(t('fB'), t('fBV'))}${kv(t('fU'), t('fUV'))}
+      ${kv(t('fM'), t('fMV'))}${kv(t('fPr'), t('fPrV'))}${kv(t('fRf'), t('fRfV'))}${kv(t('fTr'), t('fTrV'))}${kv(t('fN'), t('fNV'))}${kv(t('fL'), t('fLV'))}${kv(t('fPt'), t('fPtV'))}${kv(t('fG'), t('fGV'))}${kv(t('fEx'), t('fExV'))}</section>
+      <section class="card"><h3>${ico('scroll')}${t('fDiff')}</h3><p class="sm" style="margin:0">${t('fDiffT')}</p></section>`;
+  }
+  const clanById = id => (st.lob ? st.lob.cl.find(c => c.id === id) : null);
+  const nameOf = u => { const p = st.lob && st.lob.pl.find(x => x.u === u); return p ? p.n : '?'; };
+  const myU = () => (st.lob && st.lob.me ? st.lob.me.u : null);
+  const myLead = () => { const L = st.lob; if (!L || !L.me || !L.me.c) return null; const c = clanById(L.me.c); return c && c.lead === L.me.u ? c : null; };
+  function vPlayers() {
+    const L = st.lob, me = L.me, lead = myLead(), f = st.form;
+    let h = `<section class="card"><h3>${ico('check')}${t('myReg')}</h3>`;
+    if (f.rn === undefined) f.rn = me ? me.n : (st.m1 && st.m1.n) || '';
+    h += `<label class="wlbl">${t('regName')}</label><div class="wrow">${avatar(me ? me.av : (st.m1 && st.m1.av) || '', myU() || 'me', 'sm')}<input class="wpin" id="wRn" maxlength="16" value="${esc(f.rn)}"></div>
+      <p class="mut sm" style="margin:6px 0">${t('regNote')}</p>
+      <div class="acts">${me ? `<button class="btn" data-w="unreg">${t('unreg')}</button>` : ''}<button class="btn pri" data-w="doreg"${st.busy ? ' disabled' : ''}>${ico('check')}${me ? t('save') : t('doReg')}</button></div></section>`;
+    h += `<section class="card"><h3>${ico('pop')}${t('regList')} <small class="mut">${L.pl.length} / ${st.i2.max}</small></h3><div class="list">`;
+    for (const p of L.pl) {
+      const c = p.c ? clanById(p.c) : null, inv = lead && !p.c && p.u !== myU();
+      h += `<div class="li">${avatar(p.av, p.u, 'sm')}<div class="grow"><b>${esc(p.n)}</b><small class="mut" style="display:block">${c ? `<span class="wtg">${esc(c.tag)}</span>${esc(c.n)}` : t('noOcak')} · ${ago(p.t)}</small></div>${inv ? `<button class="btn sm" data-w="inv" data-u="${esc(p.u)}">${t('invite')}</button>` : ''}</div>`;
+    }
+    return h + '</div></section>';
+  }
+  function vOcaks() {
+    const L = st.lob, me = L.me, lead = myLead(), f = st.form, mine = me && me.c ? clanById(me.c) : null;
+    let h = `<section class="card"><h3>${ico('flag')}${t('myOcak')}</h3>`;
+    if (!me) h += `<p class="mut sm" style="margin:0">${t('needReg')}</p>`;
+    else if (mine) {
+      h += `<p style="margin:0 0 6px"><span class="wtg">${esc(mine.tag)}</span><b>${esc(mine.n)}</b> · <span class="mut">${t('members', { n: mine.m.length })}</span></p><div class="list">`;
+      for (const u of mine.m) {
+        const p = L.pl.find(x => x.u === u) || { n: '?', av: '' };
+        h += `<div class="li">${avatar(p.av, u, 'sm')}<div class="grow"><b>${esc(p.n)}</b>${u === mine.lead ? ` <small class="ptag">${t('lead')}</small>` : ''}</div>${lead && u !== mine.lead ? `<button class="btn sm" data-w="mklead" data-u="${esc(u)}">${t('mkLead')}</button><button class="btn sm" data-w="kick" data-u="${esc(u)}">${t('kick')}</button>` : ''}</div>`;
+      }
+      h += '</div>';
+      if (lead) {
+        h += `<h4 class="wh4">${t('apps')}</h4>`;
+        const rq = L.reqs || [];
+        h += rq.length ? '<div class="list">' + rq.map(r => { const p = L.pl.find(x => x.u === r.u) || { n: '?', av: '' }; return `<div class="li">${avatar(p.av, r.u, 'sm')}<div class="grow"><b>${esc(p.n)}</b><small class="mut" style="display:block">${ago(r.t)}</small></div><button class="btn sm pri" data-w="acc" data-u="${esc(r.u)}">${t('accept')}</button><button class="btn sm" data-w="rej" data-u="${esc(r.u)}">${t('reject')}</button></div>`; }).join('') + '</div>' : `<p class="mut sm" style="margin:0">${t('noApps')}</p>`;
+      }
+      h += `<div class="acts"><button class="btn" data-w="leave">${t('leave')}</button></div>`;
+    } else {
+      if (me.inv && me.inv.length) h += `<h4 class="wh4">${t('invs')}</h4><div class="list">` + me.inv.map(cid => { const c = clanById(cid); return c ? `<div class="li"><div class="grow"><span class="wtg">${esc(c.tag)}</span><b>${esc(c.n)}</b></div><button class="btn sm pri" data-w="joinc" data-c="${esc(cid)}">${t('acceptInv')}</button><button class="btn sm" data-w="decl" data-c="${esc(cid)}">${t('decline')}</button></div>` : ''; }).join('') + '</div>';
+      if (me.req && me.req.length) h += `<h4 class="wh4">${t('myReqs')}</h4><div class="list">` + me.req.map(cid => { const c = clanById(cid); return c ? `<div class="li"><div class="grow"><span class="wtg">${esc(c.tag)}</span><b>${esc(c.n)}</b></div><button class="btn sm" data-w="unap" data-c="${esc(cid)}">${t('withdraw')}</button></div>` : ''; }).join('') + '</div>';
+      h += `<h4 class="wh4">${t('mkOcak')}</h4><input class="wpin" id="wOn" maxlength="24" placeholder="${esc(t('oName'))}" value="${esc(f.on || '')}"><input class="wpin" id="wOt" maxlength="5" placeholder="${esc(t('oTag'))}" value="${esc(f.ot || '')}" style="margin-top:6px;text-transform:uppercase">
+        <div class="acts"><button class="btn pri" data-w="mkc"${st.busy ? ' disabled' : ''}>${ico('flag')}${t('make')}</button></div>`;
+    }
+    h += `</section><section class="card"><h3>${ico('flag')}${t('allOcaks')} <small class="mut">${L.cl.length}</small></h3>`;
+    if (!L.cl.length) h += `<p class="mut sm" style="margin:0">${t('noOcaks')}</p>`;
+    else {
+      h += '<div class="list">';
+      for (const c of L.cl) {
+        const can = me && !me.c, did = me && me.req && me.req.includes(c.id);
+        h += `<div class="li"><div class="grow"><span class="wtg">${esc(c.tag)}</span><b>${esc(c.n)}</b><small class="mut" style="display:block">${t('members', { n: c.m.length })} · ${t('ldr', { n: esc(nameOf(c.lead)) })}</small></div>${can ? (did ? `<button class="btn sm" data-w="unap" data-c="${esc(c.id)}">${t('applied')}</button>` : `<button class="btn sm pri" data-w="ap" data-c="${esc(c.id)}">${t('apply')}</button>`) : ''}</div>`;
+      }
+      h += '</div>';
+    }
+    return h + '</section>';
+  }
+  function vAds() {
+    const L = st.lob, me = L.me, k = st.adK, lead = myLead(), f = st.form, u = myU();
+    let h = `<div class="seg wseg2"><button class="${k === 'c' ? 'on' : ''}" data-w="adk" data-k="c">${t('adsC')}</button><button class="${k === 'p' ? 'on' : ''}" data-w="adk" data-k="p">${t('adsP')}</button></div>`;
+    const mineAd = L.ads.find(a => a.k === k && (k === 'c' ? lead && a.c === lead.id : a.u === u));
+    h += `<section class="card"><h3>${ico('scroll')}${k === 'c' ? t('postC') : t('postP')}</h3>`;
+    if (!me) h += `<p class="mut sm" style="margin:0">${t('needReg')}</p>`;
+    else if (k === 'c' && !lead) h += `<p class="mut sm" style="margin:0">${t('onlyLead')}</p>`;
+    else {
+      const key = 'ad' + k; if (f[key] === undefined) f[key] = mineAd ? mineAd.tx : '';
+      h += `<textarea class="wpin wta" id="wAd" maxlength="600" placeholder="${esc(t('adPh'))}">${esc(f[key])}</textarea><div class="acts">${mineAd ? `<button class="btn" data-w="unad" data-id="${esc(mineAd.id)}">${t('del')}</button>` : ''}<button class="btn pri" data-w="postad"${st.busy ? ' disabled' : ''}>${ico('send')}${mineAd ? t('update') : t('post')}</button></div>`;
+    }
+    h += '</section>';
+    const list = L.ads.filter(a => a.k === k);
+    h += `<section class="card"><h3>${ico(k === 'c' ? 'flag' : 'pop')}${k === 'c' ? t('adsC') : t('adsP')} <small class="mut">${list.length}</small></h3>`;
+    if (!list.length) h += `<p class="mut sm" style="margin:0">${t('noAds')}</p>`;
+    for (const a of list) {
+      const c = a.c ? clanById(a.c) : null, au = L.pl.find(x => x.u === a.u), open = !!st.openRe[a.id];
+      const head = k === 'c' && c ? `<span class="wtg">${esc(c.tag)}</span>${esc(c.n)}` : esc(au ? au.n : '?');
+      const meta = k === 'c' && c ? `${t('ldr', { n: esc(nameOf(c.lead)) })} · ${t('members', { n: c.m.length })} · ${ago(a.t)}` : `${au && au.c && clanById(au.c) ? '[' + esc(clanById(au.c).tag) + '] ' : t('noOcak') + ' · '}${ago(a.t)}`;
+      const canAp = k === 'c' && c && me && !me.c, did = canAp && me.req && me.req.includes(c.id);
+      const canInv = k === 'p' && lead && au && !au.c && a.u !== u;
+      h += `<div class="ad"><h4>${head}</h4><p>${esc(a.tx).replace(/\n/g, '<br>')}</p><div class="meta">${meta}</div>
+        <div class="acts"><button class="btn sm" data-w="re" data-id="${esc(a.id)}">${ico('chat')}${t('replies', { n: a.re.length })}</button>${canAp ? (did ? `<button class="btn sm" data-w="unap" data-c="${esc(c.id)}">${t('applied')}</button>` : `<button class="btn sm pri" data-w="apad" data-id="${esc(a.id)}">${ico('send')}${t('apply')}</button>`) : ''}${canInv ? `<button class="btn sm pri" data-w="inv" data-u="${esc(a.u)}">${t('invite')}</button>` : ''}${this_me(a) || isOwner() ? `<button class="btn sm" data-w="unad" data-id="${esc(a.id)}">${t('del')}</button>` : ''}</div>`;
+      if (open) {
+        h += '<div class="wre">' + a.re.map((r, i) => { const p = L.pl.find(x => x.u === r.u); return `<div class="wrl"><b>${esc(p ? p.n : '?')}</b>${r.ap ? ` <small class="ptag">${t('apNote')}</small>` : ''} <small class="mut">${ago(r.t)}</small>${r.u === u || isOwner() ? ` <button class="wx" data-w="unre" data-id="${esc(a.id)}" data-i="${i}" aria-label="${esc(t('del'))}">${ico('x')}</button>` : ''}<div>${esc(r.tx)}</div></div>`; }).join('');
+        if (me) h += `<textarea class="wpin wta sm" id="wRe_${esc(a.id)}" maxlength="300" placeholder="${esc(t('replyPh'))}"></textarea><div class="acts"><button class="btn sm pri" data-w="sendre" data-id="${esc(a.id)}"${st.busy ? ' disabled' : ''}>${ico('send')}${t('send')}</button></div>`;
+        h += '</div>';
+      }
+      h += '</div>';
+    }
+    return h + '</section>';
+    function this_me(a) { return a.u === u || (a.k === 'c' && lead && a.c === lead.id); }
+  }
+  const isOwner = () => !!(opt && opt.owner);
+  const pod = (m, name, sub, val) => `<div class="pod"><span class="wmed m${m}">${m}</span><div class="wnm">${name}<small>${sub}</small></div><b>${val}</b></div>`;
+  function vLeadOf(info, no) {
+    const top = info && (info.st === 'ended' && info.res && info.res.top ? info.res.top : info.top);
+    if (!info || info.st === 'pre') return `<section class="card"><p class="mut sm" style="margin:0">${t('w2Pre')}</p></section>`;
+    if (!top || !top.pl.length) return `<section class="card"><p class="mut sm" style="margin:0">${t('noData')}</p></section>`;
+    let h = '';
+    if (no === 2 && info.st === 'ended' && info.res) { const w = info.res.win; h += `<section class="card"><h3>${ico('crown')}${t('winner')}</h3>${w ? pod(1, esc(w.n), t('vil', { n: w.v }), nf(w.pts)) : `<p class="mut sm">${t('noWin')}</p>`}</section>`; }
+    h += `<section class="card"><h3>${ico('flag')}${t('topC')}</h3>${top.cl.length ? top.cl.map((c, i) => pod(i + 1, `<span class="wtg">${esc(c.tag)}</span>${esc(c.n)}`, t('members', { n: c.m }) + ' · ' + t('vil', { n: nf(c.v) }), no === 2 ? t('vil', { n: nf(c.v) }) : nf(c.pts))).join('') : `<p class="mut sm" style="margin:0">${t('noData')}</p>`}</section>`;
+    h += `<section class="card"><h3>${ico('rank')}${t('topP')}</h3>${top.pl.map((p, i) => pod(i + 1, esc(p.n), (p.c ? '[' + esc(p.c) + '] · ' : '') + t('vil', { n: p.v }), no === 2 ? t('vil', { n: p.v }) : nf(p.pts))).join('')}</section>`;
+    const k = st.odk, L = top[k] || [];
+    h += `<section class="card"><h3>${ico('atk')}${t('odT')}</h3><div class="seg wseg2">${['oa', 'od', 'os'].map(x => `<button class="${k === x ? 'on' : ''}" data-w="odk" data-k="${x}">${t(x)}</button>`).join('')}</div>${L.length ? L.map((p, i) => pod(i + 1, esc(p.n), t(k), t('kills', { n: nf(p.val) }))).join('') : `<p class="mut sm" style="margin:0">${t('noData')}</p>`}</section>`;
+    return h;
+  }
+  function vLead() {
+    const s2 = w2st(), tabs = [[1, t('lW1')]];
+    if (st.i2 && s2 === 'open') tabs.push([2, t('lW2')]);
+    if (st.i2 && s2 === 'ended') tabs.push([3, t('lFin')]);
+    if (!tabs.some(x => x[0] === st.lw)) st.lw = 1;
+    let h = `<div class="vback"><h2 style="margin-left:2px">${t('leaders')}</h2></div>`;
+    if (tabs.length > 1) h += `<div class="seg wseg">${tabs.map(x => `<button class="${st.lw === x[0] ? 'on' : ''}" data-w="lw" data-k="${x[0]}">${x[1]}</button>`).join('')}</div>`;
+    if (st.lw === 1) h += st.i1 ? vLeadOf(st.i1, 1) : `<section class="card"><p class="mut sm">${t('err')}</p></section>`;
+    else h += vLeadOf(st.i2, 2);
+    return h;
+  }
+  function render() {
+    if (!box) return;
+    const v = box.querySelector('.wpk-v'), keep = {};
+    for (const el of v.querySelectorAll('input,textarea')) if (el.id) keep[el.id] = el.value;
+    if (keep.wRn !== undefined) st.form.rn = keep.wRn;
+    if (keep.wOn !== undefined) st.form.on = keep.wOn;
+    if (keep.wOt !== undefined) st.form.ot = keep.wOt;
+    if (keep.wAd !== undefined) st.form['ad' + (st.lastAdK || st.adK)] = keep.wAd;
+    st.lastAdK = st.adK;
+    const y = box.scrollTop;
+    v.innerHTML = (st.tab === 'l' ? vLead() : st.view === 'w2' ? vW2() : vList()) + (st.msg ? `<div class="wtoast${st.bad ? ' bad' : ''}">${esc(st.msg)}</div>` : '');
+    for (const id in keep) { if (/^wRe_/.test(id)) { const el = document.getElementById(id); if (el) el.value = keep[id]; } }
+    box.querySelectorAll('.wpk-nav button').forEach(b => b.classList.toggle('on', b.dataset.t === st.tab));
+    box.scrollTop = y;
+  }
+  function go(w) {
+    stopTimers();
+    if (box) { box.classList.add('out'); const b = box; box = null; setTimeout(() => b.remove(), 300); }
+    if (opt && opt.onPick) opt.onPick(w);
+  }
+  function stopTimers() { clearInterval(tick); clearInterval(poll); tick = poll = 0; }
+  function val(id) { const el = document.getElementById(id); return el ? el.value : ''; }
+  function click(e) {
+    const b = e.target.closest('[data-w]'); if (!b || b.disabled) return;
+    const w = b.dataset.w, d = b.dataset;
+    if (w === 'go1') return go(1);
+    if (w === 'go2') return go(2);
+    if (w === 'retry') { st.err = false; render(); return loadAll(); }
+    if (w === 'lead1') { st.tab = 'l'; st.lw = 1; render(); box.scrollTop = 0; return; }
+    if (w === 'res2') { st.tab = 'l'; st.lw = 3; render(); box.scrollTop = 0; return; }
+    if (w === 'see2' || w === 'reg2') { st.view = 'w2'; st.w2tab = w === 'reg2' && w2st() === 'pre' ? 'p' : 'f'; render(); box.scrollTop = 0; if (w2st() === 'pre') loadLob(); return; }
+    if (w === 'back') { st.view = 'list'; render(); box.scrollTop = 0; return; }
+    if (w === 'w2t') { st.w2tab = d.k; render(); if (d.k !== 'f' && d.k !== 'l') loadLob(); return; }
+    if (w === 'adk') { render(); st.adK = d.k; render(); return; }
+    if (w === 'lw') { st.lw = +d.k; render(); return; }
+    if (w === 'odk') { st.odk = d.k; render(); return; }
+    if (w === 'doreg') return op({ op: 'reg', n: val('wRn').trim(), av: (st.lob && st.lob.me && st.lob.me.av) || (st.m1 && st.m1.av) || '' }, () => flash(t('isReg')));
+    if (w === 'unreg') { if (confirm(t('unregQ'))) op({ op: 'unreg' }, () => { st.form.rn = undefined; }); return; }
+    if (w === 'mkc') return op({ op: 'mkclan', n: val('wOn').trim(), tag: val('wOt').trim() }, () => { st.form.on = st.form.ot = ''; });
+    if (w === 'ap') return op({ op: 'apply', cid: d.c });
+    if (w === 'unap') return op({ op: 'unapply', cid: d.c });
+    if (w === 'joinc') return op({ op: 'join', cid: d.c });
+    if (w === 'decl') return op({ op: 'decline', cid: d.c });
+    if (w === 'acc') return op({ op: 'accept', u: d.u });
+    if (w === 'rej') return op({ op: 'reject', u: d.u });
+    if (w === 'kick') return op({ op: 'kick', u: d.u });
+    if (w === 'mklead') return op({ op: 'mklead', u: d.u });
+    if (w === 'inv') return op({ op: 'invite', u: d.u }, () => flash(t('invited')));
+    if (w === 'leave') { if (confirm(t('leaveQ'))) op({ op: 'leave' }); return; }
+    if (w === 'postad') return op({ op: 'ad', k: st.adK, tx: val('wAd') }, () => { st.form['ad' + st.adK] = undefined; });
+    if (w === 'unad') { if (confirm(t('delQ'))) op({ op: 'unad', id: d.id }, () => { st.form['ad' + st.adK] = undefined; }); return; }
+    if (w === 're') { st.openRe[d.id] = !st.openRe[d.id]; render(); return; }
+    if (w === 'sendre') { const tx = val('wRe_' + d.id); return op({ op: 'reply', id: d.id, tx }, () => { const el = document.getElementById('wRe_' + d.id); if (el) el.value = ''; }); }
+    if (w === 'apad') { st.openRe[d.id] = true; const tx = val('wRe_' + d.id).trim() || (lang === 'tr' ? 'Başvuruyorum.' : 'I am applying.'); return op({ op: 'reply', id: d.id, tx, ap: 1 }, () => { const el = document.getElementById('wRe_' + d.id); if (el) el.value = ''; }); }
+    if (w === 'unre') { if (confirm(t('delQ'))) op({ op: 'unre', id: d.id, i: +d.i }); return; }
+  }
+  // ---------- show the list (after signing in) and again when a world turns the player away
+  function show(o) {
+    opt = o || {}; base = String(opt.srv || '').replace(/^ws/, 'http').replace(/\/ws\/?$/, '');
+    if (root.__UID && !root.__PICKER && opt.onPick) { opt.onPick(root.__WORLD || 1); return; }   // browser tests of the game itself skip the list
+    if (box) box.remove();
+    box = document.createElement('div'); box.id = 'wpk';
+    box.innerHTML = `<header class="wpk-top"><span class="wpk-t">Kervan Savaşları</span></header><main class="wpk-v"></main>
+      <nav class="wpk-nav"><button data-t="w" class="on"><span class="ni">${art('world')}</span><span>${t('worlds')}</span></button><button data-t="l"><span class="ni">${art('rank')}</span><span>${t('leaders')}</span></button></nav>`;
+    document.body.appendChild(box);
+    box.addEventListener('click', e => {
+      const n = e.target.closest('.wpk-nav button');
+      if (n) { st.tab = n.dataset.t; if (st.tab === 'w') st.view = st.view || 'list'; render(); box.scrollTop = 0; return; }
+      click(e);
+    });
+    render();
+    loadAll();
+    stopTimers();
+    tick = setInterval(() => {
+      if (!box) return;
+      for (const el of box.querySelectorAll('[data-cd]')) el.textContent = cd(+el.dataset.cd - nowS());
+      const i2 = st.i2; if (i2 && i2.st === 'pre' && nowS() >= i2.open + 3 && !tick.reload) { tick.reload = 1; setTimeout(() => { tick.reload = 0; loadAll(); }, 2000); }
+    }, 1000);
+    poll = setInterval(() => { if (box && st.view === 'w2' && w2st() === 'pre' && st.w2tab !== 'f' && !st.busy && !document.querySelector('#wpk textarea:focus, #wpk input:focus')) loadLob(); }, 20000);
+  }
+  function closed(m) { const why = m && m.why ? 'closed_' + m.why : 'e_x'; show(opt); flash(t(why), true); }
+  root.KWORLDS = { show, closed, get on() { return !!box; } };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
 /* Kervan Savaşları — mobile UI */
 (function () {
   'use strict';
   const D = window.KD, G = window.KG, L = window.KL;
-  const SAVE = 'tarihKervani.save.v2', PREF = 'tarihKervani.pref.v1';
+  const PREF = 'tarihKervani.pref.v1';
+  // each world keeps its own copy on the phone (Kervan Dünyası 2 is chosen in worlds.js before the game starts)
+  const SAVEK = () => 'tarihKervani.save.v2' + (window.KWORLD === 2 ? '.k2' : '');
   const PACK = ['mule', 'camel'], ATK = [...D.MIL, ...D.SIEGE, 'leader', 'gov'];
   const LA_U = [...D.MIL, 'ram'], LA_R = 25;   // loot assistant: units a template may hold, and how far (fields) it lists bandit villages
   const ui = { view: 'home', sheet: null, form: {}, lang: 'tr', scale: 3, names: true, pending: false, centered: false, rtab: 'r', confirmReset: false };
@@ -10134,7 +10615,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // ---------- save / load
   function save() {
     S.upd = Date.now();
-    try { localStorage.setItem(SAVE, JSON.stringify(S)); } catch (e) { /* storage unavailable */ }
+    try { localStorage.setItem(SAVEK(), JSON.stringify(S)); } catch (e) { /* storage unavailable */ }
     lastSave = now();
     if (K && K.net) prefsSoon();
   }
@@ -10182,7 +10663,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     prefsLocal(S, pend);
     if (K && K.uid) K.sync(S);
     G.advance(S, now());
-    try { localStorage.setItem(SAVE, JSON.stringify(S)); } catch (e) { /* storage unavailable */ }
+    try { localStorage.setItem(SAVEK(), JSON.stringify(S)); } catch (e) { /* storage unavailable */ }
     if (!document.getElementById('top')) return;
     updTop(); requestRender();
     if (ui.sheet && LIVE[ui.sheet.type]) renderSheet();
@@ -10305,7 +10786,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // village), clan chat, castle and diplomacy (tabs of the Clan screen) and map marks (button on the map) are not here.
   const MENU = ['overview', 'recruit', 'rally', 'rank', 'mail', 'reports', 'sancak', 'clan', 'market', 'inc', 'trade', 'heybe', 'gemx', 'mass', 'notif', 'loot', 'ledger', 'world', 'friends', 'sim', 'book', 'bug'];
   if (!(window.KFB_CONFIG && window.KFB_CONFIG.server)) for (const k of ['notif', 'friends']) MENU.splice(MENU.indexOf(k), 1);   // phone notifications and friends need the game server
-  const menuOrder = () => { const o = Array.isArray(S.menuOrder) ? S.menuOrder.filter((k, i, a) => MENU.includes(k) && a.indexOf(k) === i) : []; for (const k of MENU) if (!o.includes(k)) o.push(k); return o; };
+  const menuOrder = () => { const o = Array.isArray(S.menuOrder) ? S.menuOrder.filter((k, i, a) => MENU.includes(k) && a.indexOf(k) === i) : []; for (const k of MENU) if (!o.includes(k)) o.push(k); return G.W.trade ? o : o.filter(k => k !== 'trade'); };   // no caravan trade in Kervan Dünyası 2
   function menuBadge(k) {
     switch (k) {
       case 'mail': return K && K.st === 'on' && S.pname ? K.unreadDM(S) : 0;
@@ -10492,6 +10973,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         ${row('prem', 'crown', t('premT'), prem ? t('premOn', { t: when(S.prem) }) : t('accPasif'))}
         ${row('gemx', 'gemx', t('mn.gemx'), t('accGemxS'))}</div>
       <h4 class="ash">${t('accAccH')}</h4><div class="agrp">
+        ${window.KWORLDS ? row('worlds', 'world', t('wldT'), t(G.W.no === 2 ? 'wldW2' : 'wldW1')) : ''}
         ${S.pname ? row('pname', 'profile', t('pnameL'), S.pname + ' · ' + t('pnameLeft', { n: Math.max(0, 2 - (S.nameCh || 0)) })) : ''}
         ${row('online', 'hour', t('accLogin'), acc + ' · ' + t('accClock'))}
         ${K && K.net && window.KFB && window.KFB.uid ? row('accdel', 'nacc', t('accDel'), t('accDelS')) : ''}</div>
@@ -10773,7 +11255,18 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (K.st === 'ro') return `<section class="card oc warnc"><h3>${ico('globe')}${t('roTitle')}</h3><p class="sm">${t('roText')}</p></section>`;
     if (!S.pname) return K.ready() ? `<section class="card oc hero"><h3>${ico('globe')}${t('joinTitle')}</h3><p class="sm">${t('joinText')}</p><button class="btn pri wide" data-act="pname">${ico('flag')}${t('joinBtn')}</button></section>` : '';
     // an incoming attack shows only in the dark red bar at the top (tap it for the list) and on the red swords button of the village picture
-    return '';
+    return w2Card();
+  }
+  // Kervan Dünyası 2: how long the war has left and who wins, then how it ended
+  function w2Card() {
+    if (G.W.no !== 2 || !G.W.end) return '';
+    const T = now(), res = K && K.w2 && K.w2.res;
+    if (T >= G.W.end || res) {
+      const w = res && res.win;
+      return `<section class="card oc w2c"><h3>${ico('crown')}${t('w2Over')}</h3><p class="sm">${w ? t('w2Won', { n: esc(w.n), v: w.v }) : t('w2NoWin')}</p></section>`;
+    }
+    const mine = G.myBases(S).length;
+    return `<section class="card oc w2c"><h3>${ico('clock')}${t('w2Left', { t: dur(G.W.end - T) })}</h3><p class="sm">${t('w2Rule')} · ${t('w2Mine', { n: mine })}</p></section>`;
   }
 
   // MAP — Tribal Wars style: tile grid, small village icons on coloured squares, pinch to zoom
@@ -11466,7 +11959,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       <p class="mut sm">${t('exPer')}</p>
       <button class="btn wide gem" data-act="gemx">${ico('gem')}${t('exOpen')}</button></section>`;
   }
-  const exMode = () => (ui.form.x_mode === 'buy' ? 'buy' : 'sell');
+  const exMode = () => (!G.W.gemSell || ui.form.x_mode === 'buy' ? 'buy' : 'sell');   // Kervan Dünyası 2: buying only
   const exRes = () => Math.max(0, Math.min(2, +ui.form.x_r || 0));
 
   const RK = ['r0', 'r1', 'r2', ...D.GORDER];
@@ -11815,6 +12308,8 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // update notes: every new version shows its notes once; Settings keeps the last 5
   // srv: true = only shown once the game runs on its own server (that note gets the next free id and its date on release day)
   const CHANGELOG_ALL = [
+    { id: 107, d: '2027-01-02', srv: true, tr: ['Girişte artık dünya seçiliyor: Kervan Dünyası 1 (bugüne kadar oynadığın dünya; köyün kaldığı yerden devam eder) ve Kervan Dünyası 2. Oyundayken Hesap → Dünyalar ile listeye dönebilirsin.', 'Kervan Dünyası 2: 3 Ocak 2027 saat 14:30\'da açılan, 3 gün süren hızlı savaş dünyası. Bütün binalar en üst seviyede başlar, her birim 1 saniyede (Vali 10 dakikada) yetişir, yürüyüş 6 kat hızlıdır (Vali 10 kareyi yaklaşık 5 dakikada gider), üretim 5 kattır. Kervan ticareti ve karanlık himayesi yoktur; Sarraf\'ta kaynak satıp mücevher alınamaz; son köy de fethedilebilir. 3 günün sonunda en çok köyü olan oyuncu kazanır. En fazla 50 oyuncu; boş yerler haydut köyleriyle dolar.', 'Ön kayıt açık: Dünya 2\'ye şimdiden ön kayıt yapabilir, ocak kurabilir, ocaklara başvurabilir, ocak ve oyuncu ilanı verip ilanlara cevap yazabilirsin. Ön kayıt yapanlar açılış anında başlar; ocak arkadaşları birbirinin yakınına yerleşir.', 'Mücevherler iki dünyada ortak. Dünya listesinin Liderler sekmesinde her dünyanın en güçlü ocakları, oyuncuları ve rakip yenme liderleri görünür.'],
+      en: ['You now choose a world after signing in: Caravan World 1 (the world you have been playing; your village carries on where it was) and Caravan World 2. In the game, Account → Worlds takes you back to the list.', 'Caravan World 2: a fast war world that opens on 3 January 2027 at 14:30 (Turkey time) and lasts 3 days. All buildings start at their top level, every unit trains in 1 second (a governor in 10 minutes), marching is 6 times faster (a governor goes 10 fields in about 5 minutes) and production is 5 times. There is no caravan trade and no cover of darkness, and resources cannot be sold for gems at the Money Changer; a last village can be conquered too. After 3 days the player with the most villages wins. At most 50 players; empty places are filled with bandit villages.', 'Pre-registration is open: you can pre-register for World 2 now, found a clan, apply to clans, post clan and player ads and reply to them. Pre-registered players start the moment it opens, with clanmates placed near each other.', 'Gems are shared by both worlds. The Leaders tab of the world list shows each world\'s strongest clans, players and opponents-defeated leaders.'] },
     { id: 106, d: '2027-01-02', tr: ['Oyundaki birçok ad değişti, oyun artık kendine özgü: Klan → Ocak, Sadakat → Refah, İçtima meydanı → Ordugâh, Kaynak toplama → Yaylak, Gece bonusu → Karanlık himayesi, Sirküler → Çağrı, Yağma asistanı → Akın defteri, Dünya hakimiyeti → Cihan hakimiyeti, Sancak → Tuğ, Moral → Şevk.', 'Diplomasi: Saldırmazlık → Ahitli, Düşman → Hasım; Müttefik aynı kaldı.', 'Binalar ve birlikler: Kışla → Talimhane, Casus Loncası → Çaşıt Hanesi, Kılıçlı → Yeniçeri, Okçu → Kemankeş, Atlı Okçu → Sipahi, Casus → Çaşıt.', 'Sadece adlar değişti: kurallar, köylerin, askerlerin, tuğların ve ocağın olduğu gibi duruyor.'],
       en: ['Many names in the game changed so it has a feel of its own: Loyalty → Prosperity, Rally point → War Camp, Scavenging → Pastures, Night bonus → Cover of darkness, Circular → Call, Loot assistant → Raid ledger, Banners → Tughs, Morale → Zeal.', 'Diplomacy: Pact → Sworn, Enemy → Foe; Ally stays.', 'Buildings and units: Barracks → Drill Hall, Spy Guild → Spy House, Swordsman → Janissary, Archer → Bowman, Horse Archer → Sipahi.', 'Only the names changed: the rules, your villages, troops, tughs and clan stay as they were.'] },
     { id: 105, d: '2027-01-02', tr: ['Kale kervanının sınırı artık açıkça görünüyor: kartta “Mal / kale sınırı” (örneğin Kale 1’de 3.000 / 3.000), “Asker nüfusu / kale sınırı” ve ayrıca hayvanların taşıyabileceği yazıyor. Kale kervanı kale seviyesi başına 1.000 mal daha taşır (Kale 1: 3.000 mal, 160 nüfusluk asker).', 'Kervan dolunca “Daha fazla ekle” bölümünde sebebi yazıyor; sınırı aşan eklemede “Konvoy dolu” yerine kalenin sınırı ve kalan yer yazıyor.'],
@@ -12817,7 +13312,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
           <div class="simb"><button class="btn sm" data-act="simfill" data-w="home">${t('simHome')}</button></div></div>
         <div><h4>${ico('def')}${t('defPow')}</h4>${DEF.map(u => inp('d', u)).join('')}
           ${cv ? '' : `<div class="simr wallr">${ico('pw')}<span>${t('morale')} %</span><input type="number" inputmode="numeric" min="30" max="100" id="sim_mor" data-f="sim_mor" value="${esc(f.sim_mor != null ? f.sim_mor : (tgt && p.tt !== 'cv' ? String(Math.round(G.moraleVs(S, tgt) * 100)) : ''))}" placeholder="100" aria-label="${esc(t('morale'))}"></div>`}
-          ${cv ? '' : `<button class="simr wallr simnt${f.sim_night ? ' on' : ''}" data-act="simnight" aria-pressed="${!!f.sim_night}">${ico('moon')}<span>${t('nightSim')}</span><b>${f.sim_night ? '×2' : t('offL')}</b></button>`}
+          ${cv || !G.W.night ? '' : `<button class="simr wallr simnt${f.sim_night ? ' on' : ''}" data-act="simnight" aria-pressed="${!!f.sim_night}">${ico('moon')}<span>${t('nightSim')}</span><b>${f.sim_night ? '×2' : t('offL')}</b></button>`}
           ${cv ? '' : `<div class="simr wallr">${bdg('wall', 'infra', 'xs')}<span>${bn('wall')}</span><input type="number" inputmode="numeric" min="0" max="20" id="sim_wall" data-f="sim_wall" value="${esc(f.sim_wall || '')}" placeholder="0" aria-label="${esc(bn('wall'))}"></div>`}
           <div class="simb">${tgt && (p.tt === 'cv' ? tgt.rev > now() : tgt.intel) ? `<button class="btn sm" data-act="simfill" data-w="intel">${t('simIntel')}</button>` : ''}<button class="btn sm" data-act="simfill" data-w="clear">${t('simClear')}</button></div></div></div>
         <div id="pv" class="pv simres"></div>
@@ -12836,7 +13331,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       const on = K && K.st !== 'none' && seeOn() ? K.players().filter(K.online) : [];
       return `<div class="sh-h">${ico('clock', 'big')}<div><h2>${clk(T)}</h2><small>${t('trTime')} · ${esc(when(T).split(' ')[0])}</small></div></div>
         <p class="sm">${t('clockText')}</p>
-        <div class="kv"><span>${ico('moon')}${t('nightT')}</span><b>${String(G.NIGHT.from).padStart(2, '0')}:00–${String(G.NIGHT.to).padStart(2, '0')}:00 · ${G.isNight(T) ? t('nightOn') : t('nightOff')}</b></div>
+        ${G.W.night ? `<div class="kv"><span>${ico('moon')}${t('nightT')}</span><b>${String(G.NIGHT.from).padStart(2, '0')}:00–${String(G.NIGHT.to).padStart(2, '0')}:00 · ${G.isNight(T) ? t('nightOn') : t('nightOff')}</b></div>` : ''}
         <h4>${t('onlineStatus')}</h4><p><i class="odot ${st}"></i> ${t('st.' + st)}</p>
         ${S.pname ? `<div class="kv"><span>${t('pnameL')}</span><b>${esc(S.pname)}</b></div><button class="btn wide" data-act="pname">${t('renameP')}</button>` : ''}
         ${on.length ? `<h4>${t('onlineNowN', { n: on.length })}</h4><div class="list">${on.map(u => `<button class="li" data-act="player" data-u="${esc(u)}">${onDot(u)}<span class="grow"><b>${esc(K.nameOf(u))}${esc(tagTxt(u))}</b></span><b>${fmt(K.P[u].pts || 0)}</b></button>`).join('')}</div>` : ''}
@@ -13147,7 +13642,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     gemx() {
       const b = cur(), T = now(), m = exMode(), i = exRes(), r = G.exRate(S, i, T), mx = G.exMax(S, b.id, i, m, T);
       return `<div class="sh-h"><span class="bdg lg c-gem">${ico('gem')}</span><div><h2>${t('exT')}</h2><small>${t('balance')}: ${gemHTML(S.gems || 0)}</small></div></div>
-        <div class="seg exseg"><button class="${m === 'sell' ? 'on' : ''}" data-act="xmode" data-m="sell">${t('exSell')}</button><button class="${m === 'buy' ? 'on' : ''}" data-act="xmode" data-m="buy">${t('exBuy')}</button></div>
+        ${G.W.gemSell ? `<div class="seg exseg"><button class="${m === 'sell' ? 'on' : ''}" data-act="xmode" data-m="sell">${t('exSell')}</button><button class="${m === 'buy' ? 'on' : ''}" data-act="xmode" data-m="buy">${t('exBuy')}</button></div>` : `<p class="mut sm">${t('exNoSell')}</p>`}
         <div class="exres">${[0, 1, 2].map(k => `<button class="${k === i ? 'on' : ''}" data-act="xres" data-i="${k}">${ico('r' + k, 'rc' + k)}<b>${esc(t('r' + k))}</b><small>${fmt(b.res[k])}</small></button>`).join('')}</div>
         <div class="kv"><span>${t('exNow')}</span><b>${m === 'sell' ? (r.sell ? t('exRateSell', { n: fmt(r.sell), r: t('r' + i) }) : t('err.exDry')) : t('exRateBuy', { n: fmt(r.buy), r: t('r' + i) })}</b></div>
         <label class="fl" for="x_g">${t(m === 'sell' ? 'exGemsGet' : 'exGemsPay')}</label>
@@ -13589,7 +14084,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (!Object.keys(att).length) return `<p class="mut">${t('simEmpty')}</p>`;
     const mor = cv ? 1 : Math.max(30, Math.min(100, ui.form.sim_mor === '' || ui.form.sim_mor == null ? 100 : num('sim_mor'))) / 100;
     const sTgt = ui.sheet && ui.sheet.tt === 'base' ? G.base(S, ui.sheet.id) : null, sAb = G.scAtk(cur()), sDb = cv ? 0 : G.scVal(sTgt, 'def');
-    const nt = !cv && !!ui.form.sim_night, r = G.simulate(att, def, wall, cv, mor, nt ? G.NIGHT.f : 1, sAb, sDb), win = r.win === 'att';
+    const nt = !cv && G.W.night && !!ui.form.sim_night, r = G.simulate(att, def, wall, cv, mor, nt ? G.NIGHT.f : 1, sAb, sDb), win = r.win === 'att';
     const pct = r.A + r.D > 0 ? Math.max(6, Math.min(94, r.A / (r.A + r.D) * 100)) : 50;
     const surv = {}; for (const u in att) surv[u] = att[u] - (r.attLoss[u] || 0);
     let h = `<div class="pow"><div class="pbar"><i class="pa${win ? ' w' : ''}" style="width:${pct.toFixed(1)}%"><span>${ico('atk')}${fmt(r.A)}</span></i><i class="pd${win ? '' : ' w'}"><span>${ico('def')}${fmt(r.D)}</span></i></div></div>
@@ -14360,12 +14855,13 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
         if (!(K && K.net)) break;
         NET.rpc('S.delete', []).then(r => {
           if (!r.ok) { toast(t('err.' + (r.err || 'net')), 'bad'); return; }
-          try { localStorage.removeItem(SAVE); } catch (e) { /* ignore */ }
+          try { localStorage.removeItem(SAVEK()); } catch (e) { /* ignore */ }
           toast(t('accDeleted'), 'ok');
           setTimeout(() => { if (window.KFB && window.KFB.deleteUser) window.KFB.deleteUser(); else location.reload(); }, 900);
         });
         break;
       }
+      case 'worlds': save(); if (K && K.saveCloud) K.saveCloud(S); setTimeout(() => location.reload(), 300); break;   // back to the world list
       case 'fbout': if (window.KFB) { save(); if (K) K.saveCloud(S); setTimeout(() => window.KFB.signOut(), 400); } break;
       case 'player': openSheet('player', { u: d.u }); break;
       case 'goto': closeSheet(); ui.view = 'map'; render(); setTimeout(() => centerOn([+d.x, +d.y], Math.max(ui.mz.s, 1.8)), 30); break;
@@ -14503,12 +14999,16 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
     if (window.KFB_PENDING) { document.addEventListener('kfb-ready', () => start(data), { once: true }); return; }
     data = data || {};
     let st = data.S || null;
-    if (!st) { try { st = JSON.parse(localStorage.getItem(SAVE) || 'null'); } catch (e) { st = null; } }
+    const readSave = () => { try { return JSON.parse(localStorage.getItem(SAVEK()) || 'null'); } catch (e) { return null; } };
+    if (!st) st = readSave();
     if (!K || !(window.claude && typeof window.claude.use === 'function')) return begin(data, st);
     $('#view').innerHTML = `<p class="loadp">${esc(L[(navigator.language || 'en').slice(0, 2) === 'tr' ? 'tr' : 'en'].connecting)}</p>`;
     let begun = false;
     const go = x => { if (!begun) { begun = true; begin(data, x); } };
-    const timer = setTimeout(() => go(st), window.KFB ? 600000 : 9000);
+    // no answer from the server for long: play on the phone's copy (not while the world list is still open)
+    let timer = 0;
+    const arm = () => { timer = setTimeout(() => { if (window.KWORLDS && (window.KWORLDS.on || !window.KWORLD)) return arm(); go(data.S || readSave()); }, window.KFB ? 600000 : 9000); };
+    arm();
     G.hooks.canHit = K.canHit;
     G.hooks.canSup = uid => K.st === 'on' && K.rel(uid) === 'clan' && !(K.sameIp && K.sameIp(uid));
     G.hooks.sameIp = uid => !!(K.sameIp && K.sameIp(uid));
@@ -14527,6 +15027,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
       if (what === 'me' && ui.sheet && ui.sheet.type === 'admin') renderSheet();
     };
     K.init().then(async ok => {
+      if (window.KWORLD && !data.S) st = readSave();   // the copy of the world that was chosen
       if (!ok) { clearTimeout(timer); go(st); return; }
       const cloud = await K.loadCloud();
       const newer = cloud && cloud.v === 2 && cloud.bases && (K.net || !st || (cloud.upd || 0) > (st.upd || 0) + 2000);
@@ -14852,12 +15353,20 @@ function hideLogin() {
 }
 if (introOn()) makeBox(true);   // the opening starts at once, while the sign-in is checked
 
-let current = null;
+let current = null, netOn = false;
+// after signing in: the world list (worlds.js), then the game server of the chosen world
+function startNet(u) {
+  const tok = () => u.getIdToken();
+  const pick = w => { window.KWORLD = w; window.KNET.start(SRV + (w === 2 ? (SRV.includes('?') ? '&' : '?') + 'w=k2' : ''), tok); };
+  if (!window.KWORLDS) return pick(1);
+  window.KNET.onClosed = m => window.KWORLDS.closed(m);
+  window.KWORLDS.show({ srv: SRV, tok, owner: (CFG.owners || []).includes(u.uid), onPick: pick });
+}
 const ready = new Promise(resolve => {
   getRedirectResult(auth).catch(() => {});
   onAuthStateChanged(auth, u => {
     if (u && u.isAnonymous && SRV) { signOut(auth); return; }   // no guest play on the game server
-    if (u) { current = u; if (box && box.classList.contains('login')) { box.classList.remove('play'); box.classList.add('skip'); } hideLogin(); resolve(u); if (SRV && window.KNET) window.KNET.start(SRV, () => u.getIdToken()); }
+    if (u) { current = u; if (box && box.classList.contains('login')) { box.classList.remove('play'); box.classList.add('skip'); } hideLogin(); resolve(u); if (SRV && window.KNET && !netOn) { netOn = true; startNet(u); } }
     else { current = null; showLogin(); }
   });
 });

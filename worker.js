@@ -1,5 +1,5 @@
-// Kervan Savaşları game server, built 20270102-105346 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
-globalThis.KV_BUILD = "20270102-105346";
+// Kervan Savaşları game server, built 20270102-152137 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
+globalThis.KV_BUILD = "20270102-152137";
 /* Kervan Savaşları — translations. Add fr, de, es, ru, nl, pt as new objects with the same keys and set on:true in LANGS. */
 (function (root) {
   const LANGS = [
@@ -735,7 +735,7 @@ globalThis.KV_BUILD = "20270102-105346";
 
   // ---------- economy
   const prodLvl = l => (l <= 0 ? 2 : 8 * Math.pow(1.165, l - 1)) / 60;
-  G.prod = b => [prodLvl(b.b.farm), prodLvl(b.b.lumber), prodLvl(b.b.inn)].map(x => x * (b.owner === 'ai' || b.fort ? 0.6 : b.owner === 'me' ? 1 + G.PERK.prod + G.scVal(b, 'prod') + G.PREM : 1));
+  G.prod = b => [prodLvl(b.b.farm), prodLvl(b.b.lumber), prodLvl(b.b.inn)].map(x => x * (b.owner === 'ai' || b.fort ? 0.6 : b.owner === 'me' ? 1 + G.PERK.prod + G.scVal(b, 'prod') + G.PREM : 1) * G.W.prod);
   G.cap = b => Math.round(1000 * Math.pow(1.23, Math.max(1, b.b.store) - 1));
   // Lodgings: 120 people at level 1, about 50,000 at level 30
   G.popCap = b => Math.round(120 * Math.pow(1.2313, Math.max(1, b.b.dorm) - 1) * (1 + G.scVal(b, 'pop')));
@@ -747,7 +747,7 @@ globalThis.KV_BUILD = "20270102-105346";
   G.bTime = (k, l, base) => Math.max(3, Math.round(D.B[k].t * G.BUILD_K * Math.pow(G.BUILD_G, l - 1) * earlyF(l) * Math.pow(0.96, base.b.main) * (base.owner === 'me' ? 1 - G.PERK.build : 1)));
   G.bNext = (base, k) => base.b[k] + base.bq.filter(q => q.k === k).length + 1;
   G.reqOk = (base, req) => Object.keys(req).every(k => base.b[k] >= req[k]);
-  G.uTime = (u, base) => Math.max(2, Math.round(D.U[u].t * Math.pow(0.92, Math.max(0, base.b[D.U[u].bld] - 1)) * (base.owner === 'me' ? (1 - G.PERK.train) / (1 + G.scVal(base, 'train')) : 1)));
+  G.uTime = (u, base) => G.W.train ? (u === 'gov' && G.W.trainGov ? G.W.trainGov : G.W.train) : Math.max(2, Math.round(D.U[u].t * Math.pow(0.92, Math.max(0, base.b[D.U[u].bld] - 1)) * (base.owner === 'me' ? (1 - G.PERK.train) / (1 + G.scVal(base, 'train')) : 1)));
   G.tradeSlots = base => Math.max(1, base.b.market);
   G.activeTrades = (s, base) => s.moves.filter(m => m.home === base.id && m.kind === 'trade').length;
   G.cargoCap = units => Object.keys(units).reduce((a, u) => a + (D.U[u].pack ? D.U[u].carry * (units[u] || 0) : 0), 0);
@@ -756,6 +756,13 @@ globalThis.KV_BUILD = "20270102-105346";
   G.speed = units => Object.keys(units).reduce((a, u) => (units[u] > 0 ? Math.max(a, D.U[u].spd) : a), 0);
   // trade caravans travel faster than their animals' base pace, armies slower (a marching army is heavy)
   G.TRADE_SPD = 0.6; G.ATK_SPD = 1.5;
+  // ---------- the world's own settings. Kervan Dünyası 1 uses the defaults; Kervan Dünyası 2 (a short war world) sets
+  // its own on the server and on the phone (G.setWorld). atk: march time factor (1/6: a Governor crosses 10 fields in
+  // 5 minutes); train: seconds per unit (0 = normal); prod: production factor; night: night bonus on; trade: caravans on;
+  // lastVil: a player's last village can be taken; prot0 / protRe: shield at the start / after starting again (seconds)
+  G.WDEF = { no: 1, atk: 1, train: 0, trainGov: 0, gemSell: true, prod: 1, night: true, trade: true, lastVil: false, respawn: false, maxb: false, prot0: 0, protRe: 0, open: 0, end: 0, max: 0 };
+  G.W = Object.assign({}, G.WDEF);
+  G.setWorld = c => { G.W = Object.assign({}, G.WDEF, c || {}); G.ATK_SPD = 1.5 * G.W.atk; return G.W; };
   // road danger 0 safe … 3 very dangerous: how strong spies count on that road, and what the market pays
   //   def = power of each spy riding with the caravan, att = power of each enemy spy, sell = sale price factor
   //   open = the caravan is visible to everyone (cargo, guards, destination) without spying
@@ -1431,6 +1438,7 @@ globalThis.KV_BUILD = "20270102-105346";
     if (!q.ok) return q;
     const e = s.ex, X0 = G.exX0(s, i), kk = e.x[i] * e.y[i];
     if (mode === 'sell') {
+      if (!G.W.gemSell) return { ok: false, err: 'w2noSell' };   // Kervan Dünyası 2: resources are not sold for gems (gems are shared with world 1)
       if (q.res > Math.floor(base.res[i])) return { ok: false, err: 'exRes', res: q.res };
       base.res[i] -= q.res; e.y[i] -= q.dy; e.x[i] = kk / e.y[i];
       s.gems = (s.gems || 0) + q.gems;
@@ -1638,6 +1646,7 @@ globalThis.KV_BUILD = "20270102-105346";
     return Object.keys(buy).map(k => [k, Math.floor(+buy[k] || 0)]).filter(([k, q]) => q > 0 && (G.isRes(k) || D.GOODS[k]));
   };
   G.sendTrade = (s, baseId, c, units, cargo, gold, buy, now) => {
+    if (!G.W.trade) return { ok: false, err: 'noTrade' };   // no caravan trade in this world
     G.advance(s, now);
     const p = G.planTrade(s, baseId, c, units, cargo, gold);
     if (!p.ok) return p;
@@ -1680,7 +1689,7 @@ globalThis.KV_BUILD = "20270102-105346";
     n = Math.floor(n || 0);
     if (n < 1) return { ok: false, err: 'noUnits' };
     if (n > Math.floor(base.units.spy || 0)) return { ok: false, err: 'units' };
-    const spd = D.U.spy.spd;
+    const spd = D.U.spy.spd * G.W.atk;
     if (tgt.t === 'cv') {
       const cv = G.cv(s, tgt.id); if (!cv) return { ok: false, err: 'gone' };
       const hx = hitErr(cv); if (hx) return { ok: false, err: hx };
@@ -1966,8 +1975,8 @@ globalThis.KV_BUILD = "20270102-105346";
   function combat(s, att, def, wall, baseDef, mor, dm, ab, db) { return combatCore(att, def, wall, baseDef, x => sround(s, x), mor, dm, ab, db); }
   // night bonus: an attack that reaches another player's village between 00:00 and 08:00 (Turkey time) meets double defence
   G.NIGHT = { from: 0, to: 8, f: 2, tz: 3 };
-  G.isNight = t => { const h = (((+t || 0) / 3600 + G.NIGHT.tz) % 24 + 24) % 24; return h >= G.NIGHT.from && h < G.NIGHT.to; };
-  G.nightF = (obj, t) => (obj && obj.uid && obj.owner === 'pl' && !obj.bd && G.isNight(t) ? G.NIGHT.f : 1);   // no night bonus for bandit villages
+  G.isNight = t => { if (!G.W.night) return false; const h = (((+t || 0) / 3600 + G.NIGHT.tz) % 24 + 24) % 24; return h >= G.NIGHT.from && h < G.NIGHT.to; };
+  G.nightF = (obj, t) => (G.W.night && obj && obj.uid && obj.owner === 'pl' && !obj.bd && G.isNight(t) ? G.NIGHT.f : 1);   // no night bonus for bandit villages
   // Tribal Wars morale: attack strength × (3 × defender points / attacker points + 0.3), between 30% and 100%
   G.MORALE = true;
   G.morale = (ap, dp) => (!G.MORALE ? 1 : Math.max(0.3, Math.min(1, 3 * Math.max(0, dp || 0) / Math.max(1, ap || 1) + 0.3)));
@@ -2287,7 +2296,7 @@ globalThis.KV_BUILD = "20270102-105346";
           // Tribal Wars rule: one attack lowers loyalty once (25–35), however many Governors ride in it
           const drop = G.govDrop(rnd(s));
           obj.loy -= drop; rep.loyFrom = Math.round(obj.loy + drop); rep.loyTo = Math.max(0, Math.round(obj.loy));
-          if (obj.loy <= 0 && pvp && obj.lastBase) { obj.loy = 1; rep.loyTo = 1; }   // a player's last village cannot be taken
+          if (obj.loy <= 0 && pvp && obj.lastBase && !G.W.lastVil) { obj.loy = 1; rep.loyTo = 1; }   // a player's last village cannot be taken (in Kervan Dünyası 2 it can)
           else if (obj.loy <= 0) {
             obj.owner = 'me'; obj.loy = 25; obj.units = {}; obj.sup = []; obj.gmax = null; obj.bq = []; obj.rq = EMPTYRQ(); obj.intel = null; delete obj.fort; delete obj.bd;
             if (pvp) { delete obj.uid; delete obj.bid; delete obj.pname; delete obj.lastBase; obj.goods = {}; }
@@ -2957,7 +2966,7 @@ globalThis.KV_BUILD = "20270102-105346";
     ovSc: 'Tuğ', ovScNone: 'Bu köyde tuğ takılı değil', ovScHint: 'Heybe\'den bu köye tuğ takabilirsin.', 'scn.prod': 'Bereket Tuğu', 'scn.train': 'Talim Tuğu', 'scn.att': 'Hücum Tuğu', 'scn.def': 'Müdafaa Tuğu', 'scn.pop': 'Yurt Tuğu', 'scn.carry': 'Ganimet Tuğu', 'scn.cvspd': 'Yol Tuğu', 'scn.gov': 'Divan Tuğu', 'scn.axraid': 'Akıncı Tuğu',
     'scs.prod': 'Üretim +%{p}', 'scs.train': 'Eğitim +%{p}', 'scs.att': 'Saldırı +%{p}', 'scs.def': 'Savunma +%{p}', 'scs.pop': 'Nüfus +%{p}', 'scs.carry': 'Ganimet +%{p}', 'scs.cvspd': 'Kervan +%{p}', 'scs.gov': 'Vali −%{p}', 'scs.axraid': 'Baltacı, Akıncı +%{p}',
     'sce.prod': 'Erzak, malzeme ve altın üretimi +%{p}', 'sce.train': 'Asker eğitim hızı +%{p}', 'sce.att': 'Bu köyden çıkan saldırıların gücü +%{p}', 'sce.def': 'Bu köyün savunma gücü +%{p}', 'sce.pop': 'Nüfus sınırı +%{p}', 'sce.carry': 'Yağmada taşınan ganimet +%{p}', 'sce.cvspd': 'Ticaret kervanlarının hızı +%{p}', 'sce.gov': 'Vali maliyeti −%{p}', 'sce.axraid': 'Baltacı ve Akıncı saldırı gücü +%{p}',
-    cvyStarted: 'Konvoy açıldı. Ocak arkadaşların katılabilir.', cvyJoined: 'Kervana eklendi.', 'err.ccvBusy': 'Ocağının zaten açık bir konvoyu var.', 'err.ccvClosed': 'Konvoy yola çıktı; artık katılamazsın.', 'err.ccvPop': 'Konvoya bu kadar asker sığmıyor.', 'err.ccvCarry': 'Bu yükü taşıyacak kadar katır ya da deve yok.', 'err.ccvCargo': 'Konvoy dolu.', 'err.cskCargo': 'Kale kervanı dolu: Kale {lvl} en fazla {cap} mal taşır, {room} mal daha eklenebilir. Kale seviyesi arttıkça sınır büyür.', 'err.cskPop': 'Kale kervanına bu kadar asker sığmıyor: Kale {lvl} en fazla {cap} nüfusluk asker alır, {room} nüfusluk daha eklenebilir.', 'err.noclan': 'Önce bir ocağa katıl.',
+    cvyStarted: 'Konvoy açıldı. Ocak arkadaşların katılabilir.', cvyJoined: 'Kervana eklendi.', 'err.ccvBusy': 'Ocağının zaten açık bir konvoyu var.', 'err.noTrade': 'Bu dünyada kervan ticareti yok.', 'err.w2noSell': 'Bu dünyada kaynak satıp mücevher alınamaz.', exNoSell: 'Bu dünyada Sarraf yalnız mücevherle kaynak satar; kaynak satıp mücevher alınamaz (mücevherler iki dünyada ortak).', wldT: 'Dünyalar', wldW1: 'Kervan Dünyası 1 · dünya değiştir', wldW2: 'Kervan Dünyası 2 · dünya değiştir', w2Left: 'Kervan Dünyası 2 · bitişe {t}', w2Rule: 'En çok köyü olan oyuncu kazanır', w2Mine: 'senin {n} köyün var', w2Over: 'Kervan Dünyası 2 bitti', w2Won: 'Kazanan: {n} · {v} köy', w2NoWin: 'Kazanan yok.', 'err.w2ended': 'Bu dünya bitti; artık hamle yapılamaz.', 'err.w2full': 'Bu dünya dolu (50 oyuncu).', 'err.w2pre': 'Bu dünya henüz açılmadı.', 'err.ccvClosed': 'Konvoy yola çıktı; artık katılamazsın.', 'err.ccvPop': 'Konvoya bu kadar asker sığmıyor.', 'err.ccvCarry': 'Bu yükü taşıyacak kadar katır ya da deve yok.', 'err.ccvCargo': 'Konvoy dolu.', 'err.cskCargo': 'Kale kervanı dolu: Kale {lvl} en fazla {cap} mal taşır, {room} mal daha eklenebilir. Kale seviyesi arttıkça sınır büyür.', 'err.cskPop': 'Kale kervanına bu kadar asker sığmıyor: Kale {lvl} en fazla {cap} nüfusluk asker alır, {room} nüfusluk daha eklenebilir.', 'err.noclan': 'Önce bir ocağa katıl.',
     'rp.cvyDone': 'Ocak konvoyu {c} şehrine vardı', 'rp.cvyCancel': 'Ocak konvoyu yola çıkmadı', 'rp.cvyShare': '[{tag}] konvoyundan yağma payı', cvyDoneText: 'Konvoy {c} şehrine vardı. Malından sağ kalanlar senin fiyatınla satıldı.', cvyCancelText: 'Konvoyda yeterli katır ya da deve olmadığı için yola çıkmadı; eklediklerin geri geldi.', cvyBack: 'Geri dönenler', cvyShareText: 'Ocağın [{tag}] konvoyunu soydu; yağma {n} kişi arasında eşit paylaşıldı.',
     repTab: 'Raporlar', newsTab: 'Dünya', wNewsT: 'Dünya haberleri', newsHint: 'Son 24 saatte soyulan kervanlar. Haberin üstüne basınca haritada yerini gösterir; soyulan yer 2 saat boyunca haritada işaretli kalır.', newsNone: 'Son 24 saatte soyulan kervan yok.',
     'nw.raid': '{by}, {vic} kervanını yağmaladı', 'nw.capt': '{by}, {vic} kervanını kaçırdı', nwMerchant: 'tüccar {n}', nwNear: '{c} yolunda',
@@ -3160,7 +3169,7 @@ globalThis.KV_BUILD = "20270102-105346";
     ovSc: 'Tugh', ovScNone: 'No tugh in this village', ovScHint: 'You can put up a tugh here from the Saddlebag.', 'scn.prod': 'Tugh of Plenty', 'scn.train': 'Tugh of Drill', 'scn.att': 'Tugh of Assault', 'scn.def': 'Tugh of Defence', 'scn.pop': 'Tugh of Hearth', 'scn.carry': 'Tugh of Plunder', 'scn.cvspd': 'Tugh of the Road', 'scn.gov': 'Tugh of the Divan', 'scn.axraid': 'Raider Tugh',
     'scs.prod': 'Production +{p}%', 'scs.train': 'Training +{p}%', 'scs.att': 'Attack +{p}%', 'scs.def': 'Defence +{p}%', 'scs.pop': 'Population +{p}%', 'scs.carry': 'Loot +{p}%', 'scs.cvspd': 'Caravans +{p}%', 'scs.gov': 'Governor −{p}%', 'scs.axraid': 'Axe, Raider +{p}%',
     'sce.prod': 'Provisions, materials and gold +{p}%', 'sce.train': 'Training speed +{p}%', 'sce.att': 'Attacks from this village +{p}% strength', 'sce.def': 'Defence of this village +{p}%', 'sce.pop': 'Population limit +{p}%', 'sce.carry': 'Loot carried +{p}%', 'sce.cvspd': 'Trade caravan speed +{p}%', 'sce.gov': 'Governor price −{p}%', 'sce.axraid': 'Axemen and Raiders attack +{p}%',
-    cvyStarted: 'Convoy opened. Your clanmates can join.', cvyJoined: 'Added to the caravan.', 'err.ccvBusy': 'Your clan already has an open convoy.', 'err.ccvClosed': 'The convoy has left; you can no longer join.', 'err.ccvPop': 'That many troops do not fit in the convoy.', 'err.ccvCarry': 'Not enough mules or camels to carry this load.', 'err.ccvCargo': 'The convoy is full.', 'err.cskCargo': 'The castle caravan is full: a level {lvl} castle carries at most {cap} goods, room for {room} more. The limit grows with the castle level.', 'err.cskPop': 'That many troops do not fit in the castle caravan: a level {lvl} castle takes at most {cap} population of troops, room for {room} more.', 'err.noclan': 'Join a clan first.',
+    cvyStarted: 'Convoy opened. Your clanmates can join.', cvyJoined: 'Added to the caravan.', 'err.ccvBusy': 'Your clan already has an open convoy.', 'err.noTrade': 'There is no caravan trade in this world.', 'err.w2noSell': 'Resources cannot be sold for gems in this world.', exNoSell: 'In this world the Money Changer only sells resources for gems; resources cannot be sold for gems (gems are shared by both worlds).', wldT: 'Worlds', wldW1: 'Caravan World 1 · change world', wldW2: 'Caravan World 2 · change world', w2Left: 'Caravan World 2 · ends in {t}', w2Rule: 'The player with the most villages wins', w2Mine: 'you have {n} villages', w2Over: 'Caravan World 2 has ended', w2Won: 'Winner: {n} · {v} villages', w2NoWin: 'No winner.', 'err.w2ended': 'This world has ended; no more moves can be made.', 'err.w2full': 'This world is full (50 players).', 'err.w2pre': 'This world has not opened yet.', 'err.ccvClosed': 'The convoy has left; you can no longer join.', 'err.ccvPop': 'That many troops do not fit in the convoy.', 'err.ccvCarry': 'Not enough mules or camels to carry this load.', 'err.ccvCargo': 'The convoy is full.', 'err.cskCargo': 'The castle caravan is full: a level {lvl} castle carries at most {cap} goods, room for {room} more. The limit grows with the castle level.', 'err.cskPop': 'That many troops do not fit in the castle caravan: a level {lvl} castle takes at most {cap} population of troops, room for {room} more.', 'err.noclan': 'Join a clan first.',
     'rp.cvyDone': 'The clan convoy reached {c}', 'rp.cvyCancel': 'The clan convoy did not leave', 'rp.cvyShare': 'Your share of the loot from the [{tag}] convoy', cvyDoneText: 'The convoy reached {c}. Your goods that survived were sold at your prices.', cvyCancelText: 'The convoy did not leave because it had too few mules or camels; what you added came back.', cvyBack: 'Came back', cvyShareText: 'Your clan robbed the [{tag}] convoy; the loot was shared equally among {n}.',
     repTab: 'Reports', newsTab: 'World', wNewsT: 'World news', newsHint: 'Caravans robbed in the last 24 hours. Tap one to see where on the map; the spot stays marked on the map for 2 hours.', newsNone: 'No caravan was robbed in the last 24 hours.',
     'nw.raid': '{by} plundered {vic}\'s caravan', 'nw.capt': '{by} hijacked {vic}\'s caravan', nwMerchant: 'merchant {n}', nwNear: 'on the road to {c}',
@@ -3494,7 +3503,7 @@ globalThis.KV_BUILD = "20270102-105346";
       b.xy = (K.DIRS[dir] ? K.spotDir(N, dir) : K.findSpot(N, b.xy)).slice();
       b.id = 'p' + Math.floor(T).toString(36); N.cur = b.id;   // a new id, so nothing aimed at the old village lands on the new one
     }
-    if (N.pname) N.prot = T + PROT;
+    if (N.pname) N.prot = T + (G.W.prot0 || PROT);
     return N;
   };
   const clone0 = x => (x && typeof x === 'object' ? JSON.parse(JSON.stringify(x)) : x);
@@ -3754,7 +3763,7 @@ globalThis.KV_BUILD = "20270102-105346";
         if (!isFinite(xy[0]) || !isFinite(xy[1]) || mineIds.has(id)) continue;
         if (mine.some(b => G.dist(b.xy, xy) < 1)) continue;
         const b = G.mkBase(id, 'pl', xy, str(pb.n, 24), cleanB(pb.b), [0, 0, 0], cleanU(pb.u));
-        b.uid = uid; b.bid = str(pb.id, 40); b.pname = pname; if (p.bd) b.bd = true; if (p.bd && num(pb.fl, 0) > 0) { b.fort = Math.min(20, Math.floor(num(pb.fl, 0))); b.lvl = b.fort; } if (pb.sc && G.scOk(G.scKey(str(pb.sc.k, 12), num(pb.sc.l, 0)))) b.sc = { k: str(pb.sc.k, 12), l: num(pb.sc.l, 0) }; b.lastBase = !p.bd && p.bases.length <= 1; b.pts = num(pb.pts, 0); b.ppts = num(p.pts, 0); b.away = cleanU(pb.a);
+        b.uid = uid; b.bid = str(pb.id, 40); b.pname = pname; if (p.bd) b.bd = true; if (p.bd && num(pb.fl, 0) > 0) { b.fort = Math.min(20, Math.floor(num(pb.fl, 0))); b.lvl = b.fort; } if (pb.sc && G.scOk(G.scKey(str(pb.sc.k, 12), num(pb.sc.l, 0)))) b.sc = { k: str(pb.sc.k, 12), l: num(pb.sc.l, 0) }; b.lastBase = !p.bd && p.bases.length <= 1 && !G.W.lastVil; b.pts = num(pb.pts, 0); b.ppts = num(p.pts, 0); b.away = cleanU(pb.a);
         const prod = G.prod(b), cap = G.cap(b), r = Array.isArray(pb.r) ? pb.r : [];
         b.res = [0, 1, 2].map(i => Math.min(cap, Math.max(0, num(r[i], 0)) + prod[i] * dt));
         b.loy = Math.min(100, Math.max(0, num(pb.loy, 100)) + dt / 360);
@@ -3838,7 +3847,7 @@ globalThis.KV_BUILD = "20270102-105346";
           for (const m of S.moves) if (m.home === b.id) { /* moves keep their path; they return to the new spot */ }
         }
       }
-      if (!S.prot) S.prot = tsNow() + PROT;
+      if (!S.prot) S.prot = tsNow() + (G.W.prot0 || PROT);
     }
     await K.publish(S, true);
     return { ok: true, moved: first };
@@ -4286,6 +4295,7 @@ globalThis.KV_BUILD = "20270102-105346";
   // it travels as one big caravan, and at the city each member sells their own share at their own prices
   K.CONVOY_POP = 2000;
   K.convoyStart = async (S, dur, city) => {
+    if (!G.W.trade) return { ok: false, err: 'noTrade' };   // no caravan trade in Kervan Dünyası 2
     const cid = K.myClan(); if (!cid) return { ok: false, err: 'noclan' };
     if (K.ccvActive(cid)) return { ok: false, err: 'ccvBusy' };
     const b = G.base(S, S.cur); if (!b || b.owner !== 'me') return { ok: false, err: 'gone' };
@@ -4298,6 +4308,7 @@ globalThis.KV_BUILD = "20270102-105346";
     return { ok: true };
   };
   K.ccvStart = async (S, dur) => {
+    if (!G.W.trade) return { ok: false, err: 'noTrade' };   // no caravan trade in Kervan Dünyası 2
     const cid = K.myClan(), cs = K.castles[cid]; if (!K.can('e')) return { ok: false, err: 'notLead' };
     if (!cs) return { ok: false, err: 'noCastle' };
     if (K.ccvActive(cid)) return { ok: false, err: 'ccvBusy' };
@@ -4313,6 +4324,7 @@ globalThis.KV_BUILD = "20270102-105346";
     return { ok: true };
   };
   K.ccvJoin = async (S, units, goods) => {
+    if (!G.W.trade) return { ok: false, err: 'noTrade' };   // no caravan trade in Kervan Dünyası 2
     const cid = K.myClan(), d = K.ccvActive(cid), T = tsNow();
     if (!d || d.st !== 'gather' || T >= num(d.tg, 0)) return { ok: false, err: 'ccvClosed' };
     const cs = K.castles[cid], cap = d.mode === 'sell' ? { cargo: 1e9, pop: K.CONVOY_POP } : K.ccvCap(Math.floor(num(cs && cs.lvl, 1))), x = K.ccvState(d, T);
@@ -4463,6 +4475,9 @@ globalThis.KV_BUILD = "20270102-105346";
       Object.defineProperty(K, 'off', { get: () => NET.off || 0, set: () => {}, configurable: true });
       const w = await NET.ready();
       K.uid = w.uid; K.synced = true;
+      G.setWorld(w.wc);   // this world's speeds and rules (Kervan Dünyası 2 has its own)
+      K.w2 = w.w2 || null;
+      NET.onW2End = res => { K.w2 = Object.assign(K.w2 || {}, { res }); emit('state'); };
       K.user = { id: async () => w.uid, isOwner: async () => !!w.owner, can: async () => true };
       NET.onFeed = (f, docs) => {
         if (feedTo[f]) { K[feedTo[f]] = docs; K.loaded[f === 'clanreq' ? 'reqs' : f === 'claninv' ? 'invs' : f] = true; if (f === 'clans' || f === 'members' || f === 'castle') applyPerks(); emit(f === 'clanreq' ? 'reqs' : f === 'claninv' ? 'invs' : f); }
@@ -4573,6 +4588,16 @@ const ORIGINS_DEF = ['https://rdvnds.github.io', 'https://kervansavaslari.com', 
 const IP_DAYS = 30;            // two accounts that used the same internet address in the last 30 days may not deal with each other
 const FORT_ID = 'hdforts';     // the hidden holder of the shared bandit forts (a bandit holder: its id starts with hd)
 const MAINT_S = 3600;          // housekeeping at least every hour (clan caravans, world victory clock)
+// ---------- the worlds. The Durable Object named in WORLD_NAME (wrangler var) is Kervan Dünyası 1; 'world3' is
+// Kervan Dünyası 2: a short war world with its own settings (G.setWorld), a lobby for pre-registration before it opens,
+// at most 50 players, empty places filled with bandit villages, and a winner after 3 days.
+const W2NAME = 'world3', W2KEY = 'k2';
+const W2_OPEN = Date.UTC(2027, 0, 3, 11, 30) / 1000, W2_DAYS = 3;   // 03.01.2027 14:30 Turkey time, for 3 days
+const wcfgFor = (name, env) => {
+  if (name !== W2NAME) return null;
+  const open = num(+(env && env.W2_OPEN), 0) || W2_OPEN, days = num(+(env && env.W2_DAYS), 0) || W2_DAYS;
+  return { no: 2, atk: 1 / 6, train: 1, trainGov: 600, gemSell: false, prod: 5, night: false, trade: false, lastVil: true, respawn: true, maxb: true, prot0: 3600, protRe: 1800, open, end: open + days * 86400, max: 50 };
+};
 
 const nowS = () => Date.now() / 1000;
 const num = (x, d) => (typeof x === 'number' && isFinite(x) ? x : d);
@@ -4580,6 +4605,7 @@ const str = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u001f]/g, '')
 const clone = o => (o === undefined ? undefined : JSON.parse(JSON.stringify(o)));
 const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+const jsonRes = (o, st) => new Response(JSON.stringify(o), { status: st || 200, headers: { 'content-type': 'application/json' } });
 const ID_RE = /^[A-Za-z0-9_~:.-]{1,120}$/;
 
 // ---------- checks on what a phone sends
@@ -4811,18 +4837,18 @@ class World {
     for (const r of sql.exec('SELECT ep, uid, sub, lang, page FROM push').toArray()) { try { (this.subs[r.uid] = this.subs[r.uid] || []).push({ ep: r.ep, sub: JSON.parse(r.sub), lang: r.lang === 'en' ? 'en' : 'tr', page: r.page || '' }); } catch (e) { /* skip */ } }
     this.lastMaint = num(+kv.maint, 0);
     this.ipOk = new Set(); try { for (const k of JSON.parse(kv.ipok || '[]')) if (typeof k === 'string') this.ipOk.add(k); } catch (e) { /* none */ }   // pairs the admin let play together
+    // which world this is (the worker names it on the first request) and its settings
+    this.wname = kv.wname || null; this.wc = wcfgFor(this.wname, this.env);
+    try { this.lob = JSON.parse(kv.lobby || 'null'); } catch (e) { this.lob = null; }
+    try { this.w2 = JSON.parse(kv.w2 || 'null'); } catch (e) { this.w2 = null; }
     // online.js runs here for every player in turn
-    K.st = 'on'; K.off = 0; K.synced = true; K.db = makeDb(this.store, (path, v) => this.guard(path, v)); K.user = null;
-    K.P = this.pubs;
-    K.C = this.store.col('clans'); K.M = this.store.col('members'); K.Q = this.store.col('clanreq'); K.I = this.store.col('claninv');
-    K.castles = this.store.col('castle'); K.ccvs = this.store.col('ccv'); K.offers = this.store.col('offers'); K.bans = this.store.col('bans');
-    K.publish = async S => { this.refreshPub(K.uid, S); };
-    K.flush = async S => { this.flushOutbox(K.uid, S); };
-    K.saveCloud = async () => {}; K.loadCloud = async () => null;
-    G.hooks.canHit = uid => K.canHit(uid) || (this.sameIp(K.uid, uid) ? 'sameip' : null);
-    G.hooks.canSup = uid => K.rel(uid) === 'clan' && !this.sameIp(K.uid, uid);
-    G.hooks.sameIp = uid => this.sameIp(K.uid, uid);
-    G.hooks.myClan = () => K.myClan();
+    this.kdb = makeDb(this.store, (path, v) => this.guard(path, v));
+    this.kPublish = async S => { this.refreshPub(K.uid, S); };
+    this.kFlush = async S => { this.flushOutbox(K.uid, S); };
+    this.hCanHit = uid => K.canHit(uid) || (this.sameIp(K.uid, uid) ? 'sameip' : null);
+    this.hCanSup = uid => K.rel(uid) === 'clan' && !this.sameIp(K.uid, uid);
+    this.hSameIp = uid => this.sameIp(K.uid, uid);
+    this.bind();
     if (!kv.protfix1) { this.fixProt(nowS()); sql.exec('INSERT OR REPLACE INTO kv (k, v) VALUES (?, ?)', 'protfix1', '1'); }
     for (const uid in this.ps) this.refreshPub(uid, this.ps[uid], true);
     this.ensureForts(nowS());
@@ -4832,6 +4858,20 @@ class World {
     if (!kv.gift200a && this.giftOnce(nowS()) >= 0) sql.exec('INSERT OR REPLACE INTO kv (k, v) VALUES (?, ?)', 'gift200a', '1');
     this.loaded = true;
   }
+  // online.js and the engine are shared by every world object in this isolate: each time this world acts (a message,
+  // an alarm, a request, and again after waiting on the network) it points them at its own data and settings
+  bind() {
+    G.setWorld(this.wc);
+    K.st = 'on'; K.off = 0; K.synced = true; K.db = this.kdb; K.user = null;
+    K.P = this.pubs;
+    K.C = this.store.col('clans'); K.M = this.store.col('members'); K.Q = this.store.col('clanreq'); K.I = this.store.col('claninv');
+    K.castles = this.store.col('castle'); K.ccvs = this.store.col('ccv'); K.offers = this.store.col('offers'); K.bans = this.store.col('bans');
+    K.publish = this.kPublish; K.flush = this.kFlush;
+    K.saveCloud = async () => {}; K.loadCloud = async () => null;
+    G.hooks.canHit = this.hCanHit; G.hooks.canSup = this.hCanSup; G.hooks.sameIp = this.hSameIp;
+    G.hooks.myClan = () => K.myClan();
+  }
+  kvSet(k, v) { this.sql.exec('INSERT OR REPLACE INTO kv (k, v) VALUES (?, ?)', k, typeof v === 'string' ? v : JSON.stringify(v)); }
   // one-time repair: before the fix, an attack or spy on a village left by a player (a bandit village now) ended the
   // new-player shield. Everyone whose shield ended only that way gets it back until its normal end (3 days from the start).
   // Whoever attacked or spied on a real player's village keeps it ended: seen in their own reports and marches, and in
@@ -5200,6 +5240,7 @@ class World {
   }
   nextWake(T) {
     let t = T + MAINT_S;
+    if (this.wc) for (const x of [this.wc.open, this.wc.end]) if (x > T && x < t) t = x;
     for (const uid in this.ps) { const x = this.nextX(uid); if (x !== null && x < t) t = x; }
     const h = this.nextHit(); if (h && h.at < t) t = h.at;
     for (const uid in this.subs) { const x = this.nextL(uid); if (x !== null && x < t) t = x; }
@@ -5218,8 +5259,10 @@ class World {
   // save and tell every phone that something of theirs changed
   finish(skip) {
     for (const uid of [...this.dirty]) {
-      const S = this.ps[uid]; if (!S) continue;
+      let S = this.ps[uid]; if (!S) continue;
       if (S.bandit && !G.myBases(S).length) { this.dropBandit(uid); continue; }   // its last village was taken
+      if (this.wc && this.wc.respawn && S.pname && !S.bandit && !G.myBases(S).length && nowS() < this.wc.end) S = this.respawn(uid, S, nowS());   // Kervan Dünyası 2: start again elsewhere
+      if (this.wc && !S.bandit && Math.floor(S.gems || 0) !== Math.floor(num(S.gsync, 0)) && !(this.gBusy && this.gBusy[uid])) this.gemsSync(uid);   // gems are shared with Kervan Dünyası 1
       if (this.subs[uid] && this.subs[uid].length) this.pnRun(uid, S);
       this.saveState(uid);
       this.refreshPub(uid, S);
@@ -5279,9 +5322,374 @@ class World {
     return f;
   }
 
+  // ---------- Kervan Dünyası 2
+  w2count() { let n = 0; for (const u in this.ps) { const S = this.ps[u]; if (S && S.pname && !S.bandit) n++; } return n; }
+  // every building at its top level and the stores full (a war world starts ready)
+  maxify(b) {
+    if (!b || !b.b) return;
+    for (const k in D.B) if (D.B[k] && D.B[k].max) b.b[k] = D.B[k].max;
+    b.bq = [];
+    const cap = G.cap(b); b.res = [cap, cap, cap];
+  }
+  // a player of Kervan Dünyası 2 who lost every village starts again at an empty spot, with a short protection;
+  // the name, ocak, gems, stats and reports stay
+  respawn(uid, S, T) {
+    for (const m of S.moves) if (m.pvp) this.store.del('marches/' + uid + '~' + m.id);
+    for (const id of Object.keys(this.store.col('marches'))) if (this.store.col('marches')[id].to === uid) this.store.del('marches/' + id);
+    let N = null;
+    this.asUser(uid, () => { N = K.restartState(S, '', T); });
+    for (const k of ['stats', 'achGot', 'reports', 'gemsPaid', 'days', 'w2re']) if (S[k] !== undefined) N[k] = clone(S[k]);
+    N.gems = Math.floor(S.gems || 0); N.gsync = Math.floor(num(S.gsync, 0));
+    N.prot = T + (this.wc.protRe || 1800);
+    N.w2re = (N.w2re || 0) + 1;
+    for (const b of G.myBases(N)) this.maxify(b);
+    this.ps[uid] = N; this.noForts(N);
+    this.dirty.add(uid);
+    return N;
+  }
+  // ---------- gems are shared between the worlds: Kervan Dünyası 1 keeps every player's balance (a player with no
+  // state there has it in the kv row 'gw'); Kervan Dünyası 2 keeps a copy (S.gems, and S.gsync = the balance there
+  // at the last exchange) and sends each change there
+  gwAll() {
+    if (!this.gw) { const r = this.sql.exec("SELECT v FROM kv WHERE k = 'gw'").toArray()[0]; try { this.gw = JSON.parse(r ? r.v : '{}') || {}; } catch (e) { this.gw = {}; } }
+    return this.gw;
+  }
+  gemsOp(uid, d) {
+    d = Math.round(num(d, 0));
+    const S = this.ps[uid];
+    if (S && !S.bandit) {
+      if (d) { S.gems = Math.max(0, Math.floor(S.gems || 0) + d); this.dirty.add(uid); this.finish(); }
+      return Math.floor(S.gems || 0);
+    }
+    const w = this.gwAll(), g = Math.max(0, Math.floor(num(w[uid], G.START_GEMS)) + d);
+    if (d || w[uid] === undefined) { w[uid] = g; this.kvSet('gw', w); }
+    return g;
+  }
+  async gemsMain(uid, d) {
+    const name = this.env.WORLD_NAME || 'world1';
+    if (!this.env.WORLD) return null;
+    try {
+      const res = await this.env.WORLD.get(this.env.WORLD.idFromName(name)).fetch('https://world/gems', { method: 'POST', headers: { 'x-world': name, 'content-type': 'application/json' }, body: JSON.stringify({ uid, d }) });
+      const j = await res.json();
+      return j && typeof j.g === 'number' ? j.g : null;
+    } catch (e) { return null; } finally { this.bind(); }
+  }
+  async gemsSync(uid, quiet) {
+    if (!this.wc || !this.ps[uid]) return;
+    this.gBusy = this.gBusy || {}; this.gAgain = this.gAgain || {};
+    if (this.gBusy[uid]) { this.gAgain[uid] = 1; return; }
+    this.gBusy[uid] = 1;
+    try {
+      const S = this.ps[uid], sent = Math.floor(S.gems || 0), d = sent - Math.floor(num(S.gsync, 0));
+      const g = await this.gemsMain(uid, d);
+      const S2 = this.ps[uid];
+      if (g !== null && S2) {
+        const now = Math.floor(S2.gems || 0), v = Math.max(0, g + now - sent);
+        const ch = v !== now || S2.gsync !== g;
+        S2.gsync = g; S2.gems = v;
+        if (ch) { this.dirty.add(uid); if (!quiet) this.finish(); }
+      }
+    } finally {
+      delete this.gBusy[uid];
+      if (this.gAgain[uid]) { delete this.gAgain[uid]; this.gemsSync(uid); }
+    }
+  }
+  // ---------- the lobby of Kervan Dünyası 2 (before it opens): pre-registration, ocaks formed in advance, and the
+  // ocak and player ads with their replies. Kept as one JSON row in kv.
+  lobAll() {
+    const L = this.lob && typeof this.lob === 'object' ? this.lob : {};
+    L.regs = isObj(L.regs) ? L.regs : {}; L.clans = isObj(L.clans) ? L.clans : {}; L.ads = isObj(L.ads) ? L.ads : {};
+    this.lob = L; return L;
+  }
+  lobSave() { this.kvSet('lobby', this.lob); }
+  lobClanOf(uid) { const r = this.lobAll().regs[uid]; return r && r.cid && this.lob.clans[r.cid] ? r.cid : null; }
+  lobMembers(cid) { const L = this.lobAll(); return Object.keys(L.regs).filter(u => L.regs[u].cid === cid).sort((a, b) => num(L.regs[a].jt, 0) - num(L.regs[b].jt, 0)); }
+  lobLeave(uid) {
+    const L = this.lobAll(), r = L.regs[uid], cid = r && r.cid, c = cid && L.clans[cid];
+    if (!r || !c) { if (r) delete r.cid; return; }
+    delete r.cid; delete r.jt;
+    if (c.lead === uid) {
+      const rest = this.lobMembers(cid);
+      if (rest.length) c.lead = rest[0];
+      else { delete L.clans[cid]; for (const id in L.ads) if (L.ads[id].cid === cid) delete L.ads[id]; for (const u in L.regs) { const x = L.regs[u]; if (x.req) delete x.req[cid]; if (x.inv) delete x.inv[cid]; } }
+    }
+  }
+  lobPub(me) {
+    const L = this.lobAll(), pl = [], cl = [], ads = [];
+    for (const u in L.regs) { const r = L.regs[u]; pl.push({ u, n: r.n, av: r.av || '', c: r.cid || null, t: num(r.t, 0) }); }
+    for (const cid in L.clans) { const c = L.clans[cid]; cl.push({ id: cid, n: c.n, tag: c.tag, lead: c.lead, t: num(c.t, 0), m: this.lobMembers(cid) }); }
+    for (const id in L.ads) { const a = L.ads[id]; ads.push({ id, k: a.k, u: a.u, c: a.cid || null, tx: a.tx, t: num(a.t, 0), re: (a.re || []).map(x => ({ u: x.u, tx: x.tx, t: num(x.t, 0), ap: x.ap ? 1 : undefined })) }); }
+    pl.sort((a, b) => a.t - b.t); cl.sort((a, b) => a.t - b.t); ads.sort((a, b) => b.t - a.t);
+    const o = { pl, cl, ads };
+    if (me && L.regs[me]) { const r = L.regs[me]; o.me = { u: me, n: r.n, av: r.av || '', c: r.cid || null, req: Object.keys(r.req || {}), inv: Object.keys(r.inv || {}) }; }
+    if (me) { const c = this.lobClanOf(me); if (c && L.clans[c].lead === me) o.reqs = Object.keys(L.regs).filter(u => L.regs[u].req && L.regs[u].req[c]).map(u => ({ u, t: num(L.regs[u].req[c], 0) })); }
+    return o;
+  }
+  lobOp(uid, m, T) {
+    const L = this.lobAll(), me = L.regs[uid], op = str(m.op, 12), clean = x => (KS ? KS.clean(x) : x);
+    const txt = (x, n) => clean(str(x, n).replace(/\s+$/, ''));
+    if (T >= this.wc.open && op !== 'unad' && op !== 'unre') return { ok: false, err: 'w2open' };
+    const lead = () => { const c = this.lobClanOf(uid); return c && L.clans[c].lead === uid ? c : null; };
+    if (op === 'reg') {
+      const n = str(m.n, 20).trim(), av = str(m.av || '', 20);
+      if (!K.nameOk(n)) return { ok: false, err: 'pname' };
+      if (KS && KS.bad(n)) return { ok: false, err: 'pbad' };
+      if (Object.keys(L.regs).some(u => u !== uid && L.regs[u].n.toLowerCase() === n.toLowerCase())) return { ok: false, err: 'ptaken' };
+      if (!me && Object.keys(L.regs).length >= this.wc.max) return { ok: false, err: 'w2full' };
+      if (me) { me.n = n; me.av = av; } else L.regs[uid] = { n, av, t: T };
+      return { ok: true };
+    }
+    if (!me) return { ok: false, err: 'w2noreg' };
+    if (op === 'unreg') {
+      this.lobLeave(uid);
+      for (const id in L.ads) { const a = L.ads[id]; if (a.u === uid && a.k === 'p') delete L.ads[id]; }
+      delete L.regs[uid];
+      return { ok: true };
+    }
+    if (op === 'mkclan') {
+      const n = str(m.n, 30).trim(), tag = str(m.tag, 8).trim().toUpperCase();
+      if (this.lobClanOf(uid)) return { ok: false, err: 'inclan' };
+      if (n.length < 3 || n.length > 24 || (KS && KS.bad(n))) return { ok: false, err: 'cname' };
+      if (!K.tagOk(tag) || (KS && KS.bad(tag))) return { ok: false, err: 'ctag' };
+      if (Object.values(L.clans).some(c => c.tag.toUpperCase() === tag || c.n.toLowerCase() === n.toLowerCase())) return { ok: false, err: 'ctaken' };
+      let cid; do cid = 'lc' + Math.random().toString(36).slice(2, 8); while (L.clans[cid]);
+      L.clans[cid] = { n, tag, lead: uid, t: T };
+      me.cid = cid; me.jt = T; me.req = {}; me.inv = {};
+      return { ok: true, cid };
+    }
+    if (op === 'apply' || op === 'unapply') {
+      const cid = str(m.cid, 20); if (!L.clans[cid]) return { ok: false, err: 'gone' };
+      if (op === 'apply' && this.lobClanOf(uid)) return { ok: false, err: 'inclan' };
+      me.req = isObj(me.req) ? me.req : {};
+      if (op === 'apply') { if (Object.keys(me.req).length >= 5 && !me.req[cid]) return { ok: false, err: 'w2reqMax' }; me.req[cid] = T; } else delete me.req[cid];
+      return { ok: true };
+    }
+    if (op === 'accept' || op === 'reject' || op === 'kick' || op === 'invite' || op === 'uninv' || op === 'mklead') {
+      const cid = lead(); if (!cid) return { ok: false, err: 'notlead' };
+      const v = str(m.u, 60), r = L.regs[v]; if (!r || v === uid) return { ok: false, err: 'gone' };
+      if (op === 'accept') {
+        if (!r.req || !r.req[cid]) return { ok: false, err: 'gone' };
+        if (this.lobClanOf(v)) { delete r.req[cid]; return { ok: false, err: 'inclan' }; }
+        r.cid = cid; r.jt = T; r.req = {}; r.inv = {};
+      } else if (op === 'reject') { if (r.req) delete r.req[cid]; }
+      else if (op === 'kick') { if (r.cid !== cid) return { ok: false, err: 'gone' }; delete r.cid; delete r.jt; }
+      else if (op === 'mklead') { if (r.cid !== cid) return { ok: false, err: 'gone' }; L.clans[cid].lead = v; }
+      else if (op === 'invite') { if (this.lobClanOf(v)) return { ok: false, err: 'inclan' }; r.inv = isObj(r.inv) ? r.inv : {}; r.inv[cid] = T; }
+      else if (r.inv) delete r.inv[cid];
+      return { ok: true };
+    }
+    if (op === 'join' || op === 'decline') {
+      const cid = str(m.cid, 20);
+      if (!L.clans[cid] || !me.inv || !me.inv[cid]) return { ok: false, err: 'gone' };
+      if (op === 'decline') { delete me.inv[cid]; return { ok: true }; }
+      if (this.lobClanOf(uid)) return { ok: false, err: 'inclan' };
+      me.cid = cid; me.jt = T; me.req = {}; me.inv = {};
+      return { ok: true };
+    }
+    if (op === 'leave') { this.lobLeave(uid); return { ok: true }; }
+    if (op === 'ad') {
+      const k = m.k === 'c' ? 'c' : 'p', tx = txt(m.tx, 600);
+      if (tx.trim().length < 3) return { ok: false, err: 'w2adShort' };
+      const cid = k === 'c' ? lead() : null;
+      if (k === 'c' && !cid) return { ok: false, err: 'notlead' };
+      let id = Object.keys(L.ads).find(x => L.ads[x].k === k && (k === 'c' ? L.ads[x].cid === cid : L.ads[x].u === uid));
+      if (!id) { if (Object.keys(L.ads).length >= 200) return { ok: false, err: 'w2adMax' }; do id = 'la' + Math.random().toString(36).slice(2, 8); while (L.ads[id]); L.ads[id] = { k, u: uid, cid: cid || undefined, t: T, re: [] }; }
+      Object.assign(L.ads[id], { tx, u: uid, t: T });
+      return { ok: true, id };
+    }
+    const a = L.ads[str(m.id, 20)];
+    if (op === 'unad') {
+      if (!a) return { ok: false, err: 'gone' };
+      const mine = a.u === uid || (a.k === 'c' && lead() === a.cid);
+      if (!mine && !this.isOwner(uid)) return { ok: false, err: 'gone' };
+      delete L.ads[str(m.id, 20)];
+      return { ok: true };
+    }
+    if (op === 'reply') {
+      if (!a) return { ok: false, err: 'gone' };
+      const tx = txt(m.tx, 300); if (tx.trim().length < 1) return { ok: false, err: 'w2adShort' };
+      a.re = Array.isArray(a.re) ? a.re : [];
+      if (a.re.length >= 100) a.re.shift();
+      const ap = !!m.ap && a.k === 'c' && a.cid && L.clans[a.cid] && !this.lobClanOf(uid);
+      if (ap) { me.req = isObj(me.req) ? me.req : {}; me.req[a.cid] = T; }
+      a.re.push({ u: uid, tx, t: T, ap: ap ? 1 : undefined });
+      return { ok: true };
+    }
+    if (op === 'unre') {
+      if (!a || !Array.isArray(a.re)) return { ok: false, err: 'gone' };
+      const i = Math.floor(num(m.i, -1)), x = a.re[i];
+      if (!x || (x.u !== uid && !this.isOwner(uid))) return { ok: false, err: 'gone' };
+      a.re.splice(i, 1);
+      return { ok: true };
+    }
+    return { ok: false, err: 'bad' };
+  }
+  async authOf(req) {
+    const h = req.headers.get('authorization') || '', tok = h.replace(/^Bearer\s+/i, '');
+    if (!tok) return null;
+    if (this.env.TEST === '1' && /^test:[A-Za-z0-9_-]{1,40}$/.test(tok)) return tok.slice(5);
+    const u = await verifyToken(tok, this.project);
+    this.bind();
+    return typeof u === 'string' ? u : null;
+  }
+  async lobby(req) {
+    if (!this.wc || req.method !== 'POST') return jsonRes({ ok: false, err: 'bad' }, 400);
+    const uid = await this.authOf(req);
+    if (!uid) return jsonRes({ ok: false, err: 'auth' }, 401);
+    let m; try { m = JSON.parse(await req.text()); } catch (e) { m = null; }
+    this.bind();
+    if (!isObj(m)) return jsonRes({ ok: false, err: 'bad' }, 400);
+    const k = 'l' + uid, now = Date.now(); this.lobRate = this.lobRate || {};
+    if (m.op !== 'get') { if (now - num(this.lobRate[k], 0) < 300) return jsonRes({ ok: false, err: 'slow' }, 429); this.lobRate[k] = now; }
+    let res = { ok: true };
+    if (m.op !== 'get') { res = this.lobOp(uid, m, nowS()); if (res.ok) this.lobSave(); }
+    res.lob = this.lobPub(uid);
+    if (!this.alarmAt) { await this.schedule(nowS()); this.bind(); }   // the clock that opens the world
+    return jsonRes(res);
+  }
+  // ---------- what the world picker shows: status, numbers, the leaders and (in Kervan Dünyası 2) the lobby
+  rankNow() {
+    const pl = [], byClan = {}, M = this.store.col('members'), C = this.store.col('clans');
+    for (const u in this.pubs) {
+      const p = this.pubs[u]; if (!p || p.bd || this.isOwner(u) || /^hd/.test(u) || u === FORT_ID) continue;
+      const S = this.ps[u]; if (!S || S.bandit || !S.pname) continue;
+      const rs = p.rs || {}, v = (p.bases || []).length, cid = M[u] && M[u].cid && C[M[u].cid] ? M[u].cid : null;
+      const x = { u, n: p.n, av: p.av || '', pts: num(p.pts, 0), v, oa: num(rs.oa, 0), od: num(rs.od, 0), os: num(rs.os, 0), c: cid };
+      pl.push(x);
+      if (cid) { const c = byClan[cid] = byClan[cid] || { id: cid, n: str(C[cid].n, 30), tag: str(C[cid].tag, 8), pts: 0, v: 0, m: 0 }; c.pts += x.pts; c.v += v; c.m++; }
+    }
+    const w2 = !!this.wc, key = (a, b) => (w2 ? b.v - a.v || b.pts - a.pts : b.pts - a.pts);
+    const top = (arr, f) => arr.slice().sort((a, b) => b[f] - a[f] || b.pts - a.pts).slice(0, 3).filter(x => x[f] > 0).map(x => ({ u: x.u, n: x.n, av: x.av, val: x[f] }));
+    return {
+      n: pl.length,
+      pl: pl.slice().sort(key).slice(0, 3).map(x => ({ u: x.u, n: x.n, av: x.av, pts: x.pts, v: x.v, c: x.c ? byClan[x.c].tag : '' })),
+      cl: Object.values(byClan).sort(key).slice(0, 3),
+      clans: Object.keys(byClan).length,
+      oa: top(pl, 'oa'), od: top(pl, 'od'), os: top(pl, 'os')
+    };
+  }
+  async info(url) {
+    if (this.wc && !this.alarmAt) { await this.schedule(nowS()); this.bind(); }   // the clock that opens and ends the world
+    const T = nowS();
+    const o = { ok: true, now: T, no: this.wc ? this.wc.no : 1 };
+    if (this.wc) {
+      Object.assign(o, { open: this.wc.open, end: this.wc.end, max: this.wc.max, st: T < this.wc.open ? 'pre' : T < this.wc.end && !(this.w2 && this.w2.ended) ? 'open' : 'ended' });
+      if (this.w2 && this.w2.res) o.res = this.w2.res;
+    } else o.st = 'open';
+    o.top = o.st === 'pre' ? null : this.rankNow();
+    if (o.st === 'pre') { const L = this.lobAll(); o.regs = Object.keys(L.regs).length; o.clans = Object.keys(L.clans).length; }
+    return jsonRes(o);
+  }
+  async infoMe(req) {
+    const uid = await this.authOf(req);
+    const S = uid ? this.ps[uid] : null;
+    const o = { ok: true, has: !!(S && S.pname && !S.bandit), n: S && S.pname ? S.pname : null };
+    if (S && S.pname) {
+      o.v = G.myBases(S).length; o.av = str(S.av || '', 20); o.pts = this.pubs[uid] ? num(this.pubs[uid].pts, 0) : 0;
+      const cid = this.clanOf(uid), c = cid ? this.store.col('clans')[cid] : null; if (c) o.tag = str(c.tag, 8);
+      o.home = (G.myBases(S)[0] || {}).name || '';
+    }
+    if (this.wc && uid) { const r = this.lobAll().regs[uid]; o.reg = !!r; }
+    return jsonRes(o);
+  }
+  // ---------- Kervan Dünyası 2 opens and ends on its own clock
+  async w2tick(T) {
+    const w = this.w2 = this.w2 || {};
+    if (T >= this.wc.open && !w.opened) await this.w2open(T);
+    if (T >= this.wc.end && !w.ended) this.w2end(T);
+  }
+  async w2open(T) {
+    const L = this.lobAll(), w = this.w2;
+    w.opened = T; this.kvSet('w2', w);
+    const regs = Object.keys(L.regs).sort((a, b) => num(L.regs[a].t, 0) - num(L.regs[b].t, 0)).slice(0, this.wc.max);
+    // ocaks first (the leader's village is placed, then the members near it), then players with no ocak
+    const order = [], seen = new Set();
+    for (const cid of Object.keys(L.clans).sort((a, b) => num(L.clans[a].t, 0) - num(L.clans[b].t, 0))) {
+      const mem = this.lobMembers(cid).filter(u => regs.includes(u)); if (!mem.length) continue;
+      const lead = mem.includes(L.clans[cid].lead) ? L.clans[cid].lead : mem[0];
+      for (const u of [lead, ...mem.filter(x => x !== lead)]) { order.push([u, cid, u === lead]); seen.add(u); }
+    }
+    for (const u of regs) if (!seen.has(u)) order.push([u, null, false]);
+    const home = {}, made = {};
+    for (const [u, cid, isLead] of order) {
+      const r = L.regs[u];
+      if (this.ps[u] && this.ps[u].pname) continue;   // already in (should not happen before the opening)
+      const S = G.newGame(T, {}); S.gems = 0; S.gsync = 0; S.av = r.av || ''; this.ps[u] = S;
+      let res = null;
+      let name = r.n; if (Object.keys(this.pubs).some(x => x !== u && this.pubs[x] && String(this.pubs[x].n || '').toLowerCase() === name.toLowerCase())) name = (name.slice(0, 13) + Math.floor(Math.random() * 90 + 10));
+      res = await this.asUser(u, () => K.join(S, name));
+      this.bind();
+      if (!res || !res.ok) { delete this.ps[u]; continue; }
+      const b = G.myBases(S)[0];
+      if (cid && !isLead && home[cid]) { let p = null; this.asUser(u, () => { p = K.spotNear(S, home[cid], G.ZONE[0], G.ZONE[1]); }); if (p) b.xy = p.slice(); }
+      if (cid && isLead) home[cid] = b.xy.slice();
+      for (const x of G.myBases(S)) this.maxify(x);
+      S.prot = T + (this.wc.prot0 || 3600);
+      this.refreshPub(u, S, true); this.dirty.add(u);
+      if (cid) {
+        const c = L.clans[cid];
+        if (!made[cid]) { made[cid] = 1; this.store.set('clans/' + cid, { n: c.n, tag: c.tag, d: '', lead: u, open: true, t: T }); }
+        this.store.set('members/' + u, { cid, t: T });
+      }
+    }
+    // the rest of the 50 places are bandit villages
+    this.w2fill(T);
+    this.finish();
+    for (const u in this.ps) this.refreshPub(u, this.ps[u]);
+    this.kvSet('w2', w);
+  }
+  w2fill(T) {
+    const forts = this.ps[FORT_ID] ? G.myBases(this.ps[FORT_ID]).length : 0;
+    let n = Math.max(0, this.wc.max - this.w2count() - forts);
+    if (!n) return;
+    const B = G.newGame(T, {});
+    Object.assign(B, { bandit: 1, pname: 'Haydutlar', prot: 0, gems: 0, inv: { tele: 0, sc: {} }, cvs: [], moves: [], reports: [], quest: 99, nextSpawn: T + 1e9, nextRaid: T + 1e9 });
+    const id = 'hdw2fill';
+    const proto = G.myBases(B)[0]; B.bases = [];
+    this.ps[id] = B; B.pname = 'Haydutlar';
+    for (let i = 0; i < n; i++) {
+      let p = null; this.asUser(id, () => { p = K.findSpot(B, proto.xy); });
+      if (!p) break;
+      const c = clone(proto); c.id = 'w2b' + i; c.xy = p.slice(); c.units = {}; c.sup = []; c.bq = []; c.rq = G.EMPTYRQ(); c.name = ''; c.loy = 100;
+      B.bases.push(c); B.cur = B.bases[0].id;
+      this.refreshPub(id, B, true);
+    }
+    if (!B.bases.length) { delete this.ps[id]; return; }
+    this.dirty.add(id);
+  }
+  w2end(T) {
+    const w = this.w2; w.ended = T;
+    const r = this.rankNow();
+    const all = [];
+    for (const u in this.ps) { const S = this.ps[u]; if (S && S.pname && !S.bandit && !this.isOwner(u)) all.push({ u, n: S.pname, v: G.myBases(S).length, pts: (this.pubs[u] && this.pubs[u].pts) || 0 }); }
+    all.sort((a, b) => b.v - a.v || b.pts - a.pts);
+    w.res = { win: all[0] || null, top: r };
+    this.kvSet('w2', w);
+    this.sendAll({ t: 'w2end', res: w.res });
+  }
+
   // ---------- requests
   async fetch(req) {
-    if (new URL(req.url).pathname === '/pause') return this.pause();
+    const url = new URL(req.url), wn = req.headers.get('x-world');
+    if (wn && wn !== this.wname) { this.wname = str(wn, 40); this.kvSet('wname', this.wname); this.wc = wcfgFor(this.wname, this.env); }
+    this.bind();
+    if (url.pathname === '/pause') return this.pause();
+    if (url.pathname === '/info') return this.info(url);
+    if (url.pathname === '/me') return this.infoMe(req);
+    if (url.pathname === '/lobby') return this.lobby(req);
+    if (url.pathname === '/vapid') {   // Kervan Dünyası 2 asking for the notification keys (the worker never forwards this path)
+      if (this.wc) return new Response('', { status: 400 });
+      await this.vapid(); this.bind();
+      const r = this.sql.exec("SELECT v FROM kv WHERE k = 'vapid'").toArray()[0];
+      return new Response(r ? r.v : '', { status: r ? 200 : 404 });
+    }
+    if (url.pathname === '/gems') {   // Kervan Dünyası 2 asking the main world (the worker never forwards this path)
+      if (this.wc) return jsonRes({ ok: false }, 400);
+      let m; try { m = JSON.parse(await req.text()); } catch (e) { m = null; }
+      this.bind();
+      if (!isObj(m) || typeof m.uid !== 'string' || !m.uid) return jsonRes({ ok: false }, 400);
+      return jsonRes({ ok: true, g: this.gemsOp(str(m.uid, 128), m.d) });
+    }
     if ((req.headers.get('Upgrade') || '').toLowerCase() !== 'websocket') return new Response('expected websocket', { status: 426 });
     const pair = new WebSocketPair(), client = pair[0], server = pair[1];
     this.ctx.acceptWebSocket(server);
@@ -5290,6 +5698,7 @@ class World {
   }
   async webSocketMessage(ws, data) {
     if (typeof data !== 'string' || this.paused) return;
+    this.bind();
     (this.wsSeen = this.wsSeen || new WeakMap()).set(ws, Date.now());   // the line is alive (see online())
     if (data === 'ping') { this.send(ws, 'pong'); return; }
     if (data.length > 64000) return;
@@ -5315,6 +5724,7 @@ class World {
   }
   // the new world asks each old one (wrangler var OLD_WORLDS) to stop and delete its data, and remembers which ones did
   async pauseOld() {
+    if (this.wc) return;   // only Kervan Dünyası 1 replaces the worlds before it
     const names = String(this.env.OLD_WORLDS || '').split(',').map(x => x.trim()).filter(x => x && x !== (this.env.WORLD_NAME || 'world1'));
     if (!names.length || !this.env.WORLD) return;
     const r = this.sql.exec("SELECT v FROM kv WHERE k = 'paused'").toArray()[0];
@@ -5339,10 +5749,14 @@ class World {
   async alarm() {
     this.alarmAt = 0;
     if (this.paused) return;
+    this.bind();
     if (!this.pausing) this.pausing = this.pauseOld();
     const T = nowS();
+    if (this.wc) await this.w2tick(T);
+    this.bind();
     this.runUntil(T);
     await this.maint(T);
+    this.bind();
     this.runUntil(nowS());
     // players who want notifications: settle their own buildings, training and caravans on time, so the news goes out then
     for (const uid in this.subs) { const t = this.nextL(uid); if (t !== null && t <= T + 0.5) this.advanceHeld(uid, T); }
@@ -5356,15 +5770,26 @@ class World {
     const tok = String(m.tok || '');
     if (this.env.TEST === '1' && /^test:[A-Za-z0-9_-]{1,40}$/.test(tok)) uid = tok.slice(5);
     else uid = await verifyToken(tok, this.project);
+    this.bind();
     if (uid && uid.retry) { this.send(ws, { t: 'auth', ok: false, retry: true }); try { ws.close(4002, 'retry'); } catch (e) { /* gone */ } return; }
     if (!uid) { this.send(ws, { t: 'auth', ok: false }); try { ws.close(4001, 'auth'); } catch (e) { /* gone */ } return; }
     if (this.env.TEST === '1' && typeof m.ip === 'string') a.ip = str(m.ip, 64);
     a.uid = uid; ws.serializeAttachment(a);
     this.noteIp(uid, a.ip);
     const T = nowS();
+    if (this.wc && T >= this.wc.open && !(this.w2 && this.w2.opened)) { await this.w2tick(T); this.bind(); }   // the opening may come just before its alarm
+    if (this.wc && !this.ps[uid]) {   // Kervan Dünyası 2: not before it opens, and not once it is full or over
+      const why = T < this.wc.open ? 'w2pre' : T >= this.wc.end ? 'w2ended' : this.w2count() >= this.wc.max ? 'w2full' : null;
+      if (why) { this.send(ws, { t: 'closed', why, open: this.wc.open, end: this.wc.end }); try { ws.close(4004, why); } catch (e) { /* gone */ } return; }
+    }
     this.runUntil(T);
     let S = this.ps[uid], fresh = false;
-    if (!S) { S = G.newGame(T, {}); S.gems = G.START_GEMS; this.ps[uid] = S; fresh = true; }
+    if (!S) {
+      S = G.newGame(T, {}); S.gems = G.START_GEMS; this.ps[uid] = S; fresh = true;
+      if (this.wc) { S.gems = 0; S.gsync = 0; }   // Kervan Dünyası 2: the balance comes from Kervan Dünyası 1 (gemsSync below)
+      else { const w = this.gwAll(); if (w[uid] !== undefined) { S.gems = Math.max(0, Math.floor(num(w[uid], G.START_GEMS))); delete w[uid]; this.kvSet('gw', w); } }   // gems used in Kervan Dünyası 2 before
+    }
+    if (this.wc) { await this.gemsSync(uid, true); this.bind(); S = this.ps[uid]; }
     const dk = K.dayKey(T); if (S.dayK !== dk) { S.dayK = dk; S.days = (S.days || 0) + 1; }
     if (this.isOwner(uid)) S.admin = true;
     S.seenT = T;
@@ -5375,7 +5800,8 @@ class World {
     this.dirty.add(uid);
     this.finish(uid);
     const vk = await this.vapid();
-    this.send(ws, { t: 'welcome', uid, now: T, owner: this.isOwner(uid), fresh, v: VERSION, S: this.outState(S), feeds: this.feedsFor(uid), vapid: vk ? vk.pub : null, push: this.pushInfo(uid) });
+    this.bind();
+    this.send(ws, { t: 'welcome', uid, now: T, owner: this.isOwner(uid), fresh, v: VERSION, S: this.outState(S), feeds: this.feedsFor(uid), vapid: vk ? vk.pub : null, push: this.pushInfo(uid), wc: this.wc, w2: this.w2 });
     await this.schedule(nowS());
     await this.flushPush();
   }
@@ -5387,6 +5813,8 @@ class World {
     try {
       this.runUntil(T);
       const S = this.ps[uid]; if (!S) throw { bad: true };
+      if (this.wc && T >= this.wc.end && !/^(P\.set|N\.set|F\.do|S\.delete|A\.\w+|K\.(say|sendDM|report|block|unblock|markRead))$/.test(fn)) throw { err: 'w2ended' };   // the war is over: the world only shows how it ended
+      if (this.wc && fn === 'K.join' && !S.pname && this.w2count() >= this.wc.max) throw { err: 'w2full' };
       if (T - num(S.seenT, 0) > 60) S.seenT = T;
       this.syncFor(uid);
       this.asUser(uid, () => G.advance(S, T));
@@ -5402,8 +5830,10 @@ class World {
         if (name === 'sendDM' && !this.ps[xs[1]]) throw { err: 'noPlayer' };
         spec.forEach((ty, i) => { if (ty === 'uid' && this.ps[xs[i]] && this.ps[xs[i]].bandit) throw { err: 'noPlayer' }; });   // the bandits are nobody to write to or invite
         if (THROTTLE[name]) { this.fnAt = this.fnAt || {}; const k = uid + ':' + name, last = this.fnAt[k] || []; const Tn = Date.now(); const keep = last.filter(x => Tn - x < THROTTLE[name][1] * 1000); if (keep.length >= THROTTLE[name][0]) throw { err: 'slow' }; keep.push(Tn); this.fnAt[k] = keep; }
+        const first = name === 'join' && !S.pname;
         res = await this.asUser(uid, () => K[name](...xs));
         await null; await null;
+        if (first && res && res.ok && this.wc && this.wc.maxb) { for (const b of G.myBases(S)) this.maxify(b); }   // Kervan Dünyası 2: every building at its top level
       } else if (fn === 'P.set') res = this.prefs(uid, S, args[0]);
       else if (fn === 'N.set') res = this.notifSet(uid, S, args[0]);
       else if (fn === 'F.do') res = this.friendDo(uid, S, args[0], args[1]);
@@ -5414,6 +5844,7 @@ class World {
       else if (fn === 'A.ipok') res = this.adminIpOk(uid, args[0], args[1], !!args[2]);
       else if (fn === 'A.del') res = await this.adminDelete(uid, args[0]);
       else throw { bad: true };
+      this.bind();
       if (this.ps[uid]) { this.ensureSide(this.ps[uid]); this.flushOutbox(uid, this.ps[uid]); }
     } catch (e) {
       res = { ok: false, err: e && e.err ? e.err : e && e.bad ? 'bad' : 'server' };
@@ -5431,6 +5862,12 @@ class World {
   // ---------- phone notifications (web push): the phone's subscription, the player's choices, and the news itself
   async vapid() {
     if (this.vapidK || !globalThis.KPUSH) return this.vapidK;
+    if (this.wc && this.env.WORLD) {   // Kervan Dünyası 2 signs notifications with the main world's keys, so one phone subscription serves both
+      try {
+        const name = this.env.WORLD_NAME || 'world1', r = await this.env.WORLD.get(this.env.WORLD.idFromName(name)).fetch('https://world/vapid', { method: 'POST', headers: { 'x-world': name } });
+        const v = await r.text(); if (r.status === 200 && v) this.kvSet('vapid', v);
+      } catch (e) { /* its own keys until the next try */ } finally { this.bind(); }
+    }
     try {
       this.vapidK = await KPUSH.keys(() => { const r = this.sql.exec('SELECT v FROM kv WHERE k = ?', 'vapid').toArray()[0]; return r ? r.v : null; },
         v => this.sql.exec('INSERT OR REPLACE INTO kv (k, v) VALUES (?, ?)', 'vapid', v));
@@ -5692,6 +6129,7 @@ class World {
     return { ok: true };
   }
   async reset(uid, S, T, dir) {
+    if (this.wc) { this.abandon(uid, S, T); S.bases = S.bases.filter(b => b.owner !== 'me'); this.respawn(uid, S, T); return { ok: true }; }   // Kervan Dünyası 2
     for (const m of S.moves) if (m.pvp) this.store.del('marches/' + uid + '~' + m.id);
     this.abandon(uid, S, T);
     for (const id of Object.keys(this.store.col('marches'))) if (this.store.col('marches')[id].to === uid) this.store.del('marches/' + id);
@@ -5835,6 +6273,8 @@ const allowedOrigin = (o, env) => {
   const list = String((env && env.ORIGINS) || ORIGINS_DEF.join(',')).split(',').map(s => s.trim()).filter(Boolean);
   return list.includes(o) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o);
 };
+// ?w=k2 is Kervan Dünyası 2; anything else the main world
+const worldName = (url, env) => (url.searchParams.get('w') === W2KEY ? W2NAME : env.WORLD_NAME || 'world1');
 const worker = {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -5842,8 +6282,21 @@ const worker = {
       if ((req.headers.get('Upgrade') || '').toLowerCase() !== 'websocket') return new Response('expected websocket', { status: 426 });
       if (!allowedOrigin(req.headers.get('Origin') || '', env)) return new Response('forbidden', { status: 403 });
       const h = new Headers(req.headers); h.set('x-ip', req.headers.get('CF-Connecting-IP') || '');
-      const stub = env.WORLD.get(env.WORLD.idFromName(env.WORLD_NAME || 'world1'));
+      const wn = worldName(url, env); h.set('x-world', wn);
+      const stub = env.WORLD.get(env.WORLD.idFromName(wn));
       return stub.fetch(new Request(req.url, { headers: h }));
+    }
+    // the world picker: /info (public), /me (with the player's sign-in) and /lobby (Kervan Dünyası 2 before it opens)
+    if (url.pathname === '/info' || url.pathname === '/me' || url.pathname === '/lobby') {
+      const o = req.headers.get('Origin') || '', cors = { 'access-control-allow-origin': allowedOrigin(o, env) ? o : 'https://kervansavaslari.com', 'access-control-allow-headers': 'authorization, content-type', 'access-control-allow-methods': 'GET, POST, OPTIONS', 'access-control-max-age': '86400', vary: 'Origin' };
+      if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+      if (url.pathname === '/lobby' && req.method !== 'POST') return new Response('bad', { status: 405, headers: cors });
+      const wn = worldName(url, env), h = new Headers({ 'x-world': wn, 'content-type': 'application/json' });
+      const a = req.headers.get('authorization'); if (a) h.set('authorization', a);
+      const stub = env.WORLD.get(env.WORLD.idFromName(wn));
+      const res = await stub.fetch(new Request('https://world' + url.pathname + url.search, { method: req.method === 'POST' ? 'POST' : 'GET', headers: h, body: req.method === 'POST' ? await req.text() : undefined }));
+      const out = new Headers(cors); out.set('content-type', 'application/json'); out.set('cache-control', 'no-store');
+      return new Response(await res.text(), { status: res.status, headers: out });
     }
     if (url.pathname === '/' || url.pathname === '/health') {
       return new Response(JSON.stringify({ ok: true, game: 'kervan-savaslari', v: VERSION }), { headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*' } });
