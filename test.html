@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="kv-build" content="20270102-153735">
+<meta name="kv-build" content="20270102-154208">
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1639,6 +1639,15 @@ label.li.chk input{width:20px;height:20px;flex:none}
 #wpk .li .wtg,#wpk .li .ptag,#wpk .wrl .ptag{display:inline-block;width:auto;flex:none}
 #wpk .ptag{font-size:11px;font-weight:800;line-height:1.5;padding:0 6px;border-radius:5px;background:#1f7a52;color:#fff8e6;vertical-align:middle}
 #wpk .li .grow{min-width:0;display:block}
+#wpk .btn.wbar{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin:0 0 8px;padding:4px 12px 4px 6px;text-align:left}
+#wpk .btn.wbar b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wpk .btn.wbar .wtag{margin-left:0}
+#wpk .wmini{width:32px;height:32px;flex:none;display:block}#wpk .wmini svg{width:100%;height:100%;display:block}
+#wpk .wchev{width:18px;height:18px;flex:none;transition:transform .2s}
+#wpk .btn.wbar.on .wchev{transform:rotate(180deg)}
+#wpk .btn.wbar.on{margin-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
+#wpk .card.wopen{margin-top:0;margin-bottom:10px;border-top-left-radius:0;border-top-right-radius:0}
+#wpk .wnone{color:#e9d9b0;margin:0 4px}
 
 </style>
 </head>
@@ -10086,7 +10095,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   const avatar = (av, u, c) => (root.KSOC && root.KSOC.avatar ? root.KSOC.avatar(av, u, c) : '');
 
   let box = null, opt = null, base = '', tick = 0, poll = 0, off = 0;
-  const st = { tab: 'w', view: 'list', w2tab: 'f', adK: 'c', lw: 1, odk: 'oa', i1: null, i2: null, m1: null, m2: null, lob: null, err: false, msg: '', busy: false, openRe: {}, form: {} };
+  const st = { openW: {}, tab: 'w', view: 'list', w2tab: 'f', adK: 'c', lw: 1, odk: 'oa', i1: null, i2: null, m1: null, m2: null, lob: null, err: false, msg: '', busy: false, openRe: {}, form: {} };
   const nowS = () => Date.now() / 1000 + off;
   const fmtT = s => { try { return new Date(s * 1000).toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' }); } catch (e) { return new Date(s * 1000).toLocaleString(); } };
   const cd = s => { s = Math.max(0, Math.floor(s)); const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return d ? `${d} ${t('d')} ${h} ${t('h')}` : h ? `${h} ${t('h')} ${m} ${t('m')}` : `${m} ${t('m')} ${x} ${t('s')}`; };
@@ -10127,27 +10136,33 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   // ---------- screens
   const w2st = () => (st.i2 ? st.i2.st : null);
   const tag = s => `<em class="wtag ${s === 'open' ? 'open' : s === 'pre' ? 'pre' : 'end'}">${t(s === 'open' ? 'open' : s === 'pre' ? 'pre' : 'ended')}</em>`;
+  // each world is a small bar (the size of a button); tapping it opens its card below
+  const bar = (k, ic, name, tg) => `<button class="btn wbar${st.openW[k] ? ' on' : ''}" data-w="tog" data-k="${k}" aria-expanded="${!!st.openW[k]}"><span class="wmini">${art(ic)}</span><b>${name}</b>${tg}<svg class="i wchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`;
   function vList() {
     const m1 = st.m1, i1 = st.i1, i2 = st.i2, s2 = w2st(), nm = (m1 && m1.n) || '';
     let h = `<p class="wpk-hi">${t('hi', { n: nm ? ', <b>' + esc(nm) + '</b>' : '' })}</p>`;
     if (st.err) h += `<section class="card"><p class="warnp" style="margin:0 0 8px">${ico('warn')} ${t('err')}</p><div class="acts"><button class="btn" data-w="retry">${t('retry')}</button></div></section>`;
     h += `<div class="stit">${t('playable')}</div>`;
-    h += `<section class="card wcard"><div class="wtop"><div class="wart">${art('world')}</div><div><h3>${t('w1')} ${tag('open')}</h3>${i1 && i1.top ? `<div class="wsub">${t('pl', { n: nf(i1.top.n) })} · ${t('cl', { n: nf(i1.top.clans) })}</div>` : ''}</div></div>
+    h += bar('1', 'world', t('w1'), tag('open'));
+    if (st.openW['1']) h += `<section class="card wcard wopen">${i1 && i1.top ? `<div class="wsub">${t('pl', { n: nf(i1.top.n) })} · ${t('cl', { n: nf(i1.top.clans) })}</div>` : ''}
       ${m1 && m1.has ? `<div class="mine">${ico('home')} ${t('yourV')}: <b>${esc(m1.home || m1.n)}</b> · ${t('vil', { n: m1.v })} · ${t('pts', { n: nf(m1.pts) })}${m1.tag ? ' · [' + esc(m1.tag) + ']' : ''}</div>` : ''}
       <div class="acts">${i1 ? `<button class="btn" data-w="lead1">${ico('rank')}${t('leaders')}</button>` : ''}<button class="btn pri" data-w="go1">${ico('play')}${m1 && m1.has ? t('cont') : t('play')}</button></div></section>`;
-    if (i2 && s2 !== 'ended') h += w2card();
+    if (i2 && s2 !== 'ended') { h += bar('2', 'castle', t('w2'), tag(s2)); if (st.openW['2']) h += w2card(); }
     h += `<div class="stit">${t('finished')}</div>`;
     if (i2 && s2 === 'ended') {
-      const win = i2.res && i2.res.win;
-      h += `<section class="card wcard"><div class="wtop"><div class="wart">${art('castle')}</div><div><h3>${t('w2')} ${tag('ended')}</h3><div class="wsub">${fmtT(i2.open)} – ${fmtT(i2.end)}</div></div></div>
-        <div class="kv"><span>${ico('crown')}${t('winner')}</span><b>${win ? esc(win.n) + ' · ' + t('vil', { n: win.v }) : t('noWin')}</b></div>
-        <div class="acts"><button class="btn" data-w="res2">${ico('rank')}${t('results')}</button>${st.m2 && st.m2.has ? `<button class="btn pri" data-w="go2">${ico('play')}${t('see')}</button>` : ''}</div></section>`;
-    } else h += `<section class="card"><p class="mut sm" style="margin:0">${t('noFin')}</p></section>`;
+      h += bar('f2', 'castle', t('w2'), tag('ended'));
+      if (st.openW.f2) {
+        const win = i2.res && i2.res.win;
+        h += `<section class="card wcard wopen"><div class="wsub">${fmtT(i2.open)} – ${fmtT(i2.end)}</div>
+          <div class="kv"><span>${ico('crown')}${t('winner')}</span><b>${win ? esc(win.n) + ' · ' + t('vil', { n: win.v }) : t('noWin')}</b></div>
+          <div class="acts"><button class="btn" data-w="res2">${ico('rank')}${t('results')}</button>${st.m2 && st.m2.has ? `<button class="btn pri" data-w="go2">${ico('play')}${t('see')}</button>` : ''}</div></section>`;
+      }
+    } else h += `<p class="mut sm wnone">${t('noFin')}</p>`;
     return h;
   }
   function w2card() {
     const i2 = st.i2, m2 = st.m2, s2 = i2.st, T = nowS();
-    let h = `<section class="card wcard"><div class="wtop"><div class="wart">${art('castle')}</div><div><h3>${t('w2')} ${tag(s2)}</h3><div class="wsub">${s2 === 'pre' ? t('opens', { t: fmtT(i2.open) }) : t('ends', { t: fmtT(i2.end) })}</div><div class="wsub">${t('fast')}</div></div></div>`;
+    let h = `<section class="card wcard wopen"><div class="wsub">${s2 === 'pre' ? t('opens', { t: fmtT(i2.open) }) : t('ends', { t: fmtT(i2.end) })}</div><div class="wsub">${t('fast')}</div>`;
     h += `<div class="wcnt" data-cd="${s2 === 'pre' ? i2.open : i2.end}">${cd((s2 === 'pre' ? i2.open : i2.end) - T)}</div><p class="mut sm" style="text-align:center;margin:0 0 6px">${t(s2 === 'pre' ? 'toOpen' : 'toEnd')}</p>`;
     if (s2 === 'pre') {
       h += `<div class="kv"><span>${t('regd')}</span><b>${nf(i2.regs || 0)} / ${i2.max}</b></div><div class="kv"><span>${t('tC')}</span><b>${nf(i2.clans || 0)}</b></div>`;
@@ -10325,6 +10340,7 @@ setTimeout(function () { if (window.KFB_PENDING) { window.KFB_PENDING = false; d
   function click(e) {
     const b = e.target.closest('[data-w]'); if (!b || b.disabled) return;
     const w = b.dataset.w, d = b.dataset;
+    if (w === 'tog') { st.openW[d.k] = !st.openW[d.k]; render(); return; }
     if (w === 'go1') return go(1);
     if (w === 'go2') return go(2);
     if (w === 'retry') { st.err = false; render(); return loadAll(); }
