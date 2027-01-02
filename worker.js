@@ -1,5 +1,5 @@
-// Kervan Savaşları game server, built 20270102-152137 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
-globalThis.KV_BUILD = "20270102-152137";
+// Kervan Savaşları game server, built 20270102-153735 from i18n.js, data.js, engine.js, social.js, online.js, server/push.js and server/srv.js
+globalThis.KV_BUILD = "20270102-153735";
 /* Kervan Savaşları — translations. Add fr, de, es, ru, nl, pt as new objects with the same keys and set on:true in LANGS. */
 (function (root) {
   const LANGS = [
@@ -5551,7 +5551,7 @@ class World {
   rankNow() {
     const pl = [], byClan = {}, M = this.store.col('members'), C = this.store.col('clans');
     for (const u in this.pubs) {
-      const p = this.pubs[u]; if (!p || p.bd || this.isOwner(u) || /^hd/.test(u) || u === FORT_ID) continue;
+      const p = this.pubs[u]; if (!p || p.bd || /^hd/.test(u) || u === FORT_ID) continue;   // every real player, as in the game's own ranking
       const S = this.ps[u]; if (!S || S.bandit || !S.pname) continue;
       const rs = p.rs || {}, v = (p.bases || []).length, cid = M[u] && M[u].cid && C[M[u].cid] ? M[u].cid : null;
       const x = { u, n: p.n, av: p.av || '', pts: num(p.pts, 0), v, oa: num(rs.oa, 0), od: num(rs.od, 0), os: num(rs.os, 0), c: cid };
@@ -5661,7 +5661,7 @@ class World {
     const w = this.w2; w.ended = T;
     const r = this.rankNow();
     const all = [];
-    for (const u in this.ps) { const S = this.ps[u]; if (S && S.pname && !S.bandit && !this.isOwner(u)) all.push({ u, n: S.pname, v: G.myBases(S).length, pts: (this.pubs[u] && this.pubs[u].pts) || 0 }); }
+    for (const u in this.ps) { const S = this.ps[u]; if (S && S.pname && !S.bandit) all.push({ u, n: S.pname, v: G.myBases(S).length, pts: (this.pubs[u] && this.pubs[u].pts) || 0 }); }
     all.sort((a, b) => b.v - a.v || b.pts - a.pts);
     w.res = { win: all[0] || null, top: r };
     this.kvSet('w2', w);
